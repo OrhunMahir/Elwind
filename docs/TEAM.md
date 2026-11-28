@@ -11,6 +11,11 @@ Two people, one repo, working in parallel. Keep this file short and current. Pul
 | Docker image check, agent demo (shadow-folder wrapper), ACP agent for JetBrains Air (bonus) | Batu | `demo/`, `acp/` |
 | Shared: announce first, then a small PR | both | `gateway/gateway.py`, `gateway/Dockerfile`, `MELLUM_BUDGET.md`, `mellum_usage.tsv` |
 
+Product features outside the gateway (Batu, `acp/` and `demo/` only; nothing in the scored image, which
+copies only `gateway/*.py` and `routing.json`): demo page `demo/elwind_view.py`, Elwind Vault view, prompt guard,
+`.elwind.toml` policy (`acp/elwind_policy.py`), never-send files, audit log, egress check. They do not touch
+`rules.py`, scoring, Docker or Mellum runs. The ACP agent and the demos call Mellum2 only (no model override).
+
 Batu writes the demo, the ACP agent and the Docker-related code; the heavy Docker builds and runs happen on
 Orhun's machine or in CI.
 
