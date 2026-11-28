@@ -69,25 +69,21 @@ def split_ident(v: str):
     return [p for p in out if p]
 
 
-def pronounceable(w: str) -> bool:
-    """crude: a word with a sane vowel ratio and no long consonant run."""
+ENG_BIGRAMS = set("""th he in er an re on at en nd ti es or te of ed is it al ar st to nt ng se ha as ou io le ve co me de hi ri ro ic ne ea ra ce li ch ll be ma si om ur ca el ta la ns di fo ho pe ec pr no ct us ac ot il tr ly nc et ut ss so rs un lo wa ge ie wh ee wi em ad ol rt po we na ul ni ts mo ow pa im mi ai sh ir su id os iv ia am fi ci vi pl ig tu ev ld ry mp fe bl ab gh ty op wo sa ay ex ke fr oo av ag if ap gr od bo sp rd do uc bu ei ov by rm ep tt oc fa ef cu rn sc gi da yo cr cl du ga qu ue ff ba ey ls va um pp ua up lu go ht ru ug ds lt pi rc rr eg au ck ew mu br bi pt ak pu ui rg ib tl ny ki rk ys ob mm fu ph og ms ye ud mb ip ub oi rl gu dr hr cc tw ft wn nu af hu nn eo vo rv nf xp gn sm fl iz ok nl my gl aw ju oa eq sy sl ps jo lf nv je nk kn gs dy hy ze ks xt bs ik dd""".split())
+# ^ ~240 frequent English letter pairs, written down by hand (no learned weights)
+
+
+def englishness(w: str) -> float:
     w = w.lower()
-    if len(w) < 3:
+    b = [w[i:i + 2] for i in range(len(w) - 1) if w[i].isalpha() and w[i + 1].isalpha()]
+    return sum(x in ENG_BIGRAMS for x in b) / len(b) if b else 1.0
+
+
+def pronounceable(w: str) -> bool:
+    """word-like (English/German-ish letter pairs) vs machine-random letters"""
+    if len(w) < 4:
         return True
-    v = sum(ch in VOWELS for ch in w)
-    if v == 0:
-        return False
-    ratio = v / len(w)
-    if ratio < 0.2 or ratio > 0.8:
-        return False
-    run = mx = 0
-    for ch in w:
-        if ch.isalpha() and ch not in VOWELS:
-            run += 1
-            mx = max(mx, run)
-        else:
-            run = 0
-    return mx <= 4
+    return englishness(w) >= 0.6
 
 
 def classes(v: str) -> int:
@@ -639,6 +635,18 @@ def boost_domains(cands_by_file: dict, files: dict):
             c.score = 0.6
 
 
+def trivial_private(ip: str) -> bool:
+    """10.0.0.1, 192.168.1.1, docker / minikube defaults: examples, not somebody's server"""
+    o = [int(x) for x in ip.split(".")]
+    if o[0] == 10 and (o[1] == 0 or o[2] == 0):
+        return True
+    if o[0] == 192 and o[1] == 168 and (o[2] in (0, 1, 49, 99) or o[3] in (0, 1, 254, 255)):
+        return True
+    if o[0] == 172 and o[1] in (17, 18) and o[2] == 0:
+        return True
+    return o[3] in (0, 255)
+
+
 def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
     try:
         a = ipaddress.ip_address(ip)
@@ -649,8 +657,10 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
             n = ipaddress.ip_network(ip + net, strict=False)
         except ValueError:
             return 0.0
+        if any(n == x for x in PRIVATE_NETS):
+            return 0.0  # the RFC 1918 ranges themselves
         if any(n.subnet_of(x) for x in PRIVATE_NETS if x.version == 4):
-            return 0.8
+            return 0.0 if trivial_private(ip) else 0.45
         if any(n == x or n.subnet_of(x) for x in ctx.internal_nets):
             return 0.85
         return 0.0
@@ -661,7 +671,7 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
     if any(a in x for x in ctx.internal_nets):
         return 0.9
     if any(a in x for x in PRIVATE_NETS):
-        return 0.85
+        return 0.25 if trivial_private(ip) else 0.85
     return 0.0
 
 
