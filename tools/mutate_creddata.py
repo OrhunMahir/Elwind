@@ -51,7 +51,7 @@ VOWELS, CONS = "aeiou", "bcdfghklmnprstvz"
 FIRST = ["Lena", "Omar", "Ines", "Kemal", "Sofia", "Pavel", "Mira", "Jonas", "Aiko", "Nils", "Rosa", "Tariq"]
 LAST = ["Brandt", "Okoye", "Varga", "Lindgren", "Moreau", "Kaya", "Novak", "Haddad", "Pereira", "Sato"]
 IPV4 = re.compile(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(/\d{1,2})?$")
-VENDOR_PREFIX = re.compile(r"^(?:AKIA|ASIA|AIza|eyJ|xox[abpors]-|SG\.|gh[pousr]_|github_pat_|glpat-|sk-(?:proj-|ant-)?|"
+VENDOR_PREFIX = re.compile(r"^(?:AKIA|ASIA|AGPA|AIDA|AROA|ANPA|ANVA|AIPA|S[UACNOPX](?=[A-Z2-7]{50,}$)|AIza|eyJ|xox[abpors]-|SG\.|gh[pousr]_|github_pat_|glpat-|sk-(?:proj-|ant-)?|"
                            r"(?:sk|pk|rk)_(?:live|test)_|[a-z]{2,5}_)")
 IP_PREFIX: dict = {}  # reset per repo
 IBAN = re.compile(r"^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$")
@@ -119,7 +119,7 @@ def fresh(value: str, category: str = "") -> str:
             new = value[:2] + "".join(R.choice(string.digits) if c.isdigit() else c for c in value[2:])
         elif category.startswith("PII"):  # phone numbers and other PII: new digits, same text
             new = "".join(R.choice(string.digits) if c.isdigit() else c for c in value)
-        elif "Host" in category and "." in value:  # new first label, same zone; common service words stay
+        elif ("Host" in category or "Domain" in category) and "." in value:  # new first label, same zone; common service words stay
             first, rest = value.split(".", 1)
             parts = re.split(r"([-_])", first)
             new = "".join(x if (x in "-_" or x.lower() in INFRA_WORDS) else shape(x, False) for x in parts) + "." + rest
@@ -127,7 +127,11 @@ def fresh(value: str, category: str = "") -> str:
             is_hex = len(value) >= 8 and all(c in HEX for c in value)
             pre = VENDOR_PREFIX.match(value)
             pre = pre.group(0) if pre else ""
-            new = pre + shape(value[len(pre):], is_hex)
+            body = value[len(pre):]
+            if not is_hex and len(body) >= 16 and re.fullmatch(r"[A-Z2-7]+=*", body):  # base32 (NKEY seeds, OTP secrets) stays base32
+                new = pre + "".join(R.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567") if c != "=" else c for c in body)
+            else:
+                new = pre + shape(body, is_hex)
         if new != value:
             return new
     return value
