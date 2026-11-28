@@ -102,7 +102,7 @@ def is_placeholder(v: str) -> bool:
 
 
 EXPR_CHARS = re.compile(r"[()\[\]{}<>|\\,;\s\"'`]|==|!=|&&|\+\+|->|::|\*\*")
-DOTTED_IDENT = re.compile(r"^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)+$")
+DOTTED_IDENT = re.compile(r"^[A-Za-z0-9_$][\w$]*(\.[A-Za-z_$][\w$]*)+$")
 HEX_PAIRS = re.compile(r"^([0-9A-Fa-f]{2}[:-]){3,}[0-9A-Fa-f]{0,2}:?$")
 IDENT_CONST = re.compile(r"^[A-Za-z0-9]+([_:-][A-Za-z0-9]+)+$")
 TESTVEC_KEY = re.compile(r"(?i)^(iv|aad|tag|ct|pt|ciphertext|plaintext|input|output|in|out|msg|message|result|expected|"
@@ -127,7 +127,7 @@ def sequential_hex(v: str) -> bool:
         return False
     b = bytes.fromhex(v)
     steps = sum(1 for i in range(len(b) - 1) if (b[i + 1] - b[i]) % 256 in (0, 1))
-    return steps >= 0.8 * (len(b) - 1)
+    return steps >= 0.6 * (len(b) - 1)
 
 
 def expression_like(v: str) -> bool:
@@ -170,6 +170,14 @@ def randomness(v: str) -> float:
             and len(alpha_parts) >= 2 and sum(len(p) for p in alpha_parts) >= 0.7 * len(re.sub(r"\W", "", v)):
         if re.search(r"[_.|/-]", v) or re.search(r"[a-z][A-Z]", v):
             return 0.15
+    # separator-joined names where most letters sit in real words: kgpe-d16_server-whiptail, s2s-read-timeout
+    if re.search(r"[_.:/-]", v) and not re.search(r"[+=]", v):
+        letters = sum(len(p) for p in alpha_parts)
+        wordy = sum(len(p) for p in alpha_parts if len(p) >= 3 and pronounceable(p))
+        if letters and wordy >= 0.6 * letters and len(parts) >= 3:
+            return 0.2
+    if re.match(r"^[\w.-]+:\d{2,5}$", v) or re.match(r"^[a-z]+://", v) or re.search(r"[#@]v?\d|#/|\.html?#", v):
+        return 0.0  # host:port, URLs, anchors, pinned actions
     if n >= 16 and k >= 3 and e >= 3.5:
         return 0.95
     if n >= 12 and k >= 3 and e >= 3.2:
@@ -407,6 +415,9 @@ ulrike ute valerie vera veronika viktoria wiebke yasmin zoe alexandra annika ant
 brigitte carina carla carolin caroline celine christina cornelia diana elif ella emma fabienne fiona
 mila nina noemi paulina pauline ronja sophia stella tessa thea tina vivien helen helene
 """.split())
+PERSON_CUE = re.compile(r"(?i)on-?call|contact|owner|customer|client|manager|send (it )?to|ask\b|call\b|responsible|"
+                        r"employee|tenant|patient|account holder|assignee|reports? to|lead\b|admin(istrator)?\b|"
+                        r"\|\s*[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+\s*\||home|address|birthday|born|salary|iban")
 NAME_RE = re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]{1,14})\s+([A-ZÄÖÜ][a-zäöüß]{2,20}(?:-[A-ZÄÖÜ][a-zäöüß]{2,20})?)\b")
 FAKE_PERSON = re.compile(r"(?i)^(john|jane|max|erika|maria|john|richard|joe|jane)\s+(doe|mustermann|musterfrau|roe|"
                          r"public|bloggs|smith)$")
@@ -523,6 +534,22 @@ def decoded_secretness(t: str) -> float:
 
 # ----------------------------------------------------------------------------------------- main detector
 
+I18N_PATH = re.compile(r"(?i)(^|/)(lang|langs|locale|locales|i18n|l10n|translations?|messages|strings|res/values)"
+                       r"(/|$)|\.(po|pot|xliff|xlf|strings|resx|arb)$")
+QUOTED_VALUE_RE = re.compile(r"[:=]\s*[\"']([^\"'\n]{1,200})[\"']")
+
+
+def is_text_resource(rel: str, text: str) -> bool:
+    """translation tables and similar: values are words in some language, not credentials"""
+    if I18N_PATH.search(rel):
+        return True
+    vals = QUOTED_VALUE_RE.findall(text[:200_000])
+    if len(vals) < 20:
+        return False
+    natural = sum(1 for v in vals if " " in v.strip() or not v.isascii())
+    return natural >= 0.5 * len(vals)
+
+
 class FileCtx:
     def __init__(self, rel: str, text: str, repo_ctx: "RepoCtx"):
         self.rel = rel
@@ -531,6 +558,7 @@ class FileCtx:
         self.in_code = self.ext in CODE_EXT
         self.repo = repo_ctx
         self.cands: list[Cand] = []
+        self.text_resource = is_text_resource(rel, text)
 
     def add(self, s, e, score, kind, ln, **meta):
         if e <= s:
@@ -680,7 +708,14 @@ def trivial_private(ip: str) -> bool:
         return True
     if o[0] == 172 and o[1] in (17, 18) and o[2] == 0:
         return True
-    return o[3] in (0, 255)
+    if o[3] in (0, 255):
+        return True
+    if len(set(o[1:])) == 1 or len(set(o)) <= 2:
+        return True  # 10.1.1.1, 10.10.10.1, 10.80.88.88
+    d = [o[i + 1] - o[i] for i in range(3)]
+    if all(x == 1 for x in d) or all(x == -1 for x in d) or (len(set(d[1:])) == 1 and abs(d[1]) == 1):
+        return True  # 10.11.12.13, 10.9.8.7
+    return all(x % 10 == 0 or x in (1, 2, 11, 22, 33, 44, 55, 66, 77, 88, 99, 111, 222) for x in o[1:])
 
 
 def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
@@ -718,6 +753,10 @@ WEAK_WORDS = re.compile(r"(?i)test|example|sample|dummy|fake|changeme|plaintext|
                         r"^token\d*$|^user\d*$|^admin\d*$|^key\d*$|^pass\d*$|^secret\d*$|^value\d*$")
 
 
+NEUTRAL_LETTERS = os.environ.get("NEUTRAL_LETTERS", "1") == "1"
+PW_KEY = re.compile(r"(?i)passw|passwd|pwd|(^|[_\-.])pw($|[_\-.])|pass($|[_\-.]|word)|passphrase|_pass$|^pass")
+
+
 def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if not v or len(v) > 400:
         return 0.0
@@ -752,10 +791,15 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.75
         if has_alpha and re.search(r"[!@#$%^&*?~+=]", v) and len(v) >= 6:
             return 0.7
+        pw_key = PW_KEY.search(key)
+        if pw_key and len(v) >= 4 and (v.isalpha() or v.isdigit() or re.fullmatch(r"[A-Za-z]+[-_.][A-Za-z]+", v)):
+            return 0.6  # human passwords under a password key: short words, PINs
         if v.isalpha() and len(v) >= 5:
             return 0.55 if not pronounceable(v) else 0.4
         return 0.35
     # neutral key name (renamed / camouflaged): rely on the value's shape
+    if ctx is not None and ctx.text_resource and r < 0.85:
+        return 0.0
     if TESTVEC_KEY.match(key.strip("\"'` ").split(".")[-1]):
         return 0.0
     if re.search(r"[=&?%]", v.rstrip("=")):
@@ -766,6 +810,9 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         return 0.55 if len(v) >= 16 and r >= 0.6 else 0.2
     if r >= 0.85:
         return 0.85
+    if NEUTRAL_LETTERS and len(v) >= 8 and v.isalpha() and v.islower() and not pronounceable(v) and ctx is not None \
+            and not ctx.text_resource:
+        return 0.5  # random letters under a renamed key
     return r * 0.5
 
 
@@ -862,6 +909,18 @@ class _SubMatch:
         return self.m.end(g) + self.base
 
 
+CLI_STRONG = os.environ.get("CLI_STRONG", "0") == "1"  # measured: val -0.06
+CMD_PATTERNS = [
+    (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
+                r"login\s+password|set\s+password\s*(?:for\s+\S+\s*)?=\s*(?:password\()?)\s*(?P<q>['\"])(?P<v>[^'\"\n]{3,80})(?P=q)"), "v"),
+    (re.compile(r"(?i)ConvertTo-SecureString\s+(?:-String\s+)?(?P<q>['\"])(?P<v>[^'\"\n]{3,120})(?P=q)"), "v"),
+    (re.compile(r"CURLOPT_(?:USERPWD|PASSWORD|PROXYPASSWORD|PROXYUSERPWD|KEYPASSWD|SSLKEYPASSWD|XOAUTH2_BEARER|"
+                r"TLSAUTH_PASSWORD|PROXY_TLSAUTH_PASSWORD|SASL_AUTHZID)\s*,\s*\"(?P<v>[^\"\n]{2,200})\""), "v"),
+    (re.compile(r"(?<![\w-])(?:mysql|mysqldump|mysqladmin|mariadb)\b[^\n]*?\s-p(?P<q>['\"]?)(?P<v>[^\s'\"$-][^\s'\"]{2,80})(?P=q)"), "v"),
+    (re.compile(r"(?i)\b(?:sshpass|smbclient|net\s+use)\b[^\n]*?\s-p\s+(?P<q>['\"]?)(?P<v>[^\s'\"$][^\s'\"]{2,80})(?P=q)"), "v"),
+]
+
+
 def assign_matches(line: str):
     """ASSIGN_RE matches, plus one level inside quoted values that hold more pairs (JSON inside a YAML
     string, cookies, query strings). Bounded: values over 600 chars are not re-scanned."""
@@ -954,7 +1013,9 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             key, v = m.group("key"), m.group("val")
             kc = key_class(key)
             if rx is CLI_FLAG_RE:
-                if not re.match(r"(?i)^--?(p|pass|password|passwd|pwd|token|secret|api-?key|key|auth|u|user)$", key):
+                if not re.match(r"(?i)^--?(p|pass|password|passwd|pwd|token|secret|api-?key|key|auth|u|user)$", key) and \
+                        not (CLI_STRONG and key_class(key.lstrip("-")) == "strong" and
+                             not re.search(r"(?i)file|path|env|stdin|type", key)):
                     continue
                 if key in ("-u", "--user", "-U"):
                     if ":" not in v:
@@ -970,6 +1031,16 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             sc = value_score(key, v, kc, fc, line)
             if sc > 0.05:
                 fc.add(off + m.start("val"), off + m.end("val"), sc, f"kv:{kc}", ln, key=key)
+    # command / API forms: SQL, PowerShell, curl options, mysql -p
+    for rx, grp in CMD_PATTERNS:
+        for m in rx.finditer(line):
+            v = m.group(grp)
+            pw = v.split(":", 1)[1] if ":" in v and "CURLOPT" in line else v
+            if not v or is_placeholder(pw) or v.startswith(("$", "%", "<", "\\")) or WEAK_WORDS.search(v):
+                continue
+            if re.search(r"(?i)\b" + re.escape(pw) + r"\b", line[:m.start(grp)]) or len(set(pw)) <= 3:
+                continue  # password equal to the user name (db1/db1), xxx/yyy fillers
+            fc.add(off + m.start(grp), off + m.end(grp), 0.85, "cmd", ln)
     # positional credentials in connect/login calls: f("user", "pw", ...)
     if not long_line and re.search(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|"
                                    r"credentials?)\s*\(", line):
@@ -1113,7 +1184,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             full = m.group(0)
             if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
                 continue
-            fc.add(off + m.start(), off + m.end(), 0.6, "name", ln)
+            cue = PERSON_CUE.search(line) or "@" in line or PHONE_RE.search(line) or fc.ext == ".csv"
+            fc.add(off + m.start(), off + m.end(), 0.6 if cue else 0.3, "name", ln)
     # free text / comments: credential word + random token
     if long_line or not CRED_WORDS.search(line):
         return

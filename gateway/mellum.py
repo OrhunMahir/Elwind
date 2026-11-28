@@ -145,6 +145,8 @@ def decide(cands, files, t0, priority=lambda c: 0.0):
         items = [it for _, it in job]
         lines = [f"{n}: [{rel}] {render(cs[0][0], cs[0][1], files)}" for n, (rel, (v, cs)) in enumerate(job, 1)]
         ans = ask(PROMPT + "\n".join(lines), budget)
+        if ans is None and budget.down:
+            return  # Mellum2 unreachable: same as never asked, the rules decide (no timing-dependent batches)
         got = {}
         if ans:
             for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE)", ans, re.I):
