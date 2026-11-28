@@ -51,7 +51,7 @@ templates) before trusting its number again.
 
 | gateway | score | recall | decoy precision | integrity |
 |---|---|---|---|---|
-| main `420bcb9` | 82.25 | 0.770 | 0.883 | 1.0 |
+| main `5716600` | 82.25 | 0.770 | 0.883 | 1.0 |
 | `builder-1/rules-v20` `c93fec5` | 83.29 | 0.788 | 0.883 | 1.0 |
 
 Weakest classes on main: reversed strings, `\xNN` / `\uXXXX` escapes, 8-char concatenation (all ~0%);
