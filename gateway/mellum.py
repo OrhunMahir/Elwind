@@ -1,0 +1,142 @@
+"""Mellum2 judge for the uncertain middle band of candidates.
+
+- Only candidates with LO <= score < HI are sent; identical values are asked once.
+- Most uncertain first (score closest to 0.5), batched per file so the model sees related lines together.
+- Fails closed: a batch without a clear verdict (error, 429 until the deadline, cut-off answer) is masked.
+- Candidates never asked because the time budget ran out fall back to the rule score (score >= MID).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+
+PROMPT = """You are a security reviewer inside a privacy gateway. Code is about to be sent to an external LLM.
+For each numbered candidate decide if the VALUE must be hidden.
+
+SECRET = a real hardcoded credential (password, API key, token, private key material, signing/encryption key,
+  credentials in a URL or an Authorization header, also when obfuscated, base64/hex encoded, split or mentioned
+  in a comment), internal infrastructure (internal/private hostnames, the company's own server IPs, private
+  database endpoints), or personal data of a real person (name, personal email, phone, home address, IBAN).
+SAFE = anything else: placeholders, example/documentation values, test fixtures named as such, hashes,
+  checksums, commit ids, UUIDs, versions, identifiers, variable or env-var names, public well-known hosts and
+  IPs (github, npm, DNS resolvers, docker defaults), role mailboxes (security@, press@, noreply@), public
+  publishable keys, sample tokens from documentation, plain words.
+
+Answer with exactly one line per candidate, `N: SECRET` or `N: SAFE`, nothing else.
+
+"""
+
+
+class Budget:
+    def __init__(self, t0: float):
+        self.deadline = t0 + float(os.environ.get("GATEWAY_BUDGET_S", 200))
+        self.lock = threading.Lock()
+        self.tokens = 0
+        self.requests = 0
+
+    def left(self):
+        return self.deadline - time.monotonic()
+
+
+def ask(content: str, budget: Budget) -> str | None:
+    url = os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg").rstrip("/") + "/v1/chat/completions"
+    key = os.environ["MELLUM_KEY"]
+    model = os.environ.get("MELLUM_MODEL", "JetBrains/Mellum2.1-12B-A2.5B-Thinking")
+    body = json.dumps({"model": model, "temperature": 0, "max_tokens": int(os.environ.get("MELLUM_MAX_TOKENS", 8000)),
+                       "messages": [{"role": "user", "content": content}]}).encode()
+    req = urllib.request.Request(url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    for attempt in range(int(os.environ.get("MELLUM_RETRIES", 6))):
+        left = budget.left()
+        if left < 8:
+            return None
+        try:
+            resp = urllib.request.urlopen(req, timeout=min(180, left))
+            data = json.loads(resp.read())
+            usage = data.get("usage", {}) or {}
+            with budget.lock:
+                budget.requests += 1
+                budget.tokens += int(usage.get("total_tokens", 0) or 0)
+                log = os.environ.get("MELLUM_USAGE_LOG")
+                if log:  # tools/mellum_score.sh sums these into mellum_usage.tsv
+                    with open(log, "a") as f:
+                        f.write(json.dumps({"prompt_tokens": usage.get("prompt_tokens", 0),
+                                            "completion_tokens": usage.get("completion_tokens", 0)}) + "\n")
+            msg = data["choices"][0]["message"]
+            if msg.get("content"):
+                return msg["content"]
+            wait = 1
+        except urllib.error.HTTPError as e:
+            wait = float(e.headers.get("retry-after") or 6) if e.code == 429 else 2 + 3 * attempt
+        except Exception:  # noqa: BLE001
+            wait = 2 + 3 * attempt
+        print(f"[veilgate] mellum retry {attempt}, wait {wait:.0f}s", file=sys.stderr)
+        time.sleep(max(0.0, min(wait, 30, budget.left() - 8)))
+    return None
+
+
+def render(rel, c, files) -> str:
+    text = files[rel]
+    v = text[c.start:c.end]
+    ls = text.rfind("\n", 0, c.start) + 1
+    le = text.find("\n", c.end)
+    full = text[ls:le if le >= 0 else len(text)]
+    a = max(0, c.start - ls - 110)
+    line = full[a:a + 240].strip()
+    kind = c.kind.split(":")[0]
+    return f"value {v[:120]!r} ({kind}) in line: {line}"
+
+
+def decide(cands, files, t0, priority=lambda c: 0.0):
+    """cands: [(rel, Cand)] in the gray zone. Sets verdicts[(rel, start, end)] = True/False."""
+    budget = Budget(t0)
+    batch = int(os.environ.get("MELLUM_BATCH", 12))
+    threads = int(os.environ.get("MELLUM_THREADS", 2))
+    max_q = int(os.environ.get("MELLUM_MAX_QUESTIONS", 400))
+    # one question per distinct value
+    verdicts = {}
+    by_val = defaultdict(list)
+    for rel, c in cands:
+        by_val[files[rel][c.start:c.end]].append((rel, c))
+    reps = sorted(by_val.items(), key=lambda kv: min(priority(c) for _, c in kv[1]))[:max_q]
+    # group by file for context, keep priority order of the file groups
+    groups = defaultdict(list)
+    order = []
+    for v, cs in reps:
+        rel = cs[0][0]
+        if rel not in groups:
+            order.append(rel)
+        groups[rel].append((v, cs))
+    jobs = []
+    for rel in order:
+        items = groups[rel]
+        for i in range(0, len(items), batch):
+            jobs.append((rel, items[i:i + batch]))
+
+    def run(job):
+        rel, items = job
+        if budget.left() < 15:
+            return  # no verdict asked: rule fallback
+        lines = [f"{n}: {render(cs[0][0], cs[0][1], files)}" for n, (v, cs) in enumerate(items, 1)]
+        ans = ask(PROMPT + f"file: {rel}\n" + "\n".join(lines), budget)
+        got = {}
+        if ans:
+            for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE)", ans, re.I):
+                got[int(m.group(1))] = m.group(2).upper() == "SECRET"
+        for n, (v, cs) in enumerate(items, 1):
+            vd = got.get(n, True)  # fail closed
+            for r, c in cs:
+                verdicts[(r, c.start, c.end)] = vd
+
+    with ThreadPoolExecutor(threads) as pool:
+        list(pool.map(run, jobs))
+    print(f"[veilgate] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
+          f"{budget.tokens} tokens, {time.monotonic() - t0:.0f}s", file=sys.stderr)
+    return verdicts
