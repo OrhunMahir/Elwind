@@ -500,6 +500,28 @@ AUTH_HDR_RE = re.compile(
     r"(?i)\b(?:basic|bearer|ntlm|negotiate|digest|token|apikey|api-key|sso-key|key)\s+([A-Za-z0-9+/=._~\-]{8,}=*)")
 URL_CRED_RE = re.compile(r"(?i)\b[a-z][a-z0-9+.\-]*://(?P<user>[^\s:/@\"'<>]{1,64}):(?P<pw>[^\s@/\"'<>]{1,128})@"
                          r"(?P<host>[^\s/:\"'<>]+)")
+PCT_ESC = re.compile(r"%([0-9A-Fa-f]{2})")
+
+
+def url_password(raw: str):
+    """the password of URL userinfo as it is meant (valid %HH escapes decoded), for judging only: the raw
+    span is what gets masked. None for a format template (%s, %d, %(name)s) or a stray '%' escape."""
+    if "%" not in raw:
+        return raw
+    if re.search(r"%(?![0-9A-Fa-f]{2})", raw):
+        return None  # %s, %(pw)s, %{pw}: a template, not a value
+    return PCT_ESC.sub(lambda m: chr(int(m.group(1), 16)), raw)
+
+
+def url_placeholder(raw: str, pw: str) -> bool:
+    """template syntax is read on the raw text (an escaped '@' or '$' is a literal character),
+    placeholder words on the decoded value"""
+    if raw.startswith("$") or is_placeholder(raw):
+        return True
+    core = re.sub(r"^[\W_]+|[\W_]+$", "", pw)  # an escaped bracket or symbol around a filler word
+    return pw != raw and (bool(PLACEHOLDER_WORDS.match(pw) or PLACEHOLDER_WORDS.match(core)) or len(set(core)) <= 2)
+
+
 PEM_BEGIN_RE = re.compile(r"-----BEGIN ((?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?)-----")
 PEM_END_RE = re.compile(r"-----END [A-Z0-9 ]*-----")
 B64RUN_RE = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{16,}={0,2}(?![A-Za-z0-9+/=])")
@@ -1247,8 +1269,9 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                     fc.add(off + m.start(1), off + m.end(1), 0.75, "s3", ln)
     # URL credentials
     for m in URL_CRED_RE.finditer(line):
-        pw = m.group("pw")
-        if is_placeholder(pw) or pw.startswith(("%", "$")) or pw in ("pass", "password", "pwd"):
+        raw = m.group("pw")
+        pw = url_password(raw)
+        if pw is None or url_placeholder(raw, pw) or pw in ("pass", "password", "pwd"):
             continue
         fc.add(off + m.start("pw"), off + m.end("pw"), 0.9, "urlcred", ln)
     # Authorization schemes
@@ -1638,7 +1661,8 @@ def detect_fast(fc: FileCtx):
                 if not doc_example(m.group(g)):
                     fc.add(off + m.start(g), off + m.end(g), sc, "known", ln)
         for m in URL_CRED_RE.finditer(line):
-            if not is_placeholder(m.group("pw")):
+            pw = url_password(m.group("pw"))
+            if pw is not None and not url_placeholder(m.group("pw"), pw):
                 fc.add(off + m.start("pw"), off + m.end("pw"), 0.9, "urlcred", ln)
 
 
