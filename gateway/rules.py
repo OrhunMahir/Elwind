@@ -859,9 +859,13 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
             return 0.0
         if any(n == x for x in PRIVATE_NETS):
             return 0.0  # the RFC 1918 ranges themselves
+        if CIDR_STRICT and any(n == x or n.subnet_of(x) for x in ctx.internal_nets if x.version == n.version):
+            return 0.85
         if any(n.subnet_of(x) for x in PRIVATE_NETS if x.version == n.version == 4):
             o = [int(x) for x in ip.split(".")]
             trivial = (o[0] == 10 and o[1] == 0) or (o[0] == 192 and o[2] in (0, 1)) or (o[0] == 172 and o[1] == 17)
+            if CIDR_STRICT:
+                return 0.0 if trivial else 0.25  # a subnet plan (pod / service / VPC ranges), not an address of ours
             return 0.0 if trivial else 0.6
         # the docs may name IPv6 nets; subnet_of raises TypeError across versions
         if any(n == x or n.subnet_of(x) for x in ctx.internal_nets if x.version == n.version):
@@ -945,8 +949,8 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         if re.search(r"\d+\.\d+(\.\d+)?", v) or re.match(r"^\d+:[A-Za-z]+$", v) or DOTTED_IDENT.match(v.strip(".")):
             return 0.1  # versions, ips, error tables, dotted names
         has_alpha = bool(re.search(r"[A-Za-z]", v))
-        if has_alpha and re.search(r"\d", v):
-            return 0.75
+        if (has_alpha or (UNICODE_PW and any(ch.isalpha() for ch in v))) and re.search(r"\d", v):
+            return 0.75  # word + digits; with a symbol only for Latin letters (`key: #注释` is a YAML comment)
         if has_alpha and re.search(r"[!@#$%^&*?~+=]", v) and len(v) >= 6:
             return 0.7
         pw_key = PW_KEY.search(key)
@@ -1086,6 +1090,14 @@ CLI_STRONG = os.environ.get("CLI_STRONG", "0") == "1"  # measured: val -0.06
 KV_NEUTRAL = os.environ.get("KV_NEUTRAL", "0") == "1"  # XML elements, setters, put(k, v) under a key that names no credential
 CLI_USER_STRICT = os.environ.get("CLI_USER_STRICT", "1") == "1"  # `-u <url>`, RBAC principals, test passwords
 ESCAPED_STRICT = os.environ.get("ESCAPED_STRICT", "1") == "1"  # escaped text in another script, URLs without credentials
+# Classes found by the final test (tune misses of synthetic secrets, collateral on heldout_dev). Together, rules only:
+# val +0.52, tune +0.32, heldout_dev +0.10, heldout_blind +0.04, val-para +0.57 / +0.60, both synth sets equal.
+UNICODE_PW = os.environ.get("UNICODE_PW", "1") == "1"  # word + digits passwords in any script, not only Latin (tune: 8 secrets)
+ENDPOINT_PAIR = os.environ.get("ENDPOINT_PAIR", "1") == "1"  # ["https://host/...", "<token>"]: a credential next to its endpoint (val +0.43)
+PAIR_AND_STRICT = os.environ.get("PAIR_AND_STRICT", "1") == "1"  # "`username` and `password`": field names, not a login (heldout_dev +0.11)
+CIDR_STRICT = os.environ.get("CIDR_STRICT", "0") == "1"  # private CIDR blocks the docs do not call internal: val +0.09, heldout_dev +0.11, synth -0.32 (vpc_cidr): off
+NAME_ONE_SPACE = os.environ.get("NAME_ONE_SPACE", "1") == "1"  # "First Last" on one line with one space
+ENDPOINT_PAIR_RE = re.compile(r"""(["'])[a-z][a-z0-9+.\-]{1,15}://[^"'\s]{4,200}\1\s*,\s*(["'])(?P<v>[A-Za-z0-9+/_\-=.~]{16,200})\2""")
 CMD_PATTERNS = [
     (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
                 r"login\s+password|set\s+password\s*(?:for\s+\S+\s*)?=\s*(?:password\()?)\s*(?P<q>['\"])(?P<v>[^'\"\n]{3,80})(?P=q)"), "v"),
@@ -1502,6 +1514,12 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                          pre[-60:]):
                 continue
             fc.add(off + m.start(), off + m.start() + len(v), max(ds, 0.75), "decoded", ln)
+    if ENDPOINT_PAIR and "://" in line and not long_line:
+        for m in ENDPOINT_PAIR_RE.finditer(line):
+            v = m.group("v")
+            if HEX_RE.match(v) or "://" in v or is_placeholder(v) or doc_example(v) or randomness(v) < 0.6:
+                continue  # digests next to a download URL, a second URL, examples
+            fc.add(off + m.start("v"), off + m.end("v"), 0.8, "endpoint", ln)
     # network: IPs and internal hosts
     for m in IPV4_RE.finditer(line):
         sc = ip_score(m.group(1), m.group(2), ctx)
@@ -1583,6 +1601,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         for m in NAME_RE.finditer(line):
             first, last = m.group(1), m.group(2)
             full = m.group(0)
+            if NAME_ONE_SPACE and full[len(first):len(full) - len(last)] != " ":
+                continue  # a tab or a column gap between two capitalised words is a table, not a name
             if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
                 continue
             cue = PERSON_CUE.search(line) or "@" in line or PHONE_RE.search(line) or fc.ext == ".csv"
@@ -1640,6 +1660,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         v = m.group("pw").rstrip(".,;)").strip("`'\"").rstrip(".,;)")
         if len(v) < 4 or is_placeholder(v) or "/" in v or "://" in seg[m.start():m.end()] or WEAK_WORDS.search(v):
             continue
+        if PAIR_AND_STRICT and m.groupdict().get("conn") == "and" and re.fullmatch(r"[A-Za-z_][A-Za-z_.]*", v):
+            continue  # "`username` and `password`", "`host` and `port`": two field names
         s = seg_start + m.start("pw") + m.group("pw").find(v)
         fc.add(off + s, off + s + len(v), 0.75, "pair", ln)
 
@@ -1650,7 +1672,7 @@ CUE_RE = re.compile(r"(?i)(?:login|log-in|password|passwd|passphrase|\bpw\b|unlo
                     r"(?:,\s*(?:rotate|change|remove|please|pls|don'?t|do not|see|ask)\b.*)?\s*(?:\*/|-->|\*)?\s*$")
 LOGIN_WORD = re.compile(r"(?i)\b(login|log in|log-in|sign in|signin|credentials?|account|username|user|password)\b")
 PAIR_SLASH_RE = re.compile(r"(?<![\w/])[`'\"]?[\w.@-]{2,32}[`'\"]?\s+/\s+(?P<pw>[`'\"]?[^\s/]{4,80})")
-PAIR_WITH_RE = re.compile(r"[`'\"][\w.@-]{2,32}[`'\"]\s+(?:with|and|pw|password)\s+(?P<pw>[`'\"][^\s`'\"]{4,80}[`'\"])")
+PAIR_WITH_RE = re.compile(r"[`'\"][\w.@-]{2,32}[`'\"]\s+(?P<conn>with|and|pw|password)\s+(?P<pw>[`'\"][^\s`'\"]{4,80}[`'\"])")
 
 
 def resolve(cands: list[Cand], threshold=MASK):

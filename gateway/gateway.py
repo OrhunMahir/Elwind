@@ -51,7 +51,9 @@ def merge(spans):
 # places where the rules decided otherwise multiplied their false positives (test vectors, ids, type names):
 # on tune, of 162 values spread that way 131 damaged decoys and 28 caught a secret, all 28 of this kind.
 PROPAGATE_KINDS = frozenset(k for k in os.environ.get("VG_PROP_KINDS", "pair").split(",") if k)
-PROPAGATE_MIN = int(os.environ.get("VG_PROP_MIN", 20))  # shorter values repeat as ordinary words
+# Floor 12, not 20: the runbooks repeat three-word passphrases of 15 to 19 characters. Measured with the pair kind only
+# and at most 2 other places: val +0.09, tune +0.03; floor 8 gives the same on both and costs heldout_dev 0.01.
+PROPAGATE_MIN = int(os.environ.get("VG_PROP_MIN", 12))  # shorter values repeat as ordinary words
 # A value with more unmasked occurrences than this is a name (type, option, field), not a credential: a wrong
 # hit on it would be copied to every use, while a right one gains one secret however often it repeats.
 PROPAGATE_MAX = int(os.environ.get("VG_PROP_MAX", 2))

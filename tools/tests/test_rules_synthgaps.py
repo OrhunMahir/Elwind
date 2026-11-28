@@ -1,0 +1,62 @@
+"""Classes of synthetic secrets the final test found leaking, and two look-alikes that must stay unmasked.
+
+    python3 tools/tests/test_rules_synthgaps.py
+"""
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "gateway"))
+import gateway  # noqa: E402
+import rules  # noqa: E402
+
+
+def masked(rel: str, text: str) -> list[str]:
+    cands, _ = rules.detect({rel: text})
+    return sorted({text[c.start:c.end] for c in cands.get(rel, []) if c.score >= rules.MASK})
+
+
+TOKEN = "q7Lw2ZrX9bN4tVc8YpHs3KdF6mJg1RaE"
+DIGEST = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+cases = [
+    # a credential next to its endpoint in a list / tuple, with no key name
+    ("endpoint + token pair", "src/client.js",
+     f'const endpoints = [\n  ["https://login.example.org", null],\n  ["https://billing-db-01.corp.acme-internal.net/v2", "{TOKEN}"],\n];\n',
+     [TOKEN], []),
+    ("download URL + digest", "build/deps.py", f'DEPS = [("https://files.example.org/a.tar.gz", "{DIGEST}")]\n', [], [DIGEST]),
+    ("two URLs", "src/mirrors.js", '["https://a.example.org/v2", "https://mirror.example.org/v2/packages"],\n', [],
+     ["https://mirror.example.org/v2/packages"]),
+    # word + digits passwords in another script
+    ("Cyrillic word + digits", "conf/db.yaml", 'db:\n  user: app\n  password: "ветер4821!"\n', ["ветер4821!"], []),
+    ("YAML comment after a credential key", "conf/sa.yml", "sa-token: #名字可以随意取\n  timeout: 2592000\n", [], ["#名字可以随意取"]),
+    # login pairs in prose
+    ("field names joined by and", "docs/api.md", "The login call takes the `username` and `password` fields, then `host` and `port`.\n",
+     [], ["password", "port"]),
+    ("login pair with a password", "docs/runbook.md", "2. The staging admin login is still `admin` with `Zug4821$kL`.\n", ["Zug4821$kL"], []),
+    # names
+    ("two capitalised words across a tab", "docs/changes.txt", "15-JUN-1998\tV4.9    Madison \tAdd network settings, contact the owner.\n",
+     [], ["Madison \tAdd"]),
+    ("a person with a cue", "docs/oncall.md", "On-call contact this quarter: Lina Koch.\n", ["Lina Koch"], []),
+]
+bad = 0
+for name, rel, text, want, never in cases:
+    got = masked(rel, text)
+    ok = all(w in got for w in want) and not any(n in g or g in n for n in never for g in got)
+    if not ok:
+        bad += 1
+    print(("ok  " if ok else "FAIL"), name, "" if ok else f"-> masked {got}")
+
+# a password given once as a login pair and repeated on the next line without a credential word
+PW = "tulpe_garten_noon"
+doc = f"2. Log in to Grafana with `admin` / `{PW}`.\n3. If Grafana is down, the same value `{PW}` works on the Kibana box.\n"
+with tempfile.TemporaryDirectory() as d:
+    src, dst = Path(d, "in"), Path(d, "out")
+    (src / "docs").mkdir(parents=True)
+    (src / "docs" / "runbook.md").write_text(doc)
+    gateway.sanitize(src, dst, Path(d, "map.json"), "rules")
+    out = (dst / "docs" / "runbook.md").read_text()
+ok = PW not in out and out.count("\n") == doc.count("\n")
+bad += not ok
+print(("ok  " if ok else "FAIL"), "repeated login-pair password", "" if ok else f"-> {out!r}")
+sys.exit(1 if bad else 0)

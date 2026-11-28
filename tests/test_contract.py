@@ -267,7 +267,7 @@ class PropagateTest(unittest.TestCase):
     """Which masked values are also masked at their other occurrences (gateway.propagate), and that the path
     the image runs (--mellum, no key) gives the same output as the plain rules path CI scores."""
 
-    PW = "harbor-kettle-violet-anchor"  # made up; >= 20 chars
+    PW = "harbor-kettle-violet-anchor"  # made up
     VEC = "000102030405060708090a0b0c0d0e0f"
 
     @classmethod
@@ -303,7 +303,9 @@ class PropagateTest(unittest.TestCase):
         self.assertEqual(self.spread("pair", "AuthProviderSignupData", repeats=3)["docs/other.md"], [])
 
     def test_short_value_is_not_spread(self):
-        self.assertEqual(self.spread("pair", "kettle-violet-7")["docs/other.md"], [])
+        """under 12 characters a value repeats as an ordinary word; a three-word passphrase is long enough"""
+        self.assertEqual(self.spread("pair", "kettle-vio7")["docs/other.md"], [])
+        self.assertEqual(self.spread("pair", "kettle-violet-7")["docs/other.md"], ["kettle-violet-7"])
 
     def test_file_the_rules_skipped_is_not_searched(self):
         got = self.spread("pair", self.PW, {"bin/blob.dat": f"\x00\x01 {self.PW} \x00"}, drop=("bin/blob.dat",))
