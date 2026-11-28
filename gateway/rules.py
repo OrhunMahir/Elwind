@@ -650,6 +650,39 @@ ZONE_HINT = re.compile(r"(?i)(our own machines|private zone|internal zone|not re
 NET_RE = re.compile(r"\b(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/\d{1,2})\b")
 
 
+PUBLIC_MARK = re.compile(r"(?i)public|website|status|not ours|they operate")
+# "not public", "is not publicly reachable", "non-public": private evidence, not a public mark
+NEG_PUBLIC = re.compile(r"(?i)\b(?:not|never|isn'?t|aren'?t|no longer|nothing)\s+(?:\w+\s+){0,2}public(?:ly)?\b|"
+                        r"\bnon-?public\b")
+# `public` as a language keyword says nothing about a host
+CODE_PUBLIC = re.compile(r"\bpublic(?=\s+(?:static|final|const|readonly|abstract|override|virtual|async|function|class|"
+                         r"interface|enum|struct|record|void|var|val|fun|def|sealed|partial|shared|let|"
+                         r"[A-Za-z_][\w.]*(?:<[^>]*>)?(?:\[\])?\s+[A-Za-z_]\w*\s*[=;(]))|\bpublic\s*:")
+CLAUSE_SPLIT = re.compile(r"(?i);|\.\s+(?=[A-Z`*\[(\"'])|,?\s+(?:while|whereas|but|however|unlike)\b")
+ZONE_NAME_RE = re.compile(r"`([a-z0-9.-]+\.[a-z]{2,})`|zone\s+[`'\"]?([a-z0-9.-]+\.[a-z]{2,})", re.I)
+
+
+def clauses(line: str):
+    """(start, end) of the clauses of a doc line: split at ';', sentence ends and contrast words"""
+    cuts = [0] + [m.end() for m in CLAUSE_SPLIT.finditer(line)] + [len(line)]
+    return [(a, b) for a, b in zip(cuts, cuts[1:]) if b > a]
+
+
+def public_hosts_of(line: str, out: set):
+    """hosts a doc line calls public, judged per clause: a host is public only in a clause that says so
+    without a negation and without private evidence ("X is ours, while Y is public" marks Y only)."""
+    blank = lambda m: " " * len(m.group(0))  # noqa: E731  (keeps offsets)
+    view = CODE_PUBLIC.sub(blank, line)
+    for a, b in clauses(view):
+        clause = view[a:b]
+        if NEG_PUBLIC.search(clause) or ZONE_HINT.search(NEG_PUBLIC.sub(blank, clause)):
+            continue
+        if not PUBLIC_MARK.search(clause):
+            continue
+        for m in HOST_RE.finditer(line, a, b):
+            out.add(m.group(1).lower())
+
+
 def mine_repo(files: dict) -> RepoCtx:
     ctx = RepoCtx()
     for rel, text in files.items():
@@ -658,7 +691,7 @@ def mine_repo(files: dict) -> RepoCtx:
         for ln, off, line in line_spans(text):
             low = line.lower()
             if ZONE_HINT.search(line):
-                for m in re.finditer(r"`([a-z0-9.-]+\.[a-z]{2,})`|zone\s+[`'\"]?([a-z0-9.-]+\.[a-z]{2,})", line, re.I):
+                for m in (m for a, b in clauses(line) if ZONE_HINT.search(line, a, b) for m in ZONE_NAME_RE.finditer(line, a, b)):
                     z0 = m.group(1) or m.group(2)
                     z = z0.lower()
                     if z0 != z or not TLD_OK.search(z) or FILE_EXT_TLD.search(z) or re.search(
@@ -680,14 +713,12 @@ def mine_repo(files: dict) -> RepoCtx:
                         pass
             if re.search(r"(?i)\bpublic\b|our website|status page|is the one|not ours|which they operate|"
                          r"they operate|third[- ]party|vendor", line):
-                for m in HOST_RE.finditer(line):
-                    h = m.group(1).lower()
-                    if re.search(r"(?i)public|website|status|not ours|they operate", line):
-                        ctx.public_hosts.add(h)
+                public_hosts_of(line, ctx.public_hosts)
             if re.search(r"(?i)invented|fictional|made[- ]up|fake (customer|person|user)s?|test (customer|person)s?",
                          line):
                 for m in NAME_RE.finditer(line):
                     ctx.fake_people.add(m.group(0))
+    ctx.public_hosts -= ctx.internal_zones | ctx.internal_hosts  # both: keep the private evidence
     return ctx
 
 
