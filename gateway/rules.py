@@ -48,7 +48,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([T ][\d:.]+Z?([+-]\d{2}:?\d{2})?)?$")
 VERSION_RE = re.compile(r"^v?\d+(\.\d+){1,3}([-+.][\w.]+)?$")
 NUM_RE = re.compile(r"^[+-]?\d+([.,]\d+)?$")
 PATHLIKE_RE = re.compile(r"^(~?/|\./|\.\./|[A-Za-z]:\\|\$\{?\w+\}?/)|^[\w.-]+/[\w./-]+$")
-TEMPLATE_RE = re.compile(r"\$\{|\{\{|\}\}|<[A-Za-z_\-]+>|%\(|%[sd]\b|^\$[A-Za-z_]|\$\(|^@[A-Za-z_]+@$|^\{[A-Za-z_]+\}$|"
+TEMPLATE_RE = re.compile(r"\$\{|\{\{|\}\}|<[A-Za-z_\-]+>|%\(|%[sdv]\b|%\[\d+\][sdv]|\$t\(|^\$[A-Za-z_]|\$\(|^@[A-Za-z_]+@$|^\{[A-Za-z_]+\}$|"
                          r"process\.env|os\.environ|getenv|ENV\[|System\.getenv")
 PLACEHOLDER_WORDS = re.compile(
     r"(?i)^(?:x{3,}|\*{3,}|\.{3,}|-+|_+|#+|0+|1234\d*|null|nil|none|true|false|yes|no|on|off|undefined|empty|"
@@ -103,17 +103,42 @@ def is_placeholder(v: str) -> bool:
     return False
 
 
+EXPR_CHARS = re.compile(r"[()\[\]{}<>|\\,;\s\"'`]|==|!=|&&|\+\+|->|::|\*\*")
+DOTTED_IDENT = re.compile(r"^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)+$")
+HEX_PAIRS = re.compile(r"^([0-9A-Fa-f]{2}[:-]){3,}[0-9A-Fa-f]{0,2}:?$")
+IDENT_CONST = re.compile(r"^[A-Za-z0-9]+([_:-][A-Za-z0-9]+)+$")
+TESTVEC_KEY = re.compile(r"(?i)^(iv|aad|tag|ct|pt|ciphertext|plaintext|input|output|in|out|msg|message|result|expected|"
+                         r"md|digest|count|len|klen|ivlen|taglen|label|context|info|derive|curve|group|cipher|mode|"
+                         r"operation|reference|resource|revision|rev|commit|sha|oid|objectid|object_id|uuid|guid|"
+                         r"checksum|crc|etag|hash|fingerprint|thumbprint|signature_alg|kdf|prf|mac_alg)$")
+
+
+def expression_like(v: str) -> bool:
+    if EXPR_CHARS.search(v) or DOTTED_IDENT.match(v) or HEX_PAIRS.match(v):
+        return True
+    if IDENT_CONST.match(v) and len(re.findall(r"(?:^|[_-])[A-Z]{2,}(?=[_-]|$)", v)) >= 2:
+        return True  # KAS-ECC-CDH_P-521_C9, ALICE_cf_sect233k1_PUB style identifiers
+    return False
+
+
 def randomness(v: str) -> float:
     """0..1: how much a bare value looks like machine-generated secret material."""
     n = len(v)
     if n < 6 or is_placeholder(v) or " " in v.strip():
         return 0.0
+    if not v.isascii() or "\\x" in v or "\\u" in v or expression_like(v):
+        return 0.0
+    if re.match(r"^#[0-9a-fA-F]{3,8}$", v) or re.match(r"^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$", v):
+        return 0.0  # colours, ENV_VAR_NAMES
     if DATE_RE.match(v) or VERSION_RE.match(v) or NUM_RE.match(v) or UUID_RE.match(v):
         return 0.0
     if PATHLIKE_RE.match(v) or v.startswith(("http://", "https://")):
         return 0.0
-    if re.match(r"^[\w.-]+\.(?:pem|key|crt|cer|json|ya?ml|txt|conf|cfg|ini|env|p12|pfx|jks|log|sh|py|js)$", v, re.I):
+    if re.match(r"^[\w.-]+\.(?:pem|key|crt|cer|json|ya?ml|txt|conf|cfg|ini|env|p12|pfx|jks|log|sh|py|js|dll|so|exe|"
+                r"dylib|jar|zip|gz|png|jpe?g|svg|html?|css|xml|md|csv|lock|toml|tf|rb|go|java|ts)$", v, re.I):
         return 0.0
+    if re.match(r"^(?:[a-z0-9-]+\.)+[a-z]{2,10}(:\d+)?$", v) and not HEX_RE.match(v.replace(".", "")):
+        return 0.0  # hostnames are judged by the host detector
     e = entropy(v)
     k = classes(v)
     if HEX_RE.match(v):
@@ -125,7 +150,7 @@ def randomness(v: str) -> float:
     # identifier made of words: fooBarBaz, start_pass_main, lockRoomPassword
     if parts and all(p.isdigit() or (WORDY_PART.match(p) and pronounceable(p)) for p in parts) \
             and len(alpha_parts) >= 2 and sum(len(p) for p in alpha_parts) >= 0.7 * len(re.sub(r"\W", "", v)):
-        if re.search(r"[_.]", v) or re.search(r"[a-z][A-Z]", v):
+        if re.search(r"[_.|/-]", v) or re.search(r"[a-z][A-Z]", v):
             return 0.15
     if n >= 16 and k >= 3 and e >= 3.5:
         return 0.95
@@ -158,7 +183,8 @@ SAFE_KEY = re.compile(
     r"_url$|url$|uri$|endpoint|host|port|_ref$|vector|template|regex|pattern|placeholder|example|sample|"
     r"description|message|title|text|hint|help|error|_msg|enabled|required|min|max|kind|class|style|color|"
     r"icon|image|locale|lang|charset|encoding|provider|issuer|audience|scope|realm|_store$|backend|"
-    r"keyboard|keys$|keystore_type|key_?size|key_?usage|key_?pair_?name|key_?alias|keyword)")
+    r"keyboard|keys$|keystore_type|key_?size|key_?usage|key_?pair_?name|key_?alias|keyword|public|publishable|"
+    r"site_?key|fingerprint|thumbprint)")
 
 
 def key_class(key: str) -> str:
@@ -252,7 +278,7 @@ HOST_RE = re.compile(r"(?<![\w.@-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[
                      re.I)
 INTERNAL_SUFFIX = re.compile(
     r"(?i)\.(internal|intranet|intra|corp|local|lan|private|priv|home|localdomain|cluster\.local|svc|"
-    r"consul|vpn|office|ad|int)$|\.rds\.amazonaws\.com$|\.cache\.amazonaws\.com$|"
+    r"consul|vpn|office)$|\.rds\.amazonaws\.com$|\.cache\.amazonaws\.com$|"
     r"\.(?:compute|ec2)\.internal$|\.redshift\.amazonaws\.com$|\.database\.windows\.net$|"
     r"(^|\.)(int|internal|corp|intra|priv|private|mgmt|ops)\.[a-z0-9-]+\.[a-z]+$|-internal\.[a-z]+$")
 INFRA_LABEL = re.compile(
@@ -363,7 +389,7 @@ STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q)).)*)(?P=q)")
 ASSIGN_RE = re.compile(
     r"(?P<key>[A-Za-z_$@][\w.\-$\[\]@]*?)(?P<kq>[\"'`]?)\]?\s*(?P<op>:=|=>|->|\?=|\+=|=|:|\bis\b|\bto\b)\s*"
     r"(?:(?:new\s+)?[A-Za-z_][\w.]*\(\s*)?"  # String("x"), types.StringValue("x"), new Credential("x")
-    r"(?P<q>[\"'`]?)(?P<val>(?(q)(?:\\.|(?!(?P=q)).)*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
+    r"(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q)).)*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
 CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
 SETTER_RE = re.compile(r"\.(?:set|with|put)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
@@ -373,6 +399,9 @@ AUTH_HDR_RE = re.compile(
     r"(?i)\b(?:basic|bearer|ntlm|negotiate|digest|token|apikey|api-key|sso-key|key)\s+([A-Za-z0-9+/=._~\-]{8,}=*)")
 URL_CRED_RE = re.compile(r"(?i)\b[a-z][a-z0-9+.\-]*://(?P<user>[^\s:/@\"'<>]{1,64}):(?P<pw>[^\s@/\"'<>]{1,128})@"
                          r"(?P<host>[^\s/:\"'<>]+)")
+PEM_BEGIN_RE = re.compile(r"-----BEGIN ((?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?)-----")
+PEM_END_RE = re.compile(r"-----END [A-Z0-9 ]*-----")
+B64RUN_RE = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{16,}={0,2}(?![A-Za-z0-9+/=])")
 PEM_RE = re.compile(r"-----BEGIN ((?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?)-----(.*?)-----END \1-----", re.S)
 CHARCODE_RE = re.compile(
     r"(?:fromCharCode|bytes|byte|bytearray|\[\]byte|chr|char|pack|new\s+byte\[\]|Buffer\.from|Uint8Array)\s*[\(\{\[]\s*"
@@ -381,6 +410,12 @@ NUMLIST_RE = re.compile(r"\[\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]")
 CONCAT_RE = re.compile(r"(?P<q>[\"'])(?P<a>[^\"'\n]{2,})(?P=q)\s*\+\s*(?P<q2>[\"'])(?P<b>[^\"'\n]{2,})(?P=q2)"
                        r"(?:\s*\+\s*(?P<q3>[\"'])(?P<c>[^\"'\n]{2,})(?P=q3))?")
 TOKEN_RE = re.compile(r"[A-Za-z0-9+/=_\-.~%!@#$&*?^]{6,}")
+AUTHOR_LINE = re.compile(r"(?i)author|copyright|\(c\)|©|thanks|contributor|maintainer|written by|signed-off|"
+                         r"co-authored|reviewed-by|credits|license|\bby:")
+COMMENT_TAIL = re.compile(r"(?:^|\s)(#|//|/\*|--|<!--)\s")
+PROSE_TOKEN_RE = re.compile(r"(?<![\w/.@-])[A-Za-z0-9+/=_\-!@#$%^&*?~.]{6,}")
+DOC_IBANS = {"DE89370400440532013000", "GB82WEST12345698765432", "FR1420041010050500013M02606",
+             "GB29NWBK60161331926819", "NL91ABNA0417164300", "CH9300762011623852957", "AT611904300234573201"}
 CRED_WORDS = re.compile(r"(?i)(passw|password|passwd|pwd|\bpw\b|login|logon|credential|creds|secret|token|api[ _-]?key|"
                         r"unlock|access code|passcode|pin\b|auth|bearer|vault|rotate|leaked|private key|ssh key|"
                         r"\bkey\b|sign(ing)? key|cookie|session)")
@@ -565,6 +600,10 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
     return 0.0
 
 
+WEAK_WORDS = re.compile(r"(?i)test|example|sample|dummy|fake|changeme|plaintext|avoid|your|placeholder|"
+                        r"password|passwd|secret|redacted|removed|invalid|unknown|default|demo\b|mock|stub|fixture")
+
+
 def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if not v or len(v) > 400:
         return 0.0
@@ -574,12 +613,20 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if kc == "safe":
         return 0.0 if r < 0.95 else 0.3
     if kc == "strong":
-        if len(v) < 4:
+        if len(v) < 4 or re.search(r"\s", v.strip()):
             return 0.0
-        if " " in v.strip() and len(v.split()) > 2:
+        if re.search(r"(?i)(env|config|settings|options|params|args|self|this|props|request|req|cfg|template)\.", v):
             return 0.0
-        if re.search(r"(?i)(env|config|settings|options|params|args|self|this|props|request|req|cfg)\.", v):
+        if re.match(r"^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$", v) or re.match(r"^#[0-9a-fA-F]{3,8}$", v):
             return 0.0
+        if WEAK_WORDS.search(v) and r < 0.85:
+            return 0.15
+        if not v.isascii() and not (re.search(r"\d", v) or re.search(r"[!@#$%^&*?]", v)):
+            return 0.0
+        if expression_like(v) and not re.search(r"[!@#$%^&*?]", v.strip("()[]{}")):
+            return 0.0
+        if re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")) and r < 0.6:
+            return 0.0  # bare `key:` is mostly a map key / React key
         if r >= 0.5:
             return 0.9
         if re.search(r"\d", v) and re.search(r"[A-Za-z]", v):
@@ -590,28 +637,57 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.55 if not pronounceable(v) else 0.4
         return 0.35
     # neutral key name (renamed / camouflaged): rely on the value's shape
+    if TESTVEC_KEY.match(key.strip("\"'` ").split(".")[-1]):
+        return 0.0
+    if re.search(r"[=&?%]", v.rstrip("=")):
+        return 0.0  # query strings, urlencoded data
+    if HEX_RE.match(v):
+        if len(v) in (24, 40):
+            return 0.3  # object ids, git shas
+        return 0.55 if len(v) >= 16 and r >= 0.6 else 0.2
     if r >= 0.85:
         return 0.85
-    if r >= 0.6:
-        return 0.6
-    return r * 0.7
+    return r * 0.5
 
 
 def detect_file(fc: FileCtx):
     text = fc.text
     ext = fc.ext
     ctx = fc.repo
-    # PEM private keys: mask each body line
-    for m in PEM_RE.finditer(text):
-        off = m.start(2)
-        body = m.group(2)
-        ln0 = text.count("\n", 0, off) + 1
-        for i, part in enumerate(body.split("\n")):
-            stripped = part.strip().strip("\"',\\n+")
-            if len(stripped) >= 8 and not part.strip().startswith(("Proc-Type", "DEK-Info", "Comment")):
-                st = off + part.find(stripped)
-                fc.add(st, st + len(stripped), 0.95, "pem", ln0 + i)
-            off += len(part) + 1
+    # PEM private keys: mask the base64 body (each line separately; also "\\n"-joined one-line forms)
+    for m in PEM_BEGIN_RE.finditer(text):
+        ctx_before = text[max(0, m.start() - 120):m.start()]
+        hdr_end = text.find("\n", m.end())
+        hdr_rest = text[m.end():hdr_end if hdr_end >= 0 else None][:60]
+        if re.search(r"(?i)fake|invalid|example|dummy|sample|placeholder|bogus|broken|malformed", ctx_before + hdr_rest):
+            continue
+        pos = m.end()
+        ln = text.count("\n", 0, pos) + 1
+        nbad = 0
+        while pos < len(text):
+            le = text.find("\n", pos)
+            le = len(text) if le < 0 else le
+            line = text[pos:le]
+            endm = PEM_END_RE.search(line)
+            seg = line[:endm.start()] if endm else line
+            clean = seg.replace("\\n", "  ").replace("\\r", "  ")
+            runs = list(B64RUN_RE.finditer(clean))
+            if not runs:
+                core = re.search(r"[A-Za-z0-9+/]{2,}={0,2}", clean)
+                if core and not clean[:core.start()].strip(" \t\"'+*#/") and not clean[core.end():].strip(" \t\"'+.,;\\"):
+                    runs = [core]
+            if runs:
+                nbad = 0
+                for r in runs:
+                    fc.add(pos + r.start(), pos + r.end(), 0.95, "pem", ln)
+            elif seg.strip(" \t\"'+.,;\\*#/") and not re.search(r"Proc-Type|DEK-Info|Comment:", seg):
+                nbad += 1
+                if nbad > 1:
+                    break
+            if endm or pos - m.end() > 20000:
+                break
+            pos = le + 1
+            ln += 1
     for ln, off, line in line_spans(text):
         if len(line) > 20000:
             continue
@@ -621,6 +697,7 @@ def detect_file(fc: FileCtx):
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     ctx = fc.repo
     is_comment = bool(COMMENT_START.match(line))
+    long_line = len(line) > 600
     # known formats anywhere
     for rx, sc in KNOWN_RE:
         for m in rx.finditer(line):
@@ -642,15 +719,16 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         word = line[m.start():m.start(1)].strip().lower()
         if is_placeholder(v) or doc_example(v) or TEMPLATE_RE.search(v):
             continue
-        if word in ("token", "key") and not re.search(r"auth|header|bearer", pre):
+        if word in ("token", "key", "apikey", "api-key", "sso-key") and not re.search(r"auth|header|bearer", pre):
             continue
         r = randomness(v)
         dec = b64_decode(v)
-        if word == "basic" and dec and ":" in dec:
+        if word == "basic" and dec and re.match(r"^[^\s:]{1,64}:\S{2,}$", dec):
             sc = 0.95
-        elif r >= 0.5 or word in ("ntlm", "negotiate"):
+        elif r >= 0.5:
             sc = 0.9
-        elif word in ("bearer", "basic") and len(v) >= 8:
+        elif word in ("bearer", "basic") and len(v) >= 8 and re.search(r"\d", v) and re.search(r"[A-Za-z]", v) \
+                and not re.search(r"_[a-z]+_", v):
             sc = 0.6
         else:
             continue
@@ -662,16 +740,25 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             continue
         if m.group("op") in ("is", "to") and not CRED_WORDS.search(key):
             continue
+        rest = line[m.end():m.end() + 3].lstrip()
+        if rest.startswith(("+", ".", "[", "(")) and q:
+            continue  # part of an expression (concatenation handled separately)
         if not q and fc.in_code and not is_comment:
             # bare word in code is an identifier / expression, unless it is clearly random material
             if randomness(v) < 0.85 or re.match(r"^[A-Za-z_][\w.]*$", v) and not re.search(r"\d", v):
                 continue
-        if not q and v.endswith(("(", "\\")):
+        if not q and (v.endswith(("(", "\\")) or expression_like(v) or v.startswith((":", "&", "*", "!", "$"))):
             continue
+        vs = m.start("val")
+        pm = re.match(r"^([A-Za-z_][\w-]{1,30}):([^:\s]{8,})$", v)
+        if pm and not v.startswith(("http", "ftp", "urn:", "data:")):
+            key, v, vs = pm.group(1), pm.group(2), vs + pm.start(2)
         kc = key_class(key)
+        if long_line and kc != "strong":
+            continue
         sc = value_score(key, v, kc, fc, line)
         if sc > 0.05:
-            fc.add(off + m.start("val"), off + m.end("val"), sc, f"assign:{kc}", ln, key=key)
+            fc.add(off + vs, off + vs + len(v), sc, f"assign:{kc}", ln, key=key)
     for rx in (XML_ELEM_RE, SETTER_RE, PUTKV_RE, CLI_FLAG_RE):
         for m in rx.finditer(line):
             key, v = m.group("key"), m.group("val")
@@ -684,25 +771,32 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                         continue
                     v2 = v.split(":", 1)[1]
                     s = off + m.start("val") + v.index(":") + 1
-                    if not is_placeholder(v2):
+                    if not is_placeholder(v2) and not v2.startswith("$"):
                         fc.add(s, s + len(v2), 0.85, "cli", ln)
                     continue
                 kc = "strong"
+            if long_line and kc != "strong":
+                continue
             sc = value_score(key, v, kc, fc, line)
             if sc > 0.05:
                 fc.add(off + m.start("val"), off + m.end("val"), sc, f"kv:{kc}", ln, key=key)
     # positional credentials in connect/login calls: f("user", "pw", ...)
-    if re.search(r"(?i)(connect|login|log_in|signin|sign_in|auth\w*|open_conn\w*|credentials?|session)\s*\(", line):
-        strs = [m for m in STR_RE.finditer(line)]
-        for m in strs[1:]:
+    if not long_line and re.search(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|"
+                                   r"credentials?)\s*\(", line):
+        pos = []
+        for m in STR_RE.finditer(line):
+            before = line[:m.start()].rstrip()
+            if before.endswith("="):
+                continue  # keyword argument: handled by assignments
             v = m.group("v")
-            if is_placeholder(v) or host_score(v, ctx) > 0.3 or "." in v and " " not in v and not re.search(r"[!@#$%^&*]", v):
+            if host_score(v, ctx) > 0.3 or re.match(r"^[\w.-]+\.[a-z]{2,}$", v):
                 continue
-            r = randomness(v)
-            looks_pw = (re.search(r"\d", v) and re.search(r"[A-Za-z]", v) and len(v) >= 6) or r >= 0.5 or \
-                re.search(r"[^\w\s.-]", v)
-            if looks_pw and " " not in v:
-                fc.add(off + m.start("v"), off + m.end("v"), 0.6, "callpos", ln)
+            pos.append(m)
+        if len(pos) >= 2:
+            m = pos[1]
+            v = m.group("v")
+            if not is_placeholder(v) and not re.search(r"\s", v) and len(v) >= 4 and not WEAK_WORDS.search(v):
+                fc.add(off + m.start("v"), off + m.end("v"), 0.65, "callpos", ln)
     # string concatenations ("ab" + "cd") -> judge joined value, mask parts
     for m in CONCAT_RE.finditer(line):
         parts = [(m.start(g), m.end(g)) for g in ("a", "b", "c") if m.group(g)]
@@ -745,7 +839,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=])\s*[\"']?$", pre)
             if km and key_class(km.group(1)) == "safe":
                 continue
-            if re.search(r"(?i)(integrity|sha\d+[-:]|data:|base64,|font|image|png|jpe?g|gif|woff|svg)", pre[-60:]):
+            if re.search(r"(?i)(integrity|sha\d+[-:]|data:|base64,|font|image|png|jpe?g|gif|woff|svg|node_id)",
+                         pre[-60:]):
                 continue
             fc.add(off + m.start(), off + m.start() + len(v), max(ds, 0.75), "decoded", ln)
     # network: IPs and internal hosts
@@ -758,12 +853,13 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         for m in HOST_RE.finditer(line):
             h = m.group(1)
             pre = line[max(0, m.start() - 1):m.start()]
-            if pre == "@":
+            if pre == "@" or h != h.lower():
                 continue
             sc = host_score(h, ctx)
             if sc > 0.05:
                 fc.add(off + m.start(1), off + m.end(1), sc, "host", ln)
     # PII
+    authorish = AUTHOR_LINE.search(line)
     if "@" in line:
         for m in EMAIL_RE.finditer(line):
             e = m.group(1)
@@ -779,6 +875,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 sc = 0.6
             else:
                 sc = 0.3
+            if authorish:
+                sc = min(sc, 0.3)
             fc.add(off + m.start(1), off + m.end(1), sc, "email", ln)
     if "+" in line:
         for m in PHONE_RE.finditer(line):
@@ -787,30 +885,42 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 continue
             fc.add(off + m.start(1), off + m.end(1), 0.75, "phone", ln)
     for m in IBAN_RE.finditer(line):
-        if iban_ok(m.group(1)):
+        v = m.group(1)
+        if iban_ok(v) and v.replace(" ", "") not in DOC_IBANS and \
+                not re.search(r"(?i)example|sample|dummy|fake", line[max(0, m.start() - 40):m.start()]):
             fc.add(off + m.start(1), off + m.end(1), 0.85, "iban", ln)
-    for m in NAME_RE.finditer(line):
-        first, last = m.group(1), m.group(2)
-        full = m.group(0)
-        if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
-            continue
-        if last.lower() in FIRST_NAMES and last.lower() not in ("paul", "otto", "simon", "frank", "martin", "kai"):
-            pass
-        fc.add(off + m.start(), off + m.end(), 0.6, "name", ln)
+    if not long_line and not authorish:
+        for m in NAME_RE.finditer(line):
+            first, last = m.group(1), m.group(2)
+            full = m.group(0)
+            if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
+                continue
+            fc.add(off + m.start(), off + m.end(), 0.6, "name", ln)
     # free text / comments: credential word + random token
-    if CRED_WORDS.search(line) and (is_comment or fc.ext in (".md", ".txt", ".rst", "") or "#" in line or "//" in line):
-        for m in TOKEN_RE.finditer(line):
-            v = m.group(0).rstrip(".,;:!?)")
-            if len(v) < 6 or is_placeholder(v) or doc_example(v):
-                continue
-            if "://" in line[max(0, m.start() - 3):m.start() + 3]:
-                continue
-            r = randomness(v)
-            if r >= 0.55 and not re.match(r"^[A-Za-z]+$", v) or r >= 0.6:
-                fc.add(off + m.start(), off + m.start() + len(v), 0.55 + 0.4 * (r - 0.55), "prose", ln)
-            elif re.search(r"\d", v) and re.search(r"[A-Za-z]", v) and re.search(r"(?i)(login|password|passw|pw\b)"
-                                                                               r".{0,40}$", line[:m.start()]):
-                fc.add(off + m.start(), off + m.start() + len(v), 0.6, "prose_pw", ln)
+    if long_line or not CRED_WORDS.search(line):
+        return
+    cm = COMMENT_TAIL.search(line)
+    prose_file = fc.ext in (".md", ".txt", ".rst", ".adoc", ".asciidoc", "")
+    if not (is_comment or cm or prose_file):
+        return
+    seg_start = 0 if (is_comment or prose_file) else cm.start()
+    seg = line[seg_start:]
+    if not CRED_WORDS.search(seg):
+        return
+    for m in PROSE_TOKEN_RE.finditer(seg):
+        v = m.group(0).rstrip(".,;:!?)")
+        if len(v) < 6 or is_placeholder(v) or doc_example(v) or "=" in v.rstrip("=") or "-----" in v:
+            continue
+        if "://" in seg[max(0, m.start() - 3):m.start() + 3] or v.startswith(("u00", "http")):
+            continue
+        r = randomness(v)
+        s = seg_start + m.start()
+        if r >= 0.6:
+            fc.add(off + s, off + s + len(v), 0.55 + 0.4 * (r - 0.55), "prose", ln)
+        elif re.search(r"\d", v) and re.search(r"[A-Za-z]", v) and not re.match(r"^v?\d+(\.\d+)+", v) and \
+                re.search(r"(?i)(login|password|passw|\bpw\b|credential|unlock|passcode)\W.{0,40}$", seg[:m.start()]) \
+                and not re.search(r"[./]", v.strip(".")) and not WEAK_WORDS.search(v):
+            fc.add(off + s, off + s + len(v), 0.6, "prose_pw", ln)
 
 
 def resolve(cands: list[Cand], threshold=MASK):
@@ -828,3 +938,31 @@ def detect(files: dict) -> tuple[dict, dict]:
         detect_file(fc)
         allc[rel] = fc.cands
     return allc, ctx
+
+
+def propagate(files: dict, spans: dict, cands: dict | None = None, min_score: float = 0.8) -> dict:
+    """mask every other occurrence of a masked value (the scorer wants no trace of a secret in the file,
+    and the same value elsewhere in the repo is the same secret)."""
+    values = set()
+    for rel, cs in (cands or {}).items():
+        t = files[rel]
+        for c in cs:
+            v = t[c.start:c.end]
+            if c.score >= min_score and len(v) >= 8 and (randomness(v) >= 0.5 or c.kind in ("pem", "known", "urlcred")):
+                values.add(v)
+    if not values:
+        return spans
+    vals = sorted(values, key=len, reverse=True)
+    # one alternation per chunk keeps this fast for big repos
+    out = {rel: list(ss) for rel, ss in spans.items()}
+    for i in range(0, len(vals), 300):
+        rx = re.compile("|".join(re.escape(v) for v in vals[i:i + 300]))
+        for rel, t in files.items():
+            if "\x00" in t[:4096]:
+                continue
+            for m in rx.finditer(t):
+                s, e = m.span()
+                if (s > 0 and (t[s - 1].isalnum() or t[s - 1] == "_")) or (e < len(t) and (t[e].isalnum() or t[e] == "_")):
+                    continue
+                out.setdefault(rel, []).append((s, e))
+    return out

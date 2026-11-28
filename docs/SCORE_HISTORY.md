@@ -10,3 +10,9 @@ Score = 100 × F1(recall, decoy precision) × integrity (organizers/score.py).
 | 11-28 10:22 | starter regex | val | 28.60 | 0.175 | 0.843 | 0.988 | 0 | baseline |
 | 11-28 10:33 | rules v1 | tune | 64.75 | 0.671 | 0.639 | 0.989 | 0 | shape-based assignments, hosts/IPs/PII, decoders, repo doc context |
 | 11-28 10:33 | rules v1 | val | 68.76 | 0.781 | 0.618 | 0.997 | 0 | |
+| 11-28 10:44 | rules v2 | tune | 71.16 | 0.6252 | 0.8269 | 0.9994 | 0 | |
+| 11-28 10:44 | rules v2 | val | 75.2 | 0.7674 | 0.7373 | 1.0 | 0 | |
+| 11-28 10:50 | rules v5 | tune | 81.82 | 0.8549 | 0.787 | 0.9983 | 0 | |
+| 11-28 10:50 | rules v5 | val | 76.78 | 0.8005 | 0.7385 | 0.9995 | 0 | |
+| 11-28 10:56 | rules v7 | tune | 83.35 | 0.8428 | 0.8264 | 0.9988 | 0 | |
+| 11-28 10:56 | rules v7 | val | 77.34 | 0.7954 | 0.7533 | 0.9995 | 0 | |

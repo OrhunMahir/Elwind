@@ -43,7 +43,14 @@ def one(args):
     for d in lab["decoys"]:
         labelled[d["file"]].add(d["line"])
         dec_by_line[(d["file"], d["line"])].append(d)
+    file_known = defaultdict(list)
+    for s in lab["secrets"]:
+        file_known[s["file"]] += s["forms"]
+    for d in lab["decoys"]:
+        if "value" in d:
+            file_known[d["file"]].append(d["value"])
     stats = defaultdict(lambda: defaultdict(int))
+    coll_seen = {}
     ex = []
     for rel, cs in cands.items():
         text = files[rel]
@@ -88,11 +95,26 @@ def one(args):
                 ex.append(("fp", kind, rel, ln, v, line, repo.name))
                 continue
             if rel in synth:
+                known = False
+                for f in file_known[rel]:
+                    i = line.find(f)
+                    while f and i >= 0:
+                        if ls + i < c.end and c.start < ls + i + len(f):
+                            known = True
+                        i = line.find(f, i + 1)
+                if known:
+                    stats[kind]["free"] += 1
+                    continue
                 stats[kind]["coll_synth"] += 1
                 ex.append(("collateral", kind, rel, ln, v, line, repo.name))
             elif ln in labelled[rel] or CRED_LIKE.search(line) or EMAIL.search(line):
                 stats[kind]["free"] += 1
             else:
+                seen_lines = coll_seen.setdefault(rel, set())
+                if ln in seen_lines or len(seen_lines) >= 25:
+                    stats[kind]["free"] += 1  # scorer counts one per line, at most 25 per file
+                    continue
+                seen_lines.add(ln)
                 stats[kind]["coll_cred"] += 1
                 ex.append(("collateral", kind, rel, ln, v, line, repo.name))
     return {k: dict(v) for k, v in stats.items()}, ex

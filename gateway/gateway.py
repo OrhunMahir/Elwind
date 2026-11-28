@@ -46,6 +46,7 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str):
     files = {str(p.relative_to(src)): read(p) for p in sorted(src.rglob("*")) if p.is_file()}
     cands, _ctx = rules.detect(files)
     spans = {rel: rules.resolve(cs) for rel, cs in cands.items()}
+    # spans = rules.propagate(files, spans, cands)  # measured: lowers precision, no recall gain
     value_to_ph, mapping = {}, {}
     for rel, text in files.items():
         pieces, last = [], 0
