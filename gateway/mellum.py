@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import re
 import sys
 import threading
@@ -63,6 +64,8 @@ class Budget:
         self.requests = 0
         self.net_fail = 0      # consecutive connection-level failures (no HTTP answer at all)
         self.down = False      # circuit open: Mellum2 unreachable, stop asking, rules decide the rest
+        self.pause_until = 0.0  # monotonic time before which no thread of this process sends (after a 429)
+        self.n429 = 0
 
     def left(self):
         return self.deadline - time.monotonic()
@@ -75,11 +78,18 @@ def ask(content: str, budget: Budget) -> str | None:
     body = json.dumps({"model": model, "temperature": 0, "max_tokens": int(os.environ.get("MELLUM_MAX_TOKENS", 8000)),
                        "messages": [{"role": "user", "content": content}]}).encode()
     req = urllib.request.Request(url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
-    for attempt in range(int(os.environ.get("MELLUM_RETRIES", 6))):
+    attempt = 0   # failures other than 429 (5xx, network): at most MELLUM_RETRIES
+    n429 = 0      # 429 is the shared key being busy, not an error: wait and retry until the time budget ends
+    while attempt < int(os.environ.get("MELLUM_RETRIES", 6)):
         err = None
         left = budget.left()
         if left < 8 or budget.down:
             return None
+        with budget.lock:
+            hold = budget.pause_until - time.monotonic()
+        if hold > 0:  # a thread got a 429: all threads wait it out instead of sending into it
+            time.sleep(min(hold, max(0.0, left - 8)) + random.random() * 0.5)
+            continue
         try:
             with urllib.request.urlopen(req, timeout=min(180, left)) as resp:
                 data = json.loads(read_body(resp, budget.deadline - 4))
@@ -103,10 +113,25 @@ def ask(content: str, budget: Budget) -> str | None:
             return ""
         except urllib.error.HTTPError as e:
             err = e
-            wait = retry_after(e.headers.get("retry-after")) if e.code == 429 else 2 + 3 * attempt
+            if e.code == 429:
+                n429 += 1
+                with budget.lock:
+                    budget.n429 += 1
+                # Retry-After if given, at least an exponential backoff (a "too many parallel requests" 429
+                # says 1 s, and every process sharing the key would come back at the same moment), jittered
+                floor = min(float(os.environ.get("MELLUM_BACKOFF_MAX", 16)), 2.0 ** min(n429, 4) / 2)
+                wait = max(retry_after(e.headers.get("retry-after"), 2.0), floor)
+                wait *= 1 + random.random() * 0.5
+                with budget.lock:
+                    budget.pause_until = max(budget.pause_until, time.monotonic() + min(wait, 60))
+                note(f"[elwind] mellum 429 #{n429}, wait {wait:.0f}s")
+                continue
+            wait = 2 + 3 * attempt
+            attempt += 1
         except Exception as e:  # noqa: BLE001  no HTTP answer: DNS, refused, proxy, TLS, timeout
             err = e
             wait = 2 + 3 * attempt
+            attempt += 1
             with budget.lock:
                 budget.net_fail += 1
                 if budget.net_fail >= int(os.environ.get("MELLUM_TRIP", 4)):
@@ -327,7 +352,7 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
     with ThreadPoolExecutor(threads) as pool:
         list(pool.map(run, jobs))
     note(f"[elwind] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
-         f"{budget.tokens} tokens, {sum(verdicts.values())} judged secret, {time.monotonic() - t0:.0f}s")
+         f"{budget.tokens} tokens, {budget.n429} x 429, {sum(verdicts.values())} judged secret, {time.monotonic() - t0:.0f}s")
     # one machine-readable line per repo; tools/mellum_score.sh sums them into mellum_verdicts.tsv
     note("[elwind] mellum verdicts " + json.dumps(dict(sorted(tally.items()))))
     out = os.environ.get("MELLUM_VERDICTS_OUT")

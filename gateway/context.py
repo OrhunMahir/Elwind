@@ -28,6 +28,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import os
+import random
 import re
 import sys
 import time
@@ -215,7 +216,8 @@ def ask(prompt: str, deadline: float) -> str | None:
     model = os.environ.get("MELLUM_MODEL", "JetBrains/Mellum2.1-12B-A2.5B-Thinking")
     body = json.dumps({"model": model, "temperature": 0, "max_tokens": int(os.environ.get("CONTEXT_MAX_TOKENS", 6000)),
                        "messages": [{"role": "user", "content": prompt}]}).encode("utf-8", "surrogatepass")
-    for attempt in range(3):
+    attempt = n429 = 0
+    while attempt < 3:
         left = deadline - time.monotonic()
         if left < 3:
             return None
@@ -235,13 +237,19 @@ def ask(prompt: str, deadline: float) -> str | None:
             if content.strip():
                 return content
             wait = 0.5  # thinking used up max_tokens
+            attempt += 1
         except urllib.error.HTTPError as e:
             if e.code >= 500 and attempt == 0:
                 wait = 1.0  # one retry on a server error, then the rules decide
+                attempt += 1
             elif e.code != 429:
                 return None
             else:
-                wait = retry_after(e.headers.get("retry-after"), 5.0)  # clamps negative, NaN, dates
+                # the shared key is busy: not an error, wait (Retry-After, at least a jittered backoff, so the
+                # processes sharing the key do not all come back at once) until this step's deadline
+                n429 += 1
+                wait = max(retry_after(e.headers.get("retry-after"), 5.0), min(8.0, 2.0 ** min(n429, 3) / 2))
+                wait *= 1 + random.random() * 0.5
         except Exception:  # noqa: BLE001  no network, reset, timeout: rules decide
             return None
         if time.monotonic() + wait + 3 > deadline:
