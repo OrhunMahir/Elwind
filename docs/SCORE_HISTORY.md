@@ -60,4 +60,5 @@ blind is score-only). A change is kept only if none of val, synth, heldout_blind
 | 11-28 12:30 | rules v35 | 91.36 | 90.20 | 76.85 | 84.91 | 92.51 | 0 | reversed/escaped/n-way literals, webhooks, define(), JSON-escaped views, CIDR, names; linear-time quoted-string regex |
 | 11-28 12:50 | rules v38 | 91.47 | 90.20 | 82.38 | 85.84 | 93.01 | 0 | signed AWS URLs, otpauth, NKEY seeds, byte arrays, UUID keys; S3 bucket rule measured and left off (heldout_dev +2.6, val -0.12, blind -0.02) |
 | 11-28 13:03 | rules v39 | 91.58 | 90.24 | 84.12 | 87.13 | 93.10 | 0 | `==` comparisons, Obj-C/py string prefixes, URL query credentials, escaped-JSON nested pairs, `--x-password=` flags, `.decodeHex()`; bare config lines in code (val -0.51) and kwarg rescan (val -0.28) measured and dropped |
+| 11-28 13:14 | rules v42 | 91.65 | 90.24 | 86.40 | 87.24 | 93.19 | 0 | checksum manifests (file-name keys), alphabet runs, base32 ids under neutral keys, generic container keys, NKEY public keys only under `nkey:`; `a*b` expression rule dropped (synth -0.03). Blind scored once, as the final gate |
 

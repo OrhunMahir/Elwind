@@ -130,8 +130,15 @@ def sequential_hex(v: str) -> bool:
     return steps >= 0.6 * (len(b) - 1)
 
 
+def alphabet_run(v: str) -> bool:
+    steps = sum(1 for a, b in zip(v, v[1:]) if ord(b) - ord(a) == 1)
+    return len(v) >= 10 and steps >= 0.6 * (len(v) - 1)
+
+
 def expression_like(v: str) -> bool:
     v = v.rstrip("=")  # base64 padding is not an operator
+    if alphabet_run(v):
+        return True  # ABCDEFGHIJ..., 0123456789
     if EXPR_CHARS.search(v) or DOTTED_IDENT.match(v) or HEX_PAIRS.match(v):
         return True
     if IDENT_CONST.match(v) and len(re.findall(r"(?:^|[_-])[A-Z]{2,}(?=[_-]|$)", v)) >= 2:
@@ -218,6 +225,8 @@ def key_class(key: str) -> str:
     k = re.sub(r"\d+$", "", key.strip("\"'` "))
     if not k:
         return "none"
+    if "/" in k or re.search(r"\.(rb|py|js|ts|go|java|c|h|md|markdown|json|ya?ml|txt|css|html?|png|svg|lock|sh|erb|pp)$", k, re.I):
+        return "safe"  # file name -> checksum manifests
     if re.search(r"(?i)public|publishable|^_g[a-z]{1,3}$|^utm_|analytics|tracking", k):
         return "safe"
     if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw(or)?d|passwd|pwd|pass|token|session_?id|sess_?id|sid)$", k):
@@ -249,7 +258,7 @@ KNOWN = [
     (r"\bv[1-4]\.(?:local|public)\.[A-Za-z0-9_\-]{20,}(?:\.[A-Za-z0-9_\-]+)?", 0.95),
     (r"\bk[1-4]\.(?:local|public|secret|lid|pid|sid|local-wrap|secret-wrap|local-pw|secret-pw|seal)\.[A-Za-z0-9_\-]{20,}", 0.95),
     (r"\bS[UACNOPX][A-Z2-7]{54,56}\b", 0.95),  # nkey seeds
-    (r"\b[UNACO][A-Z2-7]{55}\b", 0.75),  # nkey public keys (labelled as keys in CredData)
+    (r"(?i:nkey)[\"']?\s*[:=]\s*[\"']?(U[A-Z2-7]{55})\b", 0.75),  # user nkeys in nats configs
     (r"\bAC[0-9a-f]{32}\b", 0.85),  # twilio account sid
     (r"\bSK[0-9a-f]{32}\b", 0.85),
     (r"\bkey-[0-9a-z]{32}\b", 0.9),  # mailgun
@@ -838,6 +847,11 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         return 0.0
     if re.search(r"[=&?%]", v.rstrip("=")):
         return 0.0  # query strings, urlencoded data
+    if re.fullmatch(r"[A-Z2-7]{50,}", v):
+        return 0.45  # base32 ids (NATS issuers/accounts, jti): public identifiers more often than not
+    if re.fullmatch(r"(?i)value|val|data|string|str|text|content|body|default", key.strip("\"'` ").split(".")[-1]) \
+            and r < 0.99:
+        return min(0.45, r * 0.5 if r < 0.85 else 0.45)
     if HEX_RE.match(v):
         if len(v) in (24, 40):
             return 0.3  # object ids, git shas
