@@ -78,3 +78,14 @@ python3 acp/elwind_vault.py ~/code/my-app --copy '<DB_PASSWORD_1>'     # Touch I
 Same path as the agent's first turn (gateway, typed placeholders, `.elwind.toml` exclusions), offline, no tokens.
 Reveal and copy ask the Mac owner every time and have no fallback, so an agent with a shell cannot read a value
 on its own. Reveal refuses pipes and files. Values are never logged and never passed on a command line.
+
+## Pre-commit hook
+
+```bash
+cd ~/code/my-app && python3 /path/to/Elwind/acp/elwind_precommit.py --install
+```
+
+Every `git commit` then checks the staged content with the same detector (offline, no tokens). Staged key or
+env files (`.env`, `*.pem`, `id_rsa`, ...) and files with values Elwind would mask stop the commit; the output
+shows placeholders and first characters only. `.env.example` is scanned, not blocked. Override:
+`git commit --no-verify`. A secret that was already pushed has to be rotated.
