@@ -297,6 +297,14 @@ KNOWN = [
     (r"\bAPI[_-]?KEY[_-]?[0-9A-F]{24,}\b", 0.7),
 ]
 KNOWN_RE = [(re.compile(p), s) for p, s in KNOWN]
+# A PASETO-shaped token under another header: <letter><digit>.<word>.<payload>. Generated test tokens keep the
+# shape and change the header, so the v1-4 / k1-4 patterns above miss them and only the key name decides.
+# The payload has to look generated: digits and both letter cases, in runs of at most three characters on average
+# (a CamelCase class name has runs of four and more). tune: 19 leaked secrets of this shape in one repo, no decoy
+# and no unlabelled line; heldout_dev: no value of this shape.
+TOKEN3 = os.environ.get("TOKEN3", "1") == "1"
+TOKEN3_RE = re.compile(r"(?<![A-Za-z0-9_.\-])[a-z]\d\.[a-z][a-z\-]{1,15}\.([A-Za-z0-9_\-]{32,})(?:\.[A-Za-z0-9_\-]{8,})?"
+                       r"(?![A-Za-z0-9_\-])")
 # public documentation examples (AWS docs, jwt.io): never real
 DOC_EXAMPLES = {
     "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "AKIAI44QH8DHBEXAMPLE",
@@ -1351,6 +1359,15 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if doc_example(v):
                 continue
             fc.add(off + m.start(g), off + m.end(g), sc, "known", ln)
+    if TOKEN3 and "." in line:
+        for m in TOKEN3_RE.finditer(line):
+            p = m.group(1)
+            if re.match(r"[vk][1-4]\.", m.group(0)) or doc_example(m.group(0)):
+                continue  # real PASETO / PASERK headers: the known formats above decide
+            if not (re.search(r"\d", p) and re.search(r"[a-z]", p) and re.search(r"[A-Z]", p)) or randomness(p) < 0.6 \
+                    or len(p) > 3 * len(split_ident(p)):
+                continue  # a dotted name with a long CamelCase tail is code, not a token: its parts are whole words
+            fc.add(off + m.start(), off + m.end(), 0.9, "token3", ln)
     # S3 buckets: only next to signed-URL parameters or a bucket key (bare bucket hosts are mostly public)
     if "amazonaws.com" in line or "s3://" in line:
         if S3_CONTEXT and re.search(r"(?i)X-Amz-|AWSAccessKeyId=|Signature=|bucket", line):
