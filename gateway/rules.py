@@ -130,8 +130,15 @@ def sequential_hex(v: str) -> bool:
     return steps >= 0.6 * (len(b) - 1)
 
 
+def alphabet_run(v: str) -> bool:
+    steps = sum(1 for a, b in zip(v, v[1:]) if ord(b) - ord(a) == 1)
+    return len(v) >= 10 and steps >= 0.6 * (len(v) - 1)
+
+
 def expression_like(v: str) -> bool:
     v = v.rstrip("=")  # base64 padding is not an operator
+    if alphabet_run(v):
+        return True  # ABCDEFGHIJ..., 0123456789
     if EXPR_CHARS.search(v) or DOTTED_IDENT.match(v) or HEX_PAIRS.match(v):
         return True
     if IDENT_CONST.match(v) and len(re.findall(r"(?:^|[_-])[A-Z]{2,}(?=[_-]|$)", v)) >= 2:
@@ -218,6 +225,8 @@ def key_class(key: str) -> str:
     k = re.sub(r"\d+$", "", key.strip("\"'` "))
     if not k:
         return "none"
+    if "/" in k or re.search(r"\.(rb|py|js|ts|go|java|c|h|md|markdown|json|ya?ml|txt|css|html?|png|svg|lock|sh|erb|pp)$", k, re.I):
+        return "safe"  # file name -> checksum manifests
     if re.search(r"(?i)public|publishable|^_g[a-z]{1,3}$|^utm_|analytics|tracking", k):
         return "safe"
     if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw(or)?d|passwd|pwd|pass|token|session_?id|sess_?id|sid)$", k):
@@ -249,7 +258,7 @@ KNOWN = [
     (r"\bv[1-4]\.(?:local|public)\.[A-Za-z0-9_\-]{20,}(?:\.[A-Za-z0-9_\-]+)?", 0.95),
     (r"\bk[1-4]\.(?:local|public|secret|lid|pid|sid|local-wrap|secret-wrap|local-pw|secret-pw|seal)\.[A-Za-z0-9_\-]{20,}", 0.95),
     (r"\bS[UACNOPX][A-Z2-7]{54,56}\b", 0.95),  # nkey seeds
-    (r"\b[UNACO][A-Z2-7]{55}\b", 0.75),  # nkey public keys (labelled as keys in CredData)
+    (r"(?i:nkey)[\"']?\s*[:=]\s*[\"']?(U[A-Z2-7]{55})\b", 0.75),  # user nkeys in nats configs
     (r"\bAC[0-9a-f]{32}\b", 0.85),  # twilio account sid
     (r"\bSK[0-9a-f]{32}\b", 0.85),
     (r"\bkey-[0-9a-z]{32}\b", 0.9),  # mailgun
@@ -467,11 +476,11 @@ STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q))[^\\\n])*)(?P=q)")
 
 # key  op  value  (value quoted or bare)
 ASSIGN_RE = re.compile(
-    r"(?P<key>[A-Za-z_$@][\w.\-$\[\]@]*?)(?P<kq>[\"'`]?)\]?\s*(?P<op>:=|=>|->|\?=|\+=|=|:|\bis\b|\bto\b)\s*"
+    r"(?P<key>[A-Za-z_$@][\w.\-$\[\]@]*?)(?P<kq>[\"'`]?)\]?\s*(?P<op>:=|=>|->|\?=|\+=|===|==|=|:|\bis\b|\bto\b)\s*"
     r"(?:(?:new\s+)?(?![\w.]*(?i:get|set|load|read|fetch|request|create|generate|parse|format|build|compute|hash|"
     r"encrypt|decrypt|sign|check|verify|validate|assert|expect|contains|starts|ends|equals|lookup|find|query|call|"
     r"invoke|exec|run|send|post|put|open|connect|login|auth))[A-Za-z_][\w.]*\(\s*)?"  # String("x"), new Credential("x")
-    r"(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q))[^\\\n])*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
+    r"(?:[@bBrRuU](?=[\"']))?(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q))[^\\\n])*|[^\s,;)\]}\"'`<>&]+))(?(q)(?P=q))")
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
 CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
 SETTER_RE = re.compile(r"\.(?:[sS]et|[wW]ith|[pP]ut)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
@@ -838,6 +847,11 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         return 0.0
     if re.search(r"[=&?%]", v.rstrip("=")):
         return 0.0  # query strings, urlencoded data
+    if re.fullmatch(r"[A-Z2-7]{50,}", v):
+        return 0.45  # base32 ids (NATS issuers/accounts, jti): public identifiers more often than not
+    if re.fullmatch(r"(?i)value|val|data|string|str|text|content|body|default", key.strip("\"'` ").split(".")[-1]) \
+            and r < 0.99:
+        return min(0.45, r * 0.5 if r < 0.85 else 0.45)
     if HEX_RE.match(v):
         if len(v) in (24, 40):
             return 0.3  # object ids, git shas
@@ -957,6 +971,7 @@ CMD_PATTERNS = [
 ]
 
 
+QUERY_PARAM_RE = re.compile(r"(?<![&|=!<>?])[?&](?P<key>[A-Za-z_][\w.-]{1,40})=(?P<val>[^=&#\s\"'<>][^&#\s\"'<>]{3,199})")
 S3_CONTEXT = os.environ.get("S3_CONTEXT", "0") == "1"  # measured: heldout_dev +2.6 but val -0.12, blind -0.02: off
 S3_RES = [re.compile(r"\b((?:[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com)\b"),
           re.compile(r"(?<=//)s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com/([a-z0-9][a-z0-9.-]{2,62}[a-z0-9])\b"),
@@ -972,7 +987,7 @@ def assign_matches(line: str):
             yield m
             if 6 < len(v) <= 600 and re.search(r"[:=]", v):
                 base = m.start("val")
-                for sm in ASSIGN_RE.finditer(v):
+                for sm in ASSIGN_RE.finditer(unescape_view(v)):
                     yield _SubMatch(sm, base)
         elif "=" in v.rstrip("=") and re.match(r"^[A-Za-z_][\w.-]*=", v):
             # bare `Cookie: a=1; b=2` / `?x=1&y=2`: the pairs are the assignments, not the whole run
@@ -981,6 +996,12 @@ def assign_matches(line: str):
                 yield _SubMatch(sm, base)
         else:
             yield m
+
+
+def unescape_view(s: str) -> str:
+    """same-length view of JSON/escaped text: \\"k\\": \\"v\\" -> "k":  "v" """
+    v2 = re.sub(r'\\"(?=[\w$%!#@.+/-])', ' "', s)
+    return v2.replace('\\"', '" ').replace("\\'", " '").replace("\\n", "  ").replace("\\t", "  ")
 
 
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
@@ -1041,9 +1062,12 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         if m.group("op") in ("is", "to") and not CRED_WORDS.search(key):
             continue
         rest = line[m.end():m.end() + 3].lstrip()
-        if rest.startswith(("+", ".", "[", "(")) and q:
+        if rest.startswith(("+", ".", "[", "(")) and q and not re.match(
+                r"\.(?:decode\w*|toByteArray|getBytes|encode|bytes|as_bytes|unhex\w*|fromhex|strip|trim)\b",
+                line[m.end():m.end() + 20].lstrip()):
             continue  # part of an expression (concatenation handled separately)
-        if not q and fc.in_code and not is_comment:
+        bare_cfg = False  # measured: val -0.51 with no recall gain there
+        if not q and fc.in_code and not is_comment and not bare_cfg:
             # bare word in code is an identifier / expression, unless it is clearly random material
             if randomness(v) < 0.85 or re.match(r"^[A-Za-z_][\w.]*$", v) and not re.search(r"\d", v):
                 continue
@@ -1067,6 +1091,7 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             kc = key_class(key)
             if rx is CLI_FLAG_RE:
                 if not re.match(r"(?i)^--?(p|pass|password|passwd|pwd|token|secret|api-?key|key|auth|u|user)$", key) and \
+                        not re.search(r"(?i)[-_](pass(word|wd)?|pwd|secret|token|api-?key)$", key) and \
                         not (CLI_STRONG and key_class(key.lstrip("-")) == "strong" and
                              not re.search(r"(?i)file|path|env|stdin|type", key)):
                     continue
@@ -1109,6 +1134,15 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if re.search(r"[A-Za-z_][\w.\-]*[\"']?\s*(?::=|=>|[:=])\s*$", pre):
                 continue  # keyed literal: handled by the assignment rules
             fc.add(off + m.start("v"), off + m.end("v"), 0.6, "bare", ln)
+    # URL query parameters with credential names: ?private_token=...&, &api_key=...
+    if ("?" in line or "&" in line) and not long_line:
+        for m in QUERY_PARAM_RE.finditer(line):
+            key, v = m.group("key"), m.group("val")
+            if key_class(key) == "strong" and not is_placeholder(v) and not WEAK_WORDS.search(v) and \
+                    not expression_like(v):
+                sc = value_score(key, v, "strong", fc, line)
+                if sc >= 0.5:
+                    fc.add(off + m.start("val"), off + m.end("val"), sc, "query", ln)
     # positional credentials in connect/login calls: f("user", "pw", ...)
     if not long_line and re.search(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|"
                                    r"credentials?)\s*\(", line):
