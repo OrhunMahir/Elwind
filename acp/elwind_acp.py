@@ -30,6 +30,7 @@ import traceback
 import urllib.request
 import uuid
 import atexit
+import signal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -116,7 +117,10 @@ def copy_workspace(src: Path, dst: Path, never=()) -> int:
         base = Path(d).relative_to(src).as_posix()
         for n in names:
             rel = n if base == "." else f"{base}/{n}"
-            if n in SKIP_DIRS:
+            full = os.path.join(d, n)
+            if os.path.islink(full) or not (os.path.isfile(full) or os.path.isdir(full)):
+                out.append(n)  # symlinks (could point at a key or outside the project), sockets, FIFOs: never copied
+            elif n in SKIP_DIRS:
                 out.append(n)
             elif policy.never_sent(rel, list(never)):
                 out.append(n)
@@ -133,6 +137,8 @@ class Session:
         self.work = Path(tempfile.mkdtemp(prefix="elwind-acp-"))
         self.history: list[dict] = []  # restored (real) text, masked again on every turn
         self.cancelled = False
+        self.lock = threading.Lock()  # one turn at a time: the shadow copy is shared
+        self.proc = None  # the downstream agent of the running turn (killed on cancel)
         self.policy = policy.load(self.cwd, log)
         self.held = 0
         self.known: dict = {}  # session vault: typed placeholder -> real value, grows over the turns, memory only
@@ -171,6 +177,10 @@ class Session:
                 for m in GW_PH.finditer(line.encode("utf-8", "surrogateescape")):
                     ctx.setdefault(m.group(0).decode(), line)
         by_val = {v: ph for ph, v in self.known.items()}  # stable names across turns
+        # placeholder-shaped text already in the project (docs, templates) must never become a vault name,
+        # or restore would turn it into a real value
+        taken = {m.group(0) for p in raw.rglob("*") if p.is_file()
+                 for m in PH.finditer(p.read_bytes().decode("utf-8", "surrogateescape"))} - set(self.known)
         count: dict = {}
         for ph in self.known:
             k = ph[1:-1].rsplit("_", 1)
@@ -183,6 +193,9 @@ class Session:
                 k = kind(v, ctx.get(gph, "").replace(gph, v))
                 count[k] = count.get(k, 0) + 1
                 t = f"<{k}_{count[k]}>"
+                while t in taken:
+                    count[k] += 1
+                    t = f"<{k}_{count[k]}>"
                 by_val[v] = t
             rename[gph.encode()] = t.encode()
             new_map[t] = v
@@ -202,13 +215,36 @@ class Session:
         """placeholders back to real values, bytes in and out (same as the gateway's restore, typed names).
         keep: (file, line number) where the restore guard leaves the placeholders in place."""
         for f in changed:
+            if not self.restorable(f):
+                log(f"restore: {f} is outside what Elwind may write (held back, build dir or outside), skipped")
+                continue
             src = (shadow / f).read_bytes().decode("utf-8", "surrogateescape")
             lines = src.splitlines(keepends=True)
-            out = "".join(ln if (f, i) in keep else PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), ln)
+            real = self.cwd / f
+            # a line the real file already holds verbatim, placeholder text included, is literal text: keep it
+            literal = set(real.read_bytes().decode("utf-8", "surrogateescape").splitlines(keepends=True)) \
+                if real.is_file() else set()
+            out = "".join(ln if (f, i) in keep or (ln in literal and PH.search(ln)) else
+                          PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), ln)
                           for i, ln in enumerate(lines, 1))
             dst = self.cwd / f
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(out.encode("utf-8", "surrogateescape"))
+
+    def restorable(self, f: str) -> bool:
+        """the agent may only write back where it could read: not into .git, .env and other held-back files,
+        build dirs, or through a symlink to somewhere outside the project"""
+        rel = Path(f)
+        if rel.is_absolute() or ".." in rel.parts or set(rel.parts) & SKIP_DIRS:
+            return False
+        if policy.never_sent(rel.as_posix(), list(self.policy["never"])):
+            return False
+        cur = self.cwd
+        for part in rel.parts:
+            cur = cur / part
+            if cur.is_symlink():
+                return False
+        return (self.cwd / rel).resolve().is_relative_to(self.cwd)
 
     def mask(self, text: str) -> str:
         for v, ph in sorted(((v, k) for k, v in self.known.items()), key=lambda x: -len(x[0])):
@@ -291,9 +327,13 @@ def risky_uses(s: "Session", before: dict, shadow: Path, changed: list) -> list:
     out = []
     for f in changed:
         old = set(before.get(f, "").splitlines())
+        rp = s.cwd / f
+        real = set(rp.read_bytes().decode("utf-8", "surrogateescape").splitlines()) if rp.is_file() else set()
         for i, ln in enumerate((shadow / f).read_bytes().decode("utf-8", "surrogateescape").splitlines(), 1):
             phs = [m.group(0) for m in PH.finditer(ln) if m.group(0) in s.known]
-            if not phs or ln in old:
+            # old = unchanged by the edit AND the real file has this line with the values in (a placeholder the
+            # guard kept earlier is literal text in the real file: restoring it now would expose it after all)
+            if not phs or (ln in old and s.unmask(ln) in real):
                 continue
             why = ("a print/log call" if RISKY_CALL.search(ln) else "a comment" if RISKY_COMMENT.match(ln)
                    else "a docs/log file" if RISKY_FILE.search(f) else None)
@@ -371,7 +411,27 @@ def vault_command(s: Session, text: str) -> str | None:
     return f"{ph} is on your clipboard, concealed from clipboard history, cleared in {vault.CLEAR_AFTER} s."
 
 
+def kill_tree(proc):
+    """the agent and everything it started (its own process group): a shell's children keep the pipes open"""
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except (OSError, AttributeError):
+        proc.kill()
+
+
 def run_turn(s: Session, blocks: list) -> str:
+    if not s.lock.acquire(blocking=False):
+        return "Elwind is still working on the previous message in this session. Try again when it is done."
+    s.cancelled = False
+    try:
+        return _run_turn(s, blocks)
+    finally:
+        s.proc = None
+        s.wipe()  # the copy with real values and the mapping never outlive the turn, also on errors
+        s.lock.release()
+
+
+def _run_turn(s: Session, blocks: list) -> str:
     local = vault_command(s, prompt_text(blocks).strip())
     if local is not None:
         policy.audit(s.cwd, s.policy, {"session": s.id, "policy": s.policy["source"], "decision": "vault_local"})
@@ -408,27 +468,46 @@ def run_turn(s: Session, blocks: list) -> str:
         task = (f"Earlier conversation:{hist}\n\n" if hist else "") + user_masked
         outgoing = task + "".join(p.read_text(errors="replace") for p in shadow.rglob("*")
                                   if p.is_file() and p.stat().st_size < 1_000_000)
-        r = subprocess.run(shlex.split(down) + [task], cwd=shadow, capture_output=True, text=True, timeout=1800)
-        answer = r.stdout if r.returncode == 0 else (r.stdout + "\n" + r.stderr[-2000:])
+        s.proc = subprocess.Popen(shlex.split(down) + [task], cwd=shadow, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, text=True, start_new_session=True)
+        if s.cancelled:
+            kill_tree(s.proc)
+        try:
+            out, err = s.proc.communicate(timeout=1800)
+        except subprocess.TimeoutExpired:
+            kill_tree(s.proc)
+            out, err = s.proc.communicate()
+        answer = out if s.proc.returncode == 0 else (out + "\n" + (err or "")[-2000:])
     else:
         files = [p for p in sorted(shadow.rglob("*")) if p.is_file() and p.stat().st_size < 15000][:10]
         ctx = "\n\n".join(f"FILE: {p.relative_to(shadow)}\n```\n{p.read_text(errors='replace')}\n```" for p in files)
         msgs = [{"role": "system", "content": SYSTEM + "\n\nProject files:\n" + s.mask(ctx)}]
         msgs += [{"role": m["role"], "content": s.mask(m["content"])} for m in s.history[-6:]]
         msgs.append({"role": "user", "content": user_masked})
-        outgoing = json.dumps(msgs, ensure_ascii=False)
+        outgoing = "\n".join(m["content"] for m in msgs)  # raw text: json escapes would hide a value with " or \\
         answer = chat(msgs)
         for m in re.finditer(r"FILE:\s*(\S+)\s*\n```[\w+-]*\n(.*?)```", answer, re.S):
             target = (shadow / m.group(1)).resolve()
             if str(target).startswith(str(shadow.resolve())):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(m.group(2))
+    if s.cancelled:  # stopped by the user: nothing the agent did lands in the project
+        tool(s.id, tid2, "", "failed", text="Cancelled. No file in the project was changed.")
+        policy.audit(s.cwd, pol, {**rec, "decision": "cancelled"})
+        return ""
     leaks = real_values_in(s, outgoing)
     tool(s.id, tid2, "", "completed", text=f"Checked what left: {len(outgoing):,} characters, "
                                             f"{leaks} real value(s) in it.")
     # restore changed files into the real workspace
     after = snapshot(shadow)
-    changed = [f for f, h in after.items() if before.get(f) != h]
+    changed = [f for f, h in after.items() if before.get(f) != h and s.restorable(f)]
+    refused = [f for f, h in after.items() if before.get(f) != h and not s.restorable(f)]
+    deleted = [f for f in before if f not in after]
+    if refused or deleted:  # reported, never applied: Elwind does not delete files or write outside the project
+        tidr = "restore-skip-" + uuid.uuid4().hex[:6]
+        msg = ([f"Not written (held back, build dir or outside the project): {', '.join(refused[:5])}"] if refused else []) + \
+              ([f"Deleted by the agent, kept here (delete them yourself if wanted): {', '.join(deleted[:5])}"] if deleted else [])
+        tool(s.id, tidr, "Elwind: changes not applied", "completed", kind="edit", text="\n".join(msg), new=True)
     if changed:
         tid3 = "restore-" + uuid.uuid4().hex[:6]
         tool(s.id, tid3, f"Elwind: restoring {len(changed)} changed file(s)", "in_progress", kind="edit", new=True)
@@ -444,7 +523,6 @@ def run_turn(s: Session, blocks: list) -> str:
     s.history += [{"role": "user", "content": user_real}, {"role": "assistant", "content": real_answer}]
     policy.audit(s.cwd, pol, {**rec, "decision": "sent", "downstream": "cli" if down else "chat",
                               "chars_sent": len(outgoing), "real_values_sent": leaks, "files_changed": len(changed)})
-    s.wipe()
     return real_answer
 
 
@@ -487,7 +565,6 @@ def handle(msg: dict):
             after = lambda sid=s.id: announce(sid)  # noqa: E731  once Air knows the session id
         elif method == "session/prompt":
             s = SESSIONS[params["sessionId"]]
-            s.cancelled = False
             answer = run_turn(s, params.get("prompt", []))
             if s.cancelled:
                 res = {"stopReason": "cancelled"}
@@ -498,6 +575,9 @@ def handle(msg: dict):
             s = SESSIONS.get(params.get("sessionId"))
             if s:
                 s.cancelled = True
+                proc = s.proc
+                if proc and proc.poll() is None:
+                    kill_tree(proc)
             return
         elif mid is None:
             return  # unknown notification
@@ -517,6 +597,8 @@ def handle(msg: dict):
 
 def main():
     log("started")
+    # Air stops the agent with SIGTERM: exit through atexit, so no copy with real values stays in /tmp
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
     for line in sys.stdin:
         line = line.strip()
         if not line:
