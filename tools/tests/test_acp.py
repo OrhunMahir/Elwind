@@ -49,9 +49,8 @@ def main():
     shutil.copytree(ROOT / "demo" / "sample_app", ws)
     secrets = ["Wq7!vR2pLx9z", "sk_live_4eC39HqLyjWDarjtT1zdp7dcPq", "lena.hoffmann@gmail.com"]
     typed = "Zt8kq2Lmv0pQ"  # a password typed into the chat
-    env = dict(os.environ, LLM_URL=f"http://127.0.0.1:{srv.server_port}", LLM_KEY="x", VG_OFFLINE="1",
+    env = dict(os.environ, MELLUM_URL=f"http://127.0.0.1:{srv.server_port}", MELLUM_KEY="x", VG_OFFLINE="1",
                NO_PROXY="127.0.0.1")
-    env.pop("MELLUM_KEY", None)
     env.pop("VG_DOWNSTREAM", None)
     p = subprocess.Popen([sys.executable, str(ROOT / "acp" / "elwind_acp.py")], stdin=subprocess.PIPE,
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env)

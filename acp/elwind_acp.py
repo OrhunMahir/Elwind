@@ -5,8 +5,7 @@ The user chats in Air as usual. For every prompt Elwind
   1. sanitizes the workspace into a shadow copy and masks the prompt itself (same placeholders),
   2. hands the masked prompt to the agent behind it, which only ever works on the shadow copy:
        VG_DOWNSTREAM="aider --yes --message"     any CLI agent; the masked prompt is appended as the last argument
-       (unset)                        built-in: OpenAI-compatible chat at LLM_URL/LLM_KEY/LLM_MODEL
-                                      (falls back to Mellum2 with MELLUM_KEY)
+       (unset)                        built-in: Mellum2 chat with MELLUM_KEY (no other model)
   3. restores the files the agent changed back into the real workspace and the answer back into the chat.
 
 ~/.jetbrains/acp.json:
@@ -129,9 +128,10 @@ def prompt_text(blocks: list) -> str:
 
 
 def chat(messages: list) -> str:
-    url = os.environ.get("LLM_URL") or os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
-    key = os.environ.get("LLM_KEY") or os.environ.get("MELLUM_KEY", "")
-    model = os.environ.get("LLM_MODEL") or "JetBrains/Mellum2.1-12B-A2.5B-Thinking"
+    # Mellum2 only (challenge rule): no switch to another model or endpoint, MELLUM_URL is the proxy/test hook
+    url = os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
+    key = os.environ.get("MELLUM_KEY", "")
+    model = "JetBrains/Mellum2.1-12B-A2.5B-Thinking"
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, "max_tokens": 6000}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})

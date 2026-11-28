@@ -7,7 +7,7 @@
 Columns: 1) your code, secrets highlighted  2) exactly what the LLM receives  3) the edit, restored with the real
 values. The counter is measured, not claimed: every real value from the mapping is searched in the request text
 that left the machine. The real project is never modified; the agent works on a temporary copy.
-Standard library only. Settings come from the environment (MELLUM_KEY, LLM_URL/LLM_KEY/LLM_MODEL) or the repo .env.
+Standard library only. Settings come from the environment (MELLUM_KEY; Mellum2 is the only model) or the repo .env.
 """
 from __future__ import annotations
 
@@ -85,9 +85,10 @@ def segments(orig_line: str, san_line: str, mapping: dict, cats: dict) -> tuple[
 def chat(messages, fake: bool) -> str:
     if fake:
         return fake_llm(messages[-1]["content"])
-    url = os.environ.get("LLM_URL") or os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
-    key = os.environ.get("LLM_KEY") or os.environ.get("MELLUM_KEY", "")
-    model = os.environ.get("LLM_MODEL") or "JetBrains/Mellum2.1-12B-A2.5B-Thinking"
+    # Mellum2 only (challenge rule): no switch to another model or endpoint, MELLUM_URL is the proxy/test hook
+    url = os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
+    key = os.environ.get("MELLUM_KEY", "")
+    model = "JetBrains/Mellum2.1-12B-A2.5B-Thinking"
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, "max_tokens": 8000}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
@@ -118,8 +119,7 @@ class Demo:
     def mode(self):
         if self.fake:
             return "rehearsal (local stand-in LLM, nothing leaves the laptop)"
-        llm = os.environ.get("LLM_MODEL") or "Mellum2"
-        return f"live: {llm}" + ("" if (os.environ.get("LLM_KEY") or os.environ.get("MELLUM_KEY")) else " (no key set!)")
+        return "live: Mellum2" + ("" if os.environ.get("MELLUM_KEY") else " (no key set!)")
 
     def run(self, task: str) -> dict:
         with self.lock:

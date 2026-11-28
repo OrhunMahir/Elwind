@@ -42,7 +42,7 @@ behind Elwind on the shadow copy -> restore changed files into your real workspa
 ## Options
 
 - `VG_DOWNSTREAM`: any CLI agent; the masked prompt is passed as its last argument and it runs inside the shadow copy.
-- Without it: built-in chat against `LLM_URL`/`LLM_KEY`/`LLM_MODEL` (OpenAI-compatible), default Mellum2.
+- Without it: built-in chat with Mellum2 (`MELLUM_KEY`). No other model can be configured: the challenge allows Mellum2 only.
 - `VG_OFFLINE=1`: rules + routing only, no Mellum2 calls in the sanitizer (saves the team budget during rehearsals).
 - Logs go to stderr. Each turn shows three tool calls in Air: sanitize (how many values masked), downstream agent, restore.
 
