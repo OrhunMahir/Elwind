@@ -3,6 +3,19 @@
 Goal for the jury: a real agent fixes code in a project full of secrets, and nothing sensitive ever leaves
 the laptop. Three parts, about 3 minutes. Practise once with `VG_OFFLINE=1` (no Mellum2 tokens).
 
+## Pitch order: the demo page first, then Air
+
+```bash
+python3 demo/elwind_view.py --fake   # rehearsal: local stand-in LLM, no key, nothing leaves the laptop
+python3 demo/elwind_view.py          # live: uses MELLUM_KEY from the repo .env (Mellum2 judge + LLM call)
+```
+
+Opens http://127.0.0.1:8765. Six steps, one click (or →/Space) each, ← goes back:
+the task, the secrets turning red with their category, each one becoming a `<SECRET_n>`, the typed password
+masked too, the exact request the LLM gets (checked: 0 real values in it), and the fix written back with the
+real values. Works on a copy of `demo/sample_app`, so nothing needs resetting. Then show the same flow in
+JetBrains Air (section 3 / `acp/README.md`).
+
 ## 0. Setup (before the pitch)
 
 ```bash
