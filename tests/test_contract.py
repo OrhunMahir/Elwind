@@ -216,7 +216,9 @@ class InvalidByteInSecretTest(unittest.TestCase):
 
     def test_invalid_byte_inside_password(self):
         extra = {"latin1/app.ini": b"[db]\nuser = svc\npassword = Tr0ub4d\xe9r3xQ9zLm\n"}
-        for flags in ([], ["--mellum"]):  # plain rules, and the image default without a key
+        # plain rules, and the image default without a key. The image's entrypoint already carries --mellum
+        # and organizers/docker_gateway.sh takes no flags before the subcommand, so one run covers it there
+        for flags in ([[]] if "docker" in " ".join(GATEWAY) else [[], ["--mellum"]]):
             with self.subTest(flags=flags), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
                 t = Path(t)
                 repo = make_repo(t, extra)
