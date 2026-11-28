@@ -50,6 +50,29 @@
   .sec .tag { position: absolute; left: 0; top: -1.25em; font: 600 12px/1 -apple-system, sans-serif; color: var(--red);
     background: #2a1218; border: 1px solid rgba(255,93,108,.5); border-radius: 6px; padding: 3px 6px; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
   .sec.red .tag { opacity: 1; }
+  .sec.scan { background: rgba(255,200,87,.22); color: var(--amber); box-shadow: 0 0 0 2px var(--amber), 0 0 22px rgba(255,200,87,.45); }
+  .side { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+  .side > .panel { flex: 1 1 auto; }
+  #result:empty { display: none; }
+  .vault { font: 17px/1.5 "JetBrains Mono", ui-monospace, Menlo, monospace;
+    background-image: repeating-linear-gradient(transparent 0 47px, rgba(255,200,87,.10) 47px 48px); min-height: 100%; }
+  .vrow { display: grid; grid-template-columns: auto auto 1fr; column-gap: 10px; padding: 6px 6px; border-radius: 8px; transition: background .4s; }
+  .vrow.new { animation: fade .5s ease both; }
+  .vrow.hot { background: rgba(255,200,87,.16); box-shadow: inset 3px 0 0 var(--amber); }
+  .vph { color: var(--green); } .varr { color: var(--muted); } .vval { color: var(--text); word-break: break-all; }
+  .vcat { grid-column: 3; color: var(--muted); font: 13px -apple-system, sans-serif; }
+  .vnote { color: var(--amber); opacity: .8; font-size: 14px; margin-bottom: 8px; }
+  .vempty { color: var(--muted); font: italic 17px -apple-system, sans-serif; padding: 8px 6px; }
+  .banner { margin-top: 18px; border-radius: 14px; padding: 16px 20px; font-size: 22px; display: flex; gap: 14px; align-items: center; animation: fade .4s ease both; }
+  .banner.warn { background: rgba(255,200,87,.12); border: 1px solid rgba(255,200,87,.55); color: var(--amber); }
+  .banner.ok { background: var(--green-bg); border: 1px solid rgba(61,220,151,.5); color: var(--green); }
+  .banner .ico { font-size: 28px; }
+  .composer { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .sendbtn { background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 8px 16px; font-size: 17px; }
+  .sendbtn.on { background: var(--accent); color: #0b0f17; border-color: var(--accent); }
+  .recv { margin-top: 14px; color: var(--muted); font-size: 16px; }
+  .recv pre.code { color: var(--text); }
+  .sec.back { background: rgba(122,162,255,.18); color: var(--accent); box-shadow: 0 0 0 1px rgba(122,162,255,.5); }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
   .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 17px; }
   .chip b { color: var(--red); margin-right: 6px; }
@@ -168,26 +191,18 @@ async function show() {
     return;
   }
   if (step === 2) {
-    caption("Elwind replaces each one with a placeholder.", "On your laptop, before anything is sent. The real values stay in a local map.");
-    st.className = "stage one";
-    st.innerHTML = panel("Your code — being masked", "var(--accent)", codeHtml("orig", "red"), "code");
-    busy = true;
-    let k = 0, seen = new Set();
-    for (const el of st.querySelectorAll(".sec")) {
-      el.classList.replace("red", "green");
-      el.firstChild.textContent = el.dataset.ph;
-      if (!seen.has(el.dataset.ph)) { seen.add(el.dataset.ph); $("nProt").textContent = ++k; }
-      await sleep(420);
-    }
-    $("nProt").textContent = data.protected;
-    busy = false;
+    caption("Elwind replaces each one with a placeholder.", "Press Next: Elwind walks the file top to bottom. The real values go into a local vault.");
+    st.className = "stage two";
+    $("nProt").textContent = "0";
+    st.innerHTML = panel("Your code — on this laptop", "var(--accent)", codeHtml("orig", "red"), "code") + vaultPanel([]);
     return;
   }
   if (step === 3) {
-    caption("Even what you type is protected.", "The password in the message becomes a placeholder too: the same one the code would use.");
-    st.className = "stage even";
-    st.innerHTML = panel("You typed", "var(--red)", `<pre class="code">${lineHtml(data.task_left, "orig", "red")}</pre>`) +
-                   panel("The LLM receives", "var(--green)", `<pre class="code">${lineHtml(data.task_right, "mask", "green")}</pre>`);
+    caption("Even what you type is protected.", "Press Next to send the message.");
+    st.className = "stage two";
+    st.innerHTML = panel("Your message to the coding agent", "var(--accent)",
+      `<pre class="code" id="msg">${lineHtml(data.task_left, "orig", "hidden")}</pre>
+       <div class="composer"><span class="sendbtn" id="send">Send ↵</span></div><div id="bn"></div>`) + vaultPanel(codeVault());
     return;
   }
   if (step === 4) {
@@ -197,35 +212,142 @@ async function show() {
     caption(leak ? `Warning: ${leak} real value(s) in the request.` : "This is everything the LLM sees.",
       leak ? data.leaked.join(", ") : `Checked, not assumed: all ${data.protected} real values were searched in the ${data.request_chars.toLocaleString()} characters that left the laptop. Found: 0.`);
     st.className = "stage two";
-    st.innerHTML = panel("Sent to the cloud LLM", "var(--green)", codeHtml("mask", "green")) +
-                   panel("Stays on the laptop (local map)", "var(--muted)",
-                     `<div class="check"><span class="ok">✓</span>${data.protected} secrets, 0 sent</div>` +
-                     `<pre class="code">${Object.entries(data.by_cat).map(([c, k]) => `${String(k).padStart(2)} × ${esc(c)}`).join("\n")}</pre>`);
+    st.innerHTML = panel("Sent to the cloud LLM", "var(--green)", codeHtml("mask", "green")) + vaultPanel(vault());
     return;
   }
   if (step === 5) {
-    caption("The fix comes back, and Elwind puts the real values back in.",
-      data.restored_ok ? `Written back with the real values. LLM ${data.t_llm}s, Elwind ${data.t_sanitize}s, all local except the LLM call.` : "The LLM did not return a usable edit this time.");
+    const ok = data.restored_ok && data.diff.length;
+    caption(ok ? "The fix comes back, still with placeholders." : "The LLM did not return a usable edit this time.",
+      ok ? "Press Next: Elwind reads the real values back out of the vault." : esc(data.error || ""));
     st.className = "stage two wide";
     const diff = data.diff.length ? data.diff.map(d => {
       const c = d.k === "+" ? "add" : d.k === "-" ? "del" : d.k === "@" ? "hunk" : "";
-      return `<span class="${c}">${d.k === "@" ? "···" : (d.k === " " ? "  " : d.k + " ") + esc(d.t)}</span>`;
+      const body = d.k === "@" ? "···" : (d.k === " " ? "  " : d.k + " ") + (d.k === "+" ? "" : esc(d.t));
+      return `<span class="${c}">${body}${d.k === "+" ? withPh(d.t) : ""}</span>`;
     }).join("\n") : esc(data.error || data.answer || "no edit");
-    st.innerHTML = panel(`${esc(data.edit)} — change written back`, "var(--green)", `<pre class="code diff">${diff}</pre>`) +
-      panel("Result", "var(--accent)", `<div class="check"><span class="ok">✓</span>${data.protected} secrets protected</div>
+    st.innerHTML = panel(`${esc(data.edit)} — the LLM's change`, "var(--green)", `<pre class="code diff">${diff}</pre>`) +
+      `<div class="side">${vaultPanel(vault())}<div id="result"></div></div>`;
+    return;
+  }
+}
+
+// ---- Elwind Vault: placeholder -> real value, local only ----
+function codeVault() {
+  const out = [], seen = new Set();
+  for (const f of data.files.filter(f => f.hits)) for (const r of f.rows) for (const sg of r[0])
+    if (sg.ph && !seen.has(sg.ph)) { seen.add(sg.ph); out.push({ ph: sg.ph, val: sg.t, cat: sg.cat }); }
+  return out;
+}
+function vault() {
+  const out = codeVault(), seen = new Set(out.map(e => e.ph));
+  for (const sg of data.task_left) if (sg.ph && !seen.has(sg.ph)) { seen.add(sg.ph); out.push({ ph: sg.ph, val: sg.t, cat: sg.cat }); }
+  return out;
+}
+// a projector is a leak too: the vault only ever shows the first characters
+function peek(v) { return v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••"; }
+function vrow(e, cls = "") {
+  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span><span class="vcat">${esc(e.cat)}</span></div>`;
+}
+function vaultPanel(list) {
+  return panel("🔒 Elwind Vault · local only", "var(--amber)",
+    `<div class="vnote">in memory, this session only, never sent, never shown in full</div><div class="vault" id="vault">${list.length ? list.map(e => vrow(e)).join("") : `<div class="vempty">empty</div>`}</div>`);
+}
+function vaultAdd(e) {
+  const v = $("vault"); if (!v) return;
+  const em = v.querySelector(".vempty"); if (em) em.remove();
+  if (v.querySelector(`[data-ph="${CSS.escape(e.ph)}"]`)) return;
+  v.insertAdjacentHTML("beforeend", vrow(e, "new hot"));
+  const el = v.lastElementChild; el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  setTimeout(() => el.classList.remove("hot"), 900);
+}
+function vaultHot(ph, on) {
+  const el = $("vault") && $("vault").querySelector(`[data-ph="${CSS.escape(ph)}"]`);
+  if (el) { el.classList.toggle("hot", on); if (on) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+}
+// a line as the LLM wrote it: real values shown as their placeholders
+function withPh(text) {
+  const vals = vault().filter(e => e.val).sort((a, b) => b.val.length - a.val.length);
+  let out = "", i = 0;
+  while (i < text.length) {
+    const e = vals.find(v => text.startsWith(v.val, i));
+    if (e) { out += `<span class="sec green" data-ph="${esc(e.ph)}" data-val="${esc(e.val)}">${esc(e.ph)}</span>`; i += e.val.length; }
+    else { out += esc(text[i]); i++; }
+  }
+  return out;
+}
+
+// ---- presenter actions: the first Next on a step plays its animation ----
+let acted = false;
+async function act() {
+  const st = $("stage");
+  if (step === 2) {
+    let k = 0, seen = new Set();
+    for (const el of st.querySelectorAll("#code .sec")) {
+      el.classList.replace("red", "scan");
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      await sleep(550);
+      el.classList.replace("scan", "green");
+      el.firstChild.textContent = el.dataset.ph;
+      if (!seen.has(el.dataset.ph)) {
+        seen.add(el.dataset.ph); $("nProt").textContent = ++k;
+        vaultAdd({ ph: el.dataset.ph, val: el.dataset.val, cat: el.dataset.cat });
+      }
+      await sleep(450);
+    }
+    $("nProt").textContent = data.protected;
+    caption("Elwind replaces each one with a placeholder.", `${seen.size} values in the code masked, ${seen.size} entries in the vault. Only the placeholders can leave the laptop.`);
+    return;
+  }
+  if (step === 3) {
+    $("send").classList.add("on");
+    await sleep(500);
+    const secs = [...st.querySelectorAll("#msg .sec")];
+    if (!secs.length) { $("bn").innerHTML = `<div class="banner ok"><span class="ico">✓</span>Nothing sensitive in the message. Sent.</div>`; return; }
+    const cats = [...new Set(secs.map(e => e.dataset.cat))].join(", ");
+    $("bn").innerHTML = `<div class="banner warn"><span class="ico">✋</span>Hold on: your message contains a ${esc(cats)}. Masking it before anything is sent.</div>`;
+    for (const el of secs) { el.classList.replace("hidden", "red"); }
+    await sleep(1400);
+    for (const el of secs) {
+      el.classList.replace("red", "scan"); await sleep(500);
+      el.classList.replace("scan", "green"); el.firstChild.textContent = el.dataset.ph;
+      vaultAdd({ ph: el.dataset.ph, val: el.dataset.val, cat: el.dataset.cat });
+      await sleep(400);
+    }
+    await sleep(500);
+    $("bn").innerHTML = `<div class="banner ok"><span class="ico">✓</span>Sent safely. No click needed, no workflow change.</div>
+      <div class="recv fade">The LLM receives:<pre class="code">${lineHtml(data.task_right, "mask", "green")}</pre></div>`;
+    caption("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
+    return;
+  }
+  if (step === 5) {
+    if (!(data.restored_ok && data.diff.length)) return;
+    caption("Elwind puts the real values back in.", "Read from the vault, on this laptop. The LLM never saw them.");
+    for (const el of st.querySelectorAll(".diff .sec")) {
+      el.classList.replace("green", "scan"); vaultHot(el.dataset.ph, true);
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      await sleep(550);
+      el.classList.replace("scan", "back"); el.textContent = el.dataset.val;
+      await sleep(350); vaultHot(el.dataset.ph, false);
+    }
+    await sleep(500);
+    const vp = $("vault").closest(".panel"); vp.style.transition = "opacity .5s"; vp.style.opacity = "0";
+    await sleep(500); vp.remove();
+    $("result").innerHTML = panel("Result", "var(--accent)", `<div class="check"><span class="ok">✓</span>${data.protected} secrets protected</div>
         <div class="check"><span class="ok">✓</span>0 real values sent</div>
         <div class="check"><span class="ok">✓</span>the edit works with the real values</div>
-        <p class="big" style="color:var(--muted)">Same flow inside JetBrains Air, with any coding agent behind it.</p>`);
+        <div class="check"><span class="ok">✓</span>vault wiped when the session ends</div>
+        <p style="color:var(--muted);font-size:18px;margin:4px 0 0">Same flow inside JetBrains Air, with any coding agent behind it.</p>`);
     return;
   }
 }
 
 function next() {
   if (busy) return;
+  if ([2, 3, 5].includes(step) && data && !acted) { acted = true; busy = true; act().finally(() => { busy = false; }); return; }
   if (step === 0) { pending = run(($("task") || {}).value || DEFAULT_TASK); data = null; }
-  if (step < STEPS - 1) { step++; show(); }
+  if (step < STEPS - 1) { step++; acted = false; show(); }
 }
-function back() { if (busy) return; if (step > 0) { step--; show(); } }
+function back() { if (busy) return; if (step > 0) { step--; acted = false; show(); } }
 $("next").onclick = next; $("back").onclick = back;
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT" && e.key !== "Enter") return;
