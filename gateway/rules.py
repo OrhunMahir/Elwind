@@ -129,6 +129,7 @@ def sequential_hex(v: str) -> bool:
 
 
 def expression_like(v: str) -> bool:
+    v = v.rstrip("=")  # base64 padding is not an operator
     if EXPR_CHARS.search(v) or DOTTED_IDENT.match(v) or HEX_PAIRS.match(v):
         return True
     if IDENT_CONST.match(v) and len(re.findall(r"(?:^|[_-])[A-Z]{2,}(?=[_-]|$)", v)) >= 2:
@@ -342,6 +343,16 @@ PHONE_RE = re.compile(r"(?<![\w+])(\+\d{1,3}[\s.\-]?\(?\d{1,5}\)?(?:[\s.\-]?\d{2
 IBAN_RE = re.compile(r"\b([A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?)\b")
 
 
+OBF_EMAIL_RE = re.compile(r"(?i)\b([a-z0-9][\w.+-]*\s*(?:\[at\]|\(at\)|\{at\}|\sat\s)\s*[a-z0-9-]+"
+                          r"(?:\s*(?:\[dot\]|\(dot\)|\{dot\}|\sdot\s)\s*[a-z0-9-]+)+)")
+IBAN_LEN = {"DE": 22, "AT": 20, "CH": 21, "FR": 27, "GB": 22, "NL": 18, "ES": 24, "IT": 27, "BE": 16, "PL": 28,
+            "LU": 20, "DK": 18, "SE": 24, "NO": 15, "FI": 18, "IE": 22, "PT": 25, "CZ": 24, "LI": 21, "TR": 26}
+ADDR_RE = re.compile(r"((?:[A-ZÄÖÜ][\wäöüßÄÖÜ.-]*\s){0,3}[A-ZÄÖÜ]?[\wäöüßÄÖÜ.-]*"
+                     r"(?:straße|strasse|str\.|weg|platz|gasse|allee|ring|damm|ufer|markt|chaussee|steig|pfad|"
+                     r"hof|berg|bach|feld|garten|park|wall|graben|brücke|bruecke|tor|anger|kamp|stieg|street|st\.|"
+                     r"road|rd\.|avenue|ave\.|lane|drive|way)\s+\d{1,4}[a-z]?,\s*\d{4,5}\s+[A-ZÄÖÜ][\wäöüßÄÖÜ-]+)")
+
+
 def iban_ok(s: str) -> bool:
     s = s.replace(" ", "")
     if len(s) < 15 or len(s) > 34:
@@ -378,6 +389,21 @@ joseph charles george edward oliver harry jacob ethan liam mason logan lucas sam
 florian philipp patrick matthias sven jens kai lars nils ole erik eric mark kevin brian steven sven björn
 bjoern julian fabian dominik benedikt johannes jonathan jonah leo levi aaron adam alex chris sam ali mehmet
 ahmet ayse fatma can emre murat selin elif zeynep ivan olga dmitri sergei natasha yuki hiro wei li chen
+nico niko lino milan mats malte jannik janik henrik hendrik till timo tobi torben ole lasse jonte linus mattis
+marlon marvin mario marco matteo enzo luka lenny louis ludwig konstantin valentin vincent viktor wilhelm
+anton arthur albert alfred bruno carl carlo clemens damian dennis dirk elia erwin ferdinand franz friedrich
+georg gerhard günter guenter gustav hannes harald heinz helmut herbert horst ingo jakob joachim jochen jörg
+joerg julius kurt lothar lutz manfred marcel max mathias niclas norbert oliver oscar pascal raphael rainer
+ralf ralph reinhard rene robin roland rolf rudi rudolf sascha severin siegfried thorsten torsten udo ulrich
+volker walter werner willi wolf yannick yusuf zoran adrian andre andrea andrej arne bastian benjamin bernd
+carsten christoph claus daniela dana doris edith elke elena elisa elisabeth emely emilie erika esther
+franziska frida gabriele gisela hanne heike helena helga ines inga ingrid irene iris isabel jacqueline
+josephine judith karin karla katja klara kerstin larissa leonie lilly lina linda lotta luise magdalena
+maja manuela mareike margarete marina marion marlene martha mathilda melina merle michelle monika nele
+nora pia rebecca regina renate rita romy rosa ruth sabrina selina silke sina sonja svenja tamara theresa
+ulrike ute valerie vera veronika viktoria wiebke yasmin zoe alexandra annika antonia beate bettina birgit
+brigitte carina carla carolin caroline celine christina cornelia diana elif ella emma fabienne fiona
+mila nina noemi paulina pauline ronja sophia stella tessa thea tina vivien helen helene
 """.split())
 NAME_RE = re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]{1,14})\s+([A-ZÄÖÜ][a-zäöüß]{2,20}(?:-[A-ZÄÖÜ][a-zäöüß]{2,20})?)\b")
 FAKE_PERSON = re.compile(r"(?i)^(john|jane|max|erika|maria|john|richard|joe|jane)\s+(doe|mustermann|musterfrau|roe|"
@@ -830,6 +856,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 continue
         if not q and (v.endswith(("(", "\\")) or expression_like(v) or v.startswith((":", "&", "*", "!", "$"))):
             continue
+        if not q and line[m.end("val"):m.end("val") + 1] in ("\"", "'", "`", "("):
+            continue  # nested `f(key="v")`: the bare part is a name, the literal comes next
         vs = m.start("val")
         pm = re.match(r"^([A-Za-z_][\w-]{1,30}):([^:\s]{8,})$", v)
         if pm and not v.startswith(("http", "ftp", "urn:", "data:")):
@@ -967,9 +995,34 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             fc.add(off + m.start(1), off + m.end(1), 0.75, "phone", ln)
     for m in IBAN_RE.finditer(line):
         v = m.group(1)
-        if iban_ok(v) and v.replace(" ", "") not in DOC_IBANS and \
-                not re.search(r"(?i)example|sample|dummy|fake", line[max(0, m.start() - 40):m.start()]):
+        c = v.replace(" ", "")
+        if c in DOC_IBANS or re.search(r"(?i)example|sample|dummy|fake", line[max(0, m.start() - 40):m.start()]):
+            continue
+        if iban_ok(v):
             fc.add(off + m.start(1), off + m.end(1), 0.85, "iban", ln)
+        elif IBAN_LEN.get(c[:2]) == len(c) and c[2:].isdigit() and len(set(c[4:])) > 3:
+            fc.add(off + m.start(1), off + m.end(1), 0.7, "iban", ln)
+    if "[at]" in line.lower() or "(at)" in line.lower() or " at " in line:
+        for m in OBF_EMAIL_RE.finditer(line):
+            v = m.group(1)
+            local = re.split(r"(?i)\s*(?:\[at\]|\(at\)|\{at\}|\sat\s)", v)[0]
+            if " at " in v and not re.search(r"(?i)\[at\]|\(at\)|\{at\}", v):
+                continue  # plain English "at"
+            if ROLE_LOCAL.match(local) or re.search(r"(?i)example", v):
+                continue
+            fc.add(off + m.start(1), off + m.end(1), 0.7, "email", ln)
+    if not long_line and re.search(r"\d{4,5}\s+[A-ZÄÖÜ]", line):
+        for m in ADDR_RE.finditer(line):
+            a = m.group(1).strip()
+            st = off + m.start(1) + (len(m.group(1)) - len(m.group(1).lstrip()))
+            before = line[max(0, m.start() - 12):m.start()].lower()
+            after = line[m.end():m.end() + 12].lower()
+            sc = 0.65
+            if "office" in after or "not the" in before or re.search(r"(?i)gmbh|ag\b|inc\b|ltd|headquarters|hq\b", line):
+                sc = 0.2
+            elif "home" in after or "private" in after:
+                sc = 0.8
+            fc.add(st, st + len(a), sc, "address", ln)
     if not long_line and not authorish:
         for m in NAME_RE.finditer(line):
             first, last = m.group(1), m.group(2)
