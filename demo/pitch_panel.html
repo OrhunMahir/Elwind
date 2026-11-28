@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elwind pitch panel</title>
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #121826; --panel2: #0f1420; --line: #222b3d; --text: #e6ebf5; --muted: #8a94a8;
+    --red: #ff5d6c; --red-bg: rgba(255, 93, 108, .16); --green: #3ddc97; --green-bg: rgba(61, 220, 151, .14);
+    --accent: #7aa2ff; --amber: #ffc857; --amber-bg: rgba(255, 200, 87, .14);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+  .app { max-width: 1500px; margin: 0 auto; padding: 24px 32px 40px; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 26px; letter-spacing: .5px; }
+  .logo span { color: var(--accent); }
+  .pill { color: var(--muted); font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; }
+  .pill.ok { color: var(--green); border-color: rgba(61,220,151,.4); }
+  nav { margin-left: auto; display: flex; gap: 6px; }
+  nav button { background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 10px;
+    padding: 7px 16px; font: inherit; cursor: pointer; }
+  nav button.on { color: var(--text); border-color: var(--accent); }
+  h2 { font-size: 30px; margin: 26px 0 4px; letter-spacing: -.3px; }
+  .sub { color: #a7b0c2; margin: 0 0 18px; font-size: 18px; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; min-width: 150px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--muted); font-size: 13px; }
+  .stat.g b { color: var(--green); } .stat.a b { color: var(--amber); } .stat.r b { color: var(--red); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .app { padding: 16px; } nav { margin-left: 0; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .panel .hd { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line);
+    color: var(--muted); font-size: 14px; }
+  .panel .hd b { color: var(--text); font-weight: 600; }
+  .panel .hd input { margin-left: auto; background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 3px 8px; font: 13px ui-monospace, Menlo, monospace; width: 180px; }
+  textarea, pre.code { margin: 0; background: var(--panel2); color: var(--text); border: 0; padding: 14px 16px;
+    font: 14px/1.65 ui-monospace, "JetBrains Mono", Menlo, monospace; min-height: 360px; white-space: pre-wrap;
+    overflow-wrap: anywhere; tab-size: 4; }
+  textarea { width: 100%; resize: vertical; outline: none; }
+  pre.code { overflow: auto; max-height: 70vh; }
+  .sec { background: var(--red-bg); color: var(--red); border-radius: 4px; padding: 0 2px; }
+  .ph { background: var(--green-bg); color: var(--green); border-radius: 4px; padding: 0 2px; }
+  .gray { outline: 1px dashed var(--amber); outline-offset: 1px; }
+  .gray.ph, .gray.sec { }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 13px; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .legend i { font-style: normal; }
+  .cats { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .chip { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--muted); }
+  .chip b { color: var(--text); }
+  .bar { display: flex; gap: 10px; align-items: center; margin: 14px 0 0; flex-wrap: wrap; }
+  .btn { background: var(--accent); color: #0b0f17; border: 0; border-radius: 10px; padding: 9px 18px; font: 600 15px inherit;
+    font-family: inherit; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .err { color: var(--red); font-size: 14px; }
+  .hint { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 14px; }
+  td.set b { display: block; font-size: 17px; }
+  td.set small { color: var(--muted); font-size: 13px; }
+  td.v { width: 22%; }
+  td.v .n { font-size: 24px; font-weight: 700; }
+  td.v .n.na { color: #4b556a; font-weight: 400; font-size: 18px; }
+  td.v small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; margin-top: 2px; }
+  .track { height: 6px; background: var(--panel2); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+  .col1 .track i { background: var(--accent); } .col2 .track i { background: var(--amber); } .col3 .track i { background: var(--green); }
+  ul.take { margin: 18px 0 0; padding-left: 20px; color: #c3cad8; font-size: 17px; }
+  ul.take li { margin: 6px 0; }
+  .budget { margin-top: 18px; }
+  .budget .track { height: 10px; }
+  .budget .track i { background: var(--green); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">Elw<span>i</span>nd <span style="color:var(--muted);font-weight:500;font-size:18px">Mellum2 Privacy Gateway</span></div>
+    <span class="pill ok">offline · no Mellum2 tokens</span>
+    <span class="pill" id="ver">…</span>
+    <nav><button data-tab="mask" class="on">Live masking</button><button data-tab="scores">Scores</button></nav>
+  </header>
+
+  <section id="tab-mask">
+    <h2>Paste code. See what the LLM would get.</h2>
+    <p class="sub">Real gateway, same code as the submitted image. Values become <span class="ph">&lt;SECRET_n&gt;</span>; the mapping never leaves the laptop.</p>
+    <div class="stats">
+      <div class="stat g"><b id="s-ph">–</b><small>values masked</small></div>
+      <div class="stat g"><b id="s-leak">–</b><small>real values in output</small></div>
+      <div class="stat a"><b id="s-gray">–</b><small>gray zone → Mellum2</small></div>
+      <div class="stat"><b id="s-tok">–</b><small>est. Mellum2 tokens online</small></div>
+      <div class="stat"><b id="s-rt">–</b><small>restore round-trip</small></div>
+      <div class="stat"><b id="s-ms">–</b><small>gateway time</small></div>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <div class="hd"><b>Your code</b><span id="in-hint">secrets in red after masking</span>
+          <input id="fname" value="app/config.py" title="file name (the extension changes how rules read it)"></div>
+        <textarea id="src" spellcheck="false"></textarea>
+        <pre class="code" id="src-view" hidden></pre>
+        <div class="cats" id="cats"></div>
+      </div>
+      <div class="panel">
+        <div class="hd"><b>What leaves the machine</b><span>gateway sanitize output</span></div>
+        <pre class="code" id="out"><span class="hint">Press Mask (or ⌘/Ctrl+Enter).</span></pre>
+        <div class="legend"><i><span class="sec">value</span> masked secret</i><i><span class="ph">&lt;SECRET_n&gt;</span> placeholder</i>
+          <i><span class="gray" style="padding:0 3px">dashed</span> gray zone: online, Mellum2 judges these; offline the rules decide</i></div>
+      </div>
+    </div>
+    <div class="bar">
+      <button class="btn" id="go">Mask</button>
+      <button class="btn ghost" id="edit" hidden>Edit</button>
+      <button class="btn ghost" id="sample">Load sample app</button>
+      <span class="err" id="err"></span>
+    </div>
+  </section>
+
+  <section id="tab-scores" hidden>
+    <h2>Scores, measured, not claimed</h2>
+    <p class="sub">Score = 100 × F1(recall, decoy precision) × integrity, the organizers' scorer. Several held-out sets, so we do not tune to dev.</p>
+    <div class="panel"><table id="tbl"></table></div>
+    <div class="grid">
+      <ul class="take" id="take"></ul>
+      <div class="budget"><div class="hint" id="budget-txt"></div><div class="track"><i id="budget-bar"></i></div></div>
+    </div>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  $("tab-mask").hidden = b.dataset.tab !== "mask";
+  $("tab-scores").hidden = b.dataset.tab !== "scores";
+});
+
+function paint(text, spans, gray, mode) {
+  // mode "in": original with red values; "out": masked text with green placeholders
+  const marks = spans.map((s) => ({...s, type: "sec"}));
+  let html = "", pos = 0;
+  const isGray = (s, e) => gray.some((g) => g.start < e && s < g.end);
+  for (const m of marks.sort((a, b) => a.start - b.start)) {
+    if (m.start < pos) continue;
+    html += esc(text.slice(pos, m.start));
+    const g = isGray(m.start, m.end) ? " gray" : "";
+    const body = mode === "in" ? text.slice(m.start, m.end) : m.ph;
+    html += `<span class="${mode === "in" ? "sec" : "ph"}${g}" title="${esc(m.cat)} · ${esc(m.ph)}">${esc(body)}</span>`;
+    pos = m.end;
+  }
+  return html + esc(text.slice(pos));
+}
+
+function paintOut(r) {
+  // walk the masked text; placeholders map back to the original spans in order
+  let html = "", pos = 0, k = 0;
+  const re = /<SECRET_\d+>/g; let m;
+  while ((m = re.exec(r.masked))) {
+    const sp = r.spans[k];
+    if (!sp || sp.ph !== m[0]) continue;
+    html += esc(r.masked.slice(pos, m.index));
+    const g = r.gray.some((x) => x.start < sp.end && sp.start < x.end) ? " gray" : "";
+    html += `<span class="ph${g}" title="${esc(sp.cat)}">${esc(m[0])}</span>`;
+    pos = m.index + m[0].length; k++;
+  }
+  return html + esc(r.masked.slice(pos));
+}
+
+async function run() {
+  $("err").textContent = "";
+  $("go").disabled = true;
+  try {
+    const res = await fetch("/api/mask", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text: $("src").value, file: $("fname").value})});
+    const r = await res.json();
+    if (r.error) throw new Error(r.error);
+    $("src-view").innerHTML = paint(r.original, r.spans, r.gray, "in");
+    $("out").innerHTML = paintOut(r);
+    $("src").hidden = true; $("src-view").hidden = false; $("edit").hidden = false;
+    $("s-ph").textContent = r.placeholders;
+    $("s-leak").textContent = r.leaked;
+    $("s-leak").parentElement.className = "stat " + (r.leaked ? "r" : "g");
+    $("s-gray").textContent = r.mellum_items;
+    $("s-tok").textContent = r.mellum_tokens_est ? "~" + r.mellum_tokens_est.toLocaleString() : "0";
+    $("s-rt").textContent = r.roundtrip_ok ? "exact" : "DIFF";
+    $("s-ms").textContent = r.ms + " ms";
+    $("cats").innerHTML = Object.entries(r.by_cat).map(([c, n]) => `<span class="chip"><b>${n}</b> ${esc(c)}</span>`).join("")
+      || '<span class="hint">nothing masked</span>';
+  } catch (e) {
+    $("err").textContent = e.message;
+  } finally {
+    $("go").disabled = false;
+  }
+}
+
+function editMode() { $("src").hidden = false; $("src-view").hidden = true; $("edit").hidden = true; $("src").focus(); }
+
+async function loadSample() {
+  const r = await (await fetch("/api/sample")).json();
+  $("src").value = r.text; $("fname").value = r.file; editMode();
+}
+
+$("go").onclick = run;
+$("edit").onclick = editMode;
+$("src-view").ondblclick = editMode;
+$("sample").onclick = () => loadSample().then(run);
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); run(); } });
+
+function cell(v, note, i) {
+  if (v === null || v === undefined) return `<td class="v col${i + 1}"><span class="n na">–</span><small>${esc(note || "")}</small></td>`;
+  const num = typeof v === "number" ? v : parseFloat(String(v).split(/[→–]/).pop());
+  const w = isFinite(num) ? Math.max(0, Math.min(100, (num - 50) * 2)) : 0;  // bar from 50 to 100
+  return `<td class="v col${i + 1}"><span class="n">${esc(String(v))}</span><div class="track"><i style="width:${w}%"></i></div><small>${esc(note || "")}</small></td>`;
+}
+
+async function loadScores() {
+  const s = await (await fetch("/api/scores")).json();
+  $("ver").textContent = s.version;
+  let h = "<tr><th>Set</th>" + s.columns.map((c) => `<th>${esc(c)}</th>`).join("") + "</tr>";
+  for (const r of s.rows) {
+    h += `<tr><td class="set"><b>${esc(r.set)}</b><small>${esc(r.what)}</small></td>` +
+      r.values.map((v, i) => cell(v, r.notes[i], i)).join("") + "</tr>";
+  }
+  $("tbl").innerHTML = h;
+  $("take").innerHTML = s.takeaways.map((t) => `<li>${esc(t)}</li>`).join("");
+  const b = s.mellum_budget;
+  $("budget-txt").textContent = `Mellum2 budget used: ${b.used.toLocaleString()} of ${b.total.toLocaleString()} tokens (${(100 * b.used / b.total).toFixed(1)}%) for the whole hackathon`;
+  $("budget-bar").style.width = (100 * b.used / b.total) + "%";
+}
+
+loadScores();
+loadSample().then(run);
+</script>
+</body>
+</html>
