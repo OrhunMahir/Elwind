@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "demo" / "sample_app"
 GW = ROOT / "gateway" / "gateway.py"
 MODE = {"m": "secret"}
-# the two gray-zone values of the fixture: rules mask PW (urlcred, unreliable bucket), drop HOST (email, 0.3)
+# probes: PW is gray (urlcred, unreliable bucket, rules mask it); HOST is masked by a confident host rule since
+# rules v35 (internal DSN host), while the rules-dropped gray candidate (email span over it, 0.3) is still asked
 PROBES = {"pw": "Wq7!vR2pLx9z", "host": "billing-db-01.corp.elwind-internal.net"}
 
 
@@ -103,11 +104,11 @@ def main():
         print(("ok   " if cond else "FAIL ") + msg)
         ok &= bool(cond)
 
-    check(rules_only == {"pw"}, f"fixture: rules hide only the password ({sorted(rules_only)})")
+    check(rules_only == {"pw", "host"}, f"fixture: rules hide the password and the internal host ({sorted(rules_only)})")
     check(res["secret"] == {"pw", "host"}, "all SECRET hides the rules-dropped host too")
-    check(res["safe"] == set(), "all SAFE unhides the rules-masked password")
+    check(res["safe"] == {"host"}, "all SAFE unhides the gray password, the confident host stays hidden")
     check(res["error"] == {"pw", "host"}, "HTTP 500 fails closed (everything asked is hidden)")
-    check(len(res["cut"]) == 1, "cut-off answer: the unanswered candidate stays hidden")
+    check(res["cut"] - res["safe"], "cut-off answer: the unanswered candidate stays hidden")
     check(down == rules_only, "Mellum2 unreachable: rules decide")
     check(dt < 30, f"Mellum2 unreachable: circuit opens fast ({dt:.1f}s)")
     sys.exit(0 if ok else 1)
