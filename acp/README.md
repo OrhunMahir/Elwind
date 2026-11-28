@@ -12,7 +12,7 @@ behind Elwind on the shadow copy -> restore changed files into your real workspa
    ```
    Without this file the launcher falls back to the repo's `.env`.
 2. Agents page (chevron next to the agent widget -> Manage Agents) -> **Edit acp.json**, which is
-   `~/.jetbrains/acp.json`. Merge these entries into `agent_servers` (absolute paths, `acp.json` has no `env`):
+   `~/.jetbrains/acp.json`. Merge these entries into `agent_servers` (absolute paths; keep the key out of acp.json):
    ```json
    {
      "agent_servers": {
@@ -35,16 +35,17 @@ behind Elwind on the shadow copy -> restore changed files into your real workspa
 3. Save, restart the IDE, pick **Elwind** in the agent widget, start a session in the project.
 4. Check it from a terminal first (Air does not check that the command exists):
    `printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":1}}' | acp/elwind-acp --offline`
-   must print one JSON line with `"agentInfo":{"name":"elwind"...`.
+   must print one JSON line with `"agentInfo": {"name": "elwind"...`.
 
 `MCP` stays off: Elwind only edits files in its shadow copy, IDE tools would bypass the sanitizer.
 
 ## Options
 
 - `VG_DOWNSTREAM`: any CLI agent; the masked prompt is passed as its last argument and it runs inside the shadow copy.
-- Without it: built-in chat with Mellum2 (`MELLUM_KEY`). No other model can be configured: the challenge allows Mellum2 only.
+- Without it: built-in chat with Mellum2 (`MELLUM_KEY`). We use Mellum2 behind the agent too, so the demo needs one key (only the gateway is limited to Mellum2 by the rules).
 - `VG_OFFLINE=1`: rules + routing only, no Mellum2 calls in the sanitizer (saves the team budget during rehearsals).
-- Logs go to stderr. Each turn shows three tool calls in Air: sanitize (how many values masked), downstream agent, restore.
+- Logs go to stderr. Each turn shows three tool calls in Air: sanitize (how many values masked), downstream agent, restore
+  (plus a "Hold on" notice when your message contained a secret).
 
 ## Policy (`.elwind.toml`, optional, per repo)
 

@@ -389,10 +389,12 @@ function modeChip() {
   const el = $("mode");
   el.className = "chip";
   if (PROOF_ONLY) { el.textContent = "offline · Mellum2 never called"; return; }
-  if (!INFO.live) { el.textContent = "rehearsal · 0 Mellum2 tokens spent"; return; }
+  if (INFO.fake || (!INFO.live && INFO.fake === undefined)) { el.textContent = "rehearsal · 0 Mellum2 tokens spent"; return; }
   if (!INFO.key) { el.textContent = "live · Mellum2 · no key set!"; el.className = "chip bad"; return; }
-  const t = data && data.live ? (data.mellum_tokens || 0) + (data.llm_tokens || 0) : null;
-  el.textContent = t === null ? "live · Mellum2" : `live · Mellum2 · ${t.toLocaleString()} tokens this run`;
+  // VG_OFFLINE=1: the gray zone is decided by the rules, but the agent's edit still goes to Mellum2
+  const lab = INFO.live ? "live · Mellum2" : "Mellum2 chat · rules decide the gray zone";
+  const t = data ? (data.mellum_tokens || 0) + (data.llm_tokens || 0) : null;
+  el.textContent = t === null ? lab : `${lab} · ${t.toLocaleString()} tokens this run`;
   el.className = "chip am";
 }
 function setTab(t) {
@@ -471,7 +473,7 @@ function liveStatus() {
     `<span><b>${$("nProt").textContent}</b> secrets protected</span>`];
   if (data && step >= 4) l.push(`<span><b>${data.request_chars.toLocaleString()}</b> characters left the laptop</span>`);
   l.push(`<span>step ${step + 1} of ${STEPS}</span>`);
-  status(l, [INFO.live ? "live · Mellum2" : "rehearsal · local stand-in LLM", "UTF-8", lang(EDIT())]);
+  status(l, [INFO.live ? "live · Mellum2" : INFO.fake === false ? "Mellum2 chat · gray zone offline" : "rehearsal · local stand-in LLM", "UTF-8", lang(EDIT())]);
 }
 
 // editor views of the live run
@@ -597,6 +599,7 @@ async function show() {
   }
   if (!data) {
     headline("Elwind is reading the repository…", INFO.live ? "Rules, and Mellum2 on the gray zone, decide what is sensitive. Nothing has left the laptop yet."
+      : INFO.fake === false ? "The rules decide what is sensitive (Mellum2 is not asked about the gray zone). Nothing has left the laptop yet."
       : "The rules decide what is sensitive (rehearsal: Mellum2 is not called). Nothing has left the laptop yet.");
     agent(false);
     loading = true; busy = true; btn();
@@ -644,7 +647,7 @@ async function show() {
     const leak = data.leaked.length;
     counters(data.protected, leak);
     headline(leak ? `<span class="bad">Warning: ${leak} real value(s) in the request.</span>` : "This is everything the LLM sees.",
-      leak ? esc(data.leaked.map(peek).join(", ")) : `Checked, not assumed: all ${data.protected} real values were searched in the ${data.request_chars.toLocaleString()} characters that left the laptop. Found: <span class="ok">0</span>.`);
+      leak ? esc(data.leaked.map(peek).join(", ")) : `Checked, not assumed: all ${data.protected} values Elwind masked were searched in the ${data.request_chars.toLocaleString()} characters that left the laptop. Found: <span class="ok">0</span>.`);
     liveTabs("model");
     viewMasked();
     widget(filePh(), leak);
@@ -862,7 +865,7 @@ async function act() {
     }
     await sleep(350);
     agent(true);
-    $("bn").innerHTML = `<div class="banner okb">Sent safely. No click needed, no workflow change.</div>`;
+    $("bn").innerHTML = `<div class="banner okb">Masked before sending. No click needed, no workflow change.</div>`;
     counters(vault().length, null);
     headline("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
     return;

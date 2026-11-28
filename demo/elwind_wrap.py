@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GW = ROOT / "gateway" / "gateway.py"
 PH = re.compile(r"<SECRET_\d+>")
+SKIP = (".git", ".idea", ".venv", "venv", "node_modules", "__pycache__", ".DS_Store")  # never scanned, never sent
 
 C = {"dim": "\033[2m", "red": "\033[31m", "grn": "\033[32m", "yel": "\033[33m", "b": "\033[1m", "x": "\033[0m"}
 if not sys.stdout.isatty():
@@ -37,6 +38,16 @@ if not sys.stdout.isatty():
 
 def h(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def through_link(proj: Path, rel: str) -> bool:
+    """True if writing proj/rel would go through a symlink (and possibly out of the project)"""
+    p = proj
+    for part in Path(rel).parts:
+        p = p / part
+        if p.is_symlink():
+            return True
+    return False
 
 
 def snapshot(d: Path) -> dict:
@@ -86,12 +97,14 @@ def main():
     a = ap.parse_args()
     proj = a.project.resolve()
     work = Path(tempfile.mkdtemp(prefix="elwind-"))
-    shadow, mp, outbox = work / "shadow", work / "mapping.json", work / "outbox"
+    raw, shadow, mp, outbox = work / "raw", work / "shadow", work / "mapping.json", work / "outbox"
     outbox.mkdir()
+    # symlinks are left out: a key under a harmless name, or a folder outside the project, is never read
+    shutil.copytree(proj, raw, ignore=lambda d, names: [x for x in names if x in SKIP or os.path.islink(os.path.join(d, x))])
     gw_args = ["--mellum"] if os.environ.get("MELLUM_KEY") and not os.environ.get("VG_OFFLINE") else ["--route"]
 
     print(f"{C['b']}[1/3] sanitize{C['x']} {proj} -> shadow copy")
-    subprocess.run([sys.executable, str(GW), *gw_args, "sanitize", "--in", str(proj), "--out", str(shadow),
+    subprocess.run([sys.executable, str(GW), *gw_args, "sanitize", "--in", str(raw), "--out", str(shadow),
                     "--map", str(mp)], check=True)
     mapping = json.loads(mp.read_text())
     print(f"      {len(mapping)} sensitive values replaced by placeholders (mapping stays on this machine)")
@@ -112,12 +125,15 @@ def main():
         answer = mini_agent(shadow, " ".join(rest), a.edit, outbox)
         sent = (outbox / "request.txt").read_text()
         leaked = [v for v in mapping.values() if len(v) >= 6 and v in sent]
-        print(f"      request sent: {len(sent)} chars, {len(PH.findall(sent))} placeholders, "
+        n_ph = len(set(PH.findall(sent)) & set(mapping))  # not the <SECRET_1> example in the system prompt
+        print(f"      request sent: {len(sent)} chars, {n_ph} placeholders, "
               f"{C['red'] if leaked else C['grn']}{len(leaked)} real values{C['x']}")
 
     print(f"{C['b']}[3/3] restore{C['x']} agent changes -> real project")
     after = snapshot(shadow)
     changed = [f for f, d in after.items() if before.get(f) != d]
+    refused = [f for f in changed if Path(f).parts[0] in SKIP or through_link(proj, f)]
+    changed = [f for f in changed if f not in refused]  # a write into .git & co never reaches the project
     deleted = [f for f in before if f not in after]
     restore_out = work / "restored"
     subprocess.run([sys.executable, str(GW), "restore", "--in", str(shadow), "--out", str(restore_out), "--map",
@@ -127,6 +143,8 @@ def main():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(restore_out / f, dst)
         print(f"      {C['grn']}updated{C['x']} {f}")
+    for f in refused:
+        print(f"      {C['yel']}agent wrote {f}: held-back path, not applied{C['x']}")
     for f in deleted:
         print(f"      {C['yel']}agent deleted {f} in the shadow copy (not applied){C['x']}")
     if not changed:

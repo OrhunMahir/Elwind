@@ -44,7 +44,7 @@ the team's Mellum2 budget. The Proof path never calls Mellum2 and starts its gat
 `python3 demo/pitch_panel.py` still serves the Proof tab alone (port 8790, fully offline), e.g. on a second laptop.
 
 Works on a copy of `demo/sample_app`, so nothing needs resetting. Then show the same flow in JetBrains Air
-(section 3 / `acp/README.md`).
+(section 3 / `acp/README.md`). Sections 1 and 2 (the terminal wrapper) are optional, a backup if the browser fails.
 
 ## 0. Setup (before the pitch)
 
@@ -66,7 +66,9 @@ python3 ~/Projects/Elwind/demo/elwind_wrap.py --project /tmp/billing --dry-run -
 ```
 
 Show the list of masked values (only the first characters are printed), then open the shadow copy:
-`DB_URL = "postgres://billing:<SECRET_3>@..."`, `STRIPE_KEY = "<SECRET_4>"`, but `BUILD_SHA` is untouched.
+`DB_URL = "postgres://billing:<SECRET_n>@<SECRET_m>:5432/..."`, `STRIPE_KEY = "<SECRET_k>"`, but `BUILD_SHA` is
+untouched. `.git`, `node_modules` and the like are never scanned or sent. The final answer is printed with the real
+(fake) values restored, so it is fine on the projector only because the sample's values are fake.
 Say: rules propose candidates, the uncertain ones go to Mellum2 with the line as context, the mapping never
 leaves the machine.
 
@@ -81,22 +83,19 @@ git -C /tmp/billing diff
 - Line `request sent: ... N placeholders, 0 real values` = proof that nothing real went out
   (`outbox/request.txt` in the kept folder is the exact request).
 - `git diff`: the agent's change is in the real project and the real DB URL / key are back, byte for byte.
-- The built-in agent always uses Mellum2 (the challenge allows no other model). Do not set `LLM_URL`, `LLM_KEY`
-  or `LLM_MODEL`: they no longer exist, and in the pitch only `MELLUM_KEY` is set.
+- The built-in agent uses Mellum2 too, so the demo needs one key (only the gateway is limited to Mellum2 by the
+  rules). `LLM_URL`, `LLM_KEY` and `LLM_MODEL` no longer exist; in the pitch only `MELLUM_KEY` is set.
 
 ## 3. Inside JetBrains Air (60 s, bonus)
 
-`~/.jetbrains/acp.json` (Air: agent selector -> Add ACP Agent):
-
-```json
-{"Elwind": {"command": "python3", "args": ["/Users/<you>/Projects/Elwind/acp/elwind_acp.py"],
-            "env": {"MELLUM_KEY": "<team key>", "SSL_CERT_FILE": "/etc/ssl/cert.pem"}}}
-```
+Set it up as in [`acp/README.md`](../acp/README.md): the launcher `acp/elwind-acp` in `~/.jetbrains/acp.json`
+(`agent_servers`), the key in `~/.elwind/acp.env`, never in acp.json. For rehearsal pick *Elwind (offline rehearsal)*.
 
 Open `/tmp/billing` in Air, pick the Elwind agent, type:
 "Raise the DB timeout to 30. The admin password is password=Zt8kq2Lmv0pQ".
 Air shows three steps: *sanitizing workspace* (N values masked, also the password you just typed),
-*downstream agent* (sees only the shadow copy), *restoring 1 changed file*. The answer comes back with real values.
+*downstream agent* (sees only the shadow copy), *restoring 1 changed file*, plus a *Hold on* notice because the
+message held a password. The answer comes back with real values.
 
 ## Numbers to say (keep current)
 
@@ -104,11 +103,13 @@ Air shows three steps: *sanitizing workspace* (N values masked, also the passwor
 |---|---|---|
 | Starter baseline (regex) | 29.85 | full dev, offline |
 | Our rules, offline | see `docs/SCORE_HISTORY.md` | val split |
-| Rules + Mellum2 | 77.61 -> 83.69 on the same 5 repos (rules v1) | `mellum_usage.tsv` |
-| Mellum2 cost | ~23k tokens per repo, 15-95 s per repo | same run |
+| Rules + real Mellum2, sample 5 | 95.53 (rules v46, router band HI 0.92) | `mellum_usage.tsv` 11-28 14:49 |
+| Mellum2 cost | ~10k tokens per repo (50,111 tokens for 5 repos) | same run |
+| All numbers on the Proof tab | `demo/pitch_scores.json` | each with its source |
 
 ## If something breaks
 
 - `CERTIFICATE_VERIFY_FAILED`: export `SSL_CERT_FILE=/etc/ssl/cert.pem`.
-- Mellum2 slow or 429: `VG_OFFLINE=1` runs rules + routing only; the demo still works.
+- Mellum2 slow or 429: restart with `python3 demo/elwind_view.py --fake` (local stand-in LLM, 0 tokens). `VG_OFFLINE=1`
+  only stops the gray-zone questions; the agent's edit still goes to Mellum2 (the top bar then says so).
 - Tests without any key: `python3 tools/tests/test_acp.py`.
