@@ -1,48 +1,75 @@
 # Handoff for Gemini (Elwind, HackaTUM 2026)
 
-You are helping Batu prepare the pitch and review the repo until Sunday 29.11, 10:00 Berlin (submission and
-demo). Read this file, `AGENTS.md`, `README.md`, `docs/TEAM.md`, `docs/DEMO.md` and `acp/README.md` first.
+You are helping Batu on the team repo until Sunday 29.11, 10:00 Berlin (submission and demo). Read this file,
+`AGENTS.md`, `README.md`, `docs/TEAM.md`, `docs/DEMO.md` and `acp/README.md` before you change anything. If they
+disagree, `README.md` wins.
 
-**Your role: reviewer and pitch partner, not a code author.** You read, check and write text. You do not
-commit, push or open PRs unless Batu explicitly asks for a docs-only change. Code changes go through Codex.
+**Your two roles:** (A) code author for small, tested changes on a branch with a PR, and (B) pitch partner and
+reviewer. You never merge and never push to `main`. Orhun merges when CI is green.
 
 ## 1. What Elwind is
 
-JetBrains track, "Mellum2 Privacy Gateway": before code goes to an LLM, Elwind masks every secret (keys,
-passwords, internal hosts/IPs, personal data) with a placeholder and restores the real values in the answer.
-Nothing sensitive leaves the laptop.
+JetBrains track, "Mellum2 Privacy Gateway": before code goes to an LLM, mask every secret (keys, passwords,
+internal hosts/IPs, personal data) with a placeholder, and restore the real values in the answer.
 
-- Scored part: `gateway/` (rules detector + Mellum2 judges only the uncertain cases, fail closed, byte-exact
-  restore). Score = 100 × F1(recall, decoy precision) × integrity on a hidden set.
-- Product part (not scored, our differentiation), all real code with tests:
-  - JetBrains Air agent (`acp/elwind_acp.py`): every turn masks a fresh shadow copy, so a re-read never sees
-    a secret. It also has typed placeholders (`<DB_PASSWORD_1>`), a session vault and an egress check.
-  - `.elwind.toml` policy: prompt guard (off/notify/confirm), files that are never sent (`.env`, keys),
-    and an audit log (counts only).
-  - Restore guard: if the AI writes a placeholder into a print/log/comment/README, the real value is not
-    written there without asking. "Masking protects the way out, Elwind protects the way back in."
-  - Elwind Vault: an eye icon on the presenter page, `/vault` and `/copy` in Air, and the
-    `acp/elwind_vault.py` CLI. Reveal and copy need Touch ID every time. The clipboard is concealed and
-    cleared after 30 s.
-  - Pre-commit hook (`acp/elwind_precommit.py`), move-to-.env (`acp/elwind_envfix.py`).
-- Verified on Batu's Mac: the Touch ID reveal via `elwind_vault.py --reveal`. Not yet run inside Air:
-  `/vault` and `/copy`. Say so if asked; never claim more than was verified.
+- `gateway/`: the **scored** gateway (`sanitize` / `restore`, `<SECRET_n>` placeholders, byte-exact restore,
+  fail closed). The Docker image copies only `gateway/*.py` and `gateway/routing.json`.
+  - `rules.py` (Orhun): rule detector, every candidate gets `(kind, score)`.
+  - `router.py` + `routing.json` (Batu): which rule decisions are unreliable, looked up per bucket.
+  - `mellum.py` (Batu): asks Mellum2 only about the unreliable ones, batched, time/token budget, fail closed.
+- `acp/` (Batu, product, not scored): Elwind as an ACP agent for JetBrains Air.
+  - `elwind_acp.py`: every turn sanitizes a shadow copy, sends only masked text, restores the edit.
+    It also has typed placeholders (`<DB_PASSWORD_1>`), a session vault, egress check, temp wipe,
+    a restore guard, and `/vault` and `/copy` (Touch ID).
+  - `elwind_policy.py`: `.elwind.toml` (prompt guard, never-send files, audit, restore guard).
+  - `elwind_vault.py`: vault CLI with Touch ID. `elwind_precommit.py`: pre-commit hook.
+    `elwind_envfix.py`: move a value to `.env`.
+- `demo/` (Batu, not scored): presenter page `elwind_view.py`, Touch ID helpers in `demo/touchid/`, and
+  Orhun's `pitch_panel.py`.
 
-## 2. Hard rules
+## 2. Hard rules (breaking one can disqualify the team)
 
-1. Mellum2 (`JetBrains/Mellum2.1-12B-A2.5B-Thinking`) is the only model the product calls. Never suggest
-   adding another LLM, embeddings, NER or an off-the-shelf secret scanner: that disqualifies the team.
-2. Never read, print or source `.env`, never use `MELLUM_KEY`, never run the live demo or anything that calls
-   Mellum2. The token budget is shared and Orhun runs all Mellum2 measurements.
-3. The name is **Elwind** in every slide, text and demo. "VeilGate" is only the Devpost project title.
-4. No mention of AI tools (Gemini, Codex, Claude, ChatGPT) in commits, PRs, docs, slides or Devpost text.
-   Everything is Batu's and Orhun's work.
-5. Do not touch Orhun's area: `gateway/rules.py`, scoring (`organizers/`, `tools/split.py`, `tools/analyze.py`,
-   `docs/SCORE_HISTORY.md`), Docker, `MELLUM_BUDGET.md`, `mellum_usage.tsv`.
-6. Numbers in the pitch come only from `docs/SCORE_HISTORY.md` and `demo/pitch_scores.json`. Never invent a
-   score, a percentage or a user count.
+1. **Mellum2 is the only model.** The gateway, the agent and the demo call only
+   `JetBrains/Mellum2.1-12B-A2.5B-Thinking`. Never add another LLM, an SDK for one, embeddings, NER, or a
+   model switch such as `LLM_URL`/`LLM_MODEL`. No off-the-shelf secret scanners (gitleaks, trufflehog,
+   detect-secrets, Presidio, ...), not as a dependency and not copied.
+2. **Never read, print or source `.env`. Never use `MELLUM_KEY`. Never run anything that calls Mellum2.**
+   That includes `--detector mellum`, `gateway.py --mellum`, the live demo, and `tools/mellum_score.sh`.
+   If a Mellum2 run is needed, write the command and stop; Orhun runs it.
+3. **Do not touch Orhun's files:** `gateway/rules.py`, `organizers/`, `tools/split.py`, `tools/analyze.py`,
+   `tools/diag.py`, `docs/SCORE_HISTORY.md`, `MELLUM_BUDGET.md`, `mellum_usage.tsv`, `gateway/Dockerfile`,
+   `bench/`. Do not change the scoring or the image path. Never score the locked test split.
+4. **Commits and PRs are Batu's only.** No `Co-authored-by`, no "Generated by", no mention of Gemini, Google,
+   Claude, Codex or AI anywhere: commits, PR text, code comments, docs. Before the first commit run
+   `git config core.hooksPath .githooks` and check `git config user.name` says `Batu Dallıağaç`.
+5. **The name is Elwind** everywhere (code, UI, docs, pitch). "VeilGate" is only the Devpost project title.
+6. **Small PRs, own branch** (`batu/<topic>`), never push to `main`, never force-push, never merge.
+   Orhun merges when CI is green.
+7. Do not fit to dev data: never copy secret values, file names or repo ids from `bench/dev/*.labels.json`
+   into code.
+8. Never put a real secret into code, logs, tests or the chat. Tests use the fake values in `demo/sample_app`.
 
-## 3. What to work on
+Verified on Batu's Mac: Touch ID reveal via `acp/elwind_vault.py --reveal`. Not yet run inside Air: `/vault` and
+`/copy`. Numbers in the pitch come only from `docs/SCORE_HISTORY.md` and `demo/pitch_scores.json`; never invent
+a score. Never claim a feature works if it was only written, not run.
+
+## 3. Code tasks (role A, in this order)
+
+1. **Final routing recalibration (most important, only after the signal).** Wait until Orhun writes
+   "rules frozen" on his last `rules.py` PR (target Sun 07:00 Berlin). Then, on fresh `main`:
+   ```bash
+   git checkout main && git pull && git checkout -b batu/routing-final
+   python3 tools/calib.py --split tune --write
+   sh tools/ci_score_gate.sh .      # offline val score, rules only (no key), prints one number
+   ```
+   Commit only `gateway/routing.json`, open the PR, and put the val score before and after in the PR text.
+   If the rules change again afterwards, close that PR and redo it. This is offline and needs no key.
+2. **Keep CI green** on any PR Batu opens. If a test fails, fix the cause, never skip or delete a test.
+3. **Small fixes in `acp/` and `demo/`** that Batu asks for. Every change needs a test in `tools/tests/` and
+   the full test line below must pass.
+4. Nothing else without Batu's explicit ask. No refactors, no new dependencies, no new features on your own.
+
+## 4. Pitch and review tasks (role B)
 
 1. **Pitch script (3 minutes)** following `docs/DEMO.md`: the problem (developers paste secrets into AI tools),
    the demo page first (`python3 demo/elwind_view.py --fake`), then JetBrains Air, then the scores. Give Batu
@@ -52,19 +79,29 @@ Nothing sensitive leaves the laptop.
    file? (Answer: the built-in Air agent works only on the masked copy. A CLI agent with its own shell could
    read the real folder; that is the honest limit.)
 3. **Devpost text review**: clear, no exaggeration, every claim backed by a file or a test in the repo.
-4. **Review Codex's PRs** before Orhun merges: check them against the hard rules above. That means no other
+4. **Review every PR** (yours too) before Orhun merges: check them against the hard rules above. That means no other
    model, no AI mention, no Orhun files, tests added, and nothing in `gateway/` except `routing.json` unless
    Batu asked. Report findings to Batu as a short list.
 
-## 4. How to look at things without a key
+## 5. Commands
 
 ```bash
-python3 demo/elwind_view.py --fake     # presenter page on http://127.0.0.1:8765, local stand-in LLM
-python3 demo/pitch_panel.py            # pitch panel on http://127.0.0.1:8790, fully offline
-python3 acp/elwind_vault.py demo/sample_app     # vault list (first characters only)
-git log --oneline -20                  # what changed recently
+sh scripts/check-banned.sh                      # banned scanners / models / keys: must print "check-banned: ok"
+sh tools/tests/test_guards.sh
+python3 tools/tests/test_locked.py
+for t in test_mellum test_mellum_cap test_acp test_acp_policy test_acp_turns test_acp_guard_modes \
+         test_acp_restore_guard test_acp_vault_cmd test_vault_cli test_precommit test_demo_view \
+         test_pitch_panel test_envfix test_mutate_creddata; do
+  python3 tools/tests/$t.py >/dev/null 2>&1 && echo "ok   $t" || echo "FAIL $t"; done
+sh tools/ci_score_gate.sh .                     # offline val score of the current tree (slow, rules only)
+python3 demo/elwind_view.py --fake              # presenter page, local stand-in LLM, no key
+python3 demo/pitch_panel.py                     # pitch panel, fully offline
 ```
 
-## 5. How to answer Batu
+The exact CI list is in `.github/workflows/ci.yml` (step "Mellum2 layer and ACP agent ..."). If you add a test,
+add it there too.
 
-Short and direct. Lead with the answer. Separate what you checked in the repo from what you assume.
+## 6. When you are done with a task
+
+Reply to Batu with: branch name, PR link, which files changed, which tests you ran and their result. Say
+plainly what you did not verify. Do not claim a feature works if you only wrote it.
