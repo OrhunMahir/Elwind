@@ -55,14 +55,15 @@ def check(repo: Path) -> int:
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(blob)
         if any(snap.iterdir()):
-            rows = vault.collect(snap)
+            rows = vault.collect(snap, skip_dirs=())  # staged in build/, .idea/ & co: checked too
     if not by_name and not rows:
         return 0
     print("Elwind: commit stopped, it would put secrets into git history.", file=sys.stderr)
     for f in by_name:
         print(f"  {f}: key or env file, keep it out of git (add it to .gitignore)", file=sys.stderr)
     for r in rows:
-        print(f"  {r['where']}: {r['ph']} {vault.peek(r['value'])}", file=sys.stderr)
+        for w in dict.fromkeys(r.get("all") or [r["where"]]):  # every staged place, not only the first
+            print(f"  {w}: {r['ph']} {vault.peek(r['value'])}", file=sys.stderr)
     print("Move values to .env (python3 acp/elwind_envfix.py), unstage the file, or commit anyway with "
           "git commit --no-verify.", file=sys.stderr)
     return 1

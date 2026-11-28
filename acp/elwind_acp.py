@@ -99,6 +99,17 @@ def tool(session_id: str, tid: str, title: str, status: str, kind="other", text:
     notify(session_id, u)
 
 
+SPREAD_MAX = int(os.environ.get("VG_SPREAD_MAX", 3))  # a value seen more often than this is a common word
+
+
+def token_rx(v: bytes):
+    return re.compile(rb"(?<![\w])" + re.escape(v) + rb"(?![\w])")
+
+
+def token_rx_str(v: str):
+    return re.compile(r"(?<![\w])" + re.escape(v) + r"(?![\w])")
+
+
 def snapshot(d: Path) -> dict:
     return {str(p.relative_to(d)): hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob("*") if p.is_file()}
 
@@ -107,7 +118,17 @@ PROMPT_FILE = ".elwind-prompt.md"
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".idea", "build", "dist", ".gradle", "target"}
 
 
-def copy_workspace(src: Path, dst: Path, never=()) -> int:
+def binary_like(path: str) -> bool:
+    """NUL bytes near the start: binary, or UTF-16/32 text. The detector reads UTF-8 only, so a key in a UTF-16
+    PowerShell script would pass unmasked: such files are held back, never sent"""
+    try:
+        with open(path, "rb") as f:
+            return b"\0" in f.read(8192)
+    except OSError:
+        return True
+
+
+def copy_workspace(src: Path, dst: Path, never=(), skip=SKIP_DIRS) -> int:
     """copy minus build dirs and the policy's never-send files; returns how many files were held back"""
     held = [0]
 
@@ -119,9 +140,9 @@ def copy_workspace(src: Path, dst: Path, never=()) -> int:
             full = os.path.join(d, n)
             if os.path.islink(full) or not (os.path.isfile(full) or os.path.isdir(full)):
                 out.append(n)  # symlinks (could point at a key or outside the project), sockets, FIFOs: never copied
-            elif n in SKIP_DIRS:
+            elif n in skip:
                 out.append(n)
-            elif policy.never_sent(rel, list(never)):
+            elif policy.never_sent(rel, list(never)) or (os.path.isfile(full) and binary_like(full)):
                 out.append(n)
                 held[0] += 1
         return out
@@ -130,9 +151,11 @@ def copy_workspace(src: Path, dst: Path, never=()) -> int:
 
 
 class Session:
-    def __init__(self, cwd: str):
+    def __init__(self, cwd: str, skip_dirs=None):
         self.id = "vg-" + uuid.uuid4().hex[:12]
         self.cwd = Path(cwd).resolve()
+        self.skip_dirs = SKIP_DIRS if skip_dirs is None else set(skip_dirs)
+        self.base: dict = {}  # file -> hash of the real file when this turn started (conflict check on restore)
         self.work = Path(tempfile.mkdtemp(prefix="elwind-acp-"))
         self.history: list[dict] = []  # restored (real) text, masked again on every turn
         self.cancelled = False
@@ -140,6 +163,8 @@ class Session:
         self.proc = None  # the downstream agent of the running turn (killed on cancel)
         self.policy = policy.load(self.cwd, log)
         self.held = 0
+        self.spread: set = set()
+        self.shadow_root = None  # the agent's folder lives in its own temp dir: nothing real next to it
         self.known: dict = {}  # session vault: typed placeholder -> real value, grows over the turns, memory only
         log("policy:", self.policy["source"], "guard", self.policy["guard"], "audit", self.policy["audit"])
 
@@ -148,19 +173,26 @@ class Session:
         for n in ("raw", "shadow", "restored", "mapping.json"):
             q = self.work / n
             shutil.rmtree(q, ignore_errors=True) if q.is_dir() else q.unlink(missing_ok=True)
+        if self.shadow_root:
+            shutil.rmtree(self.shadow_root, ignore_errors=True)
+            self.shadow_root = None
 
     def sanitize(self, prompt: str = ""):
         """Workspace AND the user's message go through the same detector, so they share placeholders."""
-        raw, shadow, mp = self.work / "raw", self.work / "shadow", self.work / "mapping.json"
-        for d in (raw, shadow):
-            shutil.rmtree(d, ignore_errors=True)
-        self.held = copy_workspace(self.cwd, raw, self.policy["never"])
+        self.wipe()
+        self.shadow_root = Path(tempfile.mkdtemp(prefix="elwind-shadow-"))
+        raw, shadow, mp = self.work / "raw", self.shadow_root / (self.cwd.name or "ws"), self.work / "mapping.json"
+        self.held = copy_workspace(self.cwd, raw, self.policy["never"], self.skip_dirs)
+        self.base = snapshot(raw)
         (raw / PROMPT_FILE).write_text(prompt)
         args = ["--mellum"] if os.environ.get("MELLUM_KEY") and os.environ.get("VG_OFFLINE") != "1" else ["--route"]
         subprocess.run([sys.executable, str(GW), *args, "sanitize", "--in", str(raw), "--out", str(shadow),
                         "--map", str(mp)], check=True, stdout=subprocess.DEVNULL)
         self.mapping = self.typed(raw, shadow, json.loads(mp.read_text()))
-        mp.write_text(json.dumps(self.mapping))
+        # the real copy and the mapping go before any agent runs: the vault lives in memory only (B1: an agent
+        # with a shell could read ../raw or ../mapping.json while it worked)
+        shutil.rmtree(raw, ignore_errors=True)
+        mp.unlink(missing_ok=True)
         self.by_value = sorted(((v, k) for k, v in self.mapping.items()), key=lambda x: -len(x[0]))
         masked_prompt = (shadow / PROMPT_FILE).read_text()
         (shadow / PROMPT_FILE).unlink()
@@ -201,24 +233,40 @@ class Session:
         # every known value, at every occurrence: the gateway spreads a value to its other occurrences only from
         # 20 characters on, so a short one (a name in a README) stayed readable next to its masked twin; and a
         # value from an earlier turn that this turn's detector did not flag still never leaves
-        extra = sorted(((v, t) for v, t in by_val.items() if len(v) >= 4), key=lambda x: -len(x[0]))
-        for p in files:
-            b = GW_PH.sub(lambda m: rename.get(m.group(0), m.group(0)), p.read_bytes())
-            for v, t in extra:
-                vb = v.encode("utf-8", "surrogateescape")
-                if vb in b:
-                    b = b.replace(vb, t.encode())
+        # Whole tokens only (a password "postgres" must not turn postgres:// or connect_postgres() into
+        # placeholders), and only a value that occurs a few times more: one that is everywhere is a common word,
+        # replacing it breaks the code and gives the value away from the context.
+        blobs = {p: GW_PH.sub(lambda m: rename.get(m.group(0), m.group(0)), p.read_bytes()) for p in files}
+        self.spread = set()
+        for v, t in sorted(((v, t) for v, t in by_val.items() if len(v) >= 4), key=lambda x: -len(x[0])):
+            rx = token_rx(v.encode("utf-8", "surrogateescape"))
+            hits = sum(len(rx.findall(b)) for b in blobs.values())
+            if not hits or hits > SPREAD_MAX:
+                continue
+            self.spread.add(v)
+            for q, b in blobs.items():
+                nb = rx.sub(lambda _m: t.encode(), b)
+                if nb != b:
+                    blobs[q] = nb
                     new_map[t] = v
-            p.write_bytes(b)
+        for q, b in blobs.items():
+            q.write_bytes(b)
         self.known.update(new_map)
         return new_map
 
-    def restore_files(self, shadow: Path, changed: list, keep: set = frozenset()) -> None:
+    def restore_files(self, shadow: Path, changed: list, keep: set = frozenset()) -> list:
         """placeholders back to real values, bytes in and out (same as the gateway's restore, typed names).
-        keep: (file, line number) where the restore guard leaves the placeholders in place."""
+        keep: (file, line number) where the restore guard leaves the placeholders in place.
+        Returns the files NOT written because the user changed (or created) them while the agent worked."""
+        conflicts = []
         for f in changed:
             if not self.restorable(f):
                 log(f"restore: {f} is outside what Elwind may write (held back, build dir or outside), skipped")
+                continue
+            real_now = self.cwd / f
+            now = hashlib.sha256(real_now.read_bytes()).hexdigest() if real_now.is_file() else None
+            if now != self.base.get(f):  # edited, created or deleted by the user meanwhile: never overwrite it
+                conflicts.append(f)
                 continue
             src = (shadow / f).read_bytes().decode("utf-8", "surrogateescape")
             lines = src.splitlines(keepends=True)
@@ -232,6 +280,7 @@ class Session:
             dst = self.cwd / f
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(out.encode("utf-8", "surrogateescape"))
+        return conflicts
 
     def restorable(self, f: str) -> bool:
         """the agent may only write back where it could read: not into .git, .env and other held-back files,
@@ -248,10 +297,12 @@ class Session:
                 return False
         return (self.cwd / rel).resolve().is_relative_to(self.cwd)
 
-    def mask(self, text: str) -> str:
+    def mask(self, text: str, only=None) -> str:
+        """known values -> placeholders, whole tokens only. only: restrict to these values (project files: the
+        values typed() spread; a chat message always gets every known value masked)"""
         for v, ph in sorted(((v, k) for k, v in self.known.items()), key=lambda x: -len(x[0])):
-            if len(v) >= 4:
-                text = text.replace(v, ph)
+            if len(v) >= 4 and (only is None or v in only):
+                text = token_rx_str(v).sub(lambda _m: ph, text)
         return text
 
     def unmask(self, text: str) -> str:
@@ -483,7 +534,7 @@ def _run_turn(s: Session, blocks: list) -> str:
     else:
         files = [p for p in sorted(shadow.rglob("*")) if p.is_file() and p.stat().st_size < 15000][:10]
         ctx = "\n\n".join(f"FILE: {p.relative_to(shadow)}\n```\n{p.read_text(errors='replace')}\n```" for p in files)
-        msgs = [{"role": "system", "content": SYSTEM + "\n\nProject files:\n" + s.mask(ctx)}]
+        msgs = [{"role": "system", "content": SYSTEM + "\n\nProject files:\n" + s.mask(ctx, s.spread)}]
         msgs += [{"role": m["role"], "content": s.mask(m["content"])} for m in s.history[-6:]]
         msgs.append({"role": "user", "content": user_masked})
         outgoing = "\n".join(m["content"] for m in msgs)  # raw text: json escapes would hide a value with " or \\
@@ -517,9 +568,13 @@ def _run_turn(s: Session, blocks: list) -> str:
         kept = set()
         if risky and not (pol["restore"] == "confirm" and confirm_restore(s.id, risky)):
             kept = {(f, i) for f, i, _, _ in risky}
-        s.restore_files(shadow, changed, kept)
+        conflicts = s.restore_files(shadow, changed, kept)
         rec["restore_guard"] = {"risky": len(risky), "kept": len(kept)}
         note = f"\n{len(kept)} line(s) kept with placeholders (restore guard)." if kept else ""
+        if conflicts:
+            note += ("\nNot written, you changed them while the agent worked (your version kept, ask again to "
+                     "redo): " + ", ".join(conflicts[:5]))
+            changed = [f for f in changed if f not in conflicts]
         tool(s.id, tid3, "", "completed", text="\n".join(changed) + note)
     real_answer = s.unmask(answer)
     s.history += [{"role": "user", "content": user_real}, {"role": "assistant", "content": real_answer}]
@@ -529,7 +584,7 @@ def _run_turn(s: Session, blocks: list) -> str:
 
 
 SESSIONS: dict[str, Session] = {}
-atexit.register(lambda: [shutil.rmtree(x.work, ignore_errors=True) for x in SESSIONS.values()])
+atexit.register(lambda: [(shutil.rmtree(x.work, ignore_errors=True), x.wipe()) for x in SESSIONS.values()])
 FILE_BLOCK = re.compile(r"FILE:\s*(\S+)\s*\n```[\w+-]*\n.*?```", re.S)
 
 

@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -41,11 +42,19 @@ def detect(project: Path, mellum: bool) -> tuple[dict, Path, Path]:
     """sanitize a copy; returns (mapping, raw copy, shadow copy)"""
     work = Path(tempfile.mkdtemp(prefix="elwind-envfix-"))
     raw, shadow, mp = work / "raw", work / "shadow", work / "mapping.json"
-    shutil.copytree(project, raw, ignore=shutil.ignore_patterns(*SKIP, ".env", ".env.*"))
-    subprocess.run([sys.executable, str(GW), "--mellum" if mellum else "--route", "sanitize", "--in", str(raw),
-                    "--out", str(shadow), "--map", str(mp)], check=True, capture_output=True)
-    mapping = json.loads(mp.read_text())
-    mp.unlink()
+    skip = shutil.ignore_patterns(*SKIP, ".env", ".env.*")
+
+    def ignore(d, names):  # symlinks (dangling ones crashed copytree) are not copied
+        return set(skip(d, names)) | {n for n in names if os.path.islink(os.path.join(d, n))}
+    try:
+        shutil.copytree(project, raw, ignore=ignore)
+        subprocess.run([sys.executable, str(GW), "--mellum" if mellum else "--route", "sanitize", "--in", str(raw),
+                        "--out", str(shadow), "--map", str(mp)], check=True, capture_output=True)
+        mapping = json.loads(mp.read_text())
+        mp.unlink()
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)  # never leave a copy with real values in /tmp
+        raise
     return mapping, raw, shadow
 
 
@@ -98,7 +107,7 @@ def ensure_import_os(text: str) -> str:
         else:
             break
     lines = text.split("\n")
-    lines.insert(insert_after, "import os")
+    lines.insert(insert_after, "import os\r" if "\r\n" in text else "import os")
     return "\n".join(lines)
 
 
@@ -134,6 +143,22 @@ def main(argv=None) -> int:
         else:
             manual.append(rel)
     shutil.rmtree(raw.parent, ignore_errors=True)
+    # one env name per value: two files with STRIPE_KEY = "<different keys>" get STRIPE_KEY and STRIPE_KEY_2
+    # (one shared name made both read the last key in .env); a name .env already holds with another value too
+    env_now = {}
+    if (project / ".env").exists():
+        for ln in (project / ".env").read_text(errors="replace").splitlines():
+            if "=" in ln and not ln.lstrip().startswith("#"):
+                k, v = ln.split("=", 1)
+                env_now[k.strip()] = v.strip().strip("'\"")
+    taken = dict(env_now)
+    for pr in proposals:
+        name, n = pr["env"], 1
+        while name in taken and taken[name] != pr["value"]:
+            n += 1
+            name = f"{pr['env']}_{n}"
+        pr["env"] = name
+        taken[name] = pr["value"]
     committed = in_history(project, [v for pr in proposals for v in pr["secrets"]])
 
     if not proposals and not manual and not logs:
@@ -175,12 +200,12 @@ def main(argv=None) -> int:
         by_file.setdefault(pr["file"], []).append(pr)
     for rel, prs in by_file.items():
         path = project / rel
-        lines = path.read_text().split("\n")
+        lines = path.read_bytes().decode("utf-8", "surrogateescape").split("\n")  # CRLF and odd bytes kept
         for pr in sorted(prs, key=lambda x: (x["line"], -x["col"]), reverse=True):
             ln = lines[pr["line"] - 1].encode()
             ln = ln[:pr["col"]] + f'os.environ["{pr["env"]}"]'.encode() + ln[pr["end"]:]
             lines[pr["line"] - 1] = ln.decode()
-        path.write_text(ensure_import_os("\n".join(lines)))
+        path.write_bytes(ensure_import_os("\n".join(lines)).encode("utf-8", "surrogateescape"))
     with open(env_path, "a") as f:
         if env_path.stat().st_size and not env_path.read_text().endswith("\n"):
             f.write("\n")
