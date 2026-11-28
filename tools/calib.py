@@ -15,6 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "gateway"))
 import rules  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+import locked  # noqa: E402
 
 
 def read(p):
@@ -66,9 +68,10 @@ if __name__ == "__main__":
     ap.add_argument("--split", default="tune")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--show", default="")
+    ap.add_argument("--judge", action="store_true", help="judge only, with ELWIND_JUDGE=1: allow the locked test split")
     ap.add_argument("--write", action="store_true", help="write gateway/routing.json from these statistics")
     a = ap.parse_args()
-    bench = ROOT / "bench" / "splits" / a.split if a.split != "dev" else ROOT / "bench" / "dev"
+    bench = locked.guard(a.split if a.split in ("tune", "val", "dev", "test") else ROOT / "bench" / "splits" / a.split, a.judge)
     labs = sorted(bench.glob("*.labels.json"))
     with Pool(a.jobs) as p:
         rows = [r for rs in p.map(one, labs) for r in rs]

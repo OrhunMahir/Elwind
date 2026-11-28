@@ -4,6 +4,7 @@
 root=$(cd "$(dirname "$0")/../.." && pwd)
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 fail=0
+unset ELWIND_JUDGE # the locked-test checks below assume a non-judge session
 bad() { echo "FAIL: $1" >&2; fail=1; }
 
 # --- guard-bash.sh
@@ -36,10 +37,25 @@ blocked 'git push -f origin feature'
 blocked 'git commit --no-verify -m x'
 blocked 'git commit --author="x <y@z>" -m x'
 blocked 'git config core.hooksPath /dev/null'
+blocked 'tools/run.sh test v50'
+blocked 'sh tools/run.sh "test" v50'
+blocked 'python3 tools/calib.py --split test'
+blocked 'python3 tools/mellum_sim.py --split=test --accuracy 1.0'
+blocked 'python3 organizers/score.py --bench bench/splits/test --gateway "python3 gateway/gateway.py"'
+blocked 'python3 organizers/score.py --bench ../locked-test/test --gateway x'
+blocked 'ls ../locked-test'
+blocked 'ELWIND_JUDGE=1 tools/run.sh --judge test v50'
+blocked 'export ELWIND_LOCKED_TEST=/tmp/x'
+blocked 'python3 tools/split.py --judge'
 
 allowed 'cat .env.example'
 allowed 'ls results'
 allowed 'set -e; python3 tools/split.py'
+allowed 'python3 tools/calib.py --split tune --write'
+allowed 'python3 tools/mellum_sim.py --split val'
+allowed 'tools/run.sh val v50 && tools/run.sh tune v50'
+allowed 'python3 tools/diag.py bench/splits/tune --what fp'
+allowed 'python3 tools/heldout_split.py ../heldout-bench/bench_heldout'
 allowed 'tools/run.sh val v7'
 allowed 'sh tools/mellum_score.sh --budget'
 allowed 'cat tools/mellum_score.sh'
@@ -50,6 +66,13 @@ allowed 'git push --force-with-lease origin orhun/x'
 allowed 'git config core.hooksPath .githooks'
 allowed 'grep -rn tum-hackathon-api gateway'
 allowed 'node -e "console.log(process.env.HOME)"'
+
+judge_allowed() { # <command>: allowed when the session itself was started with ELWIND_JUDGE=1
+  python3 -c 'import json,sys; print(json.dumps({"tool_input": {"command": sys.argv[1]}}))' "$1" |
+    ELWIND_JUDGE=1 sh "$root/tools/hooks/guard-bash.sh" 2>/dev/null || bad "guard should allow for the judge: $1"
+}
+judge_allowed 'ELWIND_JUDGE=1 tools/run.sh --judge test judge-v50'
+judge_allowed 'ELWIND_JUDGE=1 python3 tools/split.py --judge'
 
 # --- commit-msg
 printf '%s\n' 'Fix detector' '' 'Body line' '' 'Co-Authored-By: Claude <noreply@anthropic.com>' \

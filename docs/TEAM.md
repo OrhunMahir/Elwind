@@ -35,6 +35,22 @@ Orhun's machine or in CI.
 | qa-integrity | Re-checks integrity and timing after each merge |
 | judge | Locked test split: 2 runs left (the Mellum version and the final one) |
 
+## Locked test split (judge only)
+
+The test split (48 of the 236 dev repos) is the only untouched estimate of the hidden-set score. It lives
+outside the repo, in `HackaTUM/locked-test/` next to the main checkout (`test/` symlinks + `test.txt`), never in
+`bench/splits/`. `tools/split.py` writes only `tune` and `val`. Every tool that takes a split or a bench folder
+(`run.sh`, `calib.py`, `mellum_sim.py`, `diag.py`, `analyze.py`, `paraphrase_docs.py`, `integrity_check.py`)
+refuses `test`, the locked folder and any folder holding a test repo, unless both `--judge` and `ELWIND_JUDGE=1`
+are set. The agents' Bash guard blocks commands that mention either, so only a judge session that Orhun starts
+with `ELWIND_JUDGE=1` in its environment can run it, after his yes for that run:
+
+    ELWIND_JUDGE=1 python3 tools/split.py --judge          # (re)write HackaTUM/locked-test/
+    ELWIND_JUDGE=1 tools/run.sh --judge test judge-<label>
+
+A seatbelt, not a sandbox: `bench/dev` still holds the test repos and `organizers/score.py` is unchanged.
+Tune on `tune`; validate on `val`, holdout_synth, heldout_dev and reworded docs.
+
 ## Process (everyone)
 
 1. Own branch and a pull request. No direct pushes to `main`.

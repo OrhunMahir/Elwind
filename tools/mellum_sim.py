@@ -17,10 +17,17 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import locked  # noqa: E402
 
 
-def score(split, gateway, env, jobs):
-    bench = Path(split) if "/" in split else ROOT / "bench" / ("dev" if split == "dev" else f"splits/{split}")
+def bench_of(split, judge=False):
+    return locked.guard(split if "/" in split or split in ("tune", "val", "dev", "test")
+                        else ROOT / "bench" / "splits" / split, judge)
+
+
+def score(split, gateway, env, jobs, judge=False):
+    bench = bench_of(split, judge)
     with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as f:
         rep = f.name
     cmd = [sys.executable, str(ROOT / "organizers/score.py"), "--bench", str(bench), "--gateway", gateway,
@@ -47,7 +54,8 @@ def line(label, d, usage=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="val", help="tune / val / test / dev, or a bench directory path")
+    ap.add_argument("--split", default="val", help="tune / val / dev, or a bench directory path (test: judge only)")
+    ap.add_argument("--judge", action="store_true", help="judge only, with ELWIND_JUDGE=1: allow the locked test split")
     ap.add_argument("--accuracy", type=float, nargs="+", default=[1.0])
     ap.add_argument("--speed", type=float, default=200)
     ap.add_argument("--jobs", type=int, default=4)
@@ -60,10 +68,11 @@ if __name__ == "__main__":
                     help="divide the 200 s budget by --speed too (time-realistic); default: budget not binding, "
                          "so MELLUM_MAX_VALUES is the only cap")
     a = ap.parse_args()
+    bench_of(a.split, a.judge)  # refuse the locked split before anything starts
     base_env = {k: v for k, v in os.environ.items() if not k.startswith(("MELLUM_", "GATEWAY_", "VG_"))}
     if not a.no_baseline:
-        line("rules only", score(a.split, f"python3 {a.gw}", base_env, a.jobs))
-        line("--route (Mellum2 unreachable)", score(a.split, f"python3 {a.gw} --route", base_env, a.jobs))
+        line("rules only", score(a.split, f"python3 {a.gw}", base_env, a.jobs, a.judge))
+        line("--route (Mellum2 unreachable)", score(a.split, f"python3 {a.gw} --route", base_env, a.jobs, a.judge))
     for acc in a.accuracy:
         mock = subprocess.Popen([sys.executable, str(ROOT / "tools/mock_mellum.py"), "--port", str(a.port),
                                  "--accuracy", str(acc), "--speed", str(a.speed)] + shlex.split(a.mock),
@@ -75,7 +84,7 @@ if __name__ == "__main__":
                    MELLUM_TOKS_PER_S=str(160 * a.speed))
         env.update(kv.split("=", 1) for kv in a.env)
         try:
-            d = score(a.split, f"python3 {a.gw} --mellum", env, a.jobs)
+            d = score(a.split, f"python3 {a.gw} --mellum", env, a.jobs, a.judge)
         finally:
             mock.terminate()
             mock.wait()
