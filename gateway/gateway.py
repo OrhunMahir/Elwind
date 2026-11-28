@@ -123,7 +123,9 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=Fal
             last = e
         pieces.append(text[last:])
         write(dst / rel, "".join(pieces))
-    map_path.write_text(json.dumps(mapping, indent=1, ensure_ascii=False), encoding="utf-8")
+    # ASCII escapes: a value with an invalid UTF-8 byte holds a lone surrogate, which utf-8 cannot encode;
+    # json.loads turns the \udcXX escape back into it and restore writes the original byte
+    map_path.write_text(json.dumps(mapping, indent=1, ensure_ascii=True), encoding="utf-8")
 
 
 def restore(src: Path, dst: Path, map_path: Path):
