@@ -1098,6 +1098,13 @@ PAIR_AND_STRICT = os.environ.get("PAIR_AND_STRICT", "1") == "1"  # "`username` a
 CIDR_STRICT = os.environ.get("CIDR_STRICT", "0") == "1"  # private CIDR blocks the docs do not call internal: val +0.09, heldout_dev +0.11, synth -0.32 (vpc_cidr): off
 NAME_ONE_SPACE = os.environ.get("NAME_ONE_SPACE", "1") == "1"  # "First Last" on one line with one space
 ENDPOINT_PAIR_RE = re.compile(r"""(["'])[a-z][a-z0-9+.\-]{1,15}://[^"'\s]{4,200}\1\s*,\s*(["'])(?P<v>[A-Za-z0-9+/_\-=.~]{16,200})\2""")
+# Lists under a credential key were no candidates at all (one tune repo: 104 tokens in "tokens":["..","..] arrays).
+# tune 94.13 -> 94.40; val, both synth sets, heldout_dev and heldout_blind equal.
+KEY_LIST = os.environ.get("KEY_LIST", "1") == "1"  # tokens: ["<v>", "<v>"]: every value of a list under a credential key
+KEY_LIST_OPEN_RE = re.compile(r"""(?::=|=>|[:=])\s*\[(?=\s*\\?["'])""")
+KEY_LIST_KEY_RE = re.compile(r"""([A-Za-z_][\w.\-]*)\\?["'`]?\s*$""")
+KEY_LIST_ELEM_RE = re.compile(r"""\\?(["'])(?P<v>[A-Za-z0-9+/_\-=.~]{12,200})\\?\1""")
+KEY_LIST_BODY_RE = re.compile(r"""(?:\s*\\?["'][A-Za-z0-9+/_\-=.~]{12,200}\\?["']\s*(?:,|$))+""")
 CMD_PATTERNS = [
     (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
                 r"login\s+password|set\s+password\s*(?:for\s+\S+\s*)?=\s*(?:password\()?)\s*(?P<q>['\"])(?P<v>[^'\"\n]{3,80})(?P=q)"), "v"),
@@ -1520,6 +1527,22 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if HEX_RE.match(v) or "://" in v or is_placeholder(v) or doc_example(v) or randomness(v) < 0.6:
                 continue  # digests next to a download URL, a second URL, examples
             fc.add(off + m.start("v"), off + m.end("v"), 0.8, "endpoint", ln)
+    if KEY_LIST and "[" in line:
+        for m in KEY_LIST_OPEN_RE.finditer(line):
+            km = KEY_LIST_KEY_RE.search(line[max(0, m.start() - 80):m.start()])
+            end = line.find("]", m.end(), m.end() + 1200)
+            if not km or end < 0 or key_class(km.group(1)) != "strong":
+                continue
+            body = line[m.end():end]
+            if not KEY_LIST_BODY_RE.fullmatch(body):
+                continue  # only a list of bare value literals: no words, no nested structures
+            elems = list(KEY_LIST_ELEM_RE.finditer(body))
+            vals = [e.group("v") for e in elems]
+            if any(is_placeholder(v) or doc_example(v) or not ((HEX_RE.match(v) and len(v) >= 16) or randomness(v) >= 0.6)
+                   for v in vals):
+                continue  # one plain word and the list is names, not credentials
+            for e in elems:
+                fc.add(off + m.end() + e.start("v"), off + m.end() + e.end("v"), 0.8, "keylist", ln)
     # network: IPs and internal hosts
     for m in IPV4_RE.finditer(line):
         sc = ip_score(m.group(1), m.group(2), ctx)
