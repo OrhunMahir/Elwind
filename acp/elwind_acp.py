@@ -197,6 +197,13 @@ def run_turn(s: Session, blocks: list) -> str:
 
 
 SESSIONS: dict[str, Session] = {}
+FILE_BLOCK = re.compile(r"FILE:\s*(\S+)\s*\n```[\w+-]*\n.*?```", re.S)
+
+
+def for_chat(answer: str) -> str:
+    """the chat shows which files changed, not their full content again (the edits are already in the editor)"""
+    return FILE_BLOCK.sub(lambda m: f"*(changed `{m.group(1)}`)*", answer)
+
 
 
 def handle(msg: dict):
@@ -223,7 +230,7 @@ def handle(msg: dict):
             if s.cancelled:
                 res = {"stopReason": "cancelled"}
             else:
-                say(s.id, answer)
+                say(s.id, for_chat(answer))
                 res = {"stopReason": "end_turn"}
         elif method == "session/cancel":
             s = SESSIONS.get(params.get("sessionId"))
