@@ -222,7 +222,16 @@ def serve(demo: Demo, port: int, open_browser: bool):
             except Exception as e:  # noqa: BLE001
                 self._send(500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode(), "application/json")
 
-    srv = ThreadingHTTPServer(("127.0.0.1", port), H)
+    srv = None
+    for p in range(port, port + 20):  # an old instance still holding the port is common: take the next free one
+        try:
+            srv = ThreadingHTTPServer(("127.0.0.1", p), H)
+            break
+        except OSError:
+            print(f"port {p} is busy, trying {p + 1}", flush=True)
+    if srv is None:
+        sys.exit(f"no free port in {port}-{port + 19}; stop the old one: lsof -ti tcp:{port} | xargs kill")
+    port = srv.server_address[1]
     url = f"http://127.0.0.1:{port}"
     print(f"Elwind live view on {url}  ({demo.mode()})", flush=True)
     if open_browser:
