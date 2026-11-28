@@ -90,12 +90,20 @@ def say(session_id: str, text: str):
     notify(session_id, {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": text}})
 
 
-def tool(session_id: str, tid: str, title: str, status: str, kind="other", text: str | None = None, new=False):
+DIFF_MAX = int(os.environ.get("VG_DIFF_MAX", 200_000))  # chars per file shown as a diff in the IDE
+
+
+def tool(session_id: str, tid: str, title: str, status: str, kind="other", text: str | None = None, new=False,
+         diffs=()):
     u = {"sessionUpdate": "tool_call" if new else "tool_call_update", "toolCallId": tid, "status": status}
     if new:
         u.update(title=title, kind=kind)
-    if text:
-        u["content"] = [{"type": "content", "content": {"type": "text", "text": text}}]
+    content = [{"type": "content", "content": {"type": "text", "text": text}}] if text else []
+    # ACP diff content: the IDE (local, stdio) shows what was written to the real file, real values included
+    content += [{"type": "diff", "path": path, "oldText": old, "newText": new_text}
+                for path, old, new_text in diffs]
+    if content:
+        u["content"] = content
     notify(session_id, u)
 
 
@@ -259,6 +267,7 @@ class Session:
         keep: (file, line number) where the restore guard leaves the placeholders in place.
         Returns the files NOT written because the user changed (or created) them while the agent worked."""
         conflicts = []
+        self.diffs = []
         for f in changed:
             if not self.restorable(f):
                 log(f"restore: {f} is outside what Elwind may write (held back, build dir or outside), skipped")
@@ -278,8 +287,12 @@ class Session:
                           PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), ln)
                           for i, ln in enumerate(lines, 1))
             dst = self.cwd / f
+            old = dst.read_bytes().decode("utf-8", "surrogateescape") if dst.is_file() else None
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(out.encode("utf-8", "surrogateescape"))
+            if len(out) <= DIFF_MAX and (old is None or len(old) <= DIFF_MAX):
+                shown = lambda x: x.encode("utf-8", "surrogateescape").decode("utf-8", "replace")  # noqa: E731
+                self.diffs.append((str(dst), None if old is None else shown(old), shown(out)))
         return conflicts
 
     def restorable(self, f: str) -> bool:
@@ -369,7 +382,10 @@ def confirm_send(sid: str, n: int) -> bool:
 
 
 RISKY_CALL = re.compile(r"\b(print|println|printf|console\.\w+|System\.(out|err)\.\w+|fmt\.\w*Print\w*|"
-                        r"(logger|logging|log|LOG|_log)\.\w+|alert|var_dump|print_r|dump)\s*\(|\b(echo|puts)\s")
+                        r"(logger|logging|log|LOG|_log)\.\w+|alert|var_dump|print_r|dump|"
+                        r"sys\.(stdout|stderr)\.write|click\.(echo|secho)|warnings\.warn|"
+                        r"e?print(ln)?!|panic!|(log::|tracing::)?(info|warn|error|debug|trace)!)\s*\(|"
+                        r"\b(raise|throw)\s+(new\s+)?[\w.]+\s*\(|\bpanic\s*\(|\b(echo|puts)\s")
 RISKY_COMMENT = re.compile(r"^\s*(#|//|/\*|\*|--|;|<!--)")
 RISKY_FILE = re.compile(r"\.(md|rst|txt|log|html?|csv)$|(^|/)(README|CHANGELOG|NOTES)[^/]*$", re.I)
 
@@ -575,7 +591,7 @@ def _run_turn(s: Session, blocks: list) -> str:
             note += ("\nNot written, you changed them while the agent worked (your version kept, ask again to "
                      "redo): " + ", ".join(conflicts[:5]))
             changed = [f for f in changed if f not in conflicts]
-        tool(s.id, tid3, "", "completed", text="\n".join(changed) + note)
+        tool(s.id, tid3, "", "completed", text="\n".join(changed) + note, diffs=getattr(s, "diffs", []))
     real_answer = s.unmask(answer)
     s.history += [{"role": "user", "content": user_real}, {"role": "assistant", "content": real_answer}]
     policy.audit(s.cwd, pol, {**rec, "decision": "sent", "downstream": "cli" if down else "chat",
