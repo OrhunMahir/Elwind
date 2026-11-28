@@ -12,6 +12,7 @@ Standard library only. Settings come from the environment (MELLUM_KEY; Mellum2 i
 from __future__ import annotations
 
 import argparse
+import atexit
 import difflib
 import json
 import os
@@ -115,6 +116,7 @@ class Demo:
     def __init__(self, project: Path, edit: str, fake: bool):
         self.project, self.edit, self.fake = project, edit, fake
         self.lock = threading.Lock()
+        self.last = None  # (work dir, restored project, sanitizer flag, real values) of the last run, for re-read
 
     def mode(self):
         if self.fake:
@@ -177,14 +179,43 @@ class Demo:
                     continue
                 diff.append({"k": line[:1] if line[:1] in "+-@" else " ", "t": line[1:] if line[:1] in "+- " else line})
             restored_ok = not PH.search("\n".join(after))
+            (rest / PROMPT_FILE).unlink(missing_ok=True)
         by_cat: dict = {}
         for c in cats.values():
             by_cat[c] = by_cat.get(c, 0) + 1
-        shutil.rmtree(work, ignore_errors=True)
+        if self.last:
+            shutil.rmtree(self.last[0], ignore_errors=True)
+        real = set(mapping.values())
+        self.last = (work, rest, flag, real) if restored_ok else None
+        if not restored_ok:
+            shutil.rmtree(work, ignore_errors=True)
         return {"mode": self.mode(), "project": self.project.name, "edit": self.edit, "files": files,
                 "task_left": task_left, "task_right": task_right, "protected": len(sent_ph), "repo_total": len(mapping), "by_cat": by_cat,
                 "leaked": leaked, "request_chars": len(request), "answer": answer, "error": err, "diff": diff,
                 "restored_ok": restored_ok, "t_sanitize": round(t_san, 1), "t_llm": round(t_llm, 1)}
+
+
+    def reread(self) -> dict:
+        """turn 2: the agent opens the edited file again. It reads a fresh sanitized copy of the real project,
+        so it gets placeholders again, also for the password it was given as a placeholder in turn 1."""
+        with self.lock:
+            if not self.last:
+                return {"error": "run the demo first"}
+            work, rest, flag, real = self.last
+            shadow, mp = work / "shadow2", work / "mapping2.json"
+            shutil.rmtree(shadow, ignore_errors=True)
+            subprocess.run([sys.executable, str(GW), flag, "sanitize", "--in", str(rest), "--out", str(shadow),
+                            "--map", str(mp)], check=True, capture_output=True)
+            mapping = json.loads(mp.read_text())
+            o_lines = (rest / self.edit).read_text(errors="replace").split("\n")
+            s_text = (shadow / self.edit).read_text(errors="replace")
+            cats: dict = {}
+            rows = [segments(o, s2, mapping, cats) for o, s2 in zip(o_lines, s_text.split("\n"))]
+            values = {v for v in real | set(mapping.values()) if len(v) >= 4}
+            leaked = sorted(v for v in values if v in s_text)
+            mp.unlink(missing_ok=True)
+            return {"path": self.edit, "rows": rows, "hits": len(set(PH.findall(s_text))),
+                    "checked": len(values), "leaked": leaked}
 
 
 PAGE = (Path(__file__).with_name("elwind_view.html"))
@@ -213,6 +244,11 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
+            if self.path == "/api/reread":
+                try:
+                    return self._send(200, json.dumps(demo.reread()).encode(), "application/json")
+                except Exception as e:  # noqa: BLE001
+                    return self._send(500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode(), "application/json")
             if self.path != "/api/run":
                 return self._send(404, b"not found", "text/plain")
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
@@ -248,7 +284,9 @@ def main():
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     load_env()
-    serve(Demo(a.project.resolve(), a.edit, a.fake), a.port, not a.no_browser)
+    demo = Demo(a.project.resolve(), a.edit, a.fake)
+    atexit.register(lambda: demo.last and shutil.rmtree(demo.last[0], ignore_errors=True))
+    serve(demo, a.port, not a.no_browser)
 
 
 if __name__ == "__main__":
