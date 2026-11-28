@@ -50,6 +50,8 @@ class Budget:
         self.lock = threading.Lock()
         self.tokens = 0
         self.requests = 0
+        self.net_fail = 0      # consecutive connection-level failures (no HTTP answer at all)
+        self.down = False      # circuit open: Mellum2 unreachable, stop asking, rules decide the rest
 
     def left(self):
         return self.deadline - time.monotonic()
@@ -65,7 +67,7 @@ def ask(content: str, budget: Budget) -> str | None:
     for attempt in range(int(os.environ.get("MELLUM_RETRIES", 6))):
         err = None
         left = budget.left()
-        if left < 8:
+        if left < 8 or budget.down:
             return None
         try:
             resp = urllib.request.urlopen(req, timeout=min(180, left))
@@ -79,6 +81,7 @@ def ask(content: str, budget: Budget) -> str | None:
                     with open(log, "a") as f:
                         f.write(json.dumps({"prompt_tokens": usage.get("prompt_tokens", 0),
                                             "completion_tokens": usage.get("completion_tokens", 0)}) + "\n")
+            budget.net_fail = 0
             msg = data["choices"][0]["message"]
             if msg.get("content"):
                 return msg["content"]
@@ -86,9 +89,15 @@ def ask(content: str, budget: Budget) -> str | None:
         except urllib.error.HTTPError as e:
             err = e
             wait = float(e.headers.get("retry-after") or 6) if e.code == 429 else 2 + 3 * attempt
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001  no HTTP answer: DNS, refused, proxy, TLS, timeout
             err = e
             wait = 2 + 3 * attempt
+            with budget.lock:
+                budget.net_fail += 1
+                if budget.net_fail >= int(os.environ.get("MELLUM_TRIP", 4)):
+                    budget.down = True
+                    note("[elwind] mellum unreachable, circuit open: remaining candidates keep the rules decision")
+                    return None
         note(f"[elwind] mellum retry {attempt}, wait {wait:.0f}s ({type(err).__name__ if err else 'empty'})")
         time.sleep(max(0.0, min(wait, 30, budget.left() - 8)))
     return None
@@ -131,8 +140,8 @@ def decide(cands, files, t0, priority=lambda c: 0.0):
     jobs = [flat[i:i + batch] for i in range(0, len(flat), batch)]
 
     def run(job):
-        if budget.left() < 15:
-            return  # no verdict asked: rule fallback
+        if budget.left() < 15 or budget.down:
+            return  # not asked: the rules decision stands
         items = [it for _, it in job]
         lines = [f"{n}: [{rel}] {render(cs[0][0], cs[0][1], files)}" for n, (rel, (v, cs)) in enumerate(job, 1)]
         ans = ask(PROMPT + "\n".join(lines), budget)
