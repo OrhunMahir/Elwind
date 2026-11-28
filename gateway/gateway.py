@@ -138,7 +138,7 @@ def main():
     a = ap.parse_args()
     if a.cmd == "sanitize":
         use_m = (a.mellum or os.environ.get("VG_MELLUM") == "1") and bool(os.environ.get("MELLUM_KEY"))
-        sanitize(a.src, a.dst, a.map, a.detector, use_router=a.route or use_m, use_mellum=use_m)
+        sanitize(a.src, a.dst, a.map, a.detector, use_router=a.route or a.mellum or use_m, use_mellum=use_m)
     else:
         restore(a.src, a.dst, a.map)
 
