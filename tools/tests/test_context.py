@@ -86,6 +86,26 @@ def env(**kv):
     os.environ.update({k: str(v) for k, v in kv.items()})
 
 
+# doc formats and layouts (tools/restyle_docs.py measures the same on whole splits)
+for name, text in [("docs/ops.rst", "Ops\n===\n" + DOC.split("\n", 1)[1]),
+                   ("docs/ops.asciidoc", DOC.replace("# Ops", "= Ops")),
+                   ("handbook/platform.mdx", DOC),
+                   ("docs/ops.html", "\n".join(f"<p>{l}</p>" for l in DOC.split("\n")))]:
+    got = context.doc_lines({name: text}, 80)
+    check(f"doc_lines reads {name}", any("pallas.kelpie.systems" in l for l in got)
+          and not any("<p>" in l for l in got), got)
+check("html outside a docs folder is an app template, not a doc", not context.is_doc("src/templates/index.html"))
+long = "We own the range 185.150.13.0/24 and nothing else " + "and then the text goes on and on " * 30
+got = context.doc_lines({"docs/ops.md": long + "\n"}, 80)
+check("over-long line: the words around the fact are kept", got and "185.150.13.0/24" in got[0]
+      and len(got[0]) <= 2 * context.MAX_LINE, got)
+crowd = {"README.md": "\n".join(f"- https://site{i}.example.org/ docs" for i in range(200)), "wiki/infra.md": DOC}
+got = context.doc_lines(crowd, 80)
+check("a long README cannot crowd out the infra page", len(got) <= 80 and any("pallas" in l for l in got)
+      and any("185.150.13.0/24" in l for l in got), len(got))
+check("heading kept before the facts that follow it",
+      "## Partners" in context.doc_lines({"docs/a.md": "x.corp.io is ours\n**Partners**\napi.b.com\n"}, 80))
+
 env()
 a, _ = context.detect(files, time.monotonic())
 b, _ = rules.detect(files)
