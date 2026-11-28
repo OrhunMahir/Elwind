@@ -5,7 +5,7 @@ the tune split (`tools/calib.py --split tune --write`). Only statistics, no valu
 
   rules mask, p >= ASK_HI         mask (rules are reliable here)
   rules mask, p <  ASK_HI         gray zone: ask Mellum2
-  rules drop, p >= ASK_DROP_MIN   gray zone: ask Mellum2 (rules may be missing real secrets here)
+  rules drop, p >= ASK_DROP_MIN   gray zone: ask Mellum2 (off by default: ASK_DROP_MIN 1.01)
   rules drop, otherwise           drop
   unknown bucket                  rules decide (re-run tools/calib.py after rules.py changes)
 Without a Mellum2 verdict the rules' decision stands, so offline output equals plain rules.
@@ -19,8 +19,12 @@ import json
 import os
 from pathlib import Path
 
-ASK_HI = float(os.environ.get("VG_ASK_HI", 0.85))
-ASK_DROP_MIN = float(os.environ.get("VG_ASK_DROP_MIN", 0.30))
+# Real Mellum2 errs mostly one way: it calls decoys SECRET (PR #27: recall 0.987, decoy precision 0.92).
+# So rule-dropped candidates are not asked (a SECRET there is more often a decoy than a catch), and
+# rule-masked ones up to p 0.92 are, where a SAFE can win back a decoy. Tuned on tune with the one-sided
+# mock (--fp-rate 0.35 --fn-rate 0.02); VG_ASK_DROP_MIN=0.30 brings back the asking of dropped buckets.
+ASK_HI = float(os.environ.get("VG_ASK_HI", 0.92))
+ASK_DROP_MIN = float(os.environ.get("VG_ASK_DROP_MIN", 1.01))
 
 _TABLE = None
 
