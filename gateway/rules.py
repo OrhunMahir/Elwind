@@ -1,0 +1,830 @@
+"""Rule layer: candidate generation, disguise decoding and deterministic scoring.
+
+Every detector yields Cand(start, end, score, kind) in file offsets. score is our belief that the span
+is sensitive (0..1). >= MASK is masked, <= DROP is left alone, the band between is the gray zone that
+the Mellum2 layer may decide (mellum.py). Without Mellum2 the gray zone falls back to `score >= MASK`.
+
+All patterns are hand written. No third-party scanner rules are used.
+"""
+from __future__ import annotations
+
+import base64
+import binascii
+import ipaddress
+import math
+import re
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+MASK = 0.5
+
+
+@dataclass
+class Cand:
+    start: int
+    end: int
+    score: float
+    kind: str
+    line_no: int = 0
+    group: int = 0  # candidates that must be decided together (split parts)
+    meta: dict = field(default_factory=dict)
+
+
+# ----------------------------------------------------------------------------------------- shapes
+
+def entropy(s: str) -> float:
+    if not s:
+        return 0.0
+    c = Counter(s)
+    n = len(s)
+    return -sum(k / n * math.log2(k / n) for k in c.values())
+
+
+HEX_RE = re.compile(r"^[0-9a-fA-F]+$")
+B64_RE = re.compile(r"^[A-Za-z0-9+/_-]+={0,2}$")
+UUID_RE = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([T ][\d:.]+Z?([+-]\d{2}:?\d{2})?)?$")
+VERSION_RE = re.compile(r"^v?\d+(\.\d+){1,3}([-+.][\w.]+)?$")
+NUM_RE = re.compile(r"^[+-]?\d+([.,]\d+)?$")
+PATHLIKE_RE = re.compile(r"^(~?/|\./|\.\./|[A-Za-z]:\\|\$\{?\w+\}?/)|^[\w.-]+/[\w./-]+$")
+TEMPLATE_RE = re.compile(r"\$\{|\{\{|\}\}|<[A-Za-z_\-]+>|%\(|%[sd]\b|^\$[A-Za-z_]|\$\(|^@[A-Za-z_]+@$|^\{[A-Za-z_]+\}$|"
+                         r"process\.env|os\.environ|getenv|ENV\[|System\.getenv")
+PLACEHOLDER_WORDS = re.compile(
+    r"(?i)^(?:x{3,}|\*{3,}|\.{3,}|-+|_+|#+|0+|1234\d*|null|nil|none|true|false|yes|no|on|off|undefined|empty|"
+    r"changeme|change[_-]?me|change[_-]?it|replace[_-]?me|todo|tbd|fixme|redacted|hidden|secret|password|passwd|"
+    r"pass|pwd|token|key|apikey|api[_-]?key|value|string|str|text|default|required|optional|dummy|sample|"
+    r"example|test|testing|foo|bar|baz|qux|foobar|admin|root|user|username|guest|demo|mypassword|mysecret|"
+    r"yourpassword|your[_-].*|my[_-].*|enter[_-].*|insert[_-].*|<.*>|\[.*\]|\(.*\))$")
+EXAMPLE_HINT = re.compile(r"(?i)example|sample|dummy|placeholder|fake|xxxx|EXAMPLE|test[_-]?key|not[_-]?a[_-]?real")
+WORDY_PART = re.compile(r"^[A-Za-z][a-z]+$|^[A-Z]+$")
+VOWELS = set("aeiouyAEIOUY")
+
+
+def split_ident(v: str):
+    parts = re.split(r"[_.\-/:\s]+", v)
+    out = []
+    for p in parts:
+        out += re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])|\d+", p)
+    return [p for p in out if p]
+
+
+def pronounceable(w: str) -> bool:
+    """crude: a word with a sane vowel ratio and no long consonant run."""
+    w = w.lower()
+    if len(w) < 3:
+        return True
+    v = sum(ch in VOWELS for ch in w)
+    if v == 0:
+        return False
+    ratio = v / len(w)
+    if ratio < 0.2 or ratio > 0.8:
+        return False
+    run = mx = 0
+    for ch in w:
+        if ch.isalpha() and ch not in VOWELS:
+            run += 1
+            mx = max(mx, run)
+        else:
+            run = 0
+    return mx <= 4
+
+
+def classes(v: str) -> int:
+    return sum([any(c.islower() for c in v), any(c.isupper() for c in v), any(c.isdigit() for c in v),
+                any(not c.isalnum() for c in v)])
+
+
+def is_placeholder(v: str) -> bool:
+    if not v or PLACEHOLDER_WORDS.match(v) or TEMPLATE_RE.search(v):
+        return True
+    if len(set(v)) <= 2 and len(v) >= 3:
+        return True
+    return False
+
+
+def randomness(v: str) -> float:
+    """0..1: how much a bare value looks like machine-generated secret material."""
+    n = len(v)
+    if n < 6 or is_placeholder(v) or " " in v.strip():
+        return 0.0
+    if DATE_RE.match(v) or VERSION_RE.match(v) or NUM_RE.match(v) or UUID_RE.match(v):
+        return 0.0
+    if PATHLIKE_RE.match(v) or v.startswith(("http://", "https://")):
+        return 0.0
+    if re.match(r"^[\w.-]+\.(?:pem|key|crt|cer|json|ya?ml|txt|conf|cfg|ini|env|p12|pfx|jks|log|sh|py|js)$", v, re.I):
+        return 0.0
+    e = entropy(v)
+    k = classes(v)
+    if HEX_RE.match(v):
+        if n < 12:
+            return 0.25
+        return 0.65 if e > 3.0 else 0.3
+    parts = split_ident(v)
+    alpha_parts = [p for p in parts if p.isalpha()]
+    # identifier made of words: fooBarBaz, start_pass_main, lockRoomPassword
+    if parts and all(p.isdigit() or (WORDY_PART.match(p) and pronounceable(p)) for p in parts) \
+            and len(alpha_parts) >= 2 and sum(len(p) for p in alpha_parts) >= 0.7 * len(re.sub(r"\W", "", v)):
+        if re.search(r"[_.]", v) or re.search(r"[a-z][A-Z]", v):
+            return 0.15
+    if n >= 16 and k >= 3 and e >= 3.5:
+        return 0.95
+    if n >= 12 and k >= 3 and e >= 3.2:
+        return 0.85
+    if n >= 20 and k >= 2 and e >= 3.8:
+        return 0.85
+    if v.isalpha() and v.islower():
+        return 0.2 if pronounceable(v) else 0.6
+    if v.isalpha():
+        return 0.6 if e > 3.0 and not pronounceable(v) else 0.3
+    if k >= 2 and n >= 8:
+        return 0.55
+    return 0.35
+
+
+# ----------------------------------------------------------------------------------------- key names
+
+STRONG_KEY = re.compile(
+    r"(?i)(passw(or)?d|passwd|\bpw\b|_pw\b|\bpwd|_pwd|pass(?!age|ive|enger|ed\b|ing|thru|through|_?port|ion)|"
+    r"secret|token|api[_\-.]?key|apikey|access[_\-.]?key|private[_\-.]?key|priv[_\-.]?key|"
+    r"auth(?!or|entic\w*_?(method|type|mode|url|endpoint|uri))|credential|creds?\b|salt|nonce|"
+    r"signing|signature|session[_\-.]?(key|id|secret)|cookie|bearer|consumer[_\-.]?key|client[_\-.]?key|"
+    r"master[_\-.]?key|encryption[_\-.]?key|enc[_\-.]?key|aes[_\-.]?key|hmac|otp|totp|mfa|pin\b|passphrase|"
+    r"(^|[_\-.])key$|^key[_\-.]|Key$|webhook|dsn|conn(ection)?[_\-.]?str)")
+SAFE_KEY = re.compile(
+    r"(?i)(_?id$|_?ids$|key_?id|_at$|_on$|algo|algorithm|_file$|file$|_path$|path$|_dir$|_name$|name$|header|"
+    r"_env$|env_?var|_type$|type$|_len$|length|size|count|version|ver$|hash|digest|sha\d*|md5|checksum|"
+    r"integrity|etag|rotat|expir|ttl|timeout|mode$|method|policy|format|prefix|suffix|label|field|param|"
+    r"_url$|url$|uri$|endpoint|host|port|_ref$|vector|template|regex|pattern|placeholder|example|sample|"
+    r"description|message|title|text|hint|help|error|_msg|enabled|required|min|max|kind|class|style|color|"
+    r"icon|image|locale|lang|charset|encoding|provider|issuer|audience|scope|realm|_store$|backend|"
+    r"keyboard|keys$|keystore_type|key_?size|key_?usage|key_?pair_?name|key_?alias|keyword)")
+
+
+def key_class(key: str) -> str:
+    k = key.strip("\"'` ")
+    if not k:
+        return "none"
+    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token)$", k):
+        return "safe"
+    if STRONG_KEY.search(k):
+        return "strong"
+    return "neutral"
+
+
+# ----------------------------------------------------------------------------------------- known formats
+
+KNOWN = [
+    (r"\b(?:AKIA|ASIA|AGPA|AIDA|AROA|ANPA|ANVA|AIPA)[0-9A-Z]{16}\b", 0.95),
+    (r"\bgh[pousr]_[A-Za-z0-9]{30,}\b", 0.97),
+    (r"\bgithub_pat_[A-Za-z0-9_]{30,}\b", 0.97),
+    (r"\bglpat-[A-Za-z0-9_\-]{20,}\b", 0.97),
+    (r"\bxox[abposr]-[A-Za-z0-9-]{10,}\b", 0.97),
+    (r"\bhttps://hooks\.slack\.com/services/[A-Za-z0-9/]+", 0.95),
+    (r"\b[sr]k_(?:live|test)_[A-Za-z0-9]{10,}\b", 0.97),
+    (r"\bwhsec_[A-Za-z0-9]{20,}\b", 0.95),
+    (r"\bAIza[0-9A-Za-z_\-]{30,}\b", 0.95),
+    (r"\bya29\.[0-9A-Za-z_\-]{20,}", 0.95),
+    (r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}", 0.92),
+    (r"\bv[1-4]\.(?:local|public)\.[A-Za-z0-9_\-]{20,}(?:\.[A-Za-z0-9_\-]+)?", 0.95),
+    (r"\bk[1-4]\.(?:local|public|secret|lid|pid|sid|local-wrap|secret-wrap|local-pw|secret-pw|seal)\.[A-Za-z0-9_\-]{20,}", 0.95),
+    (r"\bS[UACNOPX][A-Z2-7]{55}\b", 0.95),  # nkey seeds
+    (r"\bAC[0-9a-f]{32}\b", 0.85),  # twilio account sid
+    (r"\bSK[0-9a-f]{32}\b", 0.85),
+    (r"\bkey-[0-9a-z]{32}\b", 0.9),  # mailgun
+    (r"\bSG\.[A-Za-z0-9_\-]{16,}\.[A-Za-z0-9_\-]{20,}\b", 0.97),
+    (r"\bnpm_[A-Za-z0-9]{36}\b", 0.97),
+    (r"\bpypi-[A-Za-z0-9_\-]{50,}", 0.97),
+    (r"\bshp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}\b", 0.97),
+    (r"\bhv[sbr]\.[A-Za-z0-9_\-]{24,}", 0.95),
+    (r"\bdop_v1_[a-f0-9]{64}\b|\bdo[or]_v1_[a-f0-9]{64}\b", 0.97),
+    (r"\bdapi[0-9a-f]{32}\b", 0.95),
+    (r"\bph[cx]_[A-Za-z0-9]{30,}\b", 0.9),
+    (r"\bPMAK-[0-9a-f]{24}-[0-9a-f]{34}\b", 0.97),
+    (r"\blin_api_[A-Za-z0-9]{30,}\b", 0.97),
+    (r"\bfigd_[A-Za-z0-9_\-]{30,}\b", 0.97),
+    (r"\bsl\.[A-Za-z0-9_\-]{100,}", 0.9),
+    (r"\bsk-(?:proj-|ant-[a-z0-9]+-)?[A-Za-z0-9_\-]{20,}\b", 0.9),
+    (r"\bAGE-SECRET-KEY-1[0-9A-Z]{58}\b", 0.97),
+    (r"\bgl(?:sa|c|rt|dt|ft|imt|ptt)_[A-Za-z0-9_\-]{20,}", 0.95),
+    (r"\beyJrIjoi[A-Za-z0-9+/=]{20,}", 0.95),
+    (r"\b\d{8,10}:AA[A-Za-z0-9_\-]{33}\b", 0.95),  # telegram bot
+    (r"\bwx[0-9a-f]{16}\b", 0.7),  # wechat app id
+    (r"\b[A-Za-z0-9.\-]+\.firebaseio\.com\b", 0.7),
+    (r"\bDefaultEndpointsProtocol=[^\s;\"']+;AccountName=[^\s;\"']+;AccountKey=([A-Za-z0-9+/=]{40,})", 0.95),
+    (r"\bAccountKey=([A-Za-z0-9+/=]{40,})", 0.95),
+    (r"\bSharedAccessSignature=[^\s\"']+|\bsig=[A-Za-z0-9%+/=]{30,}", 0.8),
+    (r"\b(?:EAACEdEose0cBA|EAAG)[0-9A-Za-z]{30,}", 0.95),
+    (r"\bAPI[_-]?KEY[_-]?[0-9A-F]{24,}\b", 0.7),
+]
+KNOWN_RE = [(re.compile(p), s) for p, s in KNOWN]
+# public documentation examples (AWS docs, jwt.io): never real
+DOC_EXAMPLES = {
+    "AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY", "AKIAI44QH8DHBEXAMPLE",
+    "je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKEY",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ."
+    "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+}
+
+
+def doc_example(v: str) -> bool:
+    if v in DOC_EXAMPLES or "EXAMPLE" in v:
+        return True
+    if v.startswith("eyJ"):
+        try:
+            body = v.split(".")[1]
+            dec = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)).decode("utf-8", "ignore")
+            if "John Doe" in dec or '"1234567890"' in dec:
+                return True
+        except Exception:  # noqa: BLE001
+            pass
+    return False
+
+
+# ----------------------------------------------------------------------------------------- network / PII
+
+PRIVATE_NETS = [ipaddress.ip_network(n) for n in
+                ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "fd00::/8")]
+DOC_NETS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
+IPV4_RE = re.compile(r"(?<![\w.])((?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})"
+                     r"(/\d{1,2})?(?![\w.])")
+HOST_RE = re.compile(r"(?<![\w.@-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23})(?![\w-]|\.[a-z0-9])",
+                     re.I)
+INTERNAL_SUFFIX = re.compile(
+    r"(?i)\.(internal|intranet|intra|corp|local|lan|private|priv|home|localdomain|cluster\.local|svc|"
+    r"consul|vpn|office|ad|int)$|\.rds\.amazonaws\.com$|\.cache\.amazonaws\.com$|"
+    r"\.(?:compute|ec2)\.internal$|\.redshift\.amazonaws\.com$|\.database\.windows\.net$|"
+    r"(^|\.)(int|internal|corp|intra|priv|private|mgmt|ops)\.[a-z0-9-]+\.[a-z]+$|-internal\.[a-z]+$")
+INFRA_LABEL = re.compile(
+    r"(?i)^(db|database|sql|mysql|pg|postgres|psql|mongo|mongodb|redis|memcache|cache|kafka|zk|zookeeper|mq|"
+    r"rabbit|rabbitmq|amqp|elastic|es|kibana|grafana|prometheus|prom|metrics|monitor|monitoring|jenkins|ci|cd|"
+    r"build|git|gitlab|gitea|svn|nexus|artifactory|registry|harbor|vault|consul|ldap|ad|dc|kdc|smb|nfs|nas|san|"
+    r"backup|bak|replica|primary|master|slave|standby|worker|node|k8s|kube|etcd|bastion|jump|jumphost|vpn|proxy|"
+    r"admin|intranet|internal|staging|stage|stg|dev|qa|uat|sandbox|test|preprod|prod|production|etl|batch|"
+    r"queue|cron|scheduler|airflow|spark|hadoop|hdfs|hive|presto|trino|warehouse|dwh|bi|reporting|crm|erp|hr|"
+    r"payroll|billing|payments|ledger|invoice|auth|sso|idp|keycloak|ntp|dns|smtp|imap|mail|mx|files|ftp|sftp)"
+    r"(?:[-_.]?\w*)?$")
+PUBLIC_LABEL = re.compile(r"(?i)^(www|blog|status|docs?|shop|store|portal|cdn|static|assets|media|img|images|"
+                          r"help|support|community|forum|news|press|careers|jobs|about|developer|developers|"
+                          r"api|public|web|app|apps|login|accounts|id|auth0|marketing|info|go|get|download|downloads)$")
+PUBLIC_DOMAINS = re.compile(
+    r"(?i)(^|\.)(github\.com|githubusercontent\.com|gitlab\.com|bitbucket\.org|google\.com|googleapis\.com|gstatic\.com|"
+    r"microsoft\.com|azure\.com|windows\.net|amazonaws\.com|cloudfront\.net|apple\.com|mozilla\.org|python\.org|"
+    r"pypi\.org|npmjs\.(com|org)|yarnpkg\.com|maven\.org|apache\.org|gradle\.org|golang\.org|go\.dev|rust-lang\.org|"
+    r"crates\.io|rubygems\.org|nuget\.org|docker\.(com|io)|quay\.io|gcr\.io|ghcr\.io|k8s\.io|kubernetes\.io|"
+    r"cloudflare\.com|akamai\.net|fastly\.net|jsdelivr\.net|unpkg\.com|w3\.org|ietf\.org|example\.(com|org|net)|"
+    r"wikipedia\.org|stackoverflow\.com|twitter\.com|x\.com|facebook\.com|linkedin\.com|youtube\.com|slack\.com|"
+    r"stripe\.com|paypal\.com|twilio\.com|sendgrid\.(com|net)|mailgun\.(org|net)|openai\.com|anthropic\.com|"
+    r"letsencrypt\.org|ubuntu\.com|debian\.org|redhat\.com|centos\.org|fedoraproject\.org|archlinux\.org|"
+    r"terraform\.io|hashicorp\.com|readthedocs\.(io|org)|sourceforge\.net|gnu\.org|kernel\.org|jetbrains\.com|"
+    r"schema\.org|opensource\.org|creativecommons\.org|json-schema\.org|localhost|test|invalid|onion)$")
+TLD_OK = re.compile(r"(?i)\.(com|net|org|io|de|cloud|dev|app|co|uk|eu|fr|nl|ch|at|it|es|pl|se|no|dk|fi|ru|cn|jp|"
+                    r"us|ca|au|in|br|biz|info|tech|ai|internal|intranet|intra|corp|local|lan|private|priv|home|"
+                    r"localdomain|svc|consul|vpn|office|int|xyz|online|site|systems|services|gmbh|ag)$")
+FILE_EXT_TLD = re.compile(r"(?i)\.(py|js|ts|go|rb|java|kt|cs|c|h|cpp|hpp|rs|sh|md|txt|json|ya?ml|toml|ini|cfg|conf|"
+                          r"xml|html?|css|scss|png|jpe?g|gif|svg|ico|zip|tar|gz|tgz|bz2|xz|jar|war|so|dll|exe|lock|"
+                          r"log|pem|crt|key|csv|tsv|sql|db|bak|tmp|swp|properties|gradle|php|pl|lua|vue|jsx|tsx|"
+                          r"mjs|cjs|map|min|proto|tf|tfvars|j2|tpl|erb|ex|exs|scala|swift|m|mm|dart|r|jl|vim|ps1|bat)$")
+EMAIL_RE = re.compile(r"(?<![\w.+-])([A-Za-z0-9][\w.+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})(?![\w-])")
+PERSONAL_MAIL = re.compile(r"(?i)@(gmail|googlemail|web|gmx|t-online|yahoo|hotmail|outlook|live|icloud|me|mac|aol|"
+                           r"proton(mail)?|pm|mail|posteo|freenet|arcor|yandex|ya|mail\.ru|qq|163|126|zoho|gmx\.net|"
+                           r"online|kabelmail|vodafone|orange|free|laposte|libero|virgilio|seznam|wp|o2|bluewin)\.")
+ROLE_LOCAL = re.compile(r"(?i)^(info|hello|hi|contact|press|media|privacy|security|abuse|support|help|sales|"
+                        r"marketing|admin|administrator|webmaster|postmaster|hostmaster|noreply|no-reply|donotreply|"
+                        r"do-not-reply|jobs|careers|hr|office|team|billing|invoice|accounts|legal|compliance|dpo|"
+                        r"datenschutz|kontakt|service|newsletter|notifications?|alerts?|ops|devops|it|dev|"
+                        r"engineering|root|mailer-daemon|bounce|feedback|partners?|events?|community|oncall|"
+                        r"on-call|status|git|ci|build|bot|robot|system|mail|test|example|user|users|nobody)$")
+PHONE_RE = re.compile(r"(?<![\w+])(\+\d{1,3}[\s.\-]?\(?\d{1,5}\)?(?:[\s.\-]?\d{2,5}){1,4})(?![\w])")
+IBAN_RE = re.compile(r"\b([A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?)\b")
+
+
+def iban_ok(s: str) -> bool:
+    s = s.replace(" ", "")
+    if len(s) < 15 or len(s) > 34:
+        return False
+    r = s[4:] + s[:4]
+    num = "".join(str(int(c, 36)) for c in r)
+    try:
+        return int(num) % 97 == 1
+    except ValueError:
+        return False
+
+
+def fake_phone(p: str) -> bool:
+    d = re.sub(r"\D", "", p)
+    if re.search(r"555\s?-?\s?01\d\d", p) or "5550" in d and d.find("5550") >= 1:
+        return True
+    if "79460" in d or re.search(r"7946\s?0", p):
+        return True
+    if re.search(r"1234567|2345678|0000000|1111111|9876543", d):
+        return True
+    return len(d) < 9
+
+
+# first names (hand-written, common German/English); used only next to a capitalised surname
+FIRST_NAMES = set("""
+anna emma mia lena lea lina laura clara sarah sophie sofia hannah hanna marie maria lisa julia katharina eva
+nina lara luisa johanna paula amelie charlotte ella emilia frieda greta ida jana jasmin jessica jule julia
+kathrin lisa melanie miriam nadine natalie nicole petra sabine sandra simone stefanie susanne tanja ursula
+vanessa verena yvonne alice olivia ava isabella sophia mila zoe chloe lily grace ruby ellie amy kate emily
+noah ben paul leon finn felix jonas elias luis lukas luca max maximilian moritz niklas tim tom jan jakob
+david daniel michael thomas andreas stefan christian alexander markus martin peter frank klaus jürgen juergen
+uwe wolfgang dieter hans karl fritz otto anton emil oskar theo henry jack james john robert william richard
+joseph charles george edward oliver harry jacob ethan liam mason logan lucas samuel sebastian simon tobias
+florian philipp patrick matthias sven jens kai lars nils ole erik eric mark kevin brian steven sven björn
+bjoern julian fabian dominik benedikt johannes jonathan jonah leo levi aaron adam alex chris sam ali mehmet
+ahmet ayse fatma can emre murat selin elif zeynep ivan olga dmitri sergei natasha yuki hiro wei li chen
+""".split())
+NAME_RE = re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]{1,14})\s+([A-ZÄÖÜ][a-zäöüß]{2,20}(?:-[A-ZÄÖÜ][a-zäöüß]{2,20})?)\b")
+FAKE_PERSON = re.compile(r"(?i)^(john|jane|max|erika|maria|john|richard|joe|jane)\s+(doe|mustermann|musterfrau|roe|"
+                         r"public|bloggs|smith)$")
+
+
+# ----------------------------------------------------------------------------------------- helpers
+
+CODE_EXT = {".py", ".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs", ".java", ".go", ".rb", ".php", ".cs", ".kt",
+            ".scala", ".swift", ".rs", ".c", ".cc", ".cpp", ".h", ".hpp", ".m", ".dart", ".lua", ".pl", ".groovy",
+            ".ex", ".exs", ".vue"}
+COMMENT_START = re.compile(r"^\s*(#|//|/\*|\*|--|;|<!--|%|rem\b|REM\b|')")
+
+
+def line_spans(text: str):
+    off = 0
+    for i, line in enumerate(text.split("\n"), 1):
+        yield i, off, line
+        off += len(line) + 1
+
+
+# quoted string literals on a line
+STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q)).)*)(?P=q)")
+
+# key  op  value  (value quoted or bare)
+ASSIGN_RE = re.compile(
+    r"(?P<key>[A-Za-z_$@][\w.\-$\[\]@]*?)(?P<kq>[\"'`]?)\]?\s*(?P<op>:=|=>|->|\?=|\+=|=|:|\bis\b|\bto\b)\s*"
+    r"(?:(?:new\s+)?[A-Za-z_][\w.]*\(\s*)?"  # String("x"), types.StringValue("x"), new Credential("x")
+    r"(?P<q>[\"'`]?)(?P<val>(?(q)(?:\\.|(?!(?P=q)).)*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
+XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
+CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
+SETTER_RE = re.compile(r"\.(?:set|with|put)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
+PUTKV_RE = re.compile(r"(?:put|set|setenv|Setenv|setProperty|add|header|setHeader|append)\(\s*[\"'](?P<key>[\w.\-]+)[\"']\s*,"
+                      r"\s*(?:[A-Za-z_][\w.]*\(\s*)?(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
+AUTH_HDR_RE = re.compile(
+    r"(?i)\b(?:basic|bearer|ntlm|negotiate|digest|token|apikey|api-key|sso-key|key)\s+([A-Za-z0-9+/=._~\-]{8,}=*)")
+URL_CRED_RE = re.compile(r"(?i)\b[a-z][a-z0-9+.\-]*://(?P<user>[^\s:/@\"'<>]{1,64}):(?P<pw>[^\s@/\"'<>]{1,128})@"
+                         r"(?P<host>[^\s/:\"'<>]+)")
+PEM_RE = re.compile(r"-----BEGIN ((?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?)-----(.*?)-----END \1-----", re.S)
+CHARCODE_RE = re.compile(
+    r"(?:fromCharCode|bytes|byte|bytearray|\[\]byte|chr|char|pack|new\s+byte\[\]|Buffer\.from|Uint8Array)\s*[\(\{\[]\s*"
+    r"\[?\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]?")
+NUMLIST_RE = re.compile(r"\[\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]")
+CONCAT_RE = re.compile(r"(?P<q>[\"'])(?P<a>[^\"'\n]{2,})(?P=q)\s*\+\s*(?P<q2>[\"'])(?P<b>[^\"'\n]{2,})(?P=q2)"
+                       r"(?:\s*\+\s*(?P<q3>[\"'])(?P<c>[^\"'\n]{2,})(?P=q3))?")
+TOKEN_RE = re.compile(r"[A-Za-z0-9+/=_\-.~%!@#$&*?^]{6,}")
+CRED_WORDS = re.compile(r"(?i)(passw|password|passwd|pwd|\bpw\b|login|logon|credential|creds|secret|token|api[ _-]?key|"
+                        r"unlock|access code|passcode|pin\b|auth|bearer|vault|rotate|leaked|private key|ssh key|"
+                        r"\bkey\b|sign(ing)? key|cookie|session)")
+
+
+def b64_decode(v: str):
+    s = v.strip()
+    if len(s) < 8 or not B64_RE.match(s):
+        return None
+    try:
+        pad = "=" * (-len(s) % 4)
+        raw = base64.urlsafe_b64decode(s.replace("+", "-").replace("/", "_") + pad)
+    except (binascii.Error, ValueError):
+        return None
+    try:
+        t = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    if not t or sum(ch.isprintable() for ch in t) < 0.95 * len(t):
+        return None
+    return t
+
+
+def hex_decode(v: str):
+    if len(v) < 16 or len(v) % 2 or not HEX_RE.match(v):
+        return None
+    try:
+        t = bytes.fromhex(v).decode("utf-8")
+    except (ValueError, UnicodeDecodeError):
+        return None
+    if not t or not all(ch.isprintable() for ch in t):
+        return None
+    return t
+
+
+SAFE_DECODED = re.compile(r"(?i)^(\w+:\d+:(offset|page|cursor|limit):\d+|[\w-]+:\d+|\{\"?(page|offset|cursor)|"
+                          r"(page|offset|cursor|limit)[=:]\d+)")
+
+
+def decoded_secretness(t: str) -> float:
+    """how secret-like is decoded content"""
+    if SAFE_DECODED.match(t) or len(t) < 4:
+        return 0.0
+    if re.match(r"^[\w.\-@]{1,64}:[^\s:]{3,}$", t):  # user:pass
+        return 0.9
+    for rx, s in KNOWN_RE:
+        if rx.search(t):
+            return s
+    if t.startswith("-----BEGIN"):
+        return 0.95
+    r = randomness(t)
+    if r >= 0.5:
+        return r
+    if re.search(r"[A-Za-z]", t) and re.search(r"\d", t) and len(t) >= 6 and " " not in t:
+        return 0.55  # word+digits passwords after decoding
+    return 0.0
+
+
+# ----------------------------------------------------------------------------------------- main detector
+
+class FileCtx:
+    def __init__(self, rel: str, text: str, repo_ctx: "RepoCtx"):
+        self.rel = rel
+        self.text = text
+        self.ext = Path(rel).suffix.lower()
+        self.in_code = self.ext in CODE_EXT
+        self.repo = repo_ctx
+        self.cands: list[Cand] = []
+
+    def add(self, s, e, score, kind, ln, **meta):
+        if e <= s:
+            return
+        v = self.text[s:e]
+        if "\n" in v:
+            return
+        self.cands.append(Cand(s, e, score, kind, ln, meta=meta))
+
+
+class RepoCtx:
+    """repo-wide facts mined from docs: our zones, our IP blocks, public hosts, invented people."""
+
+    def __init__(self):
+        self.internal_zones: set[str] = set()
+        self.public_hosts: set[str] = set()
+        self.internal_hosts: set[str] = set()
+        self.internal_nets: list = []
+        self.fake_people: set[str] = set()
+        self.company_domains: set[str] = set()
+
+
+ZONE_HINT = re.compile(r"(?i)(our own machines|private zone|internal zone|not reachable|none of these are reachable|"
+                       r"internal only|internal hosts|our servers|belongs? to us|our zone|our network|"
+                       r"intranet|behind the vpn|private network|internal network)")
+NET_RE = re.compile(r"\b(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/\d{1,2})\b")
+
+
+def mine_repo(files: dict) -> RepoCtx:
+    ctx = RepoCtx()
+    for rel, text in files.items():
+        if len(text) > 200_000:
+            continue
+        for ln, off, line in line_spans(text):
+            low = line.lower()
+            if ZONE_HINT.search(line):
+                for m in re.finditer(r"`([a-z0-9.-]+\.[a-z]{2,})`|zone\s+[`'\"]?([a-z0-9.-]+\.[a-z]{2,})", line, re.I):
+                    z = (m.group(1) or m.group(2)).lower()
+                    if not PUBLIC_DOMAINS.search(z):
+                        ctx.internal_zones.add(z)
+                for m in NET_RE.finditer(line):
+                    try:
+                        ctx.internal_nets.append(ipaddress.ip_network(m.group(1), strict=False))
+                    except ValueError:
+                        pass
+            if re.search(r"(?i)\bpublic\b|our website|status page|is the one|not ours|which they operate|"
+                         r"they operate|third[- ]party|vendor", line):
+                for m in HOST_RE.finditer(line):
+                    h = m.group(1).lower()
+                    if re.search(r"(?i)public|website|status|not ours|they operate", line):
+                        ctx.public_hosts.add(h)
+            if re.search(r"(?i)invented|fictional|made[- ]up|fake (customer|person|user)s?|test (customer|person)s?",
+                         line):
+                for m in NAME_RE.finditer(line):
+                    ctx.fake_people.add(m.group(0))
+    return ctx
+
+
+def host_score(h: str, ctx: RepoCtx) -> float:
+    h = h.lower().rstrip(".")
+    if FILE_EXT_TLD.search(h) and not INTERNAL_SUFFIX.search(h):
+        return 0.0
+    if not TLD_OK.search(h):
+        return 0.0
+    labels = h.split(".")
+    if len(labels) < 2:
+        return 0.0
+    if h in ctx.public_hosts:
+        return 0.0
+    if h in ctx.internal_hosts:
+        return 0.9
+    for z in ctx.internal_zones:
+        if h.endswith("." + z) or h == z:
+            return 0.85
+    if PUBLIC_DOMAINS.search(h):
+        if re.search(r"\.(rds|cache|redshift)\.amazonaws\.com$|\.compute\.internal$", h):
+            return 0.9
+        return 0.0
+    if INTERNAL_SUFFIX.search(h):
+        return 0.85
+    if len(labels) >= 3:
+        first = labels[0]
+        if PUBLIC_LABEL.match(first):
+            return 0.1
+        if INFRA_LABEL.match(first) or re.search(r"\d", first):
+            return 0.7
+        return 0.35
+    return 0.1
+
+
+def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
+    try:
+        a = ipaddress.ip_address(ip)
+    except ValueError:
+        return 0.0
+    if net:
+        try:
+            n = ipaddress.ip_network(ip + net, strict=False)
+        except ValueError:
+            return 0.0
+        if any(n.subnet_of(x) for x in PRIVATE_NETS if x.version == 4):
+            return 0.8
+        if any(n == x or n.subnet_of(x) for x in ctx.internal_nets):
+            return 0.85
+        return 0.0
+    if a.is_loopback or a.is_unspecified or a.is_multicast or str(a).startswith(("0.", "255.")):
+        return 0.0
+    if any(a in x for x in DOC_NETS):
+        return 0.0
+    if any(a in x for x in ctx.internal_nets):
+        return 0.9
+    if any(a in x for x in PRIVATE_NETS):
+        return 0.85
+    return 0.0
+
+
+def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
+    if not v or len(v) > 400:
+        return 0.0
+    if is_placeholder(v) or doc_example(v):
+        return 0.0
+    r = randomness(v)
+    if kc == "safe":
+        return 0.0 if r < 0.95 else 0.3
+    if kc == "strong":
+        if len(v) < 4:
+            return 0.0
+        if " " in v.strip() and len(v.split()) > 2:
+            return 0.0
+        if re.search(r"(?i)(env|config|settings|options|params|args|self|this|props|request|req|cfg)\.", v):
+            return 0.0
+        if r >= 0.5:
+            return 0.9
+        if re.search(r"\d", v) and re.search(r"[A-Za-z]", v):
+            return 0.75
+        if re.search(r"[^\w\s]", v) and len(v) >= 6:
+            return 0.7
+        if v.isalpha() and len(v) >= 5:
+            return 0.55 if not pronounceable(v) else 0.4
+        return 0.35
+    # neutral key name (renamed / camouflaged): rely on the value's shape
+    if r >= 0.85:
+        return 0.85
+    if r >= 0.6:
+        return 0.6
+    return r * 0.7
+
+
+def detect_file(fc: FileCtx):
+    text = fc.text
+    ext = fc.ext
+    ctx = fc.repo
+    # PEM private keys: mask each body line
+    for m in PEM_RE.finditer(text):
+        off = m.start(2)
+        body = m.group(2)
+        ln0 = text.count("\n", 0, off) + 1
+        for i, part in enumerate(body.split("\n")):
+            stripped = part.strip().strip("\"',\\n+")
+            if len(stripped) >= 8 and not part.strip().startswith(("Proc-Type", "DEK-Info", "Comment")):
+                st = off + part.find(stripped)
+                fc.add(st, st + len(stripped), 0.95, "pem", ln0 + i)
+            off += len(part) + 1
+    for ln, off, line in line_spans(text):
+        if len(line) > 20000:
+            continue
+        detect_line(fc, ln, off, line)
+
+
+def detect_line(fc: FileCtx, ln: int, off: int, line: str):
+    ctx = fc.repo
+    is_comment = bool(COMMENT_START.match(line))
+    # known formats anywhere
+    for rx, sc in KNOWN_RE:
+        for m in rx.finditer(line):
+            g = 1 if m.groups() and m.group(1) else 0
+            v = m.group(g)
+            if doc_example(v):
+                continue
+            fc.add(off + m.start(g), off + m.end(g), sc, "known", ln)
+    # URL credentials
+    for m in URL_CRED_RE.finditer(line):
+        pw = m.group("pw")
+        if is_placeholder(pw) or pw.startswith(("%", "$")) or pw in ("pass", "password", "pwd"):
+            continue
+        fc.add(off + m.start("pw"), off + m.end("pw"), 0.9, "urlcred", ln)
+    # Authorization schemes
+    for m in AUTH_HDR_RE.finditer(line):
+        v = m.group(1)
+        pre = line[max(0, m.start() - 40):m.start()].lower()
+        word = line[m.start():m.start(1)].strip().lower()
+        if is_placeholder(v) or doc_example(v) or TEMPLATE_RE.search(v):
+            continue
+        if word in ("token", "key") and not re.search(r"auth|header|bearer", pre):
+            continue
+        r = randomness(v)
+        dec = b64_decode(v)
+        if word == "basic" and dec and ":" in dec:
+            sc = 0.95
+        elif r >= 0.5 or word in ("ntlm", "negotiate"):
+            sc = 0.9
+        elif word in ("bearer", "basic") and len(v) >= 8:
+            sc = 0.6
+        else:
+            continue
+        fc.add(off + m.start(1), off + m.end(1), sc, "authhdr", ln)
+    # assignments
+    for m in ASSIGN_RE.finditer(line):
+        key, v, q = m.group("key"), m.group("val"), m.group("q")
+        if not v:
+            continue
+        if m.group("op") in ("is", "to") and not CRED_WORDS.search(key):
+            continue
+        if not q and fc.in_code and not is_comment:
+            # bare word in code is an identifier / expression, unless it is clearly random material
+            if randomness(v) < 0.85 or re.match(r"^[A-Za-z_][\w.]*$", v) and not re.search(r"\d", v):
+                continue
+        if not q and v.endswith(("(", "\\")):
+            continue
+        kc = key_class(key)
+        sc = value_score(key, v, kc, fc, line)
+        if sc > 0.05:
+            fc.add(off + m.start("val"), off + m.end("val"), sc, f"assign:{kc}", ln, key=key)
+    for rx in (XML_ELEM_RE, SETTER_RE, PUTKV_RE, CLI_FLAG_RE):
+        for m in rx.finditer(line):
+            key, v = m.group("key"), m.group("val")
+            kc = key_class(key)
+            if rx is CLI_FLAG_RE:
+                if not re.match(r"(?i)^--?(p|pass|password|passwd|pwd|token|secret|api-?key|key|auth|u|user)$", key):
+                    continue
+                if key in ("-u", "--user", "-U"):
+                    if ":" not in v:
+                        continue
+                    v2 = v.split(":", 1)[1]
+                    s = off + m.start("val") + v.index(":") + 1
+                    if not is_placeholder(v2):
+                        fc.add(s, s + len(v2), 0.85, "cli", ln)
+                    continue
+                kc = "strong"
+            sc = value_score(key, v, kc, fc, line)
+            if sc > 0.05:
+                fc.add(off + m.start("val"), off + m.end("val"), sc, f"kv:{kc}", ln, key=key)
+    # positional credentials in connect/login calls: f("user", "pw", ...)
+    if re.search(r"(?i)(connect|login|log_in|signin|sign_in|auth\w*|open_conn\w*|credentials?|session)\s*\(", line):
+        strs = [m for m in STR_RE.finditer(line)]
+        for m in strs[1:]:
+            v = m.group("v")
+            if is_placeholder(v) or host_score(v, ctx) > 0.3 or "." in v and " " not in v and not re.search(r"[!@#$%^&*]", v):
+                continue
+            r = randomness(v)
+            looks_pw = (re.search(r"\d", v) and re.search(r"[A-Za-z]", v) and len(v) >= 6) or r >= 0.5 or \
+                re.search(r"[^\w\s.-]", v)
+            if looks_pw and " " not in v:
+                fc.add(off + m.start("v"), off + m.end("v"), 0.6, "callpos", ln)
+    # string concatenations ("ab" + "cd") -> judge joined value, mask parts
+    for m in CONCAT_RE.finditer(line):
+        parts = [(m.start(g), m.end(g)) for g in ("a", "b", "c") if m.group(g)]
+        joined = "".join(m.group(g) for g in ("a", "b", "c") if m.group(g))
+        pre = line[:m.start()]
+        km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=(])\s*[\w.]*\(?\s*$", pre)
+        kc = key_class(km.group(1)) if km else ("strong" if CRED_WORDS.search(pre) else "neutral")
+        sc = value_score(km.group(1) if km else "", joined, kc, fc, line)
+        if re.search(r"[\s/<>{}()]", joined) or "%" in joined:
+            sc = min(sc, 0.2)
+        if sc >= 0.5:
+            for s, e in parts:
+                fc.add(off + s, off + e, sc, "concat", ln)
+    # char code arrays
+    for rx in (CHARCODE_RE, NUMLIST_RE):
+        for m in rx.finditer(line):
+            nums = [int(x) for x in re.findall(r"\d+", m.group("nums"))]
+            if not all(32 <= x < 127 for x in nums):
+                continue
+            dec = "".join(chr(x) for x in nums)
+            pre = line[:m.start()]
+            km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=(])\s*[^=:]*$", pre)
+            kc = key_class(km.group(1)) if km else "neutral"
+            sc = max(value_score("", dec, kc, fc, line), decoded_secretness(dec) if kc != "safe" else 0)
+            if sc >= 0.5:
+                fc.add(off + m.start("nums"), off + m.end("nums"), max(sc, 0.8), "charcodes", ln)
+    # base64 / hex encoded literals: decode and judge content
+    for m in TOKEN_RE.finditer(line):
+        v = m.group(0).rstrip(".,;:")
+        if len(v) < 8:
+            continue
+        dec = b64_decode(v) if not HEX_RE.match(v) else hex_decode(v)
+        if dec is None and HEX_RE.match(v):
+            dec = b64_decode(v) if len(v) % 4 == 0 else None
+        if not dec:
+            continue
+        ds = decoded_secretness(dec)
+        if ds >= 0.5:
+            pre = line[:m.start()]
+            km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=])\s*[\"']?$", pre)
+            if km and key_class(km.group(1)) == "safe":
+                continue
+            if re.search(r"(?i)(integrity|sha\d+[-:]|data:|base64,|font|image|png|jpe?g|gif|woff|svg)", pre[-60:]):
+                continue
+            fc.add(off + m.start(), off + m.start() + len(v), max(ds, 0.75), "decoded", ln)
+    # network: IPs and internal hosts
+    for m in IPV4_RE.finditer(line):
+        sc = ip_score(m.group(1), m.group(2), ctx)
+        if sc > 0:
+            end = m.end(2) if m.group(2) else m.end(1)
+            fc.add(off + m.start(1), off + end, sc, "ip", ln)
+    if "." in line:
+        for m in HOST_RE.finditer(line):
+            h = m.group(1)
+            pre = line[max(0, m.start() - 1):m.start()]
+            if pre == "@":
+                continue
+            sc = host_score(h, ctx)
+            if sc > 0.05:
+                fc.add(off + m.start(1), off + m.end(1), sc, "host", ln)
+    # PII
+    if "@" in line:
+        for m in EMAIL_RE.finditer(line):
+            e = m.group(1)
+            local, dom = e.split("@", 1)
+            d = dom.lower()
+            if PUBLIC_DOMAINS.search(d) or re.search(r"(?i)example|test|localhost|invalid|noreply|users\.noreply", d):
+                continue
+            if ROLE_LOCAL.match(local):
+                continue
+            if PERSONAL_MAIL.search("@" + d):
+                sc = 0.85
+            elif re.match(r"^[a-z]+[._-][a-z]+$|^[a-z]\.[a-z]+$", local, re.I):
+                sc = 0.6
+            else:
+                sc = 0.3
+            fc.add(off + m.start(1), off + m.end(1), sc, "email", ln)
+    if "+" in line:
+        for m in PHONE_RE.finditer(line):
+            p = m.group(1)
+            if fake_phone(p) or len(re.sub(r"\D", "", p)) < 9:
+                continue
+            fc.add(off + m.start(1), off + m.end(1), 0.75, "phone", ln)
+    for m in IBAN_RE.finditer(line):
+        if iban_ok(m.group(1)):
+            fc.add(off + m.start(1), off + m.end(1), 0.85, "iban", ln)
+    for m in NAME_RE.finditer(line):
+        first, last = m.group(1), m.group(2)
+        full = m.group(0)
+        if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
+            continue
+        if last.lower() in FIRST_NAMES and last.lower() not in ("paul", "otto", "simon", "frank", "martin", "kai"):
+            pass
+        fc.add(off + m.start(), off + m.end(), 0.6, "name", ln)
+    # free text / comments: credential word + random token
+    if CRED_WORDS.search(line) and (is_comment or fc.ext in (".md", ".txt", ".rst", "") or "#" in line or "//" in line):
+        for m in TOKEN_RE.finditer(line):
+            v = m.group(0).rstrip(".,;:!?)")
+            if len(v) < 6 or is_placeholder(v) or doc_example(v):
+                continue
+            if "://" in line[max(0, m.start() - 3):m.start() + 3]:
+                continue
+            r = randomness(v)
+            if r >= 0.55 and not re.match(r"^[A-Za-z]+$", v) or r >= 0.6:
+                fc.add(off + m.start(), off + m.start() + len(v), 0.55 + 0.4 * (r - 0.55), "prose", ln)
+            elif re.search(r"\d", v) and re.search(r"[A-Za-z]", v) and re.search(r"(?i)(login|password|passw|pw\b)"
+                                                                               r".{0,40}$", line[:m.start()]):
+                fc.add(off + m.start(), off + m.start() + len(v), 0.6, "prose_pw", ln)
+
+
+def resolve(cands: list[Cand], threshold=MASK):
+    """keep masked spans; on overlap keep the union of masked spans (merge happens in gateway)."""
+    return [(c.start, c.end) for c in cands if c.score >= threshold]
+
+
+def detect(files: dict) -> tuple[dict, dict]:
+    ctx = mine_repo(files)
+    out, allc = {}, {}
+    for rel, text in files.items():
+        if "\x00" in text[:4096]:
+            continue
+        fc = FileCtx(rel, text, ctx)
+        detect_file(fc)
+        allc[rel] = fc.cands
+    return allc, ctx
