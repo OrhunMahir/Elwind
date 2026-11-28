@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GATEWAY = shlex.split(os.environ.get("GATEWAY_CMD", f"{sys.executable} {ROOT / 'gateway' / 'gateway.py'}"))
 sys.path.insert(0, str(ROOT / "tools"))
 import integrity_check as ic  # noqa: E402
+# files written by the docker image are owned by root; a non-root CI user cannot delete them (ignore_cleanup_errors)
 
 SCORER = ic.load_scorer()
 # flags that switch the Mellum2 layer on (before the subcommand); override with GATEWAY_MELLUM_ARGS
@@ -92,7 +93,7 @@ class Args:
 class ContractTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = tempfile.TemporaryDirectory()
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         cls.root = Path(cls.tmp.name)
         cls.repo = make_repo(cls.root)
         cls.out, cls.back = cls.root / "out", cls.root / "back"
@@ -181,7 +182,7 @@ class RestoreOfflineTest(unittest.TestCase):
     def test_restore_without_network(self):
         if not ic.can_unshare() or "docker" in " ".join(GATEWAY):
             self.skipTest("unshare -n not available (docker_gateway.sh already uses --network none)")
-        with tempfile.TemporaryDirectory() as t:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
             t = Path(t)
             repo = make_repo(t)
             mp = t / "m" / "mapping.json"
@@ -203,7 +204,7 @@ class PreexistingPlaceholderTest(unittest.TestCase):
     def test_literal_placeholder_in_input(self):
         extra = {"docs/template.md": "Replace <SECRET_1> and <SECRET_2> with your own values.\n",
                  "docs/also.py": f'X = "<SECRET_1>"\nY = "{K1}"\n'}
-        with tempfile.TemporaryDirectory() as t:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
             t = Path(t)
             repo = make_repo(t, extra)
             res = ic.check_repo(repo, GATEWAY, Args, SCORER, use_unshare=False)
@@ -268,7 +269,7 @@ class FailClosedTest(unittest.TestCase):
         cls.srv.daemon_threads = True
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         cls.url = f"http://127.0.0.1:{cls.srv.server_address[1]}"
-        cls.tmp = tempfile.TemporaryDirectory()
+        cls.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         cls.repo = make_repo(Path(cls.tmp.name))
         cls.results = {}
         cls.hits = {}
