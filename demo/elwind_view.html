@@ -3,160 +3,415 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elwind live view</title>
+<title>Elwind</title>
+<!-- One page, two tabs: Live demo (7 steps) and Proof. IDE look (docs/pitch-panel-redesign/README.md, section 5).
+     Nothing is loaded from the network: system font stacks only. Every number comes from the run or from
+     demo/pitch_scores.json. -->
 <style>
   :root {
-    --bg: #0b0f17; --panel: #121826; --panel2: #0f1420; --line: #222b3d; --text: #e6ebf5; --muted: #8a94a8;
-    --red: #ff5d6c; --red-bg: rgba(255, 93, 108, .16); --green: #3ddc97; --green-bg: rgba(61, 220, 151, .14);
-    --accent: #7aa2ff; --amber: #ffc857;
+    --editor: #1E1F22; --chrome: #2B2D30; --border: #3C3F45; --text: #DFE1E5; --muted: #A4A9B2; --lineno: #7D828B;
+    --red: #F75464; --red-bg: rgba(247,84,100,.13);
+    --ph: #A9C7FF; --ph-bg: rgba(107,155,250,.20); --link: #6B9BFA; --primary: #3574F0;
+    --amber: #F2C55C; --green: #5FB865; --green-bg: rgba(95,184,101,.18);
+    --k: #CF8E6D; --s: #6AAB73; --c: #8A8F98; --n: #2AACB8; --d: #7A9A80;
+    --ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     --ease: cubic-bezier(.22,.8,.24,1);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
-    font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
-  .app { display: grid; grid-template-rows: auto auto 1fr auto; height: 100vh; padding: 28px 48px 20px; gap: 18px; }
-  header { display: flex; align-items: center; gap: 18px; }
-  .logo { font-weight: 800; font-size: 28px; letter-spacing: .5px; }
-  .logo span { color: var(--accent); }
-  .mode { color: var(--muted); font-size: 15px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
-  .counter { margin-left: auto; display: flex; gap: 14px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; text-align: center; min-width: 150px; }
-  .stat b { display: block; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .stat small { color: var(--muted); font-size: 14px; }
-  .stat.prot b { color: var(--green); }
-  .stat.leak b { color: var(--green); }
-  .caption { font-size: 40px; font-weight: 700; line-height: 1.2; height: 124px; overflow: hidden; letter-spacing: -.3px; }
-  .caption .sub { display: block; font-size: 23px; font-weight: 400; color: #a7b0c2; margin-top: 10px; line-height: 1.35; }
-  .fade { animation: fade .55s var(--ease) both; }
-  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .stage { min-height: 0; display: grid; gap: 22px; }
-  .stage.one { grid-template-columns: 1fr; }
-  .stage.two { grid-template-columns: 1.7fr 1fr; }
-  .stage.two pre.code { font-size: 18px; }
-  .stage.wide { grid-template-columns: 2.6fr 1fr; }
-  .stage.even pre.code { word-break: normal; overflow-wrap: anywhere; font-size: 24px; }
-  .stage.wide pre.code.diff { font-size: 17px; line-height: 1.9; white-space: pre; word-break: normal; overflow-x: auto; }
-  .stage.even { grid-template-columns: 1fr 1fr; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  .panel h3 { margin: 0; padding: 12px 20px; font-size: 16px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
-  .panel h3 .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .panel .body { padding: 16px 20px; overflow: auto; }
-  pre.code { margin: 0; font: 21px/2.2 "JetBrains Mono", ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
-  .file { color: var(--muted); font: 15px ui-monospace, Menlo, monospace; margin: 4px 0 6px; }
-  .file + pre { margin-bottom: 18px; }
-  .sec { border-radius: 6px; padding: 1px 3px; transition: background .5s var(--ease), color .5s var(--ease), box-shadow .5s var(--ease); position: relative; }
-  .sec.hidden { background: transparent; color: inherit; }
-  .sec.red { background: var(--red-bg); color: var(--red); box-shadow: 0 0 0 1px rgba(255,93,108,.5); }
-  .sec.green { background: var(--green-bg); color: var(--green); box-shadow: 0 0 0 1px rgba(61,220,151,.45); }
-  .sec .tag { position: absolute; left: 0; top: -1.25em; font: 600 12px/1 -apple-system, sans-serif; color: var(--red);
-    background: #2a1218; border: 1px solid rgba(255,93,108,.5); border-radius: 6px; padding: 3px 6px; white-space: nowrap; opacity: 0; transition: opacity .35s var(--ease); pointer-events: none; }
-  .sec.red .tag { opacity: 1; }
-  .sec.scan { background: rgba(255,200,87,.22); color: var(--amber); box-shadow: 0 0 0 2px var(--amber), 0 0 22px rgba(255,200,87,.45); }
-  .side { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
-  .side > .panel { flex: 1 1 auto; }
-  #result:empty { display: none; }
-  .vault { font: 17px/1.5 "JetBrains Mono", ui-monospace, Menlo, monospace;
-    background-image: repeating-linear-gradient(transparent 0 47px, rgba(255,200,87,.10) 47px 48px); min-height: 100%; }
-  .vrow { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; column-gap: 10px; padding: 6px 6px; border-radius: 8px; transition: background .45s var(--ease), box-shadow .45s var(--ease); }
-  .vrow.new { animation: fade .5s var(--ease) both; }
-  .vrow.hot { background: rgba(255,200,87,.16); box-shadow: inset 3px 0 0 var(--amber); }
-  .vph { color: var(--green); } .varr { color: var(--muted); } .vval { color: var(--text); word-break: break-all; }
-  .vgrp { margin-bottom: 10px; }
-  .vghead { font: 600 13px -apple-system, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 6px 6px 2px; }
-  .vghead b { color: var(--amber); margin-left: 4px; }
-  .vrow { position: relative; user-select: none; overflow: hidden; }
-  .veye { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; color: var(--muted); transition: color .2s, background .2s; }
-  .veye:hover, .veye:focus-visible { color: var(--amber); background: rgba(255,200,87,.12); }
+  html, body { margin: 0; height: 100%; background: var(--editor); color: var(--text); font: 14px/1.45 var(--ui); overflow: hidden; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .mono { font-family: var(--mono); }
+  .app { display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+
+  /* top bar */
+  .top { flex: none; display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 16px; background: var(--chrome); border-bottom: 1px solid var(--border); }
+  .logo { font: 700 16px var(--mono); letter-spacing: -.02em; }
+  .vsep { width: 1px; height: 16px; background: var(--border); }
+  .tabs { display: flex; align-self: stretch; }
+  .tabs button { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 2px 16px 0; font-size: 14px; }
+  .tabs button.on { color: var(--text); font-weight: 600; background: var(--editor); border-bottom-color: var(--primary); }
+  .tabs kbd { font: 11px var(--mono); color: var(--lineno); border: 1px solid var(--border); border-radius: 3px; padding: 0 4px; }
+  .spacer { flex: 1; }
+  .proj { color: var(--muted); font-size: 13px; }
+  .chip { font-size: 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 3px 9px; white-space: nowrap; }
+  .chip.bad { color: var(--red); }
+  .chip.am { color: var(--amber); }
+
+  /* live: step bar */
+  .stepbar { flex: none; display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 16px 0 8px; background: var(--chrome); border-bottom: 1px solid var(--border); }
+  .steps { display: flex; align-self: stretch; overflow: hidden; }
+  .steps span { display: flex; align-items: center; gap: 8px; padding: 2px 16px 0; border-bottom: 2px solid transparent; font-size: 14.5px; color: var(--muted); white-space: nowrap; transition: color .3s var(--ease); }
+  .steps span i { font: normal 12.5px var(--mono); color: var(--lineno); }
+  .steps span.done i { color: var(--green); }
+  .steps span.cur { color: var(--text); font-weight: 600; border-bottom-color: var(--primary); }
+  .steps span.cur i { color: var(--text); }
+  .hint { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .btn { background: var(--primary); color: #fff; border: 1px solid var(--primary); border-radius: 4px; padding: 7px 18px; font-weight: 600; font-size: 14px; min-width: 96px; transition: opacity .2s; }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .err { color: var(--amber); font-size: 13px; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* live: headline */
+  .headline { flex: none; display: flex; align-items: center; gap: 24px; min-height: 104px; padding: 12px 24px; border-bottom: 1px solid var(--border); }
+  .hl { flex: 1; min-width: 0; }
+  .hl h1 { margin: 0; font-size: 31px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  .hl p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+  .fade { animation: fade .45s var(--ease) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .counters { display: flex; align-items: center; }
+  .counter { text-align: right; padding: 0 0 0 28px; }
+  .counter + .counter { border-left: 1px solid var(--border); margin-left: 28px; }
+  .counter b { display: block; font-size: 44px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .counter small { color: var(--muted); font-size: 13.5px; }
+
+  /* work area: editor (+ bottom tool window) and a right tool window */
+  .work { flex: 1; min-height: 0; display: flex; }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .aside { flex: none; width: 400px; display: flex; flex-direction: column; background: var(--chrome); border-left: 1px solid var(--border); min-height: 0; }
+  .etabs { flex: none; display: flex; height: 44px; background: var(--chrome); border-bottom: 1px solid var(--border); }
+  .etabs button { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-right: 1px solid var(--border); border-bottom: 2px solid transparent; color: var(--muted); padding: 0 22px; font-size: 13px; white-space: nowrap; }
+  .etabs button b { font: 500 14px var(--mono); color: var(--muted); }
+  .etabs button.on { background: var(--editor); color: var(--text); border-bottom-color: var(--primary); }
+  .etabs button.on b { color: var(--text); }
+  .etabs.ro button { cursor: default; }
+  .crumb { flex: none; display: flex; align-items: center; gap: 14px; height: 30px; padding: 0 22px; font-size: 13px; color: var(--muted); background: var(--editor); }
+  .crumb .path b { color: var(--text); font-weight: 400; }
+  .crumb .widget { margin-left: auto; display: flex; gap: 14px; }
+  .ok { color: var(--green); }
+  .bad { color: var(--red); }
+  .am { color: var(--amber); }
+
+  .code { flex: 1; min-height: 0; overflow: auto; position: relative; background: var(--editor); padding: 6px 0 20px; font: 16.5px/1.88 var(--mono); }
+  .ln { display: grid; grid-template-columns: 56px 14px 1fr; position: relative; }
+  .ln .no { color: var(--lineno); text-align: right; padding-right: 10px; user-select: none; }
+  .ln .gm { position: relative; }
+  .ln .gm::before { content: ""; position: absolute; left: 4px; top: 22%; bottom: 22%; width: 3px; border-radius: 1px; background: transparent; transition: background .35s var(--ease); }
+  .ln.g-red .gm::before { background: var(--red); }
+  .ln.g-blue .gm::before { background: var(--link); }
+  .ln.g-green .gm::before { background: var(--green); }
+  .ln.g-green { background: rgba(95,184,101,.06); }
+  .ln .tx { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 22px; min-height: 1.88em; }
+  .k { color: var(--k); } .s { color: var(--s); } .c { color: var(--c); } .n { color: var(--n); } .d { color: var(--d); }
+
+  /* marks: one meaning per color */
+  .m { position: relative; border-radius: 3px; transition: background .4s var(--ease), color .4s var(--ease), outline-color .4s var(--ease); }
+  .m.red { color: var(--red); background: var(--red-bg); text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .m.ph { color: var(--ph); background: var(--ph-bg); padding: 0 1px; }
+  .m.back { color: var(--text); background: var(--green-bg); }
+  .m.scan { color: var(--amber); outline: 1.5px solid var(--amber); outline-offset: 1px; background: rgba(242,197,92,.12); }
+  .m.gray { outline: 1.5px dashed var(--amber); outline-offset: 1px; }
+  .m.dot { text-decoration: underline dotted var(--lineno); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+  .m .tag { position: absolute; left: 0; top: -1.15em; font: 600 11px/1 var(--ui); color: var(--red); background: var(--editor); border: 1px solid var(--red); border-radius: 3px; padding: 2px 5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); text-decoration: none; }
+  .tags .m.red .tag { opacity: 1; }
+  .scanline { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--link); pointer-events: none; z-index: 2; transition: opacity .4s; }
+  .scanline::before { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 56px; background: rgba(107,155,250,.07); }
+  .scanline.done { opacity: 0; }
+  .loading { display: flex; gap: 10px; padding: 40px 72px; }
+  .loading i { width: 10px; height: 10px; border-radius: 50%; background: var(--link); animation: pulse 1s var(--ease) infinite; }
+  .loading i:nth-child(2) { animation-delay: .15s; } .loading i:nth-child(3) { animation-delay: .3s; }
+  @keyframes pulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+  /* bottom tool window */
+  .tw { flex: none; display: flex; flex-direction: column; background: var(--chrome); border-top: 1px solid var(--border); min-height: 0; }
+  .tw.agent { height: 34%; min-height: 220px; }
+  .tw.who { height: 40%; min-height: 230px; }
+  .twh { flex: none; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 22px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  .twh > b { color: var(--text); font-size: 14px; font-weight: 600; }
+  .twh .pill { border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; color: var(--muted); }
+  .twh .pill b { color: var(--text); font-weight: 600; }
+  .twh .r { margin-left: auto; }
+  .tb { flex: 1; min-height: 0; overflow: auto; padding: 12px 22px; }
+  .arow { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; gap: 12px; margin: 2px 0 6px; }
+  .arow .lab { color: var(--muted); font-size: 13px; }
+  .arow .tx { font: 15.5px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .task { width: 100%; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; font: 15.5px var(--mono); }
+  .task:focus { border-color: var(--primary); outline: none; }
+  .note { color: var(--muted); font-size: 13px; margin: 8px 0 0 122px; }
+  .send { display: inline-block; margin-left: 10px; border: 1px solid var(--border); border-radius: 4px; padding: 1px 10px; font: 12.5px var(--ui); color: var(--muted); vertical-align: middle; }
+  .send.on { border-color: var(--primary); color: var(--text); background: var(--primary); }
+  .banner { margin: 4px 0 8px 122px; padding: 4px 0 4px 12px; border-left: 2px solid var(--amber); color: var(--amber); font-size: 14px; }
+  .banner.okb { border-left-color: var(--green); color: var(--green); }
+  .prog { border-top: 1px solid var(--border); margin: 10px 0 0 122px; padding-top: 8px; }
+  .pr { display: grid; grid-template-columns: 22px 260px 1fr; align-items: baseline; padding: 3px 0; }
+  .pr .ic { font: 13px var(--mono); color: var(--lineno); }
+  .pr.done .ic { color: var(--green); } .pr.run .ic { color: var(--link); animation: pulse 1s infinite; }
+  .pr .nm { font: 15px var(--mono); }
+  .pr.todo .nm { color: var(--muted); }
+  .pr .dt { color: var(--muted); font-size: 14px; }
+  .turn { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 4px 122px; }
+
+  /* vault (right tool window) */
+  .awh { flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+  .awh svg { width: 15px; height: 15px; color: var(--amber); }
+  .awh .r { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--amber); }
+  .vnote { flex: none; padding: 12px 22px; color: var(--muted); font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  .vlist { flex: 1; min-height: 0; overflow: auto; }
+  .vgrp { border-bottom: 1px solid var(--border); padding: 8px 0 6px; }
+  .vghead { display: flex; padding: 4px 22px 2px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .vghead b { margin-left: auto; font-weight: 400; color: var(--muted); }
+  .vrow { position: relative; display: grid; grid-template-columns: 140px 18px 1fr 24px; align-items: center; gap: 6px; padding: 5px 22px; font: 14.5px var(--mono); user-select: none; overflow: hidden; transition: background .4s var(--ease); }
+  .vrow.new { animation: fade .45s var(--ease) both; }
+  .vrow.hot { background: rgba(242,197,92,.10); box-shadow: inset 2px 0 0 var(--amber); }
+  .vph { color: var(--ph); } .varr { color: var(--lineno); } .vval { color: var(--text); overflow-wrap: anywhere; }
+  .veye { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 3px; color: var(--muted); }
+  .veye:hover, .veye:focus-visible { color: var(--amber); }
   .veye svg { width: 16px; height: 16px; }
-  .vrow.open .veye { color: var(--amber); }
-  .vrow.asking .veye { animation: pulse 1s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .35; } }
-  .vrow .vbar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--amber); }
-  .vrow.open { background: rgba(255,200,87,.10); }
-  .vcopy { position: absolute; right: 38px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 4px 12px; font-size: 13px; border-radius: 8px; background: var(--amber); color: #0b0f17; }
-  .vcopy:disabled { background: var(--panel2); color: var(--green); opacity: 1; }
-  .vrow.asking .vval { color: var(--accent); font-style: italic; }
+  .vrow.asking .veye { animation: pulse 1s infinite; }
+  .vrow.asking .vval { color: var(--link); font-style: italic; }
   .vrow.denied .vval { color: var(--red); }
-  .vrow.open .vval { color: var(--amber); }
+  .vrow.open { background: rgba(242,197,92,.08); }
+  .vrow.open .vval, .vrow.open .veye { color: var(--amber); }
+  .vrow .vbar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--amber); }
   .vrow.open .vbar { width: 100%; animation: drain 10s linear forwards; }
   @keyframes drain { from { width: 100%; } to { width: 0; } }
-  .vlog { font: 13px ui-monospace, Menlo, monospace; color: var(--muted); margin-top: 8px; max-height: 64px; overflow: hidden; }
-  .vnote { color: var(--amber); opacity: .8; font-size: 14px; margin-bottom: 8px; }
-  .vempty { color: var(--muted); font: italic 17px -apple-system, sans-serif; padding: 8px 6px; }
-  .banner { margin-top: 18px; border-radius: 14px; padding: 16px 20px; font-size: 22px; display: flex; gap: 14px; align-items: center; animation: fade .45s var(--ease) both; }
-  .banner.warn { background: rgba(255,200,87,.12); border: 1px solid rgba(255,200,87,.55); color: var(--amber); }
-  .banner.ok { background: var(--green-bg); border: 1px solid rgba(61,220,151,.5); color: var(--green); }
-  .banner .ico { font-size: 28px; }
-  .composer { display: flex; justify-content: flex-end; margin-top: 12px; }
-  .sendbtn { background: var(--panel2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 8px 16px; font-size: 17px; }
-  .sendbtn.on { background: var(--accent); color: #0b0f17; border-color: var(--accent); }
-  .recv { margin-top: 14px; color: var(--muted); font-size: 16px; }
-  .recv pre.code { color: var(--text); }
-  .sec.back { background: rgba(122,162,255,.18); color: var(--accent); box-shadow: 0 0 0 1px rgba(122,162,255,.5); }
-  .loading { display: flex; gap: 12px; justify-content: center; padding-top: 120px; }
-  .loading i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: pulse 1s var(--ease) infinite; }
-  .loading i:nth-child(2) { animation-delay: .15s; } .loading i:nth-child(3) { animation-delay: .3s; }
-  @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: none; } }
-  .scanline { position: absolute; left: 0; right: 0; top: 0; height: 110px; margin-top: -110px; pointer-events: none; z-index: 2;
-    background: linear-gradient(to bottom, rgba(122,162,255,0), rgba(122,162,255,.07) 70%, rgba(122,162,255,.22));
-    border-bottom: 2px solid #b4c8ff; box-shadow: 0 6px 22px rgba(122,162,255,.45); transition: opacity .5s var(--ease); }
-  .scanline.done { opacity: 0; }
-  .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-  .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 17px; }
-  .chip b { color: var(--red); margin-right: 6px; }
-  .prompt { display: flex; gap: 12px; }
-  .prompt input { flex: 1; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 22px; }
-  .big { font-size: 26px; }
-  .check { display: flex; align-items: center; gap: 14px; font-size: 26px; margin: 6px 0 14px; }
-  .check .ok { color: var(--green); font-size: 34px; }
-  .diff .add { background: var(--green-bg); }
-  .diff .del { background: var(--red-bg); color: #ffb3bb; text-decoration: line-through; text-decoration-color: rgba(255,93,108,.6); }
-  .diff .hunk { color: var(--muted); }
-  footer { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 15px; }
-  .dots { display: flex; gap: 10px; }
-  .dots span { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); min-width: 64px; transition: color .35s var(--ease); }
-  .dots i { height: 6px; border-radius: 3px; background: var(--line); transition: background .35s var(--ease); }
-  .dots span.on i { background: var(--accent); } .dots span.cur { color: var(--text); font-weight: 600; }
-  button { transition: transform .15s var(--ease), opacity .2s; min-width: 120px; }
-  button:active { transform: scale(.97); }
-  button:disabled { opacity: .45; cursor: default; }
-  button { background: var(--accent); color: #0b0f17; border: 0; border-radius: 12px; padding: 12px 22px; font-size: 18px; font-weight: 700; cursor: pointer; }
-  button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
-  footer .spacer { flex: 1; }
-  .err { color: var(--amber); font-size: 18px; }
-  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 18px; margin-top: 30px; }
-  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px; text-align: center; font-size: 22px; }
-  .box b { display: block; font-size: 28px; margin-bottom: 6px; }
-  .arrow { font-size: 40px; color: var(--accent); }
-  @media (max-width: 900px) { .app { padding: 16px; } .stage.two, .stage.wide { grid-template-columns: 1fr; } .caption { font-size: 28px; } pre.code { font-size: 16px; } .counter { display: none; } }
+  .vcopy { position: absolute; right: 50px; top: 50%; transform: translateY(-50%); padding: 2px 10px; font: 600 12px var(--ui); border-radius: 3px; background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+  .vcopy:disabled { color: var(--green); border-color: var(--green); }
+  .vempty { color: var(--muted); font-style: italic; padding: 12px 22px; }
+  .vlog { flex: none; font: 12px var(--mono); color: var(--muted); padding: 8px 22px; border-top: 1px solid var(--border); max-height: 64px; overflow: hidden; }
+  .vlog:empty { display: none; }
+
+  /* proof: who decided */
+  table.dec { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.dec th { text-align: left; font-weight: 400; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; padding: 8px 10px; position: sticky; top: 0; background: var(--chrome); }
+  table.dec td { padding: 5px 10px; white-space: nowrap; }
+  table.dec td.ic { width: 34px; padding-left: 22px; }
+  table.dec tr.ask { background: rgba(242,197,92,.08); box-shadow: inset 3px 0 0 var(--amber); }
+  table.dec .mono { font-size: 14px; }
+  .dotr { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .dotr.dim { opacity: .55; }
+  .dote { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+  .tri { color: var(--amber); }
+  .phc { color: var(--link); font-family: var(--mono); }
+
+  /* proof: right tool window */
+  .sec { padding: 16px 22px; border-bottom: 1px solid var(--border); }
+  .sec h4 { margin: 0 0 10px; font-size: 12px; font-weight: 400; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .score { display: flex; align-items: flex-end; gap: 14px; }
+  .score b { font-size: 72px; font-weight: 600; line-height: .95; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .score span { color: var(--muted); font-size: 14px; padding-bottom: 6px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+  .kv b { font: 500 14.5px var(--mono); color: var(--text); white-space: nowrap; }
+  .bar { display: grid; grid-template-columns: 1fr 120px 50px; align-items: center; gap: 12px; font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+  .bar .track { height: 6px; background: var(--editor); border-radius: 2px; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; background: var(--link); border-radius: 2px; }
+  .bar .track i.amb { background: var(--amber); }
+  .bar b { font: 500 14.5px var(--mono); color: var(--text); text-align: right; }
+  .sec p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .air { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; font-size: 14px; margin-top: 6px; }
+  .air .nm { font-family: var(--mono); }
+  .air .dt { color: var(--muted); }
+  .paste { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px 22px; background: var(--editor); }
+  .paste textarea { flex: 1; resize: none; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; font: 15px/1.7 var(--mono); tab-size: 4; outline: none; }
+  .paste textarea:focus { border-color: var(--primary); }
+  .paste .row { display: flex; gap: 10px; align-items: center; }
+  .paste input { background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 6px 10px; font: 13px var(--mono); width: 220px; }
+
+  /* status bar */
+  .status { flex: none; display: flex; align-items: center; gap: 22px; height: 30px; padding: 0 16px; background: var(--chrome); border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  .status .led { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; }
+  .status .led.bad { background: var(--red); }
+  .status .led.off { background: var(--lineno); }
+  .status b { color: var(--text); font-weight: 400; }
+  .status .r { margin-left: auto; display: flex; gap: 22px; }
+  .center { padding: 60px; color: var(--muted); font-size: 16px; }
+
+  @media (max-width: 1250px) { .aside { width: 330px; } .vrow { grid-template-columns: 120px 18px 1fr 24px; } .hint { display: none; } .counter b { font-size: 36px; } }
+  @media (max-width: 1250px) { table.dec td, table.dec th { padding-left: 6px; padding-right: 6px; } .bar { grid-template-columns: 1fr 80px 46px; } .kv { font-size: 13.5px; } }
+  @media (max-height: 780px) { .headline { min-height: 84px; padding: 8px 24px; } .hl h1 { font-size: 27px; } .hl p { font-size: 15px; }
+    .counter b { font-size: 34px; } .tw.agent { height: 30%; min-height: 170px; } .tw.who { height: 36%; min-height: 180px; }
+    .code { font-size: 15.5px; } .score b { font-size: 60px; } .sec { padding: 12px 22px; } }
+  @media (max-width: 900px) { .aside { display: none; } .steps span { padding: 2px 8px 0; } .headline { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
 <div class="app">
-  <header>
-    <div class="logo">El<span>wind</span></div>
-    <div class="mode" id="mode">…</div>
-    <div class="counter">
-      <div class="stat prot"><b id="nProt">0</b><small>secrets protected</small></div>
-      <div class="stat leak"><b id="nLeak">–</b><small>real values sent</small></div>
+  <div class="top">
+    <span class="logo">elwind</span><span class="vsep"></span>
+    <div class="tabs" role="tablist">
+      <button id="tab-live" class="on" role="tab">Live demo <kbd>1</kbd></button>
+      <button id="tab-proof" role="tab">Proof <kbd>2</kbd></button>
     </div>
-  </header>
-  <div class="caption" id="caption"></div>
-  <div class="stage one" id="stage"></div>
-  <footer>
-    <div class="dots" id="dots"></div>
-    <span id="hint">→ / Space / Enter · ← back · press again to skip an animation</span>
     <span class="spacer"></span>
-    <span class="err" id="err"></span>
-    <button class="ghost" id="back">Back</button>
-    <button id="next">Next</button>
-  </footer>
+    <span class="proj" id="proj"></span>
+    <span class="chip" id="rulesv" hidden></span>
+    <span class="chip" id="mode">…</span>
+  </div>
+
+  <!-- ===================== Live demo ===================== -->
+  <section id="live" class="main" style="flex:1;min-height:0">
+    <div class="stepbar">
+      <div class="steps" id="steps"></div>
+      <span class="spacer"></span>
+      <span class="err" id="err"></span>
+      <span class="hint">→ / Space / Enter · ← back · 2 Proof</span>
+      <button class="btn ghost" id="back">Back</button>
+      <button class="btn" id="next">Start ▶</button>
+    </div>
+    <div class="headline">
+      <div class="hl" id="hl"></div>
+      <div class="counters">
+        <div class="counter"><b id="nProt">0</b><small>secrets protected</small></div>
+        <div class="counter"><b id="nLeak">–</b><small>real values sent</small></div>
+      </div>
+    </div>
+    <div class="work">
+      <div class="main">
+        <div class="etabs ro" id="ltabs"></div>
+        <div class="crumb"><span class="path" id="lcrumb"></span><span class="widget" id="lwidget"></span></div>
+        <div class="code" id="lcode"></div>
+        <div class="tw agent">
+          <div class="twh"><b>Agent</b><span id="achips"></span><span class="r">same three steps as the ACP agent in JetBrains Air</span></div>
+          <div class="tb" id="agent"></div>
+        </div>
+      </div>
+      <aside class="aside">
+        <div class="awh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Elwind Vault<span class="r">local only</span></div>
+        <div class="vnote">In memory for this session only, never sent. Reveal one value with Touch ID, visible for 10 s.</div>
+        <div class="vlist" id="vault"><div class="vempty">empty</div></div>
+        <div class="vlog" id="vlog"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== Proof ===================== -->
+  <section id="proof" class="work" hidden>
+    <div class="main">
+      <div class="etabs" id="ptabs"></div>
+      <div class="crumb" id="pcrumbrow"><span class="path" id="pcrumb"></span><span class="widget" id="pwidget"></span></div>
+      <div class="code" id="pcode"><div class="loading"><i></i><i></i><i></i></div></div>
+      <div class="paste" id="paste" hidden>
+        <div class="row"><span class="hint">Paste any code. The real gateway masks it offline, the same code as the submitted image.</span>
+          <span class="spacer"></span><input id="pfile" value="snippet.py" title="file name (the extension changes how the rules read it)" spellcheck="false"></div>
+        <textarea id="psrc" spellcheck="false" placeholder="paste code here, then ⌘/Ctrl + Enter"></textarea>
+        <div class="row"><button class="btn" id="pgo">Mask</button><button class="btn ghost" id="prun">Back to the run</button><span class="err" id="perr"></span></div>
+      </div>
+      <div class="tw who">
+        <div class="twh"><b>Who decided</b><span id="wchips"></span><span class="r" id="wsrc"></span></div>
+        <div class="tb" style="padding:0"><table class="dec" id="dec"></table></div>
+      </div>
+    </div>
+    <aside class="aside" style="overflow:auto">
+      <div class="awh">Proof<span class="r" id="pver" style="color:var(--muted)"></span></div>
+      <div class="sec" id="pscore"></div>
+      <div class="sec" id="psets"></div>
+      <div class="sec" id="pmellum"></div>
+      <div class="sec">
+        <h4>JetBrains Air · ACP agent</h4>
+        <div class="air"><span class="ok">✓</span><span class="nm">sanitizing workspace</span><span class="dt">chat message too</span></div>
+        <div class="air"><span class="ok">✓</span><span class="nm">downstream agent</span><span class="dt">masked copy only</span></div>
+        <div class="air"><span class="ok">✓</span><span class="nm">restoring changed files</span><span class="dt">real values back</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="status" id="status"></div>
 </div>
 <script>
 const DEFAULT_TASK = __DEFAULT_TASK__;
-let data = null, step = 0, busy = false, pending = null;
+const PROOF_ONLY = __PROOF_ONLY__;
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const base = p => String(p).split("/").pop();
+const LANG = { py: "Python", js: "JavaScript", ts: "TypeScript", json: "JSON", yml: "YAML", yaml: "YAML", toml: "TOML", md: "Markdown", go: "Go", java: "Java", rb: "Ruby", sh: "Shell", env: "dotenv" };
+const lang = p => LANG[(String(p).split(".").pop() || "").toLowerCase()] || "Plain text";
+// a projector is a leak too: values only ever show their first characters
+const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const projName = n => n === "sample_app" ? "billing-service" : n;
+const peek = v => v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••";
+let INFO = { reveal: false, live: false, key: false, mode: "", project: "", edit: "app/config.py", rules: "" };
+let TAB = PROOF_ONLY ? "proof" : "live";
+
+// ------------------------------------------------------------ code rendering (both tabs)
+const KW = "import|from|def|return|class|if|elif|else|for|while|in|is|try|except|finally|with|as|None|True|False|and|or|not|lambda|pass|raise|yield|global|const|let|var|function|export|async|await|new|null|true|false";
+const SYN = new RegExp(`(#.*$|\\/\\/.*$)|("(?:[^"\\\\]|\\\\.)*"?|'(?:[^'\\\\]|\\\\.)*'?)|\\b(\\d+(?:\\.\\d+)?)\\b|\\b(${KW})\\b`, "g");
+// one class per character of each line (k keyword, s string, c comment, n number, d docstring)
+function synAll(lines) {
+  let inDoc = false;
+  return lines.map(t => {
+    const cls = new Array(t.length).fill("");
+    const tq = (t.match(/"""|'''/g) || []).length;
+    if (inDoc || tq) { cls.fill("d"); if (tq % 2) inDoc = !inDoc; return cls; }
+    SYN.lastIndex = 0; let m;
+    while ((m = SYN.exec(t))) {
+      if (!m[0].length) { SYN.lastIndex++; continue; }
+      const c = m[1] ? "c" : m[2] ? "s" : m[3] ? "n" : "k";
+      cls.fill(c, m.index, m.index + m[0].length);
+    }
+    return cls;
+  });
+}
+function plain(t, cls, a, b) {
+  let out = "", i = a;
+  while (i < b) { let j = i; while (j < b && cls[j] === cls[i]) j++; const s = esc(t.slice(i, j)); out += cls[i] ? `<span class="${cls[i]}">${s}</span>` : s; i = j; }
+  return out;
+}
+// lo: {text, marks: [{s, e, cls, ph, val, cat, title}]}
+function lineHtml(lo, cls, tags) {
+  let out = "", pos = 0;
+  for (const m of lo.marks) {
+    if (m.s < pos) continue;
+    out += plain(lo.text, cls, pos, m.s);
+    const data = m.ph ? ` data-ph="${esc(m.ph)}" data-val="${esc(m.val || "")}" data-cat="${esc(m.cat || "")}"` : "";
+    const title = m.title ? ` title="${esc(m.title)}"` : "";
+    out += `<span class="m ${m.cls} ${cls[m.s] || ""}"${data}${title}>${esc(lo.text.slice(m.s, m.e))}${tags && m.cat ? `<span class="tag">${esc(m.cat)}</span>` : ""}</span>`;
+    pos = m.e;
+  }
+  return out + plain(lo.text, cls, pos, lo.text.length);
+}
+function codeHtml(los, gut = () => "", tags = false) {
+  const syn = synAll(los.map(l => l.text));
+  return los.map((lo, i) => `<div class="ln ${gut(i, lo)}"><span class="no">${i + 1}</span><span class="gm"></span><span class="tx">${lineHtml(lo, syn[i], tags)}</span></div>`).join("");
+}
+// live rows: [left segments, right segments], a segment is {t} or {t, ph, cat}
+function segLine(segs, mode, cls) {
+  let text = ""; const marks = [];
+  for (const s of segs) {
+    if (!s.ph) { text += s.t; continue; }
+    const shown = mode === "mask" ? s.ph : s.t;
+    marks.push({ s: text.length, e: text.length + shown.length, cls, ph: s.ph, val: s.t, cat: s.cat, title: s.cat });
+    text += shown;
+  }
+  return { text, marks };
+}
+function follow(el) {
+  const box = el.closest(".code, .vlist, .tb");
+  if (!box) return;
+  const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight * 0.45;
+  box.scrollTo({ top: Math.max(0, top), behavior: hurry ? "auto" : "smooth" });
+}
+
+// ------------------------------------------------------------ top bar, tabs, status
+function modeChip() {
+  const el = $("mode");
+  el.className = "chip";
+  if (PROOF_ONLY) { el.textContent = "offline · Mellum2 never called"; return; }
+  if (!INFO.live) { el.textContent = "rehearsal · 0 Mellum2 tokens spent"; return; }
+  if (!INFO.key) { el.textContent = "live · Mellum2 · no key set!"; el.className = "chip bad"; return; }
+  const t = data && data.live ? (data.mellum_tokens || 0) + (data.llm_tokens || 0) : null;
+  el.textContent = t === null ? "live · Mellum2" : `live · Mellum2 · ${t.toLocaleString()} tokens this run`;
+  el.className = "chip am";
+}
+function setTab(t) {
+  if (PROOF_ONLY && t === "live") return;
+  if (busy && TAB === "live" && t !== "live") rush();
+  TAB = t;
+  $("tab-live").classList.toggle("on", t === "live");
+  $("tab-proof").classList.toggle("on", t === "proof");
+  $("live").hidden = t !== "live";
+  $("proof").hidden = t !== "proof";
+  if (t === "proof") loadProof(); else liveStatus();
+}
+$("tab-live").onclick = () => setTab("live");
+$("tab-proof").onclick = () => setTab("proof");
+function status(left, right) {
+  $("status").innerHTML = left.join("") + `<span class="r">${right.map(x => `<span>${x}</span>`).join("")}</span>`;
+}
+
+// ============================================================ LIVE DEMO
+let data = null, step = 0, busy = false, pending = null, acted = false, ORIG = null, RR = null;
 let hurry = false, loading = false, waiters = new Set();
 // animations wait with sleep(); a second press while one runs finishes it at once instead of queueing clicks
 const sleep = ms => new Promise(r => {
@@ -167,15 +422,16 @@ const sleep = ms => new Promise(r => {
 function rush() { hurry = true; [...waiters].forEach(w => w()); }
 const LABELS = ["Task", "Find", "Mask", "Prompt", "Request", "Restore", "Re-read"];
 const STEPS = 7;
+const EDIT = () => (data && data.edit) || INFO.edit || "app/config.py";
 
-let INFO = { reveal: false };
-fetch("/api/info").then(r => r.json()).then(i => { INFO = i; $("mode").textContent = i.mode; });
-
-function caption(main, sub) {
-  $("caption").innerHTML = `<div class="fade">${main}${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
+function headline(main, sub) {
+  $("hl").innerHTML = `<div class="fade"><h1>${main}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
 }
-function dots() {
-  $("dots").innerHTML = LABELS.map((l, i) => `<span class="${i <= step ? "on" : ""} ${i === step ? "cur" : ""}"><i></i>${l}</span>`).join("");
+function stepsBar() {
+  $("steps").innerHTML = LABELS.map((l, i) => {
+    const c = i < step ? "done" : i === step ? "cur" : "";
+    return `<span class="${c}"><i>${i < step ? "✓" : i + 1}</i>${l}</span>`;
+  }).join("");
   btn();
 }
 // the button says what the next press does
@@ -185,27 +441,125 @@ function btn() {
   if (loading) b.textContent = "Working…";
   else if (busy) b.textContent = "Skip ▶▶";
   else if (step === 0) b.textContent = "Start ▶";
-  else if (acts[step] && data && !acted) b.textContent = acts[step];
+  else if (acts[step] && data && !acted && !(step === 5 && !restoreOk())) b.textContent = acts[step];
   else if (step === STEPS - 1) b.textContent = "Restart ↺";
   else b.textContent = "Next →";
   $("back").disabled = busy || step === 0;
 }
+const restoreOk = () => data && data.restored_ok && data.diff.length;
+function liveTabs(active) {
+  const f = base(EDIT());
+  const names = [["original", "original"], ["model", "what the model gets"], ["restored", "restored"]];
+  $("ltabs").innerHTML = names.map(([k, l]) => `<button class="${k === active ? "on" : ""}" tabindex="-1"><b>${esc(f)}</b>${l}</button>`).join("");
+}
+function crumb(el, project, path) {
+  const parts = String(path).split("/");
+  el.innerHTML = [esc(project || "project"), ...parts.slice(0, -1).map(esc), `<b>${esc(parts[parts.length - 1])}</b>`].join(" › ");
+}
+function counters(prot, leak) {
+  $("nProt").textContent = prot;
+  $("nLeak").textContent = leak === null ? "–" : leak;
+  $("nLeak").style.color = leak === null ? "" : leak ? "var(--red)" : "var(--green)";
+  liveStatus();
+}
+function liveStatus() {
+  if (TAB !== "live") return;
+  const leak = $("nLeak").textContent;
+  const led = leak === "–" ? "off" : leak === "0" ? "" : "bad";
+  const l = [`<span><span class="led ${led}"></span><b>${leak === "–" ? "–" : leak}</b> real values sent</span>`,
+    `<span><b>${$("nProt").textContent}</b> secrets protected</span>`];
+  if (data && step >= 4) l.push(`<span><b>${data.request_chars.toLocaleString()}</b> characters left the laptop</span>`);
+  l.push(`<span>step ${step + 1} of ${STEPS}</span>`);
+  status(l, [INFO.live ? "live · Mellum2" : "rehearsal · local stand-in LLM", "UTF-8", lang(EDIT())]);
+}
 
-// one line of segments; mode "orig" shows real values, "mask" placeholders
-function lineHtml(segs, mode, cls) {
-  return segs.map(s => {
-    if (!s.ph) return esc(s.t);
-    const shown = mode === "mask" ? s.ph : s.t;
-    return `<span class="sec ${cls}" data-ph="${esc(s.ph)}" data-val="${esc(s.t)}" data-cat="${esc(s.cat)}">${esc(shown)}<span class="tag">${esc(s.cat)}</span></span>`;
-  }).join("");
+// editor views of the live run
+const fileRows = () => (data.files.find(f => f.hits) || data.files[0]).rows;
+function viewOrig(cls, tags) {
+  const los = fileRows().map(r => segLine(r[0], "orig", cls));
+  $("lcode").className = "code" + (tags ? " tags" : "");
+  $("lcode").innerHTML = codeHtml(los, (i, lo) => lo.marks.length && cls === "red" ? "g-red" : "", tags);
 }
-function codeHtml(mode, cls) {
-  return data.files.filter(f => f.hits).map(f =>
-    `<div class="file">${esc(f.path)}</div><pre class="code">${f.rows.map(r => lineHtml(mode === "mask" ? r[1] : r[0], mode, cls)).join("\n")}</pre>`
-  ).join("");
+function viewMasked() {
+  const los = fileRows().map(r => segLine(r[1], "mask", "ph"));
+  $("lcode").className = "code";
+  $("lcode").innerHTML = codeHtml(los, (i, lo) => lo.marks.length ? "g-blue" : "");
 }
-function panel(title, color, inner, id = "") {
-  return `<div class="panel fade"><h3><span class="dot" style="background:${color}"></span>${title}</h3><div class="body" ${id ? `id="${id}"` : ""}>${inner}</div></div>`;
+// the model's edit, as the model wrote it: real values shown as their placeholders
+function viewEdit() {
+  const vals = vault().filter(e => e.val).sort((a, b) => b.val.length - a.val.length);
+  const changed = new Set(data.changed || []);
+  const los = data.after.map(t => {
+    let text = "", i = 0; const marks = [];
+    while (i < t.length) {
+      const e = vals.find(v => t.startsWith(v.val, i));
+      if (e) { marks.push({ s: text.length, e: text.length + e.ph.length, cls: "ph", ph: e.ph, val: e.val, cat: e.cat, title: e.cat }); text += e.ph; i += e.val.length; }
+      else { text += t[i]; i++; }
+    }
+    return { text, marks };
+  });
+  $("lcode").className = "code";
+  $("lcode").innerHTML = codeHtml(los, i => changed.has(i) ? "g-green" : "");
+  const first = $("lcode").querySelector(".ln.g-green");
+  if (first) follow(first);
+}
+function widget(n, leaked) {
+  $("lwidget").innerHTML = leaked
+    ? `<span class="bad">✗ ${leaked} real value(s) in the request</span><span>${n} placeholders</span>`
+    : `<span class="ok">✓ 0 real values in this file</span><span>${n} placeholders</span>`;
+}
+const filePh = () => new Set(fileRows().flatMap(r => r[1].filter(s => s.ph).map(s => s.ph))).size;
+
+// agent tool window: the same three steps as the ACP agent in Air
+function pr(st, name, detail) {
+  const ic = { done: "✓", run: "◌", todo: "○" }[st];
+  return `<div class="pr ${st}"><span class="ic">${ic}</span><span class="nm">${esc(name)}</span><span class="dt">${detail}</span></div>`;
+}
+function taskRow(lab, segs, mode, cls) {
+  const lo = segLine(segs, mode, cls);
+  return `<div class="arow"><span class="lab">${lab}</span><span class="tx" id="${lab === "You typed" ? "typed" : "sent"}">${lineHtml(lo, new Array(lo.text.length).fill(""), false)}</span></div>`;
+}
+function agent(done) {
+  const a = $("agent");
+  $("achips").innerHTML = data && step >= 4 ? `<span class="pill"><b>${data.protected}</b> placeholders</span> <span class="pill"><b>${data.request_chars.toLocaleString()}</b> characters sent</span>` : "";
+  if (step === 0) {
+    a.innerHTML = `<div class="arow"><span class="lab">Task</span><input class="task" id="task" value="${esc(DEFAULT_TASK)}" spellcheck="false"></div>
+      <div class="note">A normal request a developer would type. Enter starts.</div>`;
+    return;
+  }
+  if (!data) {
+    a.innerHTML = `<div class="prog" style="border:0;margin-top:0">${pr("run", "sanitizing workspace", "reading the repository…")}${pr("todo", "downstream agent", "")}${pr("todo", "restoring changed files", "")}</div>`;
+    return;
+  }
+  const typedRed = step > 3 || (step === 3 && done);
+  let h = taskRow("You typed", data.task_left, "orig", typedRed ? "red" : "hidden");
+  if (step === 3 && !done) h = h.replace(/<\/span><\/div>$/, `<span class="send" id="send">Send ↵</span></span></div>`);
+  if (step === 3) h += `<div id="bn"></div>`;
+  if (typedRed) h += taskRow("Sent as", data.task_right, "mask", "ph");
+  const code = codeVault().length, typed = vault().length - code, f = base(EDIT());
+  const san = step === 1 ? pr("run", "sanitizing workspace", `${data.protected - typed} values found in ${esc(f)}`)
+    : step === 2 && !done ? pr("run", "sanitizing workspace", `${code} values found in ${esc(f)}`)
+    : (step === 2 || (step === 3 && !done)) ? pr("done", "sanitizing workspace", `${code} values in 1 file masked`)
+    : pr("done", "sanitizing workspace", `${code} values in 1 file and ${typed} in the chat message`);
+  const leak = data.leaked.length;
+  const down = step >= 4 ? pr("done", "downstream agent", leak ? `<span class="bad">request sent, ${leak} of ${data.protected} real values found in it</span>` : `request sent, 0 of ${data.protected} real values found in it`)
+    : pr("todo", "downstream agent", "");
+  const rest = step < 4 ? pr("todo", "restoring 1 changed file", "")
+    : step === 4 ? pr("todo", "restoring 1 changed file", "next step")
+    : !restoreOk() ? pr("todo", "restoring 1 changed file", `<span class="am">no usable edit came back</span>`)
+    : step === 5 && !done ? pr("run", "restoring 1 changed file", "the edit came back with placeholders")
+    : pr("done", "restoring 1 changed file", "real values back, the edit works");
+  h += `<div class="prog">${san}${down}${rest}</div>`;
+  if (step === 6) {
+    h += `<div class="turn">turn 2 · the agent opens ${esc(f)} again</div><div class="prog" style="border:0;padding-top:0;margin-top:0">`;
+    if (!done || !RR) h += pr("run", "sanitizing workspace", "a fresh masked copy");
+    else {
+      h += pr("done", "sanitizing workspace", `${RR.hits} placeholders`);
+      h += pr(RR.leaked.length ? "todo" : "done", "real values in what it reads", RR.leaked.length ? `<span class="bad">${RR.leaked.length} found</span>` : `0 (${RR.checked} checked), the new password too`);
+    }
+    h += "</div>";
+  }
+  a.innerHTML = h;
 }
 
 async function run(task) {
@@ -214,107 +568,126 @@ async function run(task) {
   if (!r.ok) throw new Error(j.error || r.status);
   return j;
 }
+async function original() {
+  if (!ORIG) ORIG = await fetch("/api/original").then(r => r.json()).catch(() => ({ text: "", path: EDIT() }));
+  return ORIG;
+}
 
 async function show() {
-  dots();
+  stepsBar();
   $("err").textContent = "";
-  const st = $("stage");
+  crumb($("lcrumb"), INFO.project, EDIT());
+  $("lwidget").innerHTML = "";
+  $("lcode").scrollTop = 0; $("agent").scrollTop = 0;
   if (step === 0) {
-    $("nProt").textContent = "0"; $("nLeak").textContent = "–"; $("nLeak").style.color = "";
-    caption("A coding agent wants to see your repository.", "Here is a small billing service and a normal request a developer would type.");
-    st.className = "stage one";
-    st.innerHTML = `<div class="fade"><div class="prompt"><input id="task" value="${esc(DEFAULT_TASK)}"></div>
-      <div class="flow"><div class="box"><b>Your laptop</b>code + your message</div><div class="arrow">→</div>
-      <div class="box"><b>Elwind</b>runs locally</div><div class="arrow">→</div><div class="box"><b>Cloud LLM</b>writes the fix</div></div></div>`;
+    RR = null;
+    counters(0, null);
+    headline("A coding agent wants to see your repository.", "Here is a small billing service and a normal request a developer would type.");
+    liveTabs("original");
+    const o = await original();
+    if (step !== 0) return;
+    $("lcode").className = "code";
+    $("lcode").innerHTML = codeHtml(o.text.split("\n").map(t => ({ text: t, marks: [] })));
+    vaultRender([]);
+    agent(false);
     return;
   }
   if (!data) {
-    caption("Elwind is reading the repository…", "Rules + Mellum2 decide what is sensitive. Nothing has left the laptop yet.");
-    st.innerHTML = `<div class="loading fade"><i></i><i></i><i></i></div>`;
+    headline("Elwind is reading the repository…", INFO.live ? "Rules, and Mellum2 on the gray zone, decide what is sensitive. Nothing has left the laptop yet."
+      : "The rules decide what is sensitive (rehearsal: Mellum2 is not called). Nothing has left the laptop yet.");
+    agent(false);
     loading = true; busy = true; btn();
     try { data = await pending; } catch (e) { $("err").textContent = "Error: " + e.message; step = 0; loading = false; busy = false; show(); return; }
     finally { loading = false; busy = false; }
-    $("mode").textContent = data.mode;
+    modeChip();
     btn();
   }
+  const f = base(EDIT());
   if (step === 1) {
-    const n = data.protected;
-    caption(`Your code contains <span style="color:var(--red)">${n} sensitive values</span>.`,
-      "Passwords, API keys, internal servers and personal data, in one ordinary config file.");
-    st.className = "stage one";
-    const chips = Object.entries(data.by_cat).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<span class="chip"><b>${k}</b>${esc(c)}</span>`).join("");
-    st.innerHTML = panel("Your code — stays on this laptop", "var(--red)", codeHtml("orig", "hidden") + `<div class="legend">${chips}</div>`, "code");
+    const n = codeVault().length;
+    headline(`Your code contains <span class="bad">${n} sensitive values</span>.`, "Passwords, API keys, internal servers and personal data, in one ordinary config file.");
+    counters(0, null);
+    liveTabs("original");
+    viewOrig("hidden", true);
+    const cats = {}; codeVault().forEach(e => cats[e.cat] = (cats[e.cat] || 0) + 1);
+    $("lwidget").innerHTML = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<span><b style="color:var(--text);font-weight:400">${k}</b> ${esc(c)}</span>`).join("");
+    vaultRender([]);
+    agent(false);
     busy = true; hurry = false; btn();
-    await sleep(350);
-    await xray($("code"), el => el.classList.replace("hidden", "red"), 3800);
+    await sleep(300);
+    await xray($("lcode"), el => { el.classList.replace("hidden", "red"); el.closest(".ln").classList.add("g-red"); }, 3600);
     busy = false; btn();
     return;
   }
   if (step === 2) {
-    caption("Elwind replaces each one with a placeholder.", "Press Mask: Elwind walks the file top to bottom. The real values go into a local vault.");
-    st.className = "stage two";
-    $("nProt").textContent = "0";
-    st.innerHTML = panel("Your code — on this laptop", "var(--accent)", codeHtml("orig", "red"), "code") + vaultPanel([]);
+    headline("Elwind replaces each one with a placeholder.", "Press Mask: Elwind walks the file top to bottom. The real values go into a local vault.");
+    counters(0, null);
+    liveTabs("original");
+    viewOrig("red", false);
+    vaultRender([]);
+    agent(false);
     return;
   }
   if (step === 3) {
-    caption("Even what you type is protected.", "Press Send, the way you would in any chat.");
-    $("nProt").textContent = codeVault().length;
-    st.className = "stage two";
-    st.innerHTML = panel("Your message to the coding agent", "var(--accent)",
-      `<pre class="code" id="msg">${lineHtml(data.task_left, "orig", "hidden")}</pre>
-       <div class="composer"><span class="sendbtn" id="send">Send ↵</span></div><div id="bn"></div>`) + vaultPanel(codeVault());
+    headline("Even what you type is protected.", "Press Send, the way you would in any chat.");
+    counters(codeVault().length, null);
+    liveTabs("model");
+    viewMasked();
+    vaultRender(codeVault());
+    agent(false);
     return;
   }
   if (step === 4) {
-    $("nProt").textContent = data.protected;
     const leak = data.leaked.length;
-    $("nLeak").textContent = leak;
-    $("nLeak").style.color = leak ? "var(--red)" : "var(--green)";
-    caption(leak ? `Warning: ${leak} real value(s) in the request.` : "This is everything the LLM sees.",
-      leak ? data.leaked.join(", ") : `Checked, not assumed: all ${data.protected} real values were searched in the ${data.request_chars.toLocaleString()} characters that left the laptop. Found: 0.`);
-    st.className = "stage two";
-    st.innerHTML = panel("Sent to the cloud LLM", "var(--green)", codeHtml("mask", "green")) + vaultPanel(vault());
+    counters(data.protected, leak);
+    headline(leak ? `<span class="bad">Warning: ${leak} real value(s) in the request.</span>` : "This is everything the LLM sees.",
+      leak ? esc(data.leaked.map(peek).join(", ")) : `Checked, not assumed: all ${data.protected} real values were searched in the ${data.request_chars.toLocaleString()} characters that left the laptop. Found: <span class="ok">0</span>.`);
+    liveTabs("model");
+    viewMasked();
+    widget(filePh(), leak);
+    vaultRender(vault());
+    agent(false);
     return;
   }
   if (step === 5) {
-    const ok = data.restored_ok && data.diff.length;
-    caption(ok ? "The fix comes back, still with placeholders." : "The LLM did not return a usable edit this time.",
-      ok ? "Press Restore: Elwind reads the real values back out of the vault." : esc(data.error || ""));
-    st.className = "stage two wide";
-    const diff = data.diff.length ? data.diff.map(d => {
-      const c = d.k === "+" ? "add" : d.k === "-" ? "del" : d.k === "@" ? "hunk" : "";
-      const body = d.k === "@" ? "···" : (d.k === " " ? "  " : d.k + " ") + (d.k === "+" ? "" : esc(d.t));
-      return `<span class="${c}">${body}${d.k === "+" ? withPh(d.t) : ""}</span>`;
-    }).join("\n") : esc(data.error || data.answer || "no edit");
-    st.innerHTML = panel(`${esc(data.edit)} — the LLM's change`, "var(--green)", `<pre class="code diff">${diff}</pre>`) +
-      `<div class="side">${vaultPanel(vault())}<div id="result"></div></div>`;
+    counters(data.protected, data.leaked.length);
+    vaultRender(vault());
+    if (!restoreOk()) {
+      headline("The LLM did not return a usable edit this time.", esc(data.error || "no code block in the answer"));
+      liveTabs("model"); viewMasked();
+      agent(false);
+      return;
+    }
+    headline("The fix comes back, still with placeholders.", "Press Restore: Elwind reads the real values back out of the vault.");
+    liveTabs("model");
+    viewEdit();
+    $("lwidget").innerHTML = `<span class="ok">${data.changed.length} changed line(s)</span><span>the model's edit</span>`;
+    agent(false);
     return;
   }
   if (step === 6) {
-    caption("Later, the agent opens config.py again.", "Press Open again: it gets a freshly masked copy, every turn, including the new password.");
-    st.className = "stage two";
-    st.innerHTML = panel(`${esc(data.edit)} — what the agent reads now`, "var(--accent)", `<div class="loading"><i></i><i></i><i></i></div>`, "code") +
-      panel("Checked", "var(--green)", `<div id="rr" class="vempty">waiting for the re-read</div>`);
+    counters(data.protected, data.leaked.length);
+    headline(`Later, the agent opens ${esc(f)} again.`, "Press Open again: it gets a freshly masked copy, every turn, including the new password.");
+    vaultRender(vault());
+    if (restoreOk()) { liveTabs("restored"); viewEdit(); restoreAll(); } else { liveTabs("model"); viewMasked(); }
+    agent(false);
+    $("agent").scrollTop = $("agent").scrollHeight;
     return;
   }
 }
-
-// ---- motion helpers: only the panel scrolls, the page itself never moves ----
-function follow(el) {
-  const box = el.closest(".body, .vault-wrap") || el.parentElement;
-  const top = el.offsetTop - box.clientHeight * 0.45;
-  box.scrollTo({ top: Math.max(0, top), behavior: hurry ? "auto" : "smooth" });
+function restoreAll() {
+  for (const el of $("lcode").querySelectorAll(".m.ph")) { el.classList.replace("ph", "back"); el.firstChild.textContent = el.dataset.val; }
 }
-// X-ray: a scan line sweeps the code top to bottom, the panel scrolls with it, onPass fires as it crosses a value
+
+// X-ray: a scan line sweeps the code top to bottom, the editor scrolls with it, onPass fires as it crosses a value
 async function xray(body, onPass, dur) {
   if (!body) return;
-  body.style.position = "relative";
   body.scrollTop = 0;
   const line = document.createElement("div");
   line.className = "scanline";
   body.appendChild(line);
-  const marks = [...body.querySelectorAll(".sec")].map(el => ({ el, y: el.offsetTop + el.offsetHeight / 2 }));
+  const top0 = body.getBoundingClientRect().top;
+  const marks = [...body.querySelectorAll(".m")].map(el => ({ el, y: el.getBoundingClientRect().top - top0 + el.offsetHeight / 2 }));
   const H = body.scrollHeight;
   let i = 0;
   const t0 = performance.now();
@@ -331,7 +704,7 @@ async function xray(body, onPass, dur) {
   });
   marks.slice(i).forEach(m => onPass(m.el));
   line.classList.add("done");
-  setTimeout(() => line.remove(), 600);
+  setTimeout(() => line.remove(), 500);
   await sleep(250);
   body.scrollTo({ top: 0, behavior: hurry ? "auto" : "smooth" });
 }
@@ -339,7 +712,7 @@ async function xray(body, onPass, dur) {
 // ---- Elwind Vault: placeholder -> real value, local only ----
 function codeVault() {
   const out = [], seen = new Set();
-  for (const f of data.files.filter(f => f.hits)) for (const r of f.rows) for (const sg of r[0])
+  for (const r of fileRows()) for (const sg of r[0])
     if (sg.ph && !seen.has(sg.ph)) { seen.add(sg.ph); out.push({ ph: sg.ph, val: sg.t, cat: sg.cat }); }
   return out;
 }
@@ -348,69 +721,73 @@ function vault() {
   for (const sg of data.task_left) if (sg.ph && !seen.has(sg.ph)) { seen.add(sg.ph); out.push({ ph: sg.ph, val: sg.t, cat: sg.cat }); }
   return out;
 }
-// a projector is a leak too: the vault only ever shows the first characters
-function peek(v) { return v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••"; }
+// what the vault panel shows: turn 1, or after the re-read (step 7) the fresh mapping of turn 2
+const turn2 = () => !!(RR && step === 6 && acted);
+function shown() {
+  if (!turn2()) return vault();
+  const out = [], seen = new Set();
+  for (const r of RR.rows) for (const sg of r[0]) if (sg.ph && !seen.has(sg.ph)) { seen.add(sg.ph); out.push({ ph: sg.ph, val: sg.t, cat: sg.cat }); }
+  return out;
+}
 const EYE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 function vrow(e, cls = "") {
-  const eye = INFO.reveal ? `<button class="veye" title="reveal for 10 s (Touch ID)" aria-label="reveal ${esc(e.ph)}">${EYE}</button>` : "";
+  const eye = INFO.reveal ? `<button class="veye" title="reveal for 10 s (Touch ID)" aria-label="reveal ${esc(e.ph)}">${EYE}</button>` : "<span></span>";
   return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span>${eye}<i class="vbar"></i></div>`;
 }
-// grouped by category: one heading per kind, rows under it
-function vgroup(cat) {
-  return `<div class="vgrp" data-cat="${esc(cat)}"><div class="vghead">${esc(cat)} <b>0</b></div></div>`;
-}
-function vaultPanel(list) {
-  return panel("🔒 Elwind Vault · local only", "var(--amber)",
-    `<div class="vnote">in memory, this session only, never sent · click 👁, confirm with Touch ID, visible for 10 s</div><div class="vault" id="vault"><div class="vempty">empty</div></div><div class="vlog" id="vlog"></div>`)
-    .replace('<div class="vempty">empty</div>', list.length ? list.map(e => vgrpHtml(e, list)).filter(Boolean).join("") : '<div class="vempty">empty</div>');
-}
-function vgrpHtml(e, list) {  // first entry of each category renders its whole group
-  if (list.find(x => x.cat === e.cat) !== e) return "";
-  const rows = list.filter(x => x.cat === e.cat);
-  return `<div class="vgrp" data-cat="${esc(e.cat)}"><div class="vghead">${esc(e.cat)} <b>${rows.length}</b></div>${rows.map(x => vrow(x)).join("")}</div>`;
+function vaultRender(list) {
+  const v = $("vault");
+  if (!list.length) { v.innerHTML = `<div class="vempty">empty</div>`; return; }
+  const cats = [...new Set(list.map(e => e.cat))];
+  v.innerHTML = cats.map(c => {
+    const rows = list.filter(e => e.cat === c);
+    return `<div class="vgrp" data-cat="${esc(c)}"><div class="vghead">${esc(c)}<b>${rows.length}</b></div>${rows.map(e => vrow(e)).join("")}</div>`;
+  }).join("");
 }
 function vaultAdd(e) {
-  const v = $("vault"); if (!v) return;
+  const v = $("vault");
   const em = v.querySelector(".vempty"); if (em) em.remove();
   if (v.querySelector(`.vrow[data-ph="${CSS.escape(e.ph)}"]`)) return;
   let g = v.querySelector(`.vgrp[data-cat="${CSS.escape(e.cat)}"]`);
-  if (!g) { v.insertAdjacentHTML("beforeend", vgroup(e.cat)); g = v.lastElementChild; }
+  if (!g) { v.insertAdjacentHTML("beforeend", `<div class="vgrp" data-cat="${esc(e.cat)}"><div class="vghead">${esc(e.cat)}<b>0</b></div></div>`); g = v.lastElementChild; }
   g.insertAdjacentHTML("beforeend", vrow(e, "new hot"));
-  const n = g.querySelector(".vghead b"); n.textContent = g.querySelectorAll(".vrow").length;
+  g.querySelector(".vghead b").textContent = g.querySelectorAll(".vrow").length;
   const el = g.lastElementChild; follow(el);
   setTimeout(() => el.classList.remove("hot"), 900);
 }
-function revealable() { return INFO.reveal; }
+function vaultHot(ph, on) {
+  const el = $("vault").querySelector(`.vrow[data-ph="${CSS.escape(ph)}"]`);
+  if (el) { el.classList.toggle("hot", on); if (on) follow(el); }
+}
 // reveal: click the eye, the Mac owner confirms with Touch ID, the value shows for 10 s, logged without the value
 document.addEventListener("click", ev => {
   const eye = ev.target.closest && ev.target.closest(".veye");
-  if (!eye || !revealable()) return;
+  if (!eye || !INFO.reveal || !data) return;
   const row = eye.closest(".vrow");
   if (row.classList.contains("asking")) return;
   if (row.classList.contains("open")) return hide(row);
   reveal(row);
 });
 function hide(row) {
-  const e = vault().find(x => x.ph === row.dataset.ph);
+  const e = shown().find(x => x.ph === row.dataset.ph);
   clearTimeout(row._t);
   row.querySelector(".vval").textContent = peek(e ? e.val : "");
   row.classList.remove("open");
   const cb = row.querySelector(".vcopy"); if (cb) cb.remove();
 }
+const now = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 async function reveal(row) {
-  const ph = row.dataset.ph, e = vault().find(x => x.ph === ph);
+  const ph = row.dataset.ph, e = shown().find(x => x.ph === ph), turn = turn2() ? 2 : 1;
   if (!e) return;
   const vv = row.querySelector(".vval");
   vv.textContent = "confirm with Touch ID…"; row.classList.add("asking");
   let r;
-  try { r = await fetch("/api/reveal", { method: "POST", body: JSON.stringify({ ph }) }).then(x => x.json()); }
+  try { r = await fetch("/api/reveal", { method: "POST", body: JSON.stringify({ ph, turn }) }).then(x => x.json()); }
   catch (err) { r = { error: String(err) }; }
   row.classList.remove("asking");
-  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const log = $("vlog");
   if (!r.value) {
     vv.textContent = "denied"; row.classList.add("denied");
-    if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} reveal of ${esc(ph)} denied</div>`);
+    log.insertAdjacentHTML("afterbegin", `<div>${now()} reveal of ${esc(ph)} denied</div>`);
     setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("denied"); }, 1800);
     return;
   }
@@ -418,15 +795,15 @@ async function reveal(row) {
   const cb = document.createElement("button");
   cb.className = "vcopy"; cb.textContent = "Copy";
   cb.onpointerdown = ev => ev.stopPropagation();
-  cb.onclick = ev => { ev.stopPropagation(); copyValue(ph, e, cb); };
+  cb.onclick = ev => { ev.stopPropagation(); copyValue(ph, cb, turn); };
   row.appendChild(cb);
   const how = r.via === "touchid" ? "Touch ID" : "click (no Touch ID on this machine)";
-  if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
+  log.insertAdjacentHTML("afterbegin", `<div>${now()} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
   row._t = setTimeout(() => hide(row), 10000);
 }
 // copy like a password manager: only right after a confirmed reveal, cleared from the clipboard after 30 s
-async function copyValue(ph, e, cb) {
-  const r = await fetch("/api/copy", { method: "POST", body: JSON.stringify({ ph }) }).then(x => x.json()).catch(() => ({}));
+async function copyValue(ph, cb, turn) {
+  const r = await fetch("/api/copy", { method: "POST", body: JSON.stringify({ ph, turn }) }).then(x => x.json()).catch(() => ({}));
   if (r.error || !r.via) { cb.textContent = "expired"; return; }
   if (r.via === "browser") {  // not a Mac: the page writes it and clears it if it is still there
     const val = $("vault").querySelector(`.vrow[data-ph="${CSS.escape(ph)}"] .vval`).textContent;
@@ -436,100 +813,85 @@ async function copyValue(ph, e, cb) {
     }, r.clear * 1000);
   }
   cb.textContent = `Copied · clears in ${r.clear}s`; cb.disabled = true;
-  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-  const log = $("vlog");
-  if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} copied · clipboard clears in ${r.clear}s · value not logged</div>`);
-}
-function vaultHot(ph, on) {
-  const el = $("vault") && $("vault").querySelector(`[data-ph="${CSS.escape(ph)}"]`);
-  if (el) { el.classList.toggle("hot", on); if (on) follow(el); }
-}
-// a line as the LLM wrote it: real values shown as their placeholders
-function withPh(text) {
-  const vals = vault().filter(e => e.val).sort((a, b) => b.val.length - a.val.length);
-  let out = "", i = 0;
-  while (i < text.length) {
-    const e = vals.find(v => text.startsWith(v.val, i));
-    if (e) { out += `<span class="sec green" data-ph="${esc(e.ph)}" data-val="${esc(e.val)}">${esc(e.ph)}</span>`; i += e.val.length; }
-    else { out += esc(text[i]); i++; }
-  }
-  return out;
+  $("vlog").insertAdjacentHTML("afterbegin", `<div>${now()} ${esc(ph)} copied · clipboard clears in ${r.clear}s · value not logged</div>`);
 }
 
 // ---- presenter actions: the first Next on a step plays its animation ----
-let acted = false;
 async function act() {
-  const st = $("stage");
   if (step === 2) {
-    let k = 0, seen = new Set();
-    for (const el of st.querySelectorAll("#code .sec")) {
+    let seen = new Set();
+    for (const el of $("lcode").querySelectorAll(".m")) {
       el.classList.replace("red", "scan");
       follow(el);
-      await sleep(550);
-      el.classList.replace("scan", "green");
+      await sleep(520);
+      el.classList.replace("scan", "ph");
       el.firstChild.textContent = el.dataset.ph;
+      el.closest(".ln").className = "ln g-blue";
       if (!seen.has(el.dataset.ph)) {
-        seen.add(el.dataset.ph); $("nProt").textContent = ++k;
+        seen.add(el.dataset.ph); $("nProt").textContent = seen.size;
         vaultAdd({ ph: el.dataset.ph, val: el.dataset.val, cat: el.dataset.cat });
       }
-      await sleep(450);
+      await sleep(400);
     }
-    $("nProt").textContent = seen.size;
-    caption("Elwind replaces each one with a placeholder.", `${seen.size} values in the code masked, ${seen.size} entries in the vault. Only the placeholders can leave the laptop.`);
+    counters(seen.size, null);
+    liveTabs("model");
+    headline("Elwind replaces each one with a placeholder.", `${seen.size} values in the code masked, ${seen.size} entries in the vault. Only the placeholders can leave the laptop.`);
+    agent(true);
     return;
   }
   if (step === 3) {
-    $("send").classList.add("on");
-    await sleep(500);
-    const secs = [...st.querySelectorAll("#msg .sec")];
-    if (!secs.length) { $("bn").innerHTML = `<div class="banner ok"><span class="ico">✓</span>Nothing sensitive in the message. Sent.</div>`; return; }
+    const send = $("send"); if (send) send.classList.add("on");
+    await sleep(450);
+    const secs = [...$("typed").querySelectorAll(".m")];
+    if (!secs.length) { agent(true); $("bn").innerHTML = `<div class="banner okb">Nothing sensitive in the message. Sent.</div>`; return; }
     const cats = [...new Set(secs.map(e => e.dataset.cat))].join(", ");
-    $("bn").innerHTML = `<div class="banner warn"><span class="ico">✋</span>Hold on: your message contains a ${esc(cats)}. Masking it before anything is sent.</div>`;
-    for (const el of secs) { el.classList.replace("hidden", "red"); }
-    await sleep(1400);
+    $("bn").innerHTML = `<div class="banner">Hold on: your message contains a ${esc(cats)}. Masking it before anything is sent.</div>`;
+    for (const el of secs) el.classList.replace("hidden", "red");
+    await sleep(1300);
     for (const el of secs) {
-      el.classList.replace("red", "scan"); await sleep(500);
-      el.classList.replace("scan", "green"); el.firstChild.textContent = el.dataset.ph;
+      el.classList.replace("red", "scan"); await sleep(450);
+      el.classList.replace("scan", "red");
       vaultAdd({ ph: el.dataset.ph, val: el.dataset.val, cat: el.dataset.cat });
       $("nProt").textContent = vault().length;
-      await sleep(400);
+      await sleep(300);
     }
-    await sleep(500);
-    $("bn").innerHTML = `<div class="banner ok"><span class="ico">✓</span>Sent safely. No click needed, no workflow change.</div>
-      <div class="recv fade">The LLM receives:<pre class="code">${lineHtml(data.task_right, "mask", "green")}</pre></div>`;
-    caption("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
+    await sleep(350);
+    agent(true);
+    $("bn").innerHTML = `<div class="banner okb">Sent safely. No click needed, no workflow change.</div>`;
+    counters(vault().length, null);
+    headline("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
+    return;
+  }
+  if (step === 5) {
+    if (!restoreOk()) return;
+    headline("Elwind puts the real values back in.", "Read from the vault, on this laptop. The LLM never saw them.");
+    for (const el of $("lcode").querySelectorAll(".m.ph")) {
+      el.classList.replace("ph", "scan"); vaultHot(el.dataset.ph, true);
+      follow(el);
+      await sleep(520);
+      el.classList.replace("scan", "back"); el.firstChild.textContent = el.dataset.val;
+      await sleep(320); vaultHot(el.dataset.ph, false);
+    }
+    liveTabs("restored");
+    $("lwidget").innerHTML = `<span class="ok">✓ restored with the real values</span><span>${data.changed.length} changed line(s)</span>`;
+    agent(true);
     return;
   }
   if (step === 6) {
     const r = await fetch("/api/reread", { method: "POST" }).then(x => x.json());
     if (r.error) { $("err").textContent = "Error: " + r.error; return; }
-    $("code").innerHTML = `<div class="file">${esc(r.path)}</div><pre class="code">${r.rows.map(row => lineHtml(row[1], "mask", "hidden")).join("\n")}</pre>`;
-    await xray($("code"), el => el.classList.replace("hidden", "green"), 3200);
-    $("rr").outerHTML = `<div class="check"><span class="ok">✓</span>${r.hits} placeholders</div>
-      <div class="check"><span class="ok" style="color:${r.leaked.length ? "var(--red)" : "var(--green)"}">${r.leaked.length ? "✗" : "✓"}</span>${r.leaked.length} real values (${r.checked} checked)</div>
-      ${r.leaked.length ? "" : `<div class="check"><span class="ok">✓</span>the new password too</div>`}
-      <p style="color:var(--muted);font-size:18px;margin:4px 0 0">The agent only ever works on a masked copy. Reading a file twice changes nothing.</p>`;
-    caption("Later, the agent opens config.py again.", r.leaked.length ? `Warning: ${r.leaked.length} real value(s) visible.` : "Still only placeholders. Elwind masks a fresh copy on every turn.");
-    return;
-  }
-  if (step === 5) {
-    if (!(data.restored_ok && data.diff.length)) return;
-    caption("Elwind puts the real values back in.", "Read from the vault, on this laptop. The LLM never saw them.");
-    for (const el of st.querySelectorAll(".diff .sec")) {
-      el.classList.replace("green", "scan"); vaultHot(el.dataset.ph, true);
-      follow(el);
-      await sleep(550);
-      el.classList.replace("scan", "back"); el.textContent = el.dataset.val;
-      await sleep(350); vaultHot(el.dataset.ph, false);
-    }
-    await sleep(500);
-    const vp = $("vault").closest(".panel"); vp.style.transition = "opacity .5s"; vp.style.opacity = "0";
-    await sleep(500); vp.remove();
-    $("result").innerHTML = panel("Result", "var(--accent)", `<div class="check"><span class="ok">✓</span>${data.protected} secrets protected</div>
-        <div class="check"><span class="ok">✓</span>0 real values sent</div>
-        <div class="check"><span class="ok">✓</span>the edit works with the real values</div>
-        <div class="check"><span class="ok">✓</span>vault wiped when the session ends</div>
-        <p style="color:var(--muted);font-size:18px;margin:4px 0 0">Same flow inside JetBrains Air, with any coding agent behind it.</p>`);
+    RR = r;
+    vaultRender(shown());
+    $("vlog").insertAdjacentHTML("afterbegin", `<div>${now()} turn 2: fresh mapping, ${shown().length} entries</div>`);
+    liveTabs("model");
+    const los = r.rows.map(row => segLine(row[1], "mask", "hidden"));
+    $("lcode").className = "code";
+    $("lcode").innerHTML = codeHtml(los);
+    await xray($("lcode"), el => { el.classList.replace("hidden", "ph"); el.closest(".ln").classList.add("g-blue"); }, 3000);
+    widget(r.hits, r.leaked.length);
+    headline(`Later, the agent opens ${esc(base(EDIT()))} again.`, r.leaked.length ? `<span class="bad">Warning: ${r.leaked.length} real value(s) visible.</span>` : "Still only placeholders. Elwind masks a fresh copy on every turn.");
+    agent(true);
+    $("agent").scrollTo({ top: $("agent").scrollHeight, behavior: "smooth" });
     return;
   }
 }
@@ -537,23 +899,234 @@ async function act() {
 function next() {
   if (loading) return;
   if (busy) { rush(); return; }
-  if ([2, 3, 5, 6].includes(step) && data && !acted) {
+  if ([2, 3, 5, 6].includes(step) && data && !acted && !(step === 5 && !restoreOk())) {
     acted = true; busy = true; hurry = false; btn();
     act().catch(e => { $("err").textContent = "Error: " + e.message; }).finally(() => { busy = false; hurry = false; btn(); });
     return;
   }
-  if (step === STEPS - 1) { step = 0; data = null; acted = false; $("nLeak").style.color = ""; show(); return; }
-  if (step === 0) { pending = run(($("task") || {}).value || DEFAULT_TASK); data = null; }
+  if (step === STEPS - 1) { step = 0; data = null; acted = false; RR = null; modeChip(); show(); return; }
+  if (step === 0) { pending = run(($("task") || {}).value || DEFAULT_TASK); data = null; RR = null; }
   if (step < STEPS - 1) { step++; acted = false; show(); }
 }
 function back() { if (busy) return; if (step > 0) { step--; acted = false; show(); } }
 $("next").onclick = next; $("back").onclick = back;
+
+// ============================================================ PROOF
+let PROOF = null, PASTED = null, SCORES = null, PTAB = "model";
+const PTABS = ["original", "model", "restored", "paste"];
+const cur = () => PASTED || PROOF;
+async function loadProof() {
+  if (!SCORES) SCORES = await fetch("/api/scores").then(r => r.json()).catch(() => null);
+  proofSide();
+  try {
+    const r = await fetch("/api/proof").then(x => x.json());
+    if (r.error) throw new Error(r.error);
+    PROOF = r;
+  } catch (e) { $("pcode").innerHTML = `<div class="center">Error: ${esc(e.message)}</div>`; return; }
+  proofRender();
+}
+function proofTabs() {
+  const f = base(cur() ? cur().file : "config.py");
+  const lab = { original: "original", model: "what the model gets", restored: "restored" };
+  $("ptabs").innerHTML = PTABS.map(k => k === "paste"
+    ? `<button data-k="paste" class="${PTAB === k ? "on" : ""}">+ paste your own</button>`
+    : `<button data-k="${k}" class="${PTAB === k ? "on" : ""}"><b>${esc(f)}</b>${lab[k]}</button>`).join("");
+  $("ptabs").querySelectorAll("button").forEach(b => b.onclick = () => { PTAB = b.dataset.k; proofRender(); });
+}
+function proofLines(r, mode) {
+  // marks in original coordinates: masked spans, gray zone, dropped ("looks secret, is not")
+  const gray = r.gray || [];
+  const isGray = s => gray.some(g => g.start < s.end && s.start < g.end);
+  const drops = (r.decisions || []).filter(d => d.route === "drop" && !r.spans.some(s => s.start < d.end && d.start < s.end));
+  const T = r.original;
+  const marks = [
+    ...r.spans.map(s => ({ ...s, kind: "span" })),
+    ...(mode === "original" ? drops.map(d => ({ start: d.start, end: d.end, kind: "drop", title: `${d.kinds.join(" + ")} ${d.score.toFixed(2)}: below the threshold, not masked` })) : []),
+  ].sort((a, b) => a.start - b.start);
+  // build the shown text line by line
+  const lines = []; let curL = { text: "", marks: [] };
+  let pos = 0;
+  const pushText = t => { const parts = t.split("\n"); curL.text += parts[0]; for (const p of parts.slice(1)) { lines.push(curL); curL = { text: p, marks: [] }; } };
+  for (const m of marks) {
+    if (m.start < pos) continue;
+    pushText(T.slice(pos, m.start));
+    const val = T.slice(m.start, m.end);
+    if (val.includes("\n")) { pushText(val); pos = m.end; continue; }
+    let shown = val, cls;
+    if (m.kind === "drop") cls = "dot";
+    else if (mode === "original") cls = "red" + (isGray(m) ? " gray" : "");
+    else if (mode === "model") { shown = m.ph; cls = "ph" + (isGray(m) ? " gray" : ""); }
+    else cls = "back";
+    const title = m.kind === "drop" ? m.title : `${m.cat} · ${m.ph}${isGray(m) ? " · gray zone" : ""}`;
+    curL.marks.push({ s: curL.text.length, e: curL.text.length + shown.length, cls, title, ph: m.ph, cat: m.cat });
+    curL.text += shown;
+    pos = m.end;
+  }
+  pushText(T.slice(pos));
+  lines.push(curL);
+  return lines;
+}
+function proofRender() {
+  proofTabs();
+  const r = cur();
+  const pasting = PTAB === "paste";
+  $("paste").hidden = !pasting;
+  $("pcode").hidden = pasting;
+  $("pcrumbrow").hidden = pasting;
+  $("prun").hidden = !PASTED;
+  if (pasting) { setTimeout(() => $("psrc").focus(), 0); }
+  if (!r) return;
+  crumb($("pcrumb"), r.source === "pasted" ? "pasted" : projName(r.project || INFO.project), r.file);
+  $("pwidget").innerHTML = PTAB === "model"
+    ? (r.leaked ? `<span class="bad">✗ ${r.leaked} real value(s) in this file</span>` : `<span class="ok">✓ 0 real values in this file</span>`) + `<span>${pl(r.placeholders, "placeholder")}</span>`
+    : PTAB === "restored" ? (r.roundtrip_ok ? `<span class="ok">✓ byte-for-byte the original</span>` : `<span class="bad">✗ restore differs</span>`)
+    : `<span>${r.spans.length} values to mask</span>`;
+  if (!pasting) {
+    const los = proofLines(r, PTAB);
+    const g = PTAB === "original" ? "g-red" : PTAB === "model" ? "g-blue" : "g-green";
+    $("pcode").className = "code";
+    $("pcode").innerHTML = codeHtml(los, (i, lo) => lo.marks.some(m => !m.cls.startsWith("dot")) ? g : "");
+  }
+  whoDecided(r);
+  proofSide();
+  proofStatus();
+}
+function decidedBy(d, r) {
+  if (d.route === "mask") return "Rules";
+  if (d.route === "same") return `Same value as line ${d.same_as || "?"}`;
+  if (d.route === "drop") return `<span style="color:var(--muted)">Rules: dropped, below ${(r.mask_threshold || 0.5).toFixed(2)}</span>`;
+  const m = d.ph ? "masked" : "not masked";
+  switch (d.decided) {
+    case "SECRET": return `<span class="am">Mellum2</span>: secret`;
+    case "SAFE": return `<span class="am">Mellum2</span>: not a secret`;
+    case "UNSURE": return `<span class="am">Mellum2</span> unsure, rules decide (${m})`;
+    case "none": return `<span class="am">Mellum2</span> no answer: masked (fail closed)`;
+    case "not_asked": return `<span class="am">Mellum2</span> not asked (budget), rules decide (${m})`;
+    default: return `<span class="am">Mellum2</span> online, rules offline (${m})`;
+  }
+}
+function whoDecided(r) {
+  const n = k => r.decisions.filter(d => d.route === k).length;
+  const chips = [[n("mask"), "rules"], [n("ask"), "gray zone"], [n("drop"), "dropped"], [n("same"), "same value"]].filter(([k], i) => k || i < 3);
+  $("wchips").innerHTML = chips.map(([k, l]) => `<span class="pill"><b>${k}</b> ${l}</span>`).join(" ");
+  $("wsrc").textContent = r.source === "live" ? "from the live run you just saw, Mellum2 on the gray zone"
+    : r.source === "rehearsal" ? "from the live run you just saw (rehearsal: router offline, rules decide)"
+    : r.source === "pasted" ? "your pasted code, router offline" : "the sample file, router offline";
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const f = base(r.file);
+  $("dec").innerHTML = `<tr><th></th><th>Value</th><th>Class</th><th>Rule · score</th><th>Decided by</th><th>Sent as</th><th>Where</th></tr>` +
+    (r.decisions.length ? r.decisions.map(d => {
+      const ic = d.route === "ask" ? `<span class="tri">▲</span>` : d.route === "drop" ? `<span class="dote"></span>` : `<span class="dotr ${d.route === "same" ? "dim" : ""}"></span>`;
+      const rule = d.kinds.length ? `${esc(d.kinds.join(" + "))} ${d.score.toFixed(2)}` : "–";
+      return `<tr class="${d.route === "ask" ? "ask" : ""}"><td class="ic">${ic}</td><td class="mono">${esc(d.preview)}</td>
+        <td>${d.cat ? esc(cap(d.cat)) : `<span style="color:var(--muted)">not a secret</span>`}</td><td class="mono" style="color:var(--muted)">${rule}</td>
+        <td>${decidedBy(d, r)}</td><td>${d.ph ? `<span class="phc">${esc(d.ph)}</span>` : `<span style="color:var(--muted)">not masked</span>`}</td>
+        <td class="mono" style="color:var(--muted)">${esc(f)}:${d.line}</td></tr>`;
+    }).join("") : `<tr><td></td><td colspan="6" style="color:var(--muted)">No rule looked twice at anything in this file.</td></tr>`);
+}
+const num = v => typeof v === "number" ? v : parseFloat(String(v).split(/→/).pop());
+const fmt = v => typeof v === "number" ? v.toFixed(1) : String(v);
+function proofSide() {
+  if (SCORES) {
+    $("rulesv").hidden = false; $("rulesv").textContent = String(SCORES.version).replace(/\s*\(.*\)$/, "");
+    $("pver").textContent = "measured, organizers' scorer";
+    const [r0, r1] = SCORES.rows, C = SCORES.columns;
+    let h = `<h4>Score · organizers' scorer</h4><div class="score"><b>${fmt(r0.values[0])}</b><span>${esc(r0.set)}<br>${esc(C[0].toLowerCase())}, no Mellum2 call</span></div>`;
+    const extra = [];
+    r0.values.forEach((v, i) => { if (i && v !== null) extra.push([`${r0.set} · ${C[i]}`, v, r0.notes[i]]); });
+    if (r1) r1.values.forEach((v, i) => { if (v !== null) extra.push([`${r1.set} · ${C[i]}`, v, r1.notes[i]]); });
+    h += extra.map(([l, v, n]) => `<div class="kv" title="${esc(n || "")}"><span>${esc(l)}</span><b>${esc(fmt(v))}</b></div>`).join("");
+    $("pscore").innerHTML = h;
+    $("psets").innerHTML = `<h4>Held-out and stress sets · rules only</h4>` + SCORES.rows.slice(2).map(r => {
+      const v = r.values[0], x = num(v);
+      return `<div class="bar" title="${esc(r.what)} · ${esc(r.notes[0] || "")}"><span>${esc(r.set)}</span><span class="track"><i style="width:${isFinite(x) ? x : 0}%"></i></span><b>${isFinite(x) ? x.toFixed(1) : "–"}</b></div>`;
+    }).join("");
+  }
+  const r = cur();
+  let m = `<h4>Mellum2</h4>`;
+  if (r) {
+    const asked = r.decisions.filter(d => d.route === "ask");
+    if (r.source === "live") {
+      const said = {}; asked.forEach(d => said[d.decided] = (said[d.decided] || 0) + 1);
+      const txt = Object.entries(said).map(([k, v]) => `${v} ${({ SECRET: "secret", SAFE: "not a secret", UNSURE: "unsure", none: "no answer (masked)", not_asked: "not asked" })[k] || k}`).join(", ");
+      m += `<p>Asked only about the gray zone: <span class="am">${asked.length} of ${r.decisions.length}</span> values in this file${txt ? ` (${txt})` : ""}. ${(r.mellum_tokens || 0).toLocaleString()} Mellum2 tokens for the whole repository.</p>`;
+    } else {
+      const allMasked = asked.every(d => d.ph);
+      if (!asked.length) m += `<p>Nothing here is in the gray zone, so Mellum2 would not be asked: the rules decide all ${r.decisions.length} values, 0 tokens.</p>`;
+      else m += `<p>Gets only the gray zone: <span class="am">${asked.length} of ${r.placeholders}</span> masked values here, about ${r.mellum_tokens_est.toLocaleString()} tokens online. No answer or offline: the rules decide${asked.length && allMasked ? ", so it stays masked" : ""}.</p>`;
+    }
+  }
+  if (SCORES && SCORES.mellum_budget) {
+    const b = SCORES.mellum_budget;
+    const k = x => x >= 1e6 ? (x / 1e6).toFixed(x % 1e6 ? 1 : 0) + "M" : Math.round(x / 1000) + "k";
+    m += `<div class="bar" title="${esc(b.source || "")}"><span>Team budget used</span><span class="track"><i class="amb" style="width:${100 * b.used / b.total}%"></i></span><b>${k(b.used)}</b></div>
+      <div class="kv" style="margin-top:2px"><span></span><span>of ${k(b.total)} tokens for the whole hackathon</span></div>`;
+  }
+  $("pmellum").innerHTML = m;
+}
+function proofStatus() {
+  if (TAB !== "proof") return;
+  const r = cur();
+  if (!r) return status([`<span>loading…</span>`], []);
+  status([`<span><span class="led ${r.leaked ? "bad" : ""}"></span><b>${r.leaked}</b> real values sent</span>`,
+    `<span>restore round trip <b>${r.roundtrip_ok ? "exact" : "DIFFERS"}</b></span>`,
+    `<span>gateway <b>${r.ms.toLocaleString()} ms</b></span>`,
+    `<span><b>${r.placeholders}</b> placeholder${r.placeholders === 1 ? "" : "s"}</span>`],
+    [r.source === "live" ? "Mellum2 live" : "router offline", "UTF-8", lang(r.file)]);
+}
+async function pasteMask() {
+  $("perr").textContent = ""; $("pgo").disabled = true;
+  try {
+    const res = await fetch("/api/mask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: $("psrc").value, file: $("pfile").value }) });
+    const r = await res.json();
+    if (r.error) throw new Error(r.error);
+    r.source = "pasted";
+    PASTED = r; PTAB = "model"; proofRender();
+  } catch (e) { $("perr").textContent = e.message; }
+  finally { $("pgo").disabled = false; }
+}
+$("pgo").onclick = pasteMask;
+$("prun").onclick = () => { PASTED = null; PTAB = "model"; proofRender(); };
+
+// ============================================================ keys
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT" && e.key !== "Enter") return;
-  if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
-  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); back(); }
+  const tag = e.target.tagName;
+  if (tag === "TEXTAREA" || (tag === "INPUT" && e.target.id !== "task")) {
+    if (e.target.id === "psrc" || e.target.id === "pfile") {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pasteMask(); }
+      if (e.key === "Escape") e.target.blur();
+    }
+    return;
+  }
+  if (tag === "INPUT" && e.key !== "Enter") return;  // typing the task does not advance; Enter does
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "1") { e.preventDefault(); setTab("live"); return; }
+  if (e.key === "2") { e.preventDefault(); setTab("proof"); return; }
+  if (TAB === "live") {
+    if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); back(); }
+  } else if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) {
+    e.preventDefault();
+    const fw = e.key === "ArrowRight" || e.key === "PageDown";
+    PTAB = PTABS[(PTABS.indexOf(PTAB) + (fw ? 1 : PTABS.length - 1)) % PTABS.length];
+    proofRender();
+  }
 });
-show();
+
+// ============================================================ start
+fetch("/api/info").then(r => r.json()).then(i => {
+  INFO = Object.assign(INFO, i);
+  $("proj").textContent = INFO.project === "sample_app" ? "billing-service" : INFO.project;
+  if (INFO.project === "sample_app") INFO.project = "billing-service";
+  if (INFO.rules) { $("rulesv").hidden = false; $("rulesv").textContent = String(INFO.rules).replace(/\s*\(.*\)$/, ""); }
+  modeChip();
+  if (PROOF_ONLY) {
+    $("tab-live").disabled = true; $("tab-live").title = "start demo/elwind_view.py for the Live demo";
+    setTab("proof");
+  } else { show(); liveStatus(); }
+}).catch(() => { if (!PROOF_ONLY) show(); else setTab("proof"); });
+if (PROOF_ONLY) { $("live").hidden = true; $("proof").hidden = false; $("tab-live").classList.remove("on"); $("tab-proof").classList.add("on"); }
 </script>
 </body>
 </html>
