@@ -77,7 +77,7 @@ def ask(content: str, budget: Budget) -> str | None:
             wait = float(e.headers.get("retry-after") or 6) if e.code == 429 else 2 + 3 * attempt
         except Exception:  # noqa: BLE001
             wait = 2 + 3 * attempt
-        print(f"[veilgate] mellum retry {attempt}, wait {wait:.0f}s", file=sys.stderr)
+        print(f"[elwind] mellum retry {attempt}, wait {wait:.0f}s", file=sys.stderr)
         time.sleep(max(0.0, min(wait, 30, budget.left() - 8)))
     return None
 
@@ -137,6 +137,6 @@ def decide(cands, files, t0, priority=lambda c: 0.0):
 
     with ThreadPoolExecutor(threads) as pool:
         list(pool.map(run, jobs))
-    print(f"[veilgate] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
+    print(f"[elwind] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
           f"{budget.tokens} tokens, {time.monotonic() - t0:.0f}s", file=sys.stderr)
     return verdicts

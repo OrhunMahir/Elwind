@@ -19,7 +19,7 @@ from pathlib import Path
 
 ASK_HI = float(os.environ.get("VG_ASK_HI", 0.85))
 ASK_LO = float(os.environ.get("VG_ASK_LO", 0.12))
-FALLBACK = float(os.environ.get("VG_FALLBACK", 0.40))
+FALLBACK = float(os.environ.get("VG_FALLBACK", 0.25))
 
 _TABLE = None
 

@@ -1,21 +1,21 @@
-# VeilGate in JetBrains Air (ACP agent)
+# Elwind in JetBrains Air (ACP agent)
 
-`veilgate_acp.py` speaks the Agent Client Protocol (JSON-RPC over stdio, standard library only).
+`elwind_acp.py` speaks the Agent Client Protocol (JSON-RPC over stdio, standard library only).
 Per prompt: sanitize workspace + your message into a shadow copy (shared placeholders) -> run the agent
-behind VeilGate on the shadow copy -> restore changed files into your real workspace and the answer into the chat.
+behind Elwind on the shadow copy -> restore changed files into your real workspace and the answer into the chat.
 
 Add to `~/.jetbrains/acp.json` (Air: agent selector -> Add ACP Agent):
 
 ```json
 {
-  "VeilGate (Claude behind it)": {
+  "Elwind (CLI agent behind it)": {
     "command": "python3",
-    "args": ["/Users/<you>/Projects/Elwind/acp/veilgate_acp.py"],
-    "env": {"MELLUM_KEY": "<team key>", "VG_DOWNSTREAM": "claude -p --permission-mode acceptEdits"}
+    "args": ["/Users/<you>/Projects/Elwind/acp/elwind_acp.py"],
+    "env": {"MELLUM_KEY": "<team key>", "VG_DOWNSTREAM": "aider --yes --message"}
   },
-  "VeilGate (Mellum2 chat)": {
+  "Elwind (Mellum2 chat)": {
     "command": "python3",
-    "args": ["/Users/<you>/Projects/Elwind/acp/veilgate_acp.py"],
+    "args": ["/Users/<you>/Projects/Elwind/acp/elwind_acp.py"],
     "env": {"MELLUM_KEY": "<team key>"}
   }
 }

@@ -1,18 +1,18 @@
-# Who does what (Elwind / VeilGate)
+# Who does what (Elwind)
 
-Two people, two coding agents, one repo. Keep this file short and current. Pull before you push, never force-push.
+Two people, one repo. Keep this file short and current. Pull before you push, never force-push.
 
 | Area | Owner | Files |
 |---|---|---|
-| Rule detector, offline score, dev split, score history | Orhun (+ his Claude) | `gateway/rules.py`, `tools/split.py`, `tools/analyze.py`, `tools/diag.py`, `docs/SCORE_HISTORY.md` |
-| Mellum2 layer: gray-zone routing, batching, time/token budget, fail-closed | Batu (+ his Claude) | `gateway/mellum.py`, `gateway/router.py`, `gateway/routing.json`, `tools/calib.py` |
-| Docker image check, agent demo (shadow-folder wrapper), ACP agent for JetBrains Air (bonus) | Batu (+ his Claude) | `demo/`, `acp/` |
+| Rule detector, offline score, dev split, score history | Orhun | `gateway/rules.py`, `tools/split.py`, `tools/analyze.py`, `tools/diag.py`, `docs/SCORE_HISTORY.md` |
+| Mellum2 layer: gray-zone routing, batching, time/token budget, fail-closed | Batu | `gateway/mellum.py`, `gateway/router.py`, `gateway/routing.json`, `tools/calib.py` |
+| Docker image check, agent demo (shadow-folder wrapper), ACP agent for JetBrains Air (bonus) | Batu | `demo/`, `acp/` |
 | Shared, change in small steps | both | `gateway/gateway.py`, `gateway/Dockerfile`, `MELLUM_BUDGET.md`, `mellum_usage.tsv` |
 
 Rules between the two agents
-- Batu's Claude does not edit `rules.py`. Miss classes it finds go to the "Notes for rules.py" list below.
+- Batu does not edit `rules.py`. Miss classes it finds go to the "Notes for rules.py" list below.
 - Mellum2 runs follow `MELLUM_BUDGET.md` (one run at a time, `--sample` only, logged in `mellum_usage.tsv`).
-  Batu's Claude runs them on Batu's Mac (the cloud sandbox cannot reach the Mellum2 API).
+  Batu runs them on Batu's Mac (the cloud sandbox cannot reach the Mellum2 API).
 - An alternative rule detector written in parallel before we synced is parked on branch `batu/alt-detector`
   (`alt/`). It is not the submission; only harvest ideas from it.
 
