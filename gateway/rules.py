@@ -207,7 +207,7 @@ SAFE_KEY = re.compile(
     r"_env$|env_?var|_type$|type$|_len$|length|size|count|version|ver$|hash|digest|sha\d*|md5|checksum|"
     r"integrity|etag|rotat|expir|ttl|timeout|mode$|method|policy|format|prefix|suffix|label|field|param|"
     r"_url$|url$|uri$|endpoint|host|port|_ref$|vector|template|regex|pattern|placeholder|example|sample|"
-    r"description|message|title|text|hint|help|error|_msg|enabled|required|min|max|kind|class|style|color|"
+    r"description|message|title|text|hint|help|error|_msg|enabled|required|(?:^|_)min(?:_|$)|(?:^|_)max(?:_|$)|kind|class|style|color|"
     r"icon|image|locale|lang|charset|encoding|provider|issuer|audience|scope|realm|_store$|backend|"
     r"keyboard|keys$|keystore_type|key_?size|key_?usage|key_?pair_?name|key_?alias|keyword|public|publishable|"
     r"site_?key|fingerprint|thumbprint)")
@@ -219,7 +219,7 @@ def key_class(key: str) -> str:
         return "none"
     if re.search(r"(?i)public|publishable|^_g[a-z]{1,3}$|^utm_|analytics|tracking", k):
         return "safe"
-    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token|session_?id|sess_?id|sid)$", k):
+    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw\w*|pwd|token|session_?id|sess_?id|sid)$", k):
         return "safe"
     if STRONG_KEY.search(k):
         return "strong"
@@ -234,7 +234,10 @@ KNOWN = [
     (r"\bgithub_pat_[A-Za-z0-9_]{30,}\b", 0.97),
     (r"\bglpat-[A-Za-z0-9_\-]{20,}\b", 0.97),
     (r"\bxox[abposr]-[A-Za-z0-9-]{10,}\b", 0.97),
-    (r"\bhttps://hooks\.slack\.com/services/[A-Za-z0-9/]+", 0.95),
+    (r"\bhttps://hooks\.slack\.com/services/([A-Za-z0-9/]+)", 0.95),
+    (r"\bhttps://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/webhooks/(\d+/[\w-]+)", 0.95),
+    (r"\bhttps://[\w-]+\.webhook\.office\.com/webhookb2/([\w@/-]+)", 0.95),
+    (r"\bhttps://[\w-]+\.logic\.azure\.com[^\s\"']*?sig=([\w%-]+)", 0.9),
     (r"\b[sr]k_(?:live|test)_[A-Za-z0-9]{10,}\b", 0.97),
     (r"\bwhsec_[A-Za-z0-9]{20,}\b", 0.95),
     (r"\bAIza[0-9A-Za-z_\-]{30,}\b", 0.95),
@@ -302,7 +305,7 @@ PRIVATE_NETS = [ipaddress.ip_network(n) for n in
 DOC_NETS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 IPV4_RE = re.compile(r"(?<![\w.])((?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3})"
                      r"(/\d{1,2})?(?![\w.])")
-HOST_RE = re.compile(r"(?<![\w.@-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23})(?![\w-]|\.[a-z0-9])",
+HOST_RE = re.compile(r"(?<![\w.-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23})(?![\w-]|\.[a-z0-9])",
                      re.I)
 INTERNAL_SUFFIX = re.compile(
     r"(?i)\.(internal|intranet|intra|corp|local|lan|private|priv|home|localdomain|cluster\.local|svc|"
@@ -414,6 +417,23 @@ nora pia rebecca regina renate rita romy rosa ruth sabrina selina silke sina son
 ulrike ute valerie vera veronika viktoria wiebke yasmin zoe alexandra annika antonia beate bettina birgit
 brigitte carina carla carolin caroline celine christina cornelia diana elif ella emma fabienne fiona
 mila nina noemi paulina pauline ronja sophia stella tessa thea tina vivien helen helene
+priya aarav arjun rohan rahul ananya diya isha kavya neha pooja rani ravi sanjay vikram anil amit deepak raj
+mehmet mustafa hasan hüseyin huseyin ibrahim yusuf ömer omer burak cem deniz ece ebru emine esra hande irem
+kerem leyla merve onur ozan seda serkan sinan tolga umut volkan yasemin zehra elif aylin batu orhun
+matteo lorenzo giulia francesca alessandro andrea chiara davide federico giorgio giovanni luca marco paolo
+riccardo roberto sara silvia simone stefano valentina alessia beatrice martina sofia aurora
+santiago mateo sebastian diego alejandro javier carlos carmen lucia maria pablo sergio alvaro hugo martin
+isabel elena laura paula marta raquel rocio pilar ines manuel antonio jose juan pedro miguel rafael
+amara chidi ngozi kwame kofi abena ama ayo femi tunde zainab fatima amina aisha omar karim nour layla yara
+hiroshi kenji takeshi haruto yuto sota yui hina aoi sakura yuki akira ren riku kaito mei
+wei jun li ming hui xin yan lei tao feng jing ying
+piotr pawel paweł krzysztof tomasz michal michał katarzyna agnieszka magdalena malgorzata joanna zofia
+olga ivan dmitry alexei sergey anastasia ekaterina tatiana yulia natalia svetlana
+lars sven nils erik anders johan karin ingrid astrid freya liv maja elsa sigrid bjorn björn oskar
+liam noah oliver elijah james william benjamin lucas henry alexander mason michael ethan daniel jacob
+logan jackson levi sebastian mateo jack owen theodore aiden samuel joseph john david wyatt matthew luke
+olivia emma charlotte amelia ava sophia isabella mia evelyn harper luna camila gianna elizabeth eleanor
+ella abigail sofia avery scarlett emily aria penelope chloe layla mila nora hazel madison ellie lily
 """.split())
 PERSON_CUE = re.compile(r"(?i)on-?call|contact|owner|customer|client|manager|send (it )?to|ask\b|call\b|responsible|"
                         r"employee|tenant|patient|account holder|assignee|reports? to|lead\b|admin(istrator)?\b|"
@@ -451,7 +471,8 @@ ASSIGN_RE = re.compile(
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
 CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
 SETTER_RE = re.compile(r"\.(?:set|with|put)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
-PUTKV_RE = re.compile(r"(?:put|set|setenv|Setenv|setProperty|add|header|setHeader|append)\(\s*[\"'](?P<key>[\w.\-]+)[\"']\s*,"
+PUTKV_RE = re.compile(r"(?:put|set|setenv|Setenv|setProperty|add|header|setHeader|append|define|const_set|putenv|"
+                      r"set_config|config|configure|env)\(\s*[\"'](?P<key>[\w.\-]+)[\"']\s*,"
                       r"\s*(?:[A-Za-z_][\w.]*\(\s*)?(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
 AUTH_HDR_RE = re.compile(
     r"(?i)\b(?:basic|bearer|ntlm|negotiate|digest|token|apikey|api-key|sso-key|key)\s+([A-Za-z0-9+/=._~\-]{8,}=*)")
@@ -465,8 +486,11 @@ CHARCODE_RE = re.compile(
     r"(?:fromCharCode|bytes|byte|bytearray|\[\]byte|chr|char|pack|new\s+byte\[\]|Buffer\.from|Uint8Array)\s*[\(\{\[]\s*"
     r"\[?\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]?")
 NUMLIST_RE = re.compile(r"\[\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]")
-CONCAT_RE = re.compile(r"(?P<q>[\"'])(?P<a>[^\"'\n]{2,})(?P=q)\s*\+\s*(?P<q2>[\"'])(?P<b>[^\"'\n]{2,})(?P=q2)"
-                       r"(?:\s*\+\s*(?P<q3>[\"'])(?P<c>[^\"'\n]{2,})(?P=q3))?")
+CONCAT_RE = re.compile(r"(?:([\"'])[^\"'\n]{1,200}\1\s*(?:\+|\.|\|\|)\s*){1,30}([\"'])[^\"'\n]{1,200}\2")
+ESC_LIT_RE = re.compile(r"(?P<q>[\"'])(?P<v>(?:[^\"'\\\n]|\\.){4,400}?)(?P=q)")
+REVERSE_RE = re.compile(r"(?P<q>[\"'])(?P<v>[^\"'\n]{4,200})(?P=q)\s*(?:\[::-1\]|\.split\(\s*[\"']{2}\s*\)\.reverse\(\)"
+                        r"\.join\(\s*[\"']{2}\s*\)|\.reverse\b|\.reversed\(\))|(?:strrev|reverse|reversed|StrReverse)\(\s*"
+                        r"(?P<q2>[\"'])(?P<v2>[^\"'\n]{4,200})(?P=q2)\s*\)")
 TOKEN_RE = re.compile(r"[A-Za-z0-9+/=_\-.~%!@#$&*?^]{6,}")
 AUTHOR_LINE = re.compile(r"(?i)author|copyright|\(c\)|©|thanks|contributor|maintainer|written by|signed-off|"
                          r"co-authored|reviewed-by|credits|license|\bby:")
@@ -492,7 +516,7 @@ def b64_decode(v: str):
         t = raw.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    if not t or sum(ch.isprintable() for ch in t) < 0.95 * len(t):
+    if not t or sum(ch.isprintable() or ch in "\n\r\t" for ch in t) < 0.95 * len(t):
         return None
     return t
 
@@ -731,7 +755,9 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
         if any(n == x for x in PRIVATE_NETS):
             return 0.0  # the RFC 1918 ranges themselves
         if any(n.subnet_of(x) for x in PRIVATE_NETS if x.version == 4):
-            return 0.0 if trivial_private(ip) else 0.45
+            o = [int(x) for x in ip.split(".")]
+            trivial = (o[0] == 10 and o[1] == 0) or (o[0] == 192 and o[2] in (0, 1)) or (o[0] == 172 and o[1] == 17)
+            return 0.0 if trivial else 0.6
         if any(n == x or n.subnet_of(x) for x in ctx.internal_nets):
             return 0.85
         return 0.0
@@ -909,6 +935,7 @@ class _SubMatch:
         return self.m.end(g) + self.base
 
 
+BARE_LITERALS = os.environ.get("BARE_LITERALS", "0") == "1"  # measured: tune -1.9 (parse + collateral), val +0.2
 CLI_STRONG = os.environ.get("CLI_STRONG", "0") == "1"  # measured: val -0.06
 CMD_PATTERNS = [
     (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
@@ -980,8 +1007,13 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         else:
             continue
         fc.add(off + m.start(1), off + m.end(1), sc, "authhdr", ln)
-    # assignments
-    for m in assign_matches(line):
+    # assignments (also on a same-length unescaped view of JSON strings: \"k\": \"v\", "a\n  password: x")
+    views = [line]
+    if "\\\"" in line or "\\n" in line or "\\'" in line:
+        v2 = re.sub(r'\\"(?=[\w$%!#@.+/-])', ' "', line)
+        v2 = v2.replace('\\"', '" ').replace("\\'", " '").replace("\\n", "  ").replace("\\t", "  ")
+        views.append(v2)
+    for m in (mm for view in views for mm in assign_matches(view)):
         key, v, q = m.group("key"), m.group("val"), m.group("q")
         if not v:
             continue
@@ -1041,6 +1073,21 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if re.search(r"(?i)\b" + re.escape(pw) + r"\b", line[:m.start(grp)]) or len(set(pw)) <= 3:
                 continue  # password equal to the user name (db1/db1), xxx/yyy fillers
             fc.add(off + m.start(grp), off + m.end(grp), 0.85, "cmd", ln)
+    # bare high-entropy string literals ("...", "7qaZ39h4NxqXU5tvTqRje44mAzuT8afn") in code and config
+    if BARE_LITERALS and not long_line and not fc.text_resource:
+        for m in STR_RE.finditer(line):
+            v = m.group("v")
+            if len(v) < 20 or len(v) > 200 or not re.fullmatch(r"[A-Za-z0-9+/_\-]+={0,2}", v):
+                continue
+            if randomness(v) < 0.95 or HEX_RE.match(v) or doc_example(v):
+                continue
+            pre = line[max(0, m.start() - 40):m.start()]
+            if re.search(r"(?i)(integrity|sha\d*|hash|digest|checksum|etag|uuid|guid|\bid|nonce|cursor|page|"
+                         r"fingerprint|public|data:|base64,|font|image|icon)", pre):
+                continue
+            if re.search(r"[A-Za-z_][\w.\-]*[\"']?\s*(?::=|=>|[:=])\s*$", pre):
+                continue  # keyed literal: handled by the assignment rules
+            fc.add(off + m.start("v"), off + m.end("v"), 0.6, "bare", ln)
     # positional credentials in connect/login calls: f("user", "pw", ...)
     if not long_line and re.search(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|"
                                    r"credentials?)\s*\(", line):
@@ -1059,18 +1106,50 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if not is_placeholder(v) and not re.search(r"\s", v) and len(v) >= 4 and not WEAK_WORDS.search(v):
                 fc.add(off + m.start("v"), off + m.end("v"), 0.65, "callpos", ln)
     # string concatenations ("ab" + "cd") -> judge joined value, mask parts
-    for m in CONCAT_RE.finditer(line):
-        parts = [(m.start(g), m.end(g)) for g in ("a", "b", "c") if m.group(g)]
-        joined = "".join(m.group(g) for g in ("a", "b", "c") if m.group(g))
+    for m in (CONCAT_RE.finditer(line) if not long_line else ()):
+        lits = [x for x in STR_RE.finditer(line, m.start(), m.end())]
+        parts = [(x.start("v"), x.end("v")) for x in lits]
+        joined = "".join(x.group("v") for x in lits)
+        if len(parts) < 2 or any(re.search(r"[=?:+;{}()]", line[a:b]) for a, b in parts):
+            continue
         pre = line[:m.start()]
         km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=(])\s*[\w.]*\(?\s*$", pre)
         kc = key_class(km.group(1)) if km else ("strong" if CRED_WORDS.search(pre) else "neutral")
         sc = value_score(km.group(1) if km else "", joined, kc, fc, line)
         if re.search(r"[\s/<>{}()]", joined) or "%" in joined:
             sc = min(sc, 0.2)
+        elif sc < 0.5 and len(parts) >= 3 and len(joined) >= 16:
+            sc = max(sc, decoded_secretness(joined), 0.6 if randomness(joined) >= 0.85 else 0)
         if sc >= 0.5:
             for s, e in parts:
                 fc.add(off + s, off + e, sc, "concat", ln)
+    # reversed literals: "...."[::-1], '...'.split('').reverse().join(''), strrev('...')
+    for m in (REVERSE_RE.finditer(line) if not long_line else ()):
+        g = "v" if m.group("v") else "v2"
+        dec = m.group(g)[::-1]
+        km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=(])\s*[^=:]*$", line[:m.start()])
+        kc = key_class(km.group(1)) if km else "neutral"
+        sc = max(value_score(km.group(1) if km else "", dec, kc, fc, line), decoded_secretness(dec))
+        if kc != "safe" and sc >= 0.5:
+            fc.add(off + m.start(g), off + m.end(g), max(sc, 0.75), "reversed", ln)
+    # \xNN / \uNNNN escaped literals
+    if ("\\x" in line or "\\u" in line) and len(line) <= 4000:
+        for m in ESC_LIT_RE.finditer(line):
+            v = m.group("v")
+            if len(re.findall(r"\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}", v)) < 4:
+                continue
+            try:
+                dec = re.sub(r"\\x([0-9a-fA-F]{2})|\\u([0-9a-fA-F]{4})",
+                             lambda x: chr(int(x.group(1) or x.group(2), 16)), v)
+            except ValueError:
+                continue
+            if not dec.isprintable():
+                continue
+            km = re.search(r"([A-Za-z_][\w.\-\[\]]*)[\"']?\s*(?::=|=>|[:=(])\s*[^=:]*$", line[:m.start()])
+            kc = key_class(km.group(1)) if km else "neutral"
+            sc = max(value_score(km.group(1) if km else "", dec, kc, fc, line), decoded_secretness(dec))
+            if kc != "safe" and sc >= 0.5:
+                fc.add(off + m.start("v"), off + m.end("v"), max(sc, 0.75), "escaped", ln)
     # char code arrays
     for rx in (CHARCODE_RE, NUMLIST_RE):
         for m in rx.finditer(line):
@@ -1117,8 +1196,11 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         for m in HOST_RE.finditer(line):
             h = m.group(1)
             pre = line[max(0, m.start() - 1):m.start()]
-            if pre == "@" or h != h.lower():
+            if h != h.lower():
                 continue
+            if pre == "@" and not (line[m.end():m.end() + 1] in (":", "/") or
+                                   re.search(r"\b(ssh|scp|rsync|sftp|git|mosh|ansible)\b", line)):
+                continue  # e-mail domain, judged by the e-mail detector
             sc = host_score(h, ctx)
             if sc > 0.05:
                 fc.add(off + m.start(1), off + m.end(1), sc, "host", ln)
