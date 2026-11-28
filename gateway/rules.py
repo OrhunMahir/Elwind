@@ -1081,6 +1081,11 @@ class _SubMatch:
 UUID_KEYS = os.environ.get("UUID_KEYS", "1") == "1"
 BARE_LITERALS = os.environ.get("BARE_LITERALS", "0") == "1"  # measured: tune -1.9 (parse + collateral), val +0.2
 CLI_STRONG = os.environ.get("CLI_STRONG", "0") == "1"  # measured: val -0.06
+# Three candidate kinds that caught almost no secret on tune + heldout_dev (195 repos) but masked unlabelled lines.
+# Measured together, rules only: val +0.14, heldout_dev +0.28, tune +0.10, heldout_blind +0.02, synth equal, recall equal.
+KV_NEUTRAL = os.environ.get("KV_NEUTRAL", "0") == "1"  # XML elements, setters, put(k, v) under a key that names no credential
+CLI_USER_STRICT = os.environ.get("CLI_USER_STRICT", "1") == "1"  # `-u <url>`, RBAC principals, test passwords
+ESCAPED_STRICT = os.environ.get("ESCAPED_STRICT", "1") == "1"  # escaped text in another script, URLs without credentials
 CMD_PATTERNS = [
     (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
                 r"login\s+password|set\s+password\s*(?:for\s+\S+\s*)?=\s*(?:password\()?)\s*(?P<q>['\"])(?P<v>[^'\"\n]{3,80})(?P=q)"), "v"),
@@ -1347,11 +1352,14 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                         continue
                     v2 = v.split(":", 1)[1]
                     s = off + m.start("val") + v.index(":") + 1
+                    if CLI_USER_STRICT and (v2.startswith("//") or v.startswith("system:")
+                                            or (WEAK_WORDS.search(v2) and randomness(v2) < 0.85)):
+                        continue  # `-u <url>`, an RBAC principal, a test password: not a credential pair
                     if not is_placeholder(v2) and not v2.startswith("$"):
                         fc.add(s, s + len(v2), 0.85, "cli", ln)
                     continue
                 kc = "strong"
-            if long_line and kc != "strong":
+            if (long_line or not KV_NEUTRAL) and kc != "strong":
                 continue
             sc = value_score(key, v, kc, fc, line)
             if sc > 0.05:
@@ -1455,6 +1463,9 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 continue
             if not dec.isprintable():
                 continue
+            if ESCAPED_STRICT and kc != "strong" and (
+                    not dec.isascii() or re.match(r"(?i)^[a-z][a-z0-9+.\-]*:(?://(?![^\s/@]*:[^\s/@]*@)|\?)", dec)):
+                continue  # escaped text in another script, or a URL / magnet link without credentials
             sc = max(value_score(km.group(1) if km else "", dec, kc, fc, line), decoded_secretness(dec))
             if kc != "safe" and sc >= 0.5:
                 fc.add(off + m.start("v"), off + m.end("v"), max(sc, 0.75), "escaped", ln)
