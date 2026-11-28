@@ -198,11 +198,14 @@ class Session:
         self.known.update(new_map)
         return new_map
 
-    def restore_files(self, shadow: Path, changed: list) -> None:
-        """placeholders back to real values, bytes in and out (same as the gateway's restore, typed names)"""
+    def restore_files(self, shadow: Path, changed: list, keep: set = frozenset()) -> None:
+        """placeholders back to real values, bytes in and out (same as the gateway's restore, typed names).
+        keep: (file, line number) where the restore guard leaves the placeholders in place."""
         for f in changed:
             src = (shadow / f).read_bytes().decode("utf-8", "surrogateescape")
-            out = PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), src)
+            lines = src.splitlines(keepends=True)
+            out = "".join(ln if (f, i) in keep else PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), ln)
+                          for i, ln in enumerate(lines, 1))
             dst = self.cwd / f
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_bytes(out.encode("utf-8", "surrogateescape"))
@@ -276,6 +279,48 @@ def confirm_send(sid: str, n: int) -> bool:
     return ok
 
 
+RISKY_CALL = re.compile(r"\b(print|println|printf|console\.\w+|System\.(out|err)\.\w+|fmt\.\w*Print\w*|"
+                        r"(logger|logging|log|LOG|_log)\.\w+|alert|var_dump|print_r|dump)\s*\(|\b(echo|puts)\s")
+RISKY_COMMENT = re.compile(r"^\s*(#|//|/\*|\*|--|;|<!--)")
+RISKY_FILE = re.compile(r"\.(md|rst|txt|log|html?|csv)$|(^|/)(README|CHANGELOG|NOTES)[^/]*$", re.I)
+
+
+def risky_uses(s: "Session", before: dict, shadow: Path, changed: list) -> list:
+    """[(file, line, placeholder, why)] where the AI's edit puts a hidden value somewhere new that would expose it:
+    a print or log call, a comment, a docs or log file. The same line as before the edit is never risky."""
+    out = []
+    for f in changed:
+        old = set(before.get(f, "").splitlines())
+        for i, ln in enumerate((shadow / f).read_bytes().decode("utf-8", "surrogateescape").splitlines(), 1):
+            phs = [m.group(0) for m in PH.finditer(ln) if m.group(0) in s.known]
+            if not phs or ln in old:
+                continue
+            why = ("a print/log call" if RISKY_CALL.search(ln) else "a comment" if RISKY_COMMENT.match(ln)
+                   else "a docs/log file" if RISKY_FILE.search(f) else None)
+            if why:
+                out += [(f, i, ph, why) for ph in dict.fromkeys(phs)]
+    return out
+
+
+def confirm_restore(sid: str, risky: list) -> bool:
+    """restore guard 'confirm': anything but an explicit 'restore' keeps the placeholders (fail closed)"""
+    tid = "restore-guard-" + uuid.uuid4().hex[:6]
+    where = ", ".join(f"{f}:{i} ({ph}, {why})" for f, i, ph, why in risky[:4]) + (" ..." if len(risky) > 4 else "")
+    title = (f"The AI's edit would write {len(risky)} hidden value(s) where they get exposed: {where}. "
+             "Restore the real values there?")
+    tool(sid, tid, title, "pending", new=True)
+    r = request("session/request_permission", {
+        "sessionId": sid,
+        "toolCall": {"toolCallId": tid, "title": title, "kind": "edit", "status": "pending"},
+        "options": [{"optionId": "keep", "name": "Keep placeholders there", "kind": "reject_once"},
+                    {"optionId": "restore", "name": "Restore real values", "kind": "allow_once"}]})
+    out = ((r or {}).get("result") or {}).get("outcome") or {}
+    ok = out.get("outcome") == "selected" and out.get("optionId") == "restore"
+    tool(sid, tid, "", "completed", text="Real values restored there." if ok else
+         "Kept the placeholders on those lines. Everything else was restored.")
+    return ok
+
+
 def real_values_in(s: "Session", text: str) -> int:
     """egress check: how many vault values appear in what is about to leave (should always be 0)"""
     return sum(1 for v in s.known.values() if len(v) >= 4 and v in text)
@@ -308,6 +353,8 @@ def run_turn(s: Session, blocks: list) -> str:
         tool(s.id, tid_g, f"Hold on: your message contains {n_prompt} sensitive value(s). Masked before sending.",
              "completed", new=True)
     before = snapshot(shadow)
+    before_text = {str(p.relative_to(shadow)): p.read_bytes().decode("utf-8", "surrogateescape")
+                   for p in shadow.rglob("*") if p.is_file() and p.stat().st_size < 1_000_000}
     down = os.environ.get("VG_DOWNSTREAM")
     tid2 = "agent-" + uuid.uuid4().hex[:6]
     tool(s.id, tid2, f"Downstream agent: {down or 'chat LLM'} (sees only the sanitized copy)", "in_progress",
@@ -341,8 +388,14 @@ def run_turn(s: Session, blocks: list) -> str:
     if changed:
         tid3 = "restore-" + uuid.uuid4().hex[:6]
         tool(s.id, tid3, f"Elwind: restoring {len(changed)} changed file(s)", "in_progress", kind="edit", new=True)
-        s.restore_files(shadow, changed)
-        tool(s.id, tid3, "", "completed", text="\n".join(changed))
+        risky = risky_uses(s, before_text, shadow, changed) if pol["restore"] != "off" else []
+        kept = set()
+        if risky and not (pol["restore"] == "confirm" and confirm_restore(s.id, risky)):
+            kept = {(f, i) for f, i, _, _ in risky}
+        s.restore_files(shadow, changed, kept)
+        rec["restore_guard"] = {"risky": len(risky), "kept": len(kept)}
+        note = f"\n{len(kept)} line(s) kept with placeholders (restore guard)." if kept else ""
+        tool(s.id, tid3, "", "completed", text="\n".join(changed) + note)
     real_answer = s.unmask(answer)
     s.history += [{"role": "user", "content": user_real}, {"role": "assistant", "content": real_answer}]
     policy.audit(s.cwd, pol, {**rec, "decision": "sent", "downstream": "cli" if down else "chat",
