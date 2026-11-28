@@ -21,7 +21,7 @@ Safety
 - No answer (no key, no network, 429, timeout, empty answer) -> exactly rules.detect(files).
 - Its own deadline: CONTEXT_BUDGET_S (default 40 s) and never past t0 + GATEWAY_BUDGET_S.
 
-Env: CONTEXT_MELLUM=0 turns it off; CONTEXT_BUDGET_S, CONTEXT_MAX_LINES (80), CONTEXT_MAX_TOKENS (6000);
+Env: CONTEXT_MELLUM=0 turns it off; CONTEXT_BUDGET_S, CONTEXT_MAX_LINES (80), CONTEXT_MAX_CHARS (16000), CONTEXT_MAX_TOKENS (6000);
 MELLUM_KEY / MELLUM_URL / MELLUM_MODEL / MELLUM_USAGE_LOG as in mellum.py. Standard library only.
 """
 from __future__ import annotations
@@ -38,10 +38,20 @@ from pathlib import PurePosixPath
 
 import rules
 
-DOC_EXT = {".md", ".markdown", ".rst", ".txt", ".adoc", ".org", ""}
+DOC_EXT = {".md", ".markdown", ".mdx", ".rst", ".txt", ".text", ".adoc", ".asciidoc", ".asc", ".org", ".wiki",
+           ".mediawiki", ".textile", ".rdoc", ".pod", ""}
+WEB_EXT = {".html", ".htm", ".xhtml"}  # docs only where docs live: an app's templates are not about its infra
+DOC_DIR = re.compile(r"(?i)(^|/)(docs?|wiki|handbook|manual|guides?|notes|runbooks?|documentation)/")
 DOC_NAME = re.compile(r"(?i)(readme|onboarding|runbook|infra|network|architecture|setup|install|deploy|ops|"
-                      r"contributing|security|hosting|environment|wiki|notes|faq)")
+                      r"contributing|security|hosting|environment|wiki|notes|faq|handbook|platform|topology)")
 DNS_NAME = re.compile(r"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23}$")
+TAG = re.compile(r"</?[a-zA-Z][^<>]{0,200}>")
+# a heading in markdown, AsciiDoc, org, HTML, or a bold line on its own (reST, plain text)
+HEADING = re.compile(r"^(?:#{1,6}\s|={1,6}\s|\*{1,4}\s(?=[A-Z])|<h[1-6]\b|\*\*[^*]{2,70}\*\*:?$)")
+UNDERLINE = re.compile(r"^([=\-~^\"'#*+])\1{2,}$")  # reST: the line below a heading, at least as long
+SENTENCE = re.compile(r"(?<=[.;!?])\s+(?=[A-Z(`\"'])")
+MAX_LINE = 400
+WINDOW = 160  # characters kept on each side of a fact in an over-long line
 
 PROMPT = """These lines come from the documentation of one software repository. Before the code is sent to an
 external AI service, we must know which hosts, domains, IP addresses and people belong to the company
@@ -70,30 +80,92 @@ def log(msg):
 
 def is_doc(rel: str) -> bool:
     p = PurePosixPath(rel)
-    if p.suffix.lower() not in DOC_EXT:
+    ext = p.suffix.lower()
+    if ext in WEB_EXT:
+        return bool(DOC_DIR.search(rel) or DOC_NAME.search(p.stem))
+    if ext not in DOC_EXT:
         return False
-    return p.suffix.lower() != "" or bool(DOC_NAME.search(p.name))
+    return ext != "" or bool(DOC_NAME.search(p.name))
+
+
+def has_fact(s: str) -> bool:
+    return bool(rules.HOST_RE.search(s.lower()) or rules.IPV4_RE.search(s) or rules.NAME_RE.search(s))
+
+
+def pieces(line: str) -> list[str]:
+    """a doc line as prompt lines: tags dropped; an unwrapped paragraph cut into its sentences, so a long
+    line is not skipped whole (only the sentences that name a host, IP or person are kept)."""
+    s = line.strip()
+    if "<" in s:
+        s = TAG.sub(" ", s).strip()
+        s = re.sub(r"\s{2,}", " ", s)
+    if len(s) <= MAX_LINE:
+        return [s] if s else []
+    out = []
+    for p in SENTENCE.split(s):
+        if len(p) <= MAX_LINE:
+            if has_fact(p):
+                out.append(p)
+            continue
+        # still too long (no sentence ends): the words around each fact, windows that overlap are joined
+        spans = [m.span() for rx in (rules.IPV4_RE, rules.NAME_RE) for m in rx.finditer(p)]
+        spans += [m.span() for m in rules.HOST_RE.finditer(p.lower())]
+        win = []
+        for a, b in sorted(spans):
+            a, b = max(0, a - WINDOW), min(len(p), b + WINDOW)
+            if win and a <= win[-1][1]:
+                win[-1][1] = max(win[-1][1], b)
+            else:
+                win.append([a, b])
+        for a, b in win:
+            a = p.rfind(" ", 0, a) + 1 if a else 0  # whole words only
+            e = p.find(" ", b)
+            out.append(p[a:e if e >= 0 and b < len(p) else len(p)][:2 * MAX_LINE].strip())
+    return out
+
+
+def file_lines(text: str) -> list[str]:
+    """the lines of one doc that name a host, an IP / network or a person, with short headings kept for context."""
+    picked = []
+    raw = text.split("\n")
+    for i, line in enumerate(raw):
+        st = line.strip()
+        nxt = raw[i + 1].strip() if i + 1 < len(raw) else ""
+        if st and len(st) < 80 and (HEADING.match(st) or (UNDERLINE.match(nxt) and len(nxt) >= len(st) and not UNDERLINE.match(st))) \
+                and not has_fact(st):
+            if picked:  # a heading like "## Things that are not ours" changes the meaning of what follows
+                picked.append("## " + TAG.sub("", st).strip("#=*: ").strip())
+            continue
+        for p in pieces(line):
+            if has_fact(p):
+                picked.append(p)
+    while picked and picked[-1].startswith("## "):
+        picked.pop()  # trailing headings carry no fact
+    return picked
 
 
 def doc_lines(files: dict, max_lines: int) -> list[str]:
-    """doc lines that name a host, an IP / network or a person, docs/ first, short headings kept for context."""
+    """fact lines from all docs, at most max_lines. Docs under a docs folder or with an infra-like name come
+    first, and the cap is shared fairly: one long README full of links cannot crowd out a short infra page."""
+    def prio(rel):
+        return (not DOC_DIR.search(rel), not DOC_NAME.search(PurePosixPath(rel).stem), len(rel), rel)
+
+    per_file = []
+    for rel in sorted(files, key=prio):
+        if is_doc(rel) and len(files[rel]) <= 200_000:
+            lines = file_lines(files[rel])
+            if any(not s.startswith("## ") for s in lines):
+                per_file.append(lines)
+    share, left = {}, max_lines
+    for n, i in enumerate(sorted(range(len(per_file)), key=lambda i: len(per_file[i]))):  # water filling
+        share[i] = min(len(per_file[i]), left // (len(per_file) - n))
+        left -= share[i]
     picked = []
-    for rel in sorted(files, key=lambda r: (not r.lower().startswith(("docs/", "doc/")), len(r))):
-        if not is_doc(rel) or len(files[rel]) > 200_000:
-            continue
-        for line in files[rel].split("\n"):
-            s = line.strip()
-            if not s or len(s) > 400:
-                continue
-            if rules.HOST_RE.search(s.lower()) or rules.IPV4_RE.search(s) or rules.NAME_RE.search(s):
-                picked.append(s)
-            elif s.startswith("#") and len(s) < 80 and picked:
-                picked.append(s)  # a heading like "## Things that are not ours" changes the meaning of what follows
-            if len(picked) >= max_lines:
-                return picked
-    # trailing headings carry no fact
-    while picked and picked[-1].startswith("#"):
-        picked.pop()
+    for i, lines in enumerate(per_file):
+        take = lines[:share[i]]
+        while take and take[-1].startswith("## "):
+            take.pop()
+        picked += take
     return picked
 
 
@@ -164,12 +236,15 @@ def ask(prompt: str, deadline: float) -> str | None:
                 return content
             wait = 0.5  # thinking used up max_tokens
         except urllib.error.HTTPError as e:
-            if e.code != 429:
+            if e.code >= 500 and attempt == 0:
+                wait = 1.0  # one retry on a server error, then the rules decide
+            elif e.code != 429:
                 return None
-            try:
-                wait = float(e.headers.get("retry-after") or 5)
-            except ValueError:
-                wait = 5.0
+            else:
+                try:
+                    wait = float(e.headers.get("retry-after") or 5)
+                except ValueError:
+                    wait = 5.0
         except Exception:  # noqa: BLE001  no network, reset, timeout: rules decide
             return None
         if time.monotonic() + wait + 3 > deadline:
@@ -231,6 +306,9 @@ def read_docs(files: dict, t0: float) -> dict | None:
     lines = doc_lines(files, int(os.environ.get("CONTEXT_MAX_LINES", 80)))
     if not any(not s.startswith("#") for s in lines):
         return None
+    cap = int(os.environ.get("CONTEXT_MAX_CHARS", 16000))  # ~5k prompt tokens at most, whatever the docs hold
+    while lines and sum(len(s) + 1 for s in lines) > cap:
+        lines.pop()
     shown = "\n".join(lines)
     deadline = min(time.monotonic() + float(os.environ.get("CONTEXT_BUDGET_S", 40)),
                    t0 + float(os.environ.get("GATEWAY_BUDGET_S", 200)))
