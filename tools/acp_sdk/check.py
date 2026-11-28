@@ -28,9 +28,10 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     ws = Path(tempfile.mkdtemp()) / "ws"
     shutil.copytree(ROOT / "demo" / "sample_app", ws)
+    (ws.parent / "empty.env").write_text("")
     env = dict(os.environ, MELLUM_URL=f"http://127.0.0.1:{srv.server_port}", MELLUM_KEY="x", VG_OFFLINE="1",
                NO_PROXY="127.0.0.1",
-               ELWIND_ENV="/nonexistent")
+               ELWIND_ENV=str(ws.parent / "empty.env"))  # an empty env file: never the real key on this machine
     for k in ("VG_DOWNSTREAM",):
         env.pop(k, None)
     r = subprocess.run(["node", "client.mjs", str(ROOT / "acp" / "elwind-acp"), str(ws)], cwd=prefix, env=env,

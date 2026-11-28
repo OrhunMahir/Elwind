@@ -6,6 +6,7 @@
 - session/cancel stops the agent at once and nothing it wrote lands
 - a second prompt while one runs is refused instead of losing both edits
 - the copy with real values is gone after a failed turn
+- a short value masked in one file is masked in every other file too (not only from 20 characters on)
 
 python3 tools/tests/test_acp_hardening.py
 """
@@ -160,6 +161,22 @@ def main():
     a.close()
     check(r and r.get("error"), "the failing agent is reported as an error")
     check(not left, f"no file with the real key left in the temp dir after the error ({left})")
+
+    # 7. a short value found in one file is masked in all files the downstream agent gets
+    import shutil
+    base, ws = ws_dir()
+    shutil.rmtree(ws)
+    shutil.copytree(ROOT / "demo" / "sample_app", ws)
+    seen = base / "seen"
+    a = Agent(ws, f"sh -c 'find . -type f -exec cat {{}} + > {seen}' x")
+    a.prompt(10, "look")
+    a.wait(10)
+    a.close()
+    dump = seen.read_text(errors="replace")
+    check("Lena Hoffmann" not in dump and "Lena" in (ws / "README.md").read_text(),
+          "a name masked in config.py is masked in the README too")
+    check("real value(s) in it" not in json.dumps(a.msgs) or "0 real value" in json.dumps(a.msgs),
+          "the egress check finds no real value")
     sys.exit(0 if ok else 1)
 
 

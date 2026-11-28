@@ -388,7 +388,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
                     rules_v = ""
                 live = not demo.fake and os.environ.get("VG_OFFLINE") != "1"
                 self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name, "reveal": reveal,
-                                            "edit": demo.edit, "live": live, "key": bool(os.environ.get("MELLUM_KEY")),
+                                            "edit": demo.edit, "live": live, "fake": demo.fake, "key": bool(os.environ.get("MELLUM_KEY")),
                                             "rules": rules_v, "proof_only": False}).encode(), "application/json")
             elif self.path == "/api/original":
                 self._send(200, json.dumps({"path": demo.edit, "text": demo.original()}).encode(), "application/json")
@@ -415,7 +415,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 if how == "denied":
                     print(f"reveal {ph}: denied", flush=True)
                     return self._send(403, b'{"error": "denied"}', "application/json")
-                print(f"reveal {ph}: confirmed by {'Touch ID / password' if how == 'touchid' else 'hold gesture'}"
+                print(f"reveal {ph}: confirmed by {'Touch ID / password' if how == 'touchid' else 'a click on the page'}"
                       " (value not logged)", flush=True)
                 REVEALED[(body.get("turn") == 2, ph)] = time.monotonic()
                 return self._send(200, json.dumps({"value": vault[ph], "via": how}).encode(), "application/json")

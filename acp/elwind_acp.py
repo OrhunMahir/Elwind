@@ -8,9 +8,8 @@ The user chats in Air as usual. For every prompt Elwind
        (unset)                        built-in: Mellum2 chat with MELLUM_KEY (no other model)
   3. restores the files the agent changed back into the real workspace and the answer back into the chat.
 
-~/.jetbrains/acp.json:
-  {"Elwind": {"command": "python3", "args": ["/path/to/Elwind/acp/elwind_acp.py"],
-                "env": {"MELLUM_KEY": "...", "VG_DOWNSTREAM": "aider --yes --message"}}}
+Set up in Air as in acp/README.md: the launcher acp/elwind-acp in ~/.jetbrains/acp.json (agent_servers), the key in
+~/.elwind/acp.env, never in acp.json. A CLI agent behind it: args ["--downstream", "aider", "--yes", "--message"].
 
 Standard library only. Logs go to stderr (Air shows them in the agent log), never stdout.
 """
@@ -199,10 +198,13 @@ class Session:
                 by_val[v] = t
             rename[gph.encode()] = t.encode()
             new_map[t] = v
-        extra = sorted(((v, t) for v, t in by_val.items() if t not in new_map and len(v) >= 4), key=lambda x: -len(x[0]))
+        # every known value, at every occurrence: the gateway spreads a value to its other occurrences only from
+        # 20 characters on, so a short one (a name in a README) stayed readable next to its masked twin; and a
+        # value from an earlier turn that this turn's detector did not flag still never leaves
+        extra = sorted(((v, t) for v, t in by_val.items() if len(v) >= 4), key=lambda x: -len(x[0]))
         for p in files:
             b = GW_PH.sub(lambda m: rename.get(m.group(0), m.group(0)), p.read_bytes())
-            for v, t in extra:  # known from an earlier turn, not flagged now: still never leaves
+            for v, t in extra:
                 vb = v.encode("utf-8", "surrogateescape")
                 if vb in b:
                     b = b.replace(vb, t.encode())
