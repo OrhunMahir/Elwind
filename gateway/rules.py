@@ -806,11 +806,12 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
             return 0.0
         if any(n == x for x in PRIVATE_NETS):
             return 0.0  # the RFC 1918 ranges themselves
-        if any(n.subnet_of(x) for x in PRIVATE_NETS if x.version == 4):
+        if any(n.subnet_of(x) for x in PRIVATE_NETS if x.version == n.version == 4):
             o = [int(x) for x in ip.split(".")]
             trivial = (o[0] == 10 and o[1] == 0) or (o[0] == 192 and o[2] in (0, 1)) or (o[0] == 172 and o[1] == 17)
             return 0.0 if trivial else 0.6
-        if any(n == x or n.subnet_of(x) for x in ctx.internal_nets):
+        # the docs may name IPv6 nets; subnet_of raises TypeError across versions
+        if any(n == x or n.subnet_of(x) for x in ctx.internal_nets if x.version == n.version):
             return 0.85
         return 0.0
     if a.is_loopback or a.is_unspecified or a.is_multicast or str(a).startswith(("0.", "255.")):
