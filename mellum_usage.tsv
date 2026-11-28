@@ -5,3 +5,5 @@ date	who	what	sample	seed	repos	requests	prompt_tokens	completion_tokens	total_t
 11-28 12:54	orhun	A/B #23 context ON (defaults)	5	1	5	8	8829	33757	42586	268040	95.73
 11-28 14:46	orhun	A/B old band (HI 0.85, DROP 0.30), v46 + #42 + cap	5	1	5	15	19948	70023	89971	358011	94.8
 11-28 14:49	orhun	A/B new band (HI 0.92, no drops), v46 + #42 + cap	5	1	5	9	11789	38322	50111	408122	95.53
+11-28 22:01	orhun	final test: real Mellum2, 10 val + 8 heldout_blind repos, main e45a8aff (cap 250000 reached, 14 requests not sent)	18	1	18	42	50093	190432	240525	648647	90.1
+11-28 22:02	orhun	demo sample app once, gray-zone DB password: app/config.py:4 answer=none masked=True (main e45a8aff)	-	-	1	2	810	4944	5754	654401	-
