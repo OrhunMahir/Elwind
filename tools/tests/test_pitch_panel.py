@@ -90,6 +90,17 @@ def main():
     finally:
         srv.terminate()
         srv.wait(5)
+    # in-process: oversized paste refused (not cut), overlap rows show no characters, typed placeholders
+    sys.path.insert(0, str(ROOT / "demo"))
+    import pitch_panel  # noqa: PLC0415
+    import elwind_view  # noqa: PLC0415
+    code, body, _ = pitch_panel.post_mask(json.dumps({"text": "x" * (pitch_panel.MAX_INPUT + 1)}).encode(), 10)
+    if code != 413:
+        fail.append(f"oversized paste gave {code}, not 413")
+    left, right = elwind_view.segments("keep <SECRET_9> and <SECRET_1>", "keep <SECRET_9> and <SECRET_1>",
+                                       {"<SECRET_1>": "hunter2pass"}, {})
+    if [x.get("ph") for x in left if x.get("ph")] != ["<SECRET_1>"]:
+        fail.append(f"typed placeholder not in the mapping counted as protected: {left}")
     for f in fail:
         print("FAIL:", f)
     if fail:

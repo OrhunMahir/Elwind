@@ -122,9 +122,11 @@ def decisions(files: dict, rel: str, spans: list, verdicts: dict | None = None) 
     rows = []
     for (s, e), r in by_span.items():
         sp = ph_at.get((s, e)) or next((x for x in spans if x["start"] <= s and e <= x["end"]), None)
+        # a row that only overlaps a masked value would show other characters of it: show no characters
+        inside = (s, e) not in ph_at and any(x["start"] < e and s < x["end"] for x in spans)
         row = {"line": line_of(text, s), "start": s, "end": e, "kinds": r["kinds"], "score": r["score"],
                "route": r["route"], "ph": sp["ph"] if sp else None, "cat": sp["cat"] if sp else None,
-               "preview": peek(text[s:e])}
+               "preview": "••••" if inside else peek(text[s:e])}
         if r["route"] == "ask":
             v = (verdicts or {}).get((s, e))
             if verdicts is None:
@@ -221,7 +223,10 @@ def post_mask(raw: bytes, length: int):
         return 413, b'{"error": "input too large"}', "application/json"
     try:
         body = json.loads(raw or b"{}")
-        text = str(body.get("text", ""))[:MAX_INPUT]
+        text = str(body.get("text", ""))
+        if len(text) > MAX_INPUT:  # cutting it would drop secrets silently and still say "0 real values"
+            return 413, json.dumps({"error": f"input too large: {len(text):,} characters, the limit is "
+                                             f"{MAX_INPUT:,}"}).encode(), "application/json"
         return 200, json.dumps(mask(text, str(body.get("file", "snippet.py")))).encode(), "application/json"
     except Exception as e:  # noqa: BLE001  shown on the page
         return 500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode(), "application/json"
