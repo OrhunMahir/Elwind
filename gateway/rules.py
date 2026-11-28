@@ -14,6 +14,7 @@ import ipaddress
 import math
 import os
 import re
+import unicodedata
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -383,6 +384,10 @@ ROLE_LOCAL = re.compile(r"(?i)^(info|hello|hi|contact|press|media|privacy|securi
                         r"engineering|root|mailer-daemon|bounce|feedback|partners?|events?|community|oncall|"
                         r"on-call|status|git|ci|build|bot|robot|system|mail|test|example|user|users|nobody)$")
 PHONE_RE = re.compile(r"(?<![\w+])(\+\d{1,3}[\s.\-]?\(?\d{1,5}\)?(?:[\s.\-]?\d{2,5}){1,4})(?![\w])")
+NAT_PHONE = os.environ.get("VG_NAT_PHONE", "1") == "1"
+NAME_ANY_SCRIPT = os.environ.get("VG_NAME_ANY", "1") == "1"
+PATH_PUBLIC_FIX = os.environ.get("VG_PATH_PUBLIC", "1") == "1"
+NAT_PHONE_RE = re.compile(r"(?<![\w(+])(\(0\d{1,4}\)[ .-]?\d{3,4}[ .-]?\d{3,4})(?![\w)])")
 IBAN_RE = re.compile(r"\b([A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?)\b")
 
 
@@ -469,6 +474,20 @@ PERSON_CUE = re.compile(r"(?i)on-?call|contact|owner|customer|client|manager|sen
                         r"employee|tenant|patient|account holder|assignee|reports? to|lead\b|admin(istrator)?\b|"
                         r"\|\s*[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+\s*\||home|address|birthday|born|salary|iban")
 NAME_RE = re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]{1,14})\s+([A-ZÄÖÜ][a-zäöüß]{2,20}(?:-[A-ZÄÖÜ][a-zäöüß]{2,20})?)\b")
+# any script, overlapping (zero width): every word start is tried, the case check is cap_word()
+NAME_U_RE = re.compile(r"(?<![\w-])(?=([^\W\d_]{2,15})(\s+)([^\W\d_]{3,21}(?:-[^\W\d_]{3,21})?)(?![\w-]))")
+
+
+def cap_word(w: str) -> bool:
+    return w[:1].isupper() and w[1:].islower()
+
+
+def fold(w: str) -> str:
+    """lower case without accents: Lucía -> lucia, Şahin -> sahin"""
+    w = w.lower().replace("ß", "ss").replace("ı", "i").replace("ø", "o").replace("æ", "ae").replace("ł", "l")
+    return "".join(c for c in unicodedata.normalize("NFKD", w) if not unicodedata.combining(c))
+
+
 FAKE_PERSON = re.compile(r"(?i)^(john|jane|max|erika|maria|john|richard|joe|jane)\s+(doe|mustermann|musterfrau|roe|"
                          r"public|bloggs|smith)$")
 
@@ -692,6 +711,10 @@ CLAUSE_SPLIT = re.compile(r"(?i);|\.\s+(?=[A-Z`*\[(\"'])|,?\s+(?:while|whereas|b
 ZONE_NAME_RE = re.compile(r"`([a-z0-9.-]+\.[a-z]{2,})`|zone\s+[`'\"]?([a-z0-9.-]+\.[a-z]{2,})", re.I)
 
 
+# `public` inside a path or identifier (/repository/maven-public/, public_key, --public-dir) says nothing about a host
+PATH_PUBLIC = re.compile(r"(?i)[\w.-]*[-_/.]public(?:[-_/.][\w./-]*)?|\bpublic[-_/.][\w./-]*")
+
+
 def clauses(line: str):
     """(start, end) of the clauses of a doc line: split at ';', sentence ends and contrast words"""
     cuts = [0] + [m.end() for m in CLAUSE_SPLIT.finditer(line)] + [len(line)]
@@ -703,6 +726,8 @@ def public_hosts_of(line: str, out: set):
     without a negation and without private evidence ("X is ours, while Y is public" marks Y only)."""
     blank = lambda m: " " * len(m.group(0))  # noqa: E731  (keeps offsets)
     view = CODE_PUBLIC.sub(blank, line)
+    if PATH_PUBLIC_FIX:
+        view = PATH_PUBLIC.sub(blank, view)
     for a, b in clauses(view):
         clause = view[a:b]
         if NEG_PUBLIC.search(clause) or ZONE_HINT.search(NEG_PUBLIC.sub(blank, clause)):
@@ -743,13 +768,61 @@ def mine_repo(files: dict) -> RepoCtx:
                         pass
             if re.search(r"(?i)\bpublic\b|our website|status page|is the one|not ours|which they operate|"
                          r"they operate|third[- ]party|vendor", line):
-                public_hosts_of(line, ctx.public_hosts)
+                public_hosts_of(line, ctx.public_hosts)  # path/identifier uses of `public` are blanked there
             if re.search(r"(?i)invented|fictional|made[- ]up|fake (customer|person|user)s?|test (customer|person)s?",
                          line):
                 for m in NAME_RE.finditer(line):
                     ctx.fake_people.add(m.group(0))
+    if DOC_SHAPE and not (ctx.internal_zones and ctx.internal_nets):
+        doc_shape_fallback(files, ctx)
     ctx.public_hosts -= ctx.internal_zones | ctx.internal_hosts  # both: keep the private evidence
     return ctx
+
+
+DOC_SHAPE = os.environ.get("VG_DOC_SHAPE", "1") == "1"
+BULLET_HOST_RE = re.compile(r"^\s*[-*+]\s+[`*]*((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23})[`*]*\s*[:(—–-]")
+HOST_ROLE_RE = re.compile(r"(?<![\w.-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,23})\s*\([a-z][a-z \-]{1,30}\)")
+THIRD_PARTY = re.compile(r"(?i)third[- ]party|vendors?\b|partners?\b|providers?\b|upstream|external|saas|not ours|"
+                         r"they (?:run|operate|host|manage)|managed by them|run by others|\btheirs\b")
+
+
+def doc_shape_fallback(files: dict, ctx: RepoCtx):
+    """No docs phrase matched: read the infrastructure doc by its shape instead of its words. A prose doc that
+    lists two or more hosts of one zone as bullets ("- hermes.kelpie.systems: primary database") and names an
+    address block is the repo's own infra doc, whatever the wording: the bullets' zone and the block (outside a
+    vendor section) are ours."""
+    for rel, text in files.items():
+        if not rel.lower().endswith((".md", ".rst", ".txt", ".adoc", ".org")) or len(text) > 50_000:
+            continue
+        zones, nets, vendor = Counter(), [], False
+        for ln, off, line in line_spans(text):
+            if line.lstrip().startswith("#"):
+                vendor = bool(THIRD_PARTY.search(line))  # a heading opens or closes a vendor section
+                continue
+            if vendor or THIRD_PARTY.search(line):
+                continue
+            m = BULLET_HOST_RE.match(line)
+            # "- hermes.kelpie.systems: primary database" or "hermes.acme.systems (dashboards), vega.acme.systems (queue)"
+            listed = [m.group(1)] if m else []
+            roles = [r.group(1) for r in HOST_ROLE_RE.finditer(line)]
+            if len(roles) >= 2:
+                listed += roles
+            for h in dict.fromkeys(x.lower() for x in listed):
+                labels = h.split(".")
+                if len(labels) >= 3 and TLD_OK.search(h) and not FILE_EXT_TLD.search(h) and not (
+                        PUBLIC_DOMAINS.search(h) or EXTRA_PUBLIC.search(h) or "example" in h):
+                    zones[".".join(labels[-2:])] += 1
+            for n in NET_RE.finditer(line):
+                try:
+                    nets.append(ipaddress.ip_network(n.group(1), strict=False))
+                except ValueError:
+                    pass
+        own = [z for z, k in zones.items() if k >= 2]
+        if own and nets:  # only the half the phrases missed
+            if not ctx.internal_zones:
+                ctx.internal_zones.update(own)
+            if not ctx.internal_nets:
+                ctx.internal_nets.extend(nets)
 
 
 ENV_TOKEN = re.compile(r"(?i)(^|[-_])(prod|production|stage|staging|stg|dev|qa|uat|replica|primary|secondary|master|"
@@ -1673,6 +1746,10 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if fake_phone(p) or len(re.sub(r"\D", "", p)) < 9:
                 continue
             fc.add(off + m.start(1), off + m.end(1), 0.75, "phone", ln)
+    if NAT_PHONE and "(0" in line and ("@" in line or fc.ext in (".csv", ".tsv", ".sql") or PERSON_CUE.search(line)):
+        for m in NAT_PHONE_RE.finditer(line):  # national format "(041) 7744 6017" in a person's row
+            if not fake_phone(m.group(1)):
+                fc.add(off + m.start(1), off + m.end(1), 0.7, "phone", ln)
     for m in IBAN_RE.finditer(line):
         v = m.group(1)
         c = v.replace(" ", "")
@@ -1704,15 +1781,36 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 sc = 0.8
             fc.add(st, st + len(a), sc, "address", ln)
     if not long_line and not authorish:
-        for m in NAME_RE.finditer(line):
-            first, last = m.group(1), m.group(2)
-            full = m.group(0)
+        mail_locals, name_end, pii_row = None, -1, None
+        for m in NAME_U_RE.finditer(line):
+            first, last = m.group(1), m.group(3)
+            full = line[m.start(1):m.end(3)]
+            if m.start(1) < name_end:
+                continue  # inside the name just taken
+            if not (cap_word(first) and all(cap_word(x) for x in last.split("-"))):
+                continue
             if NAME_ONE_SPACE and full[len(first):len(full) - len(last)] != " ":
                 continue  # a tab or a column gap between two capitalised words is a table, not a name
-            if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
+            if FAKE_PERSON.match(full) or full in ctx.fake_people:
                 continue
+            if first.lower() not in FIRST_NAMES:
+                # any script, only in a person's record (a data file, or a line with a phone number):
+                # "Şahin" folds to a known first name, or the row's own e-mail spells the name (lucia.rossi92@...)
+                if pii_row is None:
+                    pii_row = NAME_ANY_SCRIPT and (fc.ext in (".csv", ".tsv", ".sql") or bool(
+                        PHONE_RE.search(line) or NAT_PHONE_RE.search(line)))
+                if not pii_row:
+                    continue
+                if fold(first) not in FIRST_NAMES:
+                    if mail_locals is None:
+                        mail_locals = [re.sub(r"[^a-z]", "", fold(e.group(1).split("@")[0]))
+                                       for e in EMAIL_RE.finditer(line)] if "@" in line else []
+                    f, l = re.sub(r"[^a-z]", "", fold(first)), re.sub(r"[^a-z]", "", fold(last))
+                    if len(f) < 2 or len(l) < 2 or not any(f in x and l in x for x in mail_locals):
+                        continue
             cue = PERSON_CUE.search(line) or "@" in line or PHONE_RE.search(line) or fc.ext == ".csv"
-            fc.add(off + m.start(), off + m.end(), 0.6 if cue else 0.3, "name", ln)
+            fc.add(off + m.start(1), off + m.end(3), 0.6 if cue else 0.3, "name", ln)
+            name_end = m.end(3)
     # free text / comments: credential word + random token
     if long_line or not CRED_WORDS.search(line):
         return
