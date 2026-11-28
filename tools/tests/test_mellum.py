@@ -81,6 +81,7 @@ def free_port():
 
 
 JUDGED = {}  # mode -> "N judged secret" from the gateway's stderr summary
+ANSWERS = {}  # mode -> answer kinds in the per-run verdict counts ("mellum verdicts {...}")
 
 
 def run(url, extra_args=(), extra_env=None):
@@ -94,6 +95,8 @@ def run(url, extra_args=(), extra_env=None):
     dt = time.monotonic() - t
     m = re.search(r"(\d+) judged secret", r.stderr)
     JUDGED[MODE["m"]] = int(m.group(1)) if m else None
+    m = re.search(r"mellum verdicts (\{.*\})", r.stderr)
+    ANSWERS[MODE["m"]] = {k.rsplit("|", 1)[1] for k in json.loads(m.group(1))} if m else set()
     subprocess.run([sys.executable, str(GW), "restore", "--in", str(tmp / "s"), "--out", str(tmp / "r"),
                     "--map", str(tmp / "m.json")], check=True, capture_output=True)
     for p in APP.rglob("*"):
@@ -139,6 +142,9 @@ def main():
           f"all UNSURE: no verdicts, the rules decide ({sorted(res['unsure'])}, judged {JUDGED.get('unsure')})")
     check(res["unsure_off"] == {"pw", "host"} and (JUDGED.get("unsure_off") or 0) >= 1,
           f"MELLUM_UNSURE=0: UNSURE fails closed like no answer (judged {JUDGED.get('unsure_off')})")
+    check(ANSWERS.get("secret") == {"SECRET"} and ANSWERS.get("safe") == {"SAFE"}
+          and ANSWERS.get("unsure") == {"UNSURE"} and "none" in ANSWERS.get("cut", set()),
+          f"verdict counts name each answer ({ {k: sorted(v) for k, v in ANSWERS.items()} })")
     check(down == rules_only, "Mellum2 unreachable: rules decide")
     check(dt < 30, f"Mellum2 unreachable: circuit opens fast ({dt:.1f}s)")
     sys.exit(0 if ok else 1)
