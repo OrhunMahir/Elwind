@@ -12,7 +12,9 @@ import base64
 import binascii
 import ipaddress
 import math
+import os
 import re
+import time
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -207,9 +209,9 @@ def key_class(key: str) -> str:
     k = key.strip("\"'` ")
     if not k:
         return "none"
-    if re.search(r"(?i)public|publishable", k):
+    if re.search(r"(?i)public|publishable|^_g[a-z]{1,3}$|^utm_|analytics|tracking", k):
         return "safe"
-    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token)$", k):
+    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token|session_?id|sess_?id|sid)$", k):
         return "safe"
     if STRONG_KEY.search(k):
         return "strong"
@@ -661,6 +663,14 @@ def boost_domains(cands_by_file: dict, files: dict):
             c.score = 0.6
 
 
+PUBLIC_RESOLVERS = {"8.8.8.8", "8.8.4.4", "1.1.1.1", "1.0.0.1", "9.9.9.9", "149.112.112.112", "208.67.222.222",
+                    "208.67.220.220", "64.6.64.6", "4.2.2.2", "76.76.2.0", "94.140.14.14"}
+OWN_SERVER_CUE = re.compile(r"(?i)bastion|jump ?host|jumpbox|\bprod(uction)?\b|vpn|office|internal|private|backend|"
+                            r"origin|\bdb\b|database|our (own )?(server|box|host|machine)|on-?prem|egress|nat gateway")
+PUBLIC_IP_CUE = re.compile(r"(?i)ntp|dns|resolver|webhook|github|cloudflare|google|public|mirror|cdn|status|third|"
+                           r"vendor|partner|external|upstream|example|docs?\b|time server|they operate|relay")
+
+
 def trivial_private(ip: str) -> bool:
     """10.0.0.1, 192.168.1.1, docker / minikube defaults: examples, not somebody's server"""
     o = [int(x) for x in ip.split(".")]
@@ -698,7 +708,9 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
         return 0.9
     if any(a in x for x in PRIVATE_NETS):
         return 0.25 if trivial_private(ip) else 0.85
-    return 0.0
+    if ip in PUBLIC_RESOLVERS or a.is_reserved or a.is_link_local:
+        return 0.0
+    return -1.0  # public address: decided by its line (see detect_line)
 
 
 WEAK_WORDS = re.compile(r"(?i)test|example|sample|dummy|fake|changeme|plaintext|avoid|your|placeholder|"
@@ -834,6 +846,42 @@ def split_vars(fc: FileCtx):
                 fc.add(s0, e0, sc, "splitvar", text.count("\n", 0, s0) + 1)
 
 
+class _SubMatch:
+    """an ASSIGN_RE match inside a value, with offsets shifted to the outer line"""
+
+    def __init__(self, m, base):
+        self.m, self.base = m, base
+
+    def group(self, g):
+        return self.m.group(g)
+
+    def start(self, g=0):
+        return self.m.start(g) + self.base
+
+    def end(self, g=0):
+        return self.m.end(g) + self.base
+
+
+def assign_matches(line: str):
+    """ASSIGN_RE matches, plus one level inside quoted values that hold more pairs (JSON inside a YAML
+    string, cookies, query strings). Bounded: values over 600 chars are not re-scanned."""
+    for m in ASSIGN_RE.finditer(line):
+        v = m.group("val") or ""
+        if m.group("q"):
+            yield m
+            if 6 < len(v) <= 600 and re.search(r"[:=]", v):
+                base = m.start("val")
+                for sm in ASSIGN_RE.finditer(v):
+                    yield _SubMatch(sm, base)
+        elif "=" in v.rstrip("=") and re.match(r"^[A-Za-z_][\w.-]*=", v):
+            # bare `Cookie: a=1; b=2` / `?x=1&y=2`: the pairs are the assignments, not the whole run
+            base = m.start("val")
+            for sm in ASSIGN_RE.finditer(line[base:base + 600]):
+                yield _SubMatch(sm, base)
+        else:
+            yield m
+
+
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     ctx = fc.repo
     is_comment = bool(COMMENT_START.match(line))
@@ -874,7 +922,7 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             continue
         fc.add(off + m.start(1), off + m.end(1), sc, "authhdr", ln)
     # assignments
-    for m in ASSIGN_RE.finditer(line):
+    for m in assign_matches(line):
         key, v, q = m.group("key"), m.group("val"), m.group("q")
         if not v:
             continue
@@ -988,6 +1036,9 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     # network: IPs and internal hosts
     for m in IPV4_RE.finditer(line):
         sc = ip_score(m.group(1), m.group(2), ctx)
+        if sc < 0:  # public IP: the company's own server only with a clear cue and no third-party cue
+            near = line[max(0, m.start() - 60):m.end() + 20]
+            sc = 0.6 if OWN_SERVER_CUE.search(near) and not PUBLIC_IP_CUE.search(near) else 0.0
         if sc > 0:
             end = m.end(2) if m.group(2) else m.end(1)
             fc.add(off + m.start(1), off + end, sc, "ip", ln)
@@ -1132,14 +1183,38 @@ def resolve(cands: list[Cand], threshold=MASK):
     return [(c.start, c.end) for c in cands if c.score >= threshold]
 
 
+RULES_BUDGET_S = float(os.environ.get("RULES_BUDGET_S", 120))
+
+
+def detect_fast(fc: FileCtx):
+    """degraded mode once the time budget is gone: known formats, PEM, URL credentials only"""
+    for ln, off, line in line_spans(fc.text):
+        if len(line) > 20000:
+            continue
+        for rx, sc in KNOWN_RE:
+            for m in rx.finditer(line):
+                g = 1 if m.groups() and m.group(1) else 0
+                if not doc_example(m.group(g)):
+                    fc.add(off + m.start(g), off + m.end(g), sc, "known", ln)
+        for m in URL_CRED_RE.finditer(line):
+            if not is_placeholder(m.group("pw")):
+                fc.add(off + m.start("pw"), off + m.end("pw"), 0.9, "urlcred", ln)
+
+
 def detect(files: dict) -> tuple[dict, dict]:
+    t0 = time.monotonic()
     ctx = mine_repo(files)
     out, allc = {}, {}
-    for rel, text in files.items():
+    # small files first: a few huge files must not starve the rest of the repo
+    for rel in sorted(files, key=lambda r: len(files[r])):
+        text = files[rel]
         if "\x00" in text[:4096]:
             continue
         fc = FileCtx(rel, text, ctx)
-        detect_file(fc)
+        if time.monotonic() - t0 < RULES_BUDGET_S:
+            detect_file(fc)
+        else:
+            detect_fast(fc)
         allc[rel] = fc.cands
     boost_domains(allc, files)
     return allc, ctx
