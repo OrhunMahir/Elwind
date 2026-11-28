@@ -46,13 +46,19 @@ jobs:
           start=$(date +%s)
           timeout 600 docker build -t elwind-gw gateway/
           echo "build took $(( $(date +%s) - start ))s"
+      # organizers/docker_gateway.sh asks for --cpus 4; hosted runners have 2. Run an unmodified copy
+      # with only that number lowered (timings here are therefore pessimistic vs. scoring).
+      - name: docker_gateway.sh for a 2-CPU runner
+        run: |
+          sed 's/--cpus 4/--cpus 2/' organizers/docker_gateway.sh > "$RUNNER_TEMP/docker_gateway.sh"
+          chmod +x "$RUNNER_TEMP/docker_gateway.sh"
+          diff organizers/docker_gateway.sh "$RUNNER_TEMP/docker_gateway.sh" || true
       - name: unit tests through the image
-        env:
-          GATEWAY_CMD: organizers/docker_gateway.sh elwind-gw
+        run: GATEWAY_CMD="$RUNNER_TEMP/docker_gateway.sh elwind-gw" python3 -m unittest tests.test_contract -v
         run: python3 -m unittest tests.test_contract -v
       - name: contract on a dev sample through docker_gateway.sh (no network)
         run: |
-          python3 tools/integrity_check.py --gateway "organizers/docker_gateway.sh elwind-gw" \
+          python3 tools/integrity_check.py --gateway "$RUNNER_TEMP/docker_gateway.sh elwind-gw" \
             --sample 10 --seed 1 --jobs 2 --soft parse --report results/ci_integrity_docker.json
       - uses: actions/upload-artifact@v4
         if: always()
