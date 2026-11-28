@@ -37,6 +37,7 @@ import urllib.request
 from pathlib import PurePosixPath
 
 import rules
+from mellum import read_body, retry_after, text_of
 
 DOC_EXT = {".md", ".markdown", ".mdx", ".rst", ".txt", ".text", ".adoc", ".asciidoc", ".asc", ".org", ".wiki",
            ".mediawiki", ".textile", ".rdoc", ".pod", ""}
@@ -223,7 +224,7 @@ def ask(prompt: str, deadline: float) -> str | None:
         t = time.monotonic()
         try:
             with urllib.request.urlopen(req, timeout=left) as resp:
-                data = json.loads(resp.read())
+                data = json.loads(read_body(resp, deadline - 3))
             usage = data.get("usage") or {}
             log_path = os.environ.get("MELLUM_USAGE_LOG")
             if log_path:
@@ -231,7 +232,7 @@ def ask(prompt: str, deadline: float) -> str | None:
                     f.write(json.dumps({"prompt_tokens": usage.get("prompt_tokens", 0),
                                         "completion_tokens": usage.get("completion_tokens", 0),
                                         "what": "context", "seconds": round(time.monotonic() - t, 1)}) + "\n")
-            content = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+            content = text_of(((data.get("choices") or [{}])[0].get("message") or {}).get("content"))
             if content.strip():
                 return content
             wait = 0.5  # thinking used up max_tokens
@@ -241,10 +242,7 @@ def ask(prompt: str, deadline: float) -> str | None:
             elif e.code != 429:
                 return None
             else:
-                try:
-                    wait = float(e.headers.get("retry-after") or 5)
-                except ValueError:
-                    wait = 5.0
+                wait = retry_after(e.headers.get("retry-after"), 5.0)  # clamps negative, NaN, dates
         except Exception:  # noqa: BLE001  no network, reset, timeout: rules decide
             return None
         if time.monotonic() + wait + 3 > deadline:
