@@ -40,7 +40,8 @@ def line(label, d, usage=None):
         n = s["repos"]
         items = sum(u.get("items", 0) for u in usage)
         tok = sum(u["prompt_tokens"] + u["completion_tokens"] for u in usage)
-        out += f" | per repo {len(usage) / n:.1f} req, {items / n:.0f} values, ~{tok / n / 1000:.1f}k tok"
+        vals = f", {items / n:.0f} values" if items else ""  # only if the usage log carries "items"
+        out += f" | per repo {len(usage) / n:.1f} req{vals}, ~{tok / n / 1000:.1f}k tok"
     print(out, flush=True)
 
 
