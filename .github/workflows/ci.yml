@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No banned scanners, models or keys
+        run: sh scripts/check-banned.sh
+      - name: Guard tests
+        run: sh tools/tests/test_guards.sh
+      - name: No AI attribution in this PR's commits
+        if: github.event_name == 'pull_request'
+        env:
+          RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=$(git log --format='%an <%ae>%n%cn <%ce>%n%B' "$RANGE" |
+            grep -iE 'noreply@anthropic\.com|^co-authored-by:.*(claude|codex|copilot|openai|cursor|gemini|junie)|^claude-session:|generated (with|by) .*(claude|codex|copilot|chatgpt)' || true)
+          [ -z "$bad" ] || { printf 'AI attribution found in the PR commits:\n%s\n' "$bad"; exit 1; }
+
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the scorer's optional YAML parser
+        run: pip install --quiet pyyaml
+      - name: PR may not lower the offline val score
+        if: github.event_name == 'pull_request'
+        env:
+          SCORE_OK: ${{ contains(github.event.pull_request.labels.*.name, 'score-ok') && '1' || '0' }}
+        run: |
+          # HEAD is the merge of the PR into main; HEAD^1 is that main.
+          git worktree add --quiet --detach "$RUNNER_TEMP/base" HEAD^1
+          # Prefer main's gate script; the PR that introduces it has to bring its own.
+          gate="$RUNNER_TEMP/base/tools/ci_score_gate.sh"
+          [ -f "$gate" ] || gate=tools/ci_score_gate.sh
+          sh "$gate" "$RUNNER_TEMP/base" .
+      - name: Record main's score
+        if: github.event_name == 'push'
+        run: |
+          score=$(sh tools/ci_score_gate.sh .)
+          echo "main $GITHUB_SHA offline val score: $score" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=offline val score of main::$score"

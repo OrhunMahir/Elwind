@@ -27,6 +27,22 @@ Before any call to Mellum2 read [`MELLUM_BUDGET.md`](MELLUM_BUDGET.md) and follo
 log every run in `mellum_usage.tsv`. Our gateway lives in `gateway/` (Dockerfile `gateway/Dockerfile`);
 the dev split is made by `tools/split.py`, scores are logged in `docs/SCORE_HISTORY.md`.
 
+## Guards (setup once per clone)
+
+```bash
+git config core.hooksPath .githooks   # commit-msg hook: strips AI trailers
+```
+
+- Commits and PRs carry only the human author: no AI co-author trailers, no generated-by lines, no AI signature.
+- Agents never read or source `.env`, never use the Mellum key and never run the Mellum2 detector. They give
+  the human the command instead. For Claude Code, `tools/hooks/guard-bash.sh` blocks this; it matches command
+  text, so other agents, and anything it misses, are still bound by the rule. To test the Mellum2 layer, use a
+  fake server on 127.0.0.1 from a test script.
+- `sh scripts/check-banned.sh`: banned scanners, trained models, other LLM SDKs in the gateway, committed keys.
+- CI (`.github/workflows/ci.yml`) runs that check, `tools/tests/test_guards.sh`, and the offline score gate:
+  a PR may not lower the `val` score below main's (both measured in the same job). If the drop is intended,
+  a human adds the label `score-ok`. The score of every main commit is in that run's summary.
+
 ## Where things live
 
 - `starter/`: the reference gateway. Prefer working in a copy (e.g. `gateway/`) so the baseline stays
