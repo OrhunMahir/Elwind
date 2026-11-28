@@ -1,0 +1,31 @@
+{
+ "_note": "Measured numbers for the pitch panel. Score = 100 x F1(recall, decoy precision) x integrity (organizers/score.py). Edit here, not in the page. null = not measured.",
+ "version": "rules v53 (main)",
+ "mellum_budget": {"used": 408122, "total": 2000000, "source": "mellum_usage.tsv, last row 11-28 14:49"},
+ "columns": ["Rules only", "Mock Mellum2", "Real Mellum2"],
+ "rows": [
+  {"set": "Dev val split", "what": "CredData-based dev split, held out from tuning",
+   "values": [92.33, "93.4–93.5", null],
+   "notes": ["rules v53, docs/SCORE_HISTORY.md", "mock, new band, 2 seeds, at rules v46 (mellum-ab/mock_ab_raw.txt)", "not run: a full val pass costs more than the budget allows"]},
+  {"set": "Sample 5 (seed 1)", "what": "5 dev repos, the set every real Mellum2 run uses",
+   "values": [95.53, "96.3–97.7", 95.53],
+   "notes": ["router offline = rules", "mock, new band, 6 runs, at rules v46", "real, new band (HI 0.92), at rules v46, 50k tokens; old band 94.80"]},
+  {"set": "Blind CredData", "what": "CredData repos outside dev, blind half, scored once per release",
+   "values": [87.36, null, null],
+   "notes": ["~87.4, docs/SCORE_HISTORY.md", "", ""]},
+  {"set": "Synthetic holdout", "what": "generated repos with fresh disguises (holdout_synth)",
+   "values": [90.65, null, null],
+   "notes": ["latest measurement", "", ""]},
+  {"set": "Mutated CredData", "what": "keys renamed, values re-shaped (tools/mutate_creddata.py)",
+   "values": [76.37, null, null],
+   "notes": ["hardest stress test", "", ""]},
+  {"set": "Rewritten docs", "what": "val with docs/infra.md and network.md reworded",
+   "values": ["86.0 → 87.8", null, null],
+   "notes": ["before and after rules v53 (doc phrasing hints)", "", ""]}
+ ],
+ "takeaways": [
+  "Rules carry the score; Mellum2 only revisits the gray zone, so it sees a handful of values per repo.",
+  "Real Mellum2 errs one way (calls decoys SECRET), so the router never asks about values the rules dropped.",
+  "Offline or rate-limited, the gateway fails closed to the rules' decision: no crash, no leak."
+ ]
+}

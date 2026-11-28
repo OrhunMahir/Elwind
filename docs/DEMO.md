@@ -16,6 +16,17 @@ masked too, the exact request the LLM gets (checked: 0 real values in it), and t
 real values. Works on a copy of `demo/sample_app`, so nothing needs resetting. Then show the same flow in
 JetBrains Air (section 3 / `acp/README.md`).
 
+### Pitch panel (scores + paste-anything masking)
+
+```bash
+python3 demo/pitch_panel.py          # http://127.0.0.1:8790, fully offline, never calls Mellum2
+```
+
+Two tabs. *Live masking*: paste any code, the real gateway (`--route`, no key, exactly the image's offline
+path) masks it; red = secret, green = placeholder, dashed = gray zone Mellum2 would judge online, with a token
+estimate. *Scores*: rules only vs mock Mellum2 vs real Mellum2 on every held-out set, read from
+`demo/pitch_scores.json` (update the numbers there). The panel drops `MELLUM_KEY` from its environment at start.
+
 ## 0. Setup (before the pitch)
 
 ```bash
