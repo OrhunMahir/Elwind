@@ -45,19 +45,31 @@ def merge(spans):
     return out
 
 
+# Kinds of rule hits whose value is masked at its other occurrences too. Only the login pair written in prose
+# ("log in with `admin` / `...`"): the docs repeat such a password without a credential word next to it, which
+# no rule can see. Every other kind is judged by the rules at each occurrence, and copying one decision to the
+# places where the rules decided otherwise multiplied their false positives (test vectors, ids, type names):
+# on tune, of 162 values spread that way 131 damaged decoys and 28 caught a secret, all 28 of this kind.
+PROPAGATE_KINDS = frozenset(k for k in os.environ.get("VG_PROP_KINDS", "pair").split(",") if k)
+PROPAGATE_MIN = int(os.environ.get("VG_PROP_MIN", 20))  # shorter values repeat as ordinary words
+# A value with more unmasked occurrences than this is a name (type, option, field), not a credential: a wrong
+# hit on it would be copied to every use, while a right one gains one secret however often it repeats.
+PROPAGATE_MAX = int(os.environ.get("VG_PROP_MAX", 2))
+
+
 def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: float, ctx=None) -> dict:
-    """rules candidates -> spans to mask. Without router/Mellum2 this is exactly rules.resolve()."""
-    if not use_router and not use_mellum:
-        return {rel: rules.resolve(cs) for rel, cs in cands.items()}
-    spans, gray = {}, []
+    """rules candidates -> spans to mask: rules.resolve(), revisited by Mellum2 in the gray zone, then propagate().
+    Without a Mellum2 verdict the rules' decision stands, so every offline path gives the same spans."""
+    spans, gray, masked = {}, [], []
     for rel, cs in cands.items():
         keep = spans.setdefault(rel, [])
         for c in cs:
-            r = router.route(c, rules.MASK)
-            if r == "mask":
-                keep.append((c.start, c.end))
-            elif r == "ask":
+            r = router.route(c, rules.MASK) if use_router or use_mellum else None
+            if r == "ask":
                 gray.append((rel, c))
+            elif r == "mask" or (r is None and c.score >= rules.MASK):
+                keep.append((c.start, c.end))
+                masked.append((rel, c))
     verdicts = {}
     if use_mellum and gray:
         import mellum
@@ -72,29 +84,37 @@ def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: flo
             v = router.fallback(c, rules.MASK)
         if v:
             spans[rel].append((c.start, c.end))
+            masked.append((rel, c))
     if os.environ.get("VG_PROPAGATE", "1") == "1":
-        propagate(files, spans)
+        propagate(files, spans, masked)
     return spans
 
 
-def propagate(files: dict, spans: dict, min_len: int = int(os.environ.get("VG_PROP_MIN", 20))):
-    """A value masked once is masked at every other exact occurrence in the repo (no trace left anywhere)."""
+def propagate(files: dict, spans: dict, masked: list, kinds=PROPAGATE_KINDS, min_len: int = PROPAGATE_MIN,
+              max_hits: int = PROPAGATE_MAX):
+    """The value of a masked candidate of one of `kinds` is masked at its other exact occurrences in the repo,
+    unless it has more than `max_hits` of them. `masked` is [(rel, candidate)]. Only files that have an entry
+    in `spans` are searched: those the rules read (a binary file is never rewritten)."""
     vals = set()
-    for rel, ss in spans.items():
-        t = files[rel]
-        for s, e in ss:
-            v = t[s:e]
-            if len(v) >= min_len and "\n" not in v:
-                vals.add(v)
+    for rel, c in masked:
+        v = files[rel][c.start:c.end]
+        if c.kind in kinds and len(v) >= min_len and "\n" not in v:
+            vals.add(v)
     if not vals:
         return
     alts = sorted(vals, key=len, reverse=True)
+    found = {}  # value -> [(rel, span)] of occurrences that are not masked yet
     for i in range(0, len(alts), 500):
         rx = re.compile(r"(?<![\w])(?:" + "|".join(re.escape(v) for v in alts[i:i + 500]) + r")(?![\w])")
-        for rel, t in files.items():
-            hits = [m.span() for m in rx.finditer(t)]
-            if hits:
-                spans.setdefault(rel, []).extend(hits)
+        for rel in spans:
+            have = merge(spans[rel])
+            for m in rx.finditer(files[rel]):
+                if not any(s <= m.start() and m.end() <= e for s, e in have):
+                    found.setdefault(m.group(0), []).append((rel, m.span()))
+    for hits in found.values():
+        if len(hits) <= max_hits:
+            for rel, sp in hits:
+                spans[rel].append(sp)
 
 
 def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=False, use_mellum=False):

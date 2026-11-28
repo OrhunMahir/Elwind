@@ -263,6 +263,81 @@ class InProcessEdgeTest(unittest.TestCase):
         self.rules.ip_score("85.14.2.17", None, ctx)
 
 
+class PropagateTest(unittest.TestCase):
+    """Which masked values are also masked at their other occurrences (gateway.propagate), and that the path
+    the image runs (--mellum, no key) gives the same output as the plain rules path CI scores."""
+
+    PW = "harbor-kettle-violet-anchor"  # made up; >= 20 chars
+    VEC = "000102030405060708090a0b0c0d0e0f"
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "gateway"))
+        import gateway
+        import rules
+        cls.gateway, cls.rules = gateway, rules
+
+    def spread(self, kind, value, extra_files=None, drop=(), repeats=1):
+        src = f"note `admin` / `{value}` here\n"
+        files = {"docs/run.md": src, "docs/other.md": f"again `{value}` and x{value}x\n" * repeats, **(extra_files or {})}
+        s = src.index(value)
+        cand = self.rules.Cand(s, s + len(value), 0.75, kind, 1)
+        spans = {rel: [] for rel in files if rel not in drop}
+        spans["docs/run.md"].append((s, s + len(value)))
+        self.gateway.propagate(files, spans, [("docs/run.md", cand)])
+        return {rel: [files[rel][a:b] for a, b in ss] for rel, ss in spans.items()}
+
+    def test_login_pair_is_spread(self):
+        got = self.spread("pair", self.PW)
+        self.assertEqual(got["docs/other.md"], [self.PW])  # the whole-token occurrence, not the one inside x..x
+
+    def test_other_kinds_are_not_spread(self):
+        for kind in ("cue", "prose", "assign:neutral", "assign:strong", "decoded", "known", "host"):
+            with self.subTest(kind=kind):
+                self.assertEqual(self.spread(kind, self.VEC)["docs/other.md"], [])
+
+    def test_value_used_all_over_is_not_spread(self):
+        """a name (type, option) that the pair rule hit by mistake occurs many times; a credential does not"""
+        self.assertEqual(self.spread("pair", "AuthProviderSignupData", repeats=2)["docs/other.md"],
+                         ["AuthProviderSignupData"] * 2)
+        self.assertEqual(self.spread("pair", "AuthProviderSignupData", repeats=3)["docs/other.md"], [])
+
+    def test_short_value_is_not_spread(self):
+        self.assertEqual(self.spread("pair", "kettle-violet-7")["docs/other.md"], [])
+
+    def test_file_the_rules_skipped_is_not_searched(self):
+        got = self.spread("pair", self.PW, {"bin/blob.dat": f"\x00\x01 {self.PW} \x00"}, drop=("bin/blob.dat",))
+        self.assertNotIn("bin/blob.dat", got)
+
+    def run_cli(self, repo, t, name, flags):
+        mp = t / f"{name}.json"
+        r, _ = run_gw("sanitize", repo, t / name, mp, extra=flags)
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        return {rel: (t / name / rel).read_bytes() for rel in ic.files_of(repo)}
+
+    def test_image_path_without_key_equals_plain_rules(self):
+        if "docker" in " ".join(GATEWAY):
+            self.skipTest("flags cannot be passed through docker_gateway.sh; the image already runs --mellum")
+        extra = {
+            "docs/runbook.md": f"# Access\n\n2. Log in to the dashboard with `admin` / `{self.PW}`.\n"
+                               f"3. If it is down, `{self.PW}` also works on the metrics box.\n",
+            "kat/aes.txt": f"Key = {self.VEC.upper()}\nPlaintext = {self.VEC.upper()}\n",
+            "kat/other.txt": f"Plaintext = {self.VEC.upper()}\nCiphertext = {self.VEC.upper()[::-1]}\n",
+            "bin/blob.dat": b"\x00\x01\x02 " + self.PW.encode() + b" \x00\xff",
+        }
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+            t = Path(t)
+            repo = make_repo(t, extra)
+            plain = self.run_cli(repo, t, "plain", [])
+            for flags in (["--mellum"], ["--route"]):
+                with self.subTest(flags=flags):
+                    self.assertEqual(self.run_cli(repo, t, flags[0].strip("-"), flags), plain)
+            self.assertEqual(plain["bin/blob.dat"], extra["bin/blob.dat"])
+            doc = plain["docs/runbook.md"].decode()
+            if self.PW not in doc.split("\n")[2]:  # the rules masked the pair: its repetition must be gone too
+                self.assertNotIn(self.PW, doc)
+
+
 # ---------------------------------------------------------------------------------- fail closed
 class _Mock(http.server.BaseHTTPRequestHandler):
     mode = "safe"
