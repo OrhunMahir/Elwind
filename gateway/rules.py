@@ -415,7 +415,7 @@ FAKE_PERSON = re.compile(r"(?i)^(john|jane|max|erika|maria|john|richard|joe|jane
 CODE_EXT = {".py", ".js", ".ts", ".jsx", ".tsx", ".mjs", ".cjs", ".java", ".go", ".rb", ".php", ".cs", ".kt",
             ".scala", ".swift", ".rs", ".c", ".cc", ".cpp", ".h", ".hpp", ".m", ".dart", ".lua", ".pl", ".groovy",
             ".ex", ".exs", ".vue"}
-COMMENT_START = re.compile(r"^\s*(#|//|/\*|\*|--|;|<!--|%|rem\b|REM\b|')")
+COMMENT_START = re.compile(r"^\s*(#|//|/\*|\*|--|;|<!--|%|rem\b|REM\b)")
 
 
 def line_spans(text: str):
@@ -461,7 +461,7 @@ COMMENT_TAIL = re.compile(r"(?:^|\s)(#|//|/\*|--|<!--)\s")
 PROSE_TOKEN_RE = re.compile(r"(?<![\w/.@-])[A-Za-z0-9+/=_\-!@#$%^&*?~.]{6,}")
 DOC_IBANS = {"DE89370400440532013000", "GB82WEST12345698765432", "FR1420041010050500013M02606",
              "GB29NWBK60161331926819", "NL91ABNA0417164300", "CH9300762011623852957", "AT611904300234573201"}
-CRED_WORDS = re.compile(r"(?i)(passw|password|passwd|pwd|\bpw\b|login|logon|credential|creds|secret|token|api[ _-]?key|"
+CRED_WORDS = re.compile(r"(?i)(passw|password|passwd|pwd|\bpw\b|login|logon|log in|sign in|credential|creds|secret|token|api[ _-]?key|"
                         r"unlock|access code|passcode|pin\b|auth|bearer|vault|rotate|leaked|private key|ssh key|"
                         r"\bkey\b|sign(ing)? key|cookie|session)")
 
@@ -799,6 +799,39 @@ def detect_file(fc: FileCtx):
         if len(line) > 20000:
             continue
         detect_line(fc, ln, off, line)
+    split_vars(fc)
+
+
+LIT_ASSIGN_RE = re.compile(r"(?m)^[ \t]*(?:(?:const|let|var|final|static|private|public|val|String|string|my|local)\s+)*"
+                           r"\$?(?P<name>[A-Za-z_][\w]*)\s*(?::\s*[\w\[\]]+\s*)?(?::=|=)\s*(?P<q>[\"'])(?P<v>[^\"'\n]{1,80})(?P=q)")
+JOIN_RE = re.compile(r"(?m)(?P<key>[A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=])\s*(?:[\w.]*\(\s*)?(?P<parts>\$?[A-Za-z_]\w*"
+                     r"(?:\s*(?:\+|\.|\|\|)\s*\$?[A-Za-z_]\w*)+)")
+
+
+def split_vars(fc: FileCtx):
+    """secret assembled from variables: A = "par"; B = "t2"; PASSWORD = A + B -> mask every part"""
+    text = fc.text
+    if "+" not in text and "||" not in text:
+        return
+    lits = {}
+    for m in LIT_ASSIGN_RE.finditer(text):
+        lits[m.group("name")] = (m.start("v"), m.end("v"), m.group("v"))
+    if len(lits) < 2:
+        return
+    for m in JOIN_RE.finditer(text):
+        names = [x.lstrip("$") for x in re.split(r"\s*(?:\+|\.|\|\|)\s*", m.group("parts"))]
+        if len(names) < 2 or not all(n in lits for n in names):
+            continue
+        joined = "".join(lits[n][2] for n in names)
+        kc = key_class(m.group("key"))
+        sc = value_score(m.group("key"), joined, kc, fc, "")
+        if kc == "strong" and len(joined) >= 6 and not is_placeholder(joined) and not WEAK_WORDS.search(joined) \
+                and not expression_like(joined):
+            sc = max(sc, 0.8)  # hiding a credential by splitting it is itself the signal
+        if sc >= 0.5:
+            for n in names:
+                s0, e0, _ = lits[n]
+                fc.add(s0, e0, sc, "splitvar", text.count("\n", 0, s0) + 1)
 
 
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
@@ -1055,6 +1088,43 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 re.search(r"(?i)(login|password|passw|\bpw\b|credential|unlock|passcode)\W.{0,40}$", seg[:m.start()]) \
                 and not re.search(r"[./]", v.strip(".")) and not WEAK_WORDS.search(v):
             fc.add(off + s, off + s + len(v), 0.6, "prose_pw", ln)
+    # "<cue> is|was|still|->|: <value>[, rotate it]"  (credentials pasted into comments / runbooks)
+    cue = CUE_RE.search(seg)
+    if cue:
+        v = cue.group("v").strip().rstrip(".;")
+        vs = seg_start + cue.start("v") + (len(cue.group("v")) - len(cue.group("v").lstrip()))
+        if v.startswith(("`", "'", '"')) and len(v) > 2 and v[-1] == v[0]:
+            v, vs = v[1:-1], vs + 1
+        if 4 <= len(v) <= 300 and not is_placeholder(v) and not doc_example(v) and "://" not in v:
+            if " " not in v:
+                r = randomness(v)
+                if r >= 0.5 or (re.search(r"\d", v) and re.search(r"[^\W\d]", v)) or \
+                        (v.isalpha() and not pronounceable(v)):
+                    sc = 0.75
+                else:
+                    sc = 0.45
+                if not WEAK_WORDS.search(v) and not re.match(r"^v?\d+(\.\d+)+$", v):
+                    fc.add(off + vs, off + vs + len(v), sc, "cue", ln)
+            elif re.fullmatch(r"(?:[0-9A-Za-z]{1,6},\s*){3,}[0-9A-Za-z]{0,6},?", v):
+                fc.add(off + vs, off + vs + len(v), 0.7, "cue", ln)
+    # "<user> / <password>" and "`user` with `password`" after a login word
+    if not LOGIN_WORD.search(seg):
+        return
+    for m in list(PAIR_SLASH_RE.finditer(seg)) + list(PAIR_WITH_RE.finditer(seg)):
+        v = m.group("pw").rstrip(".,;)").strip("`'\"").rstrip(".,;)")
+        if len(v) < 4 or is_placeholder(v) or "/" in v or "://" in seg[m.start():m.end()] or WEAK_WORDS.search(v):
+            continue
+        s = seg_start + m.start("pw") + m.group("pw").find(v)
+        fc.add(off + s, off + s + len(v), 0.75, "pair", ln)
+
+
+CUE_RE = re.compile(r"(?i)(?:login|log-in|password|passwd|passphrase|\bpw\b|unlock code|access code|passcode|pin|"
+                    r"token|api key|secret|credentials?|migration lands|vault)\b[^,;]{0,30}?"
+                    r"(?:\bis\b|\bwas\b|\bstill\b|->|=>|:)\s+(?P<v>[^\s].*?)"
+                    r"(?:,\s*(?:rotate|change|remove|please|pls|don'?t|do not|see|ask)\b.*)?\s*(?:\*/|-->|\*)?\s*$")
+LOGIN_WORD = re.compile(r"(?i)\b(login|log in|log-in|sign in|signin|credentials?|account|username|user|password)\b")
+PAIR_SLASH_RE = re.compile(r"(?<![\w/])[`'\"]?[\w.@-]{2,32}[`'\"]?\s+/\s+(?P<pw>[`'\"]?[^\s/]{4,80})")
+PAIR_WITH_RE = re.compile(r"[`'\"][\w.@-]{2,32}[`'\"]\s+(?:with|and|pw|password)\s+(?P<pw>[`'\"][^\s`'\"]{4,80}[`'\"])")
 
 
 def resolve(cands: list[Cand], threshold=MASK):
