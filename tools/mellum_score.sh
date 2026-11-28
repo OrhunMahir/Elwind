@@ -36,9 +36,15 @@ finish() {
   status=$?
   trap - EXIT INT TERM
   if [ -n "$proxy" ]; then kill "$proxy" 2>/dev/null || true; wait "$proxy" 2>/dev/null || true; fi
-  python3 - "$log" "$rep" "$ledger" "$who" "$what" "$sample" "$seed" "$cap" <<'PY' || status=1
-import json, sys, datetime, csv, os
-log, rep, ledger, who, what, sample, seed, cap = sys.argv[1:]
+  python3 - "$log" "$rep" "$ledger" "$who" "$what" "$sample" "$seed" "$cap" "$tmp/gateway.log" <<'PY' || status=1
+import json, sys, datetime, csv, os, collections
+log, rep, ledger, who, what, sample, seed, cap, gwlog = sys.argv[1:]
+# per-candidate outcome counts (kind | rules decision | Mellum2 answer), summed over repos; no values
+tally = collections.Counter()
+if os.path.exists(gwlog):
+    for line in open(gwlog, errors="replace"):
+        if line.startswith("[elwind] mellum verdicts "):
+            tally.update(json.loads(line[len("[elwind] mellum verdicts "):]))
 req = hits = pt = ct = capped = 0
 for line in open(log):
     u = json.loads(line)
@@ -63,6 +69,16 @@ row = [f"{datetime.datetime.now():%m-%d %H:%M}", who, what if s else what + " (F
        str(s["repos"]) if s else "0", str(req), str(pt), str(ct),
        str(pt + ct), str(cum + pt + ct), str(s["score"]) if s else "-"]
 open(ledger, "a").write("\t".join(row) + "\n")
+if tally:
+    vt = os.path.join(os.path.dirname(ledger) or ".", "mellum_verdicts.tsv")
+    if not os.path.exists(vt):
+        open(vt, "w").write("date\twho\twhat\tsample\tseed\tcounts (kind|rules decision|answer)\n")
+    open(vt, "a").write("\t".join([row[0], who, row[2], sample, seed, json.dumps(dict(sorted(tally.items())))]) + "\n")
+    by = collections.Counter()
+    for k, n in tally.items():
+        by[k.rsplit("|", 1)[1]] += n
+    print("verdicts: " + "  ".join(f"{a} {by[a]}" for a in ("SECRET", "SAFE", "UNSURE", "none", "not_asked") if by[a])
+          + f"  (per kind in {vt})")
 if s:
     print(f"score {s['score']}  recall {s['recall_weighted']}  precision {s['decoy_precision']}")
 print(f"requests {req}  cache hits {hits}  tokens {pt+ct} (cap {cap})")
@@ -86,7 +102,7 @@ while [ ! -s "$tmp/port" ]; do
 done
 # The proxy counts the tokens. The gateway talks to it instead of Mellum2.
 unset MELLUM_USAGE_LOG
-MELLUM_URL="http://127.0.0.1:$(cat "$tmp/port")" NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost \
+MELLUM_LOG="$tmp/gateway.log" MELLUM_URL="http://127.0.0.1:$(cat "$tmp/port")" NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost \
   python3 organizers/score.py --bench "$bench" --sample "$sample" --seed "$seed" --jobs 1 \
   --gateway "python3 gateway/gateway.py ${MELLUM_GATEWAY_ARGS:---mellum}" --report "$rep" \
   > /dev/null 2> results/mellum_last.log

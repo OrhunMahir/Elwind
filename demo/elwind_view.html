@@ -68,6 +68,8 @@
   .vrow .vbar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--amber); }
   .vrow.holding .vbar { width: 100%; transition: width .9s linear; }
   .vrow.open { background: rgba(255,200,87,.10); }
+  .vcopy { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 4px 12px; font-size: 13px; border-radius: 8px; background: var(--amber); color: #0b0f17; }
+  .vcopy:disabled { background: var(--panel2); color: var(--green); opacity: 1; }
   .vrow.asking .vval { color: var(--accent); font-style: italic; }
   .vrow.denied .vval { color: var(--red); }
   .vrow.open .vval { color: var(--amber); }
@@ -401,9 +403,30 @@ async function reveal(row) {
     return;
   }
   vv.textContent = r.value; row.classList.add("open");
+  const cb = document.createElement("button");
+  cb.className = "vcopy"; cb.textContent = "Copy";
+  cb.onpointerdown = ev => ev.stopPropagation();
+  cb.onclick = ev => { ev.stopPropagation(); copyValue(ph, e, cb); };
+  row.appendChild(cb);
   const how = r.via === "touchid" ? "Touch ID" : "hold";
   if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
-  setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("open"); }, 10000);
+  setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("open"); cb.remove(); }, 10000);
+}
+// copy like a password manager: only right after a confirmed reveal, cleared from the clipboard after 30 s
+async function copyValue(ph, e, cb) {
+  const r = await fetch("/api/copy", { method: "POST", body: JSON.stringify({ ph }) }).then(x => x.json()).catch(() => ({}));
+  if (r.error || !r.via) { cb.textContent = "expired"; return; }
+  if (r.via === "browser") {  // not a Mac: the page writes it and clears it if it is still there
+    const val = $("vault").querySelector(`.vrow[data-ph="${CSS.escape(ph)}"] .vval`).textContent;
+    try { await navigator.clipboard.writeText(val); } catch (err) { cb.textContent = "blocked"; return; }
+    setTimeout(async () => {
+      try { if ((await navigator.clipboard.readText()) === val) await navigator.clipboard.writeText(""); } catch (err) { /* no permission: leave it */ }
+    }, r.clear * 1000);
+  }
+  cb.textContent = `Copied · clears in ${r.clear}s`; cb.disabled = true;
+  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const log = $("vlog");
+  if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} copied · clipboard clears in ${r.clear}s · value not logged</div>`);
 }
 function vaultHot(ph, on) {
   const el = $("vault") && $("vault").querySelector(`[data-ph="${CSS.escape(ph)}"]`);
