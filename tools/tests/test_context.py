@@ -78,6 +78,21 @@ g = context.sane({"internal_hosts": {"api.github.com", "db.kelpie.systems", "mq.
 check("sane: public-domain and lone hosts, nets wider than /16, doc ranges, lone IPs dropped",
       g["internal_hosts"] == {"db.kelpie.systems", "mq.kelpie.systems"}
       and g["internal_nets"] == [N("185.150.13.0/24"), N("185.150.13.16")], g)
+# zones: the real model names the zone and rarely the hosts under it, so a zone from the docs answer is used
+fresh = rules.RepoCtx()
+context.merge(fresh, f)
+check("merge: a zone from the docs answer is used", "kelpie.systems" in fresh.internal_zones, fresh.internal_zones)
+check("merge: a host under that zone, never named in the docs, scores as internal",
+      rules.host_score("db7.kelpie.systems", fresh) >= 0.8, rules.host_score("db7.kelpie.systems", fresh))
+z = context.sane({"internal_zones": {"github.com", "kelpie.systems"}, "internal_hosts": {"db.kelpie.systems"},
+                  "internal_nets": []}, rules.RepoCtx())
+check("sane: a well-known public domain is no internal zone; a lone host under a kept zone stays",
+      z["internal_zones"] == {"kelpie.systems"} and z["internal_hosts"] == {"db.kelpie.systems"}, z)
+os.environ["CONTEXT_ZONES"] = "0"
+z = context.sane({"internal_zones": {"kelpie.systems"}, "internal_hosts": {"db.kelpie.systems"}, "internal_nets": []},
+                 rules.RepoCtx())
+check("CONTEXT_ZONES=0: zones are ignored, as before", z["internal_zones"] == set() and z["internal_hosts"] == set(), z)
+del os.environ["CONTEXT_ZONES"]
 
 
 def env(**kv):
