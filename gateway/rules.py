@@ -1072,6 +1072,129 @@ def unescape_view(s: str) -> str:
     return v2.replace('\\"', '" ').replace("\\'", " '").replace("\\n", "  ").replace("\\t", "  ")
 
 
+CRED_CALL_RE = re.compile(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|credentials?)\s*\(")
+KWARG_RE = re.compile(r"^[A-Za-z_$][\w$]*\s*(?:=(?![=>])|:(?![:=]))")
+LIT_ARG_RE = re.compile(r"^(?:[@bBrRuU]{1,2}(?=[\"'`]))?(?P<q>[\"'`])(?P<v>(?:\\.|(?!(?P=q))[^\\\n])*)(?P=q)$")
+VAR_ARG_RE = re.compile(r"^\$?[A-Za-z_]\w*$")
+NOT_VARS = {"None", "null", "nil", "undefined", "true", "false", "True", "False", "self", "this", "NULL"}
+HOST_ROLE = re.compile(r"(?i)host|server|addr|url|uri|dsn|endpoint|domain|(^|_)ip$|port|realm")
+USER_ROLE = re.compile(r"(?i)^(user(_?name)?|usr|uname|login|account|acct|uid|principal)$|(^|_)(user(name)?|login)$")
+ARG_NAME_RE = re.compile(r"([A-Za-z_]\w*)\W*$")
+LIT_DEF_RE = r"^[ \t]*(?:(?:const|let|var|final|static|private|public|val|String|string|my|local|auto)\s+)*\$?{name}" \
+             r"\s*(?::\s*[\w\[\]]+\s*)?(?::=|=)(?!=)\s*(?P<rhs>.*)$"
+LIT_RHS_RE = re.compile(r"^(?:[@bBrRuU]{1,2}(?=[\"'`]))?(?P<q>[\"'`])(?P<v>(?:\\.|(?!(?P=q))[^\\\n])*)(?P=q)\s*;?\s*(?:(?:#|//).*)?$")
+
+
+def call_args(line: str, p: int):
+    """top-level arguments of the call whose '(' ends at p, as trimmed (start, end) spans; up to the
+    closing paren, or the line end for a call that goes on below"""
+    args, depth, s, i, n = [], 0, p, p, len(line)
+    while i < n:
+        c = line[i]
+        if c in "\"'`":
+            m = STR_RE.match(line, i)
+            if not m:
+                break
+            i = m.end()
+            continue
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth == 0:
+                n = i
+                break
+            depth -= 1
+        elif c == "," and depth == 0:
+            args.append((s, i))
+            s = i + 1
+        i += 1
+    args.append((s, min(i, n)))
+    out = []
+    for a, b in args:
+        while a < b and line[a].isspace():
+            a += 1
+        while b > a and line[b - 1].isspace():
+            b -= 1
+        if b > a:
+            out.append((a, b))
+    return out
+
+
+def literal_before(fc: FileCtx, name: str, off: int, line: str):
+    """the string literal last assigned to `name` above this line, in the same block or an enclosing one
+    (absolute span + line), or None (not found, or the variable was last given something that is not a literal)"""
+    text = fc.text
+    ind = len(line) - len(line.lstrip())
+    rx = re.compile(LIT_DEF_RE.format(name=re.escape(name)))
+    pos = off
+    for _ in range(80):
+        if pos <= 0:
+            break
+        ps = text.rfind("\n", 0, pos - 1) + 1
+        prev = text[ps:pos - 1]
+        pos = ps
+        if not prev.strip() or len(prev) > 600:
+            continue
+        li = len(prev) - len(prev.lstrip())
+        if li <= ind:
+            m = rx.match(prev)
+            if m:
+                lm = LIT_RHS_RE.match(m.group("rhs"))
+                if not lm:
+                    return None
+                s0 = ps + m.start("rhs") + lm.start("v")
+                return s0, ps + m.start("rhs") + lm.end("v"), lm.group("v"), text.count("\n", 0, s0) + 1
+            ind = li
+    return None
+
+
+def call_password(fc: FileCtx, line: str, off: int, p: int):
+    """the password argument of a login/connect call starting at line[p:]: positional arguments only
+    (keyword arguments are assignments), host/URL arguments left out, then the argument after the user
+    argument. A neutral variable is followed to its literal above. -> (abs start, abs end, line) or None"""
+    ctx = fc.repo
+    pos = []  # (role, value, abs start, abs end, line)
+    for a, b in call_args(line, p):
+        arg = line[a:b]
+        if KWARG_RE.match(arg):
+            continue
+        lm = LIT_ARG_RE.match(arg)
+        if lm:
+            v = lm.group("v")
+            hosty = host_score(v, ctx) > 0.3 or re.match(r"^[\w.-]+\.[a-z]{2,}$", v) or "://" in v or \
+                v.lower() == "localhost" or re.fullmatch(r"[\d.:]+", v)
+            pos.append(("host" if hosty else None, v, off + a + lm.start("v"), off + a + lm.end("v"), fc.cur_ln))
+            continue
+        if re.fullmatch(r"[-+]?\d[\d_.]*[A-Za-z]{0,2}", arg):
+            continue  # a port or a timeout, never the password
+        nm = ARG_NAME_RE.search(arg)
+        name = nm.group(1) if nm else ""
+        role = "host" if HOST_ROLE.search(name) else "user" if USER_ROLE.search(name) else \
+            "pw" if (PW_KEY.search(name) or key_class(name) == "strong") else None
+        val = None
+        if role is None and fc.in_code and VAR_ARG_RE.match(arg) and name not in NOT_VARS:
+            got = literal_before(fc, arg.lstrip("$"), off, line)
+            if got:
+                val = (got[2], got[0], got[1], got[3])
+        pos.append((role, *(val or (None, None, None, None))))
+    pos = [x for x in pos if x[0] != "host"]
+    if any(x[0] == "pw" for x in pos):
+        return None  # the password is a named variable: its assignment is judged by the assignment rules
+    pick = None
+    users = [i for i, x in enumerate(pos) if x[0] == "user"]
+    if users and users[0] + 1 < len(pos):
+        pick = pos[users[0] + 1]
+    elif not users:
+        known = [x for x in pos if x[1] is not None]  # an expression or an unknown variable: no evidence
+        pick = known[1] if len(known) >= 2 else None
+    if not pick or pick[1] is None:
+        return None
+    v = pick[1]
+    if is_placeholder(v) or re.search(r"\s", v) or len(v) < 4 or WEAK_WORDS.search(v):
+        return None
+    return pick[2], pick[3], pick[4]
+
+
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     fc.cur_ln = ln
     ctx = fc.repo
@@ -1222,23 +1345,13 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 sc = value_score(key, v, "strong", fc, line)
                 if sc >= 0.5:
                     fc.add(off + m.start("val"), off + m.end("val"), sc, "query", ln)
-    # positional credentials in connect/login calls: f("user", "pw", ...)
-    if not long_line and re.search(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|"
-                                   r"credentials?)\s*\(", line):
-        pos = []
-        for m in STR_RE.finditer(line):
-            before = line[:m.start()].rstrip()
-            if before.endswith("="):
-                continue  # keyword argument: handled by assignments
-            v = m.group("v")
-            if host_score(v, ctx) > 0.3 or re.match(r"^[\w.-]+\.[a-z]{2,}$", v):
-                continue
-            pos.append(m)
-        if len(pos) >= 2:
-            m = pos[1]
-            v = m.group("v")
-            if not is_placeholder(v) and not re.search(r"\s", v) and len(v) >= 4 and not WEAK_WORDS.search(v):
-                fc.add(off + m.start("v"), off + m.end("v"), 0.65, "callpos", ln)
+    # positional credentials in connect/login calls: f("user", "pw", ...), read from the call's own arguments
+    if not long_line and CRED_CALL_RE.search(line):
+        for cm in CRED_CALL_RE.finditer(line):
+            got = call_password(fc, line, off, cm.end())
+            if got:
+                s0, e0, ln0 = got
+                fc.add(s0, e0, 0.65, "callpos", ln0)
     # string concatenations ("ab" + "cd") -> judge joined value, mask parts
     for m in (CONCAT_RE.finditer(line) if not long_line else ()):
         lits = [x for x in STR_RE.finditer(line, m.start(), m.end())]
