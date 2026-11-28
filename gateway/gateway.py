@@ -45,7 +45,7 @@ def merge(spans):
     return out
 
 
-def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: float) -> dict:
+def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: float, ctx=None) -> dict:
     """rules candidates -> spans to mask. Without router/Mellum2 this is exactly rules.resolve()."""
     if not use_router and not use_mellum:
         return {rel: rules.resolve(cs) for rel, cs in cands.items()}
@@ -61,7 +61,7 @@ def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: flo
     verdicts = {}
     if use_mellum and gray:
         import mellum
-        verdicts = mellum.decide(gray, files, t0, priority=router.priority)
+        verdicts = mellum.decide(gray, files, t0, priority=router.priority, ctx=ctx)
     for rel, c in gray:
         v = verdicts.get((rel, c.start, c.end))
         if v is None:
@@ -96,8 +96,8 @@ def propagate(files: dict, spans: dict, min_len: int = int(os.environ.get("VG_PR
 def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=False, use_mellum=False):
     t0 = time.monotonic()
     files = {str(p.relative_to(src)): read(p) for p in sorted(src.rglob("*")) if p.is_file()}
-    cands, _ctx = rules.detect(files)
-    spans = decide(files, cands, use_router, use_mellum, t0)
+    cands, ctx = rules.detect(files)
+    spans = decide(files, cands, use_router, use_mellum, t0, ctx)
     value_to_ph, mapping = {}, {}
     # placeholder-shaped text already in the input must not get a mapping entry, or restore rewrites it
     taken = {m.group(0) for t in files.values() for m in PLACEHOLDER.finditer(t)}

@@ -103,6 +103,20 @@ def ask(content: str, budget: Budget) -> str | None:
     return None
 
 
+def prev_line(text: str, ls: int) -> str:
+    """nearest non-blank line above (section header, key of a multi-line value, comment), or ''"""
+    end = ls - 1
+    for _ in range(3):
+        if end <= 0:
+            return ""
+        s = text.rfind("\n", 0, end) + 1
+        ln = text[s:end].strip()
+        if ln:
+            return ln[:100]
+        end = s - 1
+    return ""
+
+
 def render(rel, c, files) -> str:
     text = files[rel]
     v = text[c.start:c.end]
@@ -112,12 +126,45 @@ def render(rel, c, files) -> str:
     a = max(0, c.start - ls - 110)
     line = full[a:a + 240].strip()
     kind = c.kind.split(":")[0]
-    return f"value {v[:120]!r} ({kind}) in line: {line}"
+    out = f"value {v[:120]!r} ({kind}) in line: {line}"
+    if os.environ.get("MELLUM_PREV", "1") == "1":
+        p = prev_line(text, ls)
+        if p:
+            out += f"  | line above: {p}"
+    return out
 
 
-def decide(cands, files, t0, priority=lambda c: 0.0):
+PUBLIC_TLD = re.compile(r"\.(com|net|org|de|io|dev|eu|co|uk|app|cloud|systems|tech|ai|at|ch|fr|nl)$")
+
+
+def repo_context(ctx) -> str:
+    """facts the rules mined from the repo's own docs, so Mellum2 judges hosts/IPs/names against them"""
+    if ctx is None or os.environ.get("MELLUM_REPO_CTX", "1") != "1":
+        return ""
+
+    def few(xs, n=8):
+        xs = sorted(str(x) for x in xs)
+        return ", ".join(xs[:n]) + (" ..." if len(xs) > n else "")
+
+    parts = []
+    if getattr(ctx, "internal_zones", None):
+        parts.append(f"internal DNS zones of this company (hosts in them are SECRET): {few(ctx.internal_zones)}")
+    if getattr(ctx, "internal_nets", None):
+        parts.append(f"this company's own networks (IPs in them are SECRET): {few(ctx.internal_nets)}")
+    pub = [h for h in getattr(ctx, "public_hosts", ()) or () if PUBLIC_TLD.search(h)]  # skip code like fmt.sprintf
+    if pub:
+        parts.append(f"public or third-party hosts named in the docs (SAFE): {few(pub)}")
+    if getattr(ctx, "fake_people", None):
+        parts.append(f"invented example people named in the docs (SAFE): {few(ctx.fake_people)}")
+    if not parts:
+        return ""
+    return "Repository context, from this repo's own documentation:\n- " + "\n- ".join(parts) + "\n\n"
+
+
+def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
     """cands: [(rel, Cand)] in the gray zone. Sets verdicts[(rel, start, end)] = True/False."""
     budget = Budget(t0)
+    head = PROMPT + repo_context(ctx)
     batch = int(os.environ.get("MELLUM_BATCH", 12))
     threads = int(os.environ.get("MELLUM_THREADS", 2))
     max_q = int(os.environ.get("MELLUM_MAX_QUESTIONS", 400))
@@ -144,7 +191,7 @@ def decide(cands, files, t0, priority=lambda c: 0.0):
             return  # not asked: the rules decision stands
         items = [it for _, it in job]
         lines = [f"{n}: [{rel}] {render(cs[0][0], cs[0][1], files)}" for n, (rel, (v, cs)) in enumerate(job, 1)]
-        ans = ask(PROMPT + "\n".join(lines), budget)
+        ans = ask(head + "\n".join(lines), budget)
         if ans is None and budget.down:
             return  # Mellum2 unreachable: same as never asked, the rules decide (no timing-dependent batches)
         got = {}
