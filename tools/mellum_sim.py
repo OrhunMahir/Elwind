@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def score(split, gateway, env, jobs):
-    bench = ROOT / "bench" / ("dev" if split == "dev" else f"splits/{split}")
+    bench = Path(split) if "/" in split else ROOT / "bench" / ("dev" if split == "dev" else f"splits/{split}")
     with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as f:
         rep = f.name
     cmd = [sys.executable, str(ROOT / "organizers/score.py"), "--bench", str(bench), "--gateway", gateway,
@@ -47,7 +47,7 @@ def line(label, d, usage=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="val")
+    ap.add_argument("--split", default="val", help="tune / val / test / dev, or a bench directory path")
     ap.add_argument("--accuracy", type=float, nargs="+", default=[1.0])
     ap.add_argument("--speed", type=float, default=200)
     ap.add_argument("--jobs", type=int, default=4)
