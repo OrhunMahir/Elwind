@@ -1,0 +1,10 @@
+/Users/orhun/Developer/hackathon/HackaTUM/final-run/results/final18: 10 val + 8 heldout_blind repos
+budget: used 408122, remaining 1591878 of 2000000 tokens (logged runs only)
+token cap for this run: 250000
+token cap 250000 reached: 14 requests not sent, the rules decided those candidates
+verdicts: SECRET 6  SAFE 2  none 172  not_asked 34  (per kind in ./mellum_verdicts.tsv)
+score 90.1  recall 0.9294  precision 0.8743
+requests 42  cache hits 0  tokens 240525 (cap 250000)
+budget: used 648647, remaining 1351353 of 2000000 tokens (logged runs only)
+report: results/mellum_1128_215118.json   (slowest repo: see 'time' per repo)
+slowest repos (s, limit 300): [(82.99, '8d217d6c'), (68.92, '1a2de400'), (68.75, '7f0408de')] | failed: 0

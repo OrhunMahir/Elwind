@@ -1,0 +1,5 @@
+[elwind] context: 2 doc lines -> internal_zones 0, internal_hosts 0, internal_nets 1, public_hosts 0, public_ips 0, fake_people 0
+[elwind] mellum: 1 values asked in 1 batches, 1 requests, 959 tokens, 1 judged secret, 18s
+gray zone: app/config.py:4 answer=none masked=True
+requests 2  tokens 5754 (prompt 810, completion 4944)
+logged to mellum_usage.tsv: cumulative 654401
