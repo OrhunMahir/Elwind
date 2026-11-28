@@ -12,6 +12,7 @@ Standard library only. Settings come from the environment (MELLUM_KEY; Mellum2 i
 from __future__ import annotations
 
 import argparse
+import atexit
 import difflib
 import json
 import os
@@ -115,6 +116,8 @@ class Demo:
     def __init__(self, project: Path, edit: str, fake: bool):
         self.project, self.edit, self.fake = project, edit, fake
         self.lock = threading.Lock()
+        self.vault: dict = {}  # placeholder -> value of the last run, in memory only (hold-to-reveal)
+        self.last = None  # (work dir, restored project, sanitizer flag, real values) of the last run, for re-read
 
     def mode(self):
         if self.fake:
@@ -136,6 +139,7 @@ class Demo:
                         "--map", str(mp)], check=True, capture_output=True)
         t_san = time.monotonic() - t0
         mapping = json.loads(mp.read_text())
+        self.vault = dict(mapping)
         cats: dict = {}
         files = []
         for rel in [self.edit]:  # exactly the file(s) that go into the request
@@ -177,17 +181,75 @@ class Demo:
                     continue
                 diff.append({"k": line[:1] if line[:1] in "+-@" else " ", "t": line[1:] if line[:1] in "+- " else line})
             restored_ok = not PH.search("\n".join(after))
+            (rest / PROMPT_FILE).unlink(missing_ok=True)
         by_cat: dict = {}
         for c in cats.values():
             by_cat[c] = by_cat.get(c, 0) + 1
-        shutil.rmtree(work, ignore_errors=True)
+        if self.last:
+            shutil.rmtree(self.last[0], ignore_errors=True)
+        real = set(mapping.values())
+        self.last = (work, rest, flag, real) if restored_ok else None
+        if not restored_ok:
+            shutil.rmtree(work, ignore_errors=True)
         return {"mode": self.mode(), "project": self.project.name, "edit": self.edit, "files": files,
                 "task_left": task_left, "task_right": task_right, "protected": len(sent_ph), "repo_total": len(mapping), "by_cat": by_cat,
                 "leaked": leaked, "request_chars": len(request), "answer": answer, "error": err, "diff": diff,
                 "restored_ok": restored_ok, "t_sanitize": round(t_san, 1), "t_llm": round(t_llm, 1)}
 
 
+    def reread(self) -> dict:
+        """turn 2: the agent opens the edited file again. It reads a fresh sanitized copy of the real project,
+        so it gets placeholders again, also for the password it was given as a placeholder in turn 1."""
+        with self.lock:
+            if not self.last:
+                return {"error": "run the demo first"}
+            work, rest, flag, real = self.last
+            shadow, mp = work / "shadow2", work / "mapping2.json"
+            shutil.rmtree(shadow, ignore_errors=True)
+            subprocess.run([sys.executable, str(GW), flag, "sanitize", "--in", str(rest), "--out", str(shadow),
+                            "--map", str(mp)], check=True, capture_output=True)
+            mapping = json.loads(mp.read_text())
+            o_lines = (rest / self.edit).read_text(errors="replace").split("\n")
+            s_text = (shadow / self.edit).read_text(errors="replace")
+            cats: dict = {}
+            rows = [segments(o, s2, mapping, cats) for o, s2 in zip(o_lines, s_text.split("\n"))]
+            values = {v for v in real | set(mapping.values()) if len(v) >= 4}
+            leaked = sorted(v for v in values if v in s_text)
+            mp.unlink(missing_ok=True)
+            return {"path": self.edit, "rows": rows, "hits": len(set(PH.findall(s_text))),
+                    "checked": len(values), "leaked": leaked}
+
+
+AUTH_SRC = Path(__file__).with_name("touchid") / "elwind_auth.swift"
+AUTH_BIN = Path.home() / ".elwind" / "bin" / "elwind-auth"
+
+
+def owner_auth(reason: str) -> str:
+    """'touchid' if the Mac owner confirmed (Touch ID or login password), 'denied' if not,
+    'unavailable' if this machine cannot ask (not a Mac, no swiftc): the page then accepts its own hold gesture."""
+    if sys.platform != "darwin":
+        return "unavailable"
+    if not AUTH_BIN.exists() or AUTH_BIN.stat().st_mtime < AUTH_SRC.stat().st_mtime:
+        if not shutil.which("swiftc"):
+            return "unavailable"
+        AUTH_BIN.parent.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["swiftc", "-O", str(AUTH_SRC), "-o", str(AUTH_BIN)], capture_output=True, text=True)
+        if r.returncode != 0:
+            print("touch id helper did not build:", r.stderr[-300:], flush=True)
+            return "unavailable"
+    try:
+        code = subprocess.run([str(AUTH_BIN), reason], timeout=90).returncode
+    except subprocess.TimeoutExpired:
+        return "denied"
+    return {0: "touchid", 2: "unavailable"}.get(code, "denied")
+
+
 PAGE = (Path(__file__).with_name("elwind_view.html"))
+
+
+def REVEAL_OK(demo: Demo) -> bool:
+    """reveal only for the bundled sample project, whose values are fake by design"""
+    return demo.project == (ROOT / "demo" / "sample_app").resolve()
 
 
 def serve(demo: Demo, port: int, open_browser: bool):
@@ -207,12 +269,30 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 html = PAGE.read_text().replace("__DEFAULT_TASK__", json.dumps(DEFAULT_TASK))
                 self._send(200, html.encode(), "text/html; charset=utf-8")
             elif self.path == "/api/info":
-                self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name,
+                reveal = REVEAL_OK(demo)
+                self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name, "reveal": reveal,
                                             "edit": demo.edit}).encode(), "application/json")
             else:
                 self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
+            if self.path == "/api/reveal":
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                ph = str(body.get("ph", ""))
+                if not REVEAL_OK(demo) or ph not in demo.vault:
+                    return self._send(403, b'{"error": "not revealable"}', "application/json")
+                how = owner_auth(f"reveal {ph} from the Elwind vault")
+                if how == "denied":
+                    print(f"reveal {ph}: denied", flush=True)
+                    return self._send(403, b'{"error": "denied"}', "application/json")
+                print(f"reveal {ph}: confirmed by {'Touch ID / password' if how == 'touchid' else 'hold gesture'}"
+                      " (value not logged)", flush=True)
+                return self._send(200, json.dumps({"value": demo.vault[ph], "via": how}).encode(), "application/json")
+            if self.path == "/api/reread":
+                try:
+                    return self._send(200, json.dumps(demo.reread()).encode(), "application/json")
+                except Exception as e:  # noqa: BLE001
+                    return self._send(500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode(), "application/json")
             if self.path != "/api/run":
                 return self._send(404, b"not found", "text/plain")
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
@@ -248,7 +328,9 @@ def main():
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     load_env()
-    serve(Demo(a.project.resolve(), a.edit, a.fake), a.port, not a.no_browser)
+    demo = Demo(a.project.resolve(), a.edit, a.fake)
+    atexit.register(lambda: demo.last and shutil.rmtree(demo.last[0], ignore_errors=True))
+    serve(demo, a.port, not a.no_browser)
 
 
 if __name__ == "__main__":

@@ -61,7 +61,19 @@
   .vrow.new { animation: fade .5s var(--ease) both; }
   .vrow.hot { background: rgba(255,200,87,.16); box-shadow: inset 3px 0 0 var(--amber); }
   .vph { color: var(--green); } .varr { color: var(--muted); } .vval { color: var(--text); word-break: break-all; }
-  .vcat { grid-column: 3; color: var(--muted); font: 13px -apple-system, sans-serif; }
+  .vgrp { margin-bottom: 10px; }
+  .vghead { font: 600 13px -apple-system, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 6px 6px 2px; }
+  .vghead b { color: var(--amber); margin-left: 4px; }
+  .vrow { position: relative; cursor: pointer; user-select: none; overflow: hidden; }
+  .vrow .vbar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--amber); }
+  .vrow.holding .vbar { width: 100%; transition: width .9s linear; }
+  .vrow.open { background: rgba(255,200,87,.10); }
+  .vrow.asking .vval { color: var(--accent); font-style: italic; }
+  .vrow.denied .vval { color: var(--red); }
+  .vrow.open .vval { color: var(--amber); }
+  .vrow.open .vbar { width: 100%; animation: drain 10s linear forwards; }
+  @keyframes drain { from { width: 100%; } to { width: 0; } }
+  .vlog { font: 13px ui-monospace, Menlo, monospace; color: var(--muted); margin-top: 8px; max-height: 64px; overflow: hidden; }
   .vnote { color: var(--amber); opacity: .8; font-size: 14px; margin-bottom: 8px; }
   .vempty { color: var(--muted); font: italic 17px -apple-system, sans-serif; padding: 8px 6px; }
   .banner { margin-top: 18px; border-radius: 14px; padding: 16px 20px; font-size: 22px; display: flex; gap: 14px; align-items: center; animation: fade .45s var(--ease) both; }
@@ -78,6 +90,10 @@
   .loading i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: pulse 1s var(--ease) infinite; }
   .loading i:nth-child(2) { animation-delay: .15s; } .loading i:nth-child(3) { animation-delay: .3s; }
   @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: none; } }
+  .scanline { position: absolute; left: 0; right: 0; top: 0; height: 110px; margin-top: -110px; pointer-events: none; z-index: 2;
+    background: linear-gradient(to bottom, rgba(122,162,255,0), rgba(122,162,255,.07) 70%, rgba(122,162,255,.22));
+    border-bottom: 2px solid #b4c8ff; box-shadow: 0 6px 22px rgba(122,162,255,.45); transition: opacity .5s var(--ease); }
+  .scanline.done { opacity: 0; }
   .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
   .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 17px; }
   .chip b { color: var(--red); margin-right: 6px; }
@@ -142,10 +158,11 @@ const sleep = ms => new Promise(r => {
   const t = setTimeout(w, ms); waiters.add(w);
 });
 function rush() { hurry = true; [...waiters].forEach(w => w()); }
-const LABELS = ["Task", "Find", "Mask", "Prompt", "Request", "Restore"];
-const STEPS = 6;
+const LABELS = ["Task", "Find", "Mask", "Prompt", "Request", "Restore", "Re-read"];
+const STEPS = 7;
 
-fetch("/api/info").then(r => r.json()).then(i => $("mode").textContent = i.mode);
+let INFO = { reveal: false };
+fetch("/api/info").then(r => r.json()).then(i => { INFO = i; $("mode").textContent = i.mode; });
 
 function caption(main, sub) {
   $("caption").innerHTML = `<div class="fade">${main}${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
@@ -157,7 +174,7 @@ function dots() {
 // the button says what the next press does
 function btn() {
   const b = $("next");
-  const acts = { 2: "Mask ▶", 3: "Send ▶", 5: "Restore ▶" };
+  const acts = { 2: "Mask ▶", 3: "Send ▶", 5: "Restore ▶", 6: "Open again ▶" };
   if (loading) b.textContent = "Working…";
   else if (busy) b.textContent = "Skip ▶▶";
   else if (step === 0) b.textContent = "Start ▶";
@@ -221,7 +238,8 @@ async function show() {
     const chips = Object.entries(data.by_cat).sort((a, b) => b[1] - a[1]).map(([c, k]) => `<span class="chip"><b>${k}</b>${esc(c)}</span>`).join("");
     st.innerHTML = panel("Your code — stays on this laptop", "var(--red)", codeHtml("orig", "hidden") + `<div class="legend">${chips}</div>`, "code");
     busy = true; hurry = false; btn();
-    for (const el of st.querySelectorAll(".sec")) { el.classList.replace("hidden", "red"); await sleep(260); }
+    await sleep(350);
+    await xray($("code"), el => el.classList.replace("hidden", "red"), 3800);
     busy = false; btn();
     return;
   }
@@ -266,6 +284,49 @@ async function show() {
       `<div class="side">${vaultPanel(vault())}<div id="result"></div></div>`;
     return;
   }
+  if (step === 6) {
+    caption("Later, the agent opens config.py again.", "Press Open again: it gets a freshly masked copy, every turn, including the new password.");
+    st.className = "stage two";
+    st.innerHTML = panel(`${esc(data.edit)} — what the agent reads now`, "var(--accent)", `<div class="loading"><i></i><i></i><i></i></div>`, "code") +
+      panel("Checked", "var(--green)", `<div id="rr" class="vempty">waiting for the re-read</div>`);
+    return;
+  }
+}
+
+// ---- motion helpers: only the panel scrolls, the page itself never moves ----
+function follow(el) {
+  const box = el.closest(".body, .vault-wrap") || el.parentElement;
+  const top = el.offsetTop - box.clientHeight * 0.45;
+  box.scrollTo({ top: Math.max(0, top), behavior: hurry ? "auto" : "smooth" });
+}
+// X-ray: a scan line sweeps the code top to bottom, the panel scrolls with it, onPass fires as it crosses a value
+async function xray(body, onPass, dur) {
+  if (!body) return;
+  body.style.position = "relative";
+  body.scrollTop = 0;
+  const line = document.createElement("div");
+  line.className = "scanline";
+  body.appendChild(line);
+  const marks = [...body.querySelectorAll(".sec")].map(el => ({ el, y: el.offsetTop + el.offsetHeight / 2 }));
+  const H = body.scrollHeight;
+  let i = 0;
+  const t0 = performance.now();
+  await new Promise(res => {
+    const frame = now => {
+      const k = hurry ? 1 : Math.min(1, (now - t0) / dur);
+      const y = (0.5 - Math.cos(Math.PI * k) / 2) * H;  // ease in-out, steady in the middle
+      line.style.transform = `translateY(${y}px)`;
+      body.scrollTop = Math.max(0, y - body.clientHeight * 0.55);
+      while (i < marks.length && marks[i].y <= y) onPass(marks[i++].el);
+      if (k < 1) requestAnimationFrame(frame); else res();
+    };
+    requestAnimationFrame(frame);
+  });
+  marks.slice(i).forEach(m => onPass(m.el));
+  line.classList.add("done");
+  setTimeout(() => line.remove(), 600);
+  await sleep(250);
+  body.scrollTo({ top: 0, behavior: hurry ? "auto" : "smooth" });
 }
 
 // ---- Elwind Vault: placeholder -> real value, local only ----
@@ -283,23 +344,70 @@ function vault() {
 // a projector is a leak too: the vault only ever shows the first characters
 function peek(v) { return v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••"; }
 function vrow(e, cls = "") {
-  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span><span class="vcat">${esc(e.cat)}</span></div>`;
+  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}" title="hold to reveal for 10 s"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span><i class="vbar"></i></div>`;
+}
+// grouped by category: one heading per kind, rows under it
+function vgroup(cat) {
+  return `<div class="vgrp" data-cat="${esc(cat)}"><div class="vghead">${esc(cat)} <b>0</b></div></div>`;
 }
 function vaultPanel(list) {
   return panel("🔒 Elwind Vault · local only", "var(--amber)",
-    `<div class="vnote">in memory, this session only, never sent, never shown in full</div><div class="vault" id="vault">${list.length ? list.map(e => vrow(e)).join("") : `<div class="vempty">empty</div>`}</div>`);
+    `<div class="vnote">in memory, this session only, never sent · hold a row, confirm with Touch ID, visible for 10 s</div><div class="vault" id="vault"><div class="vempty">empty</div></div><div class="vlog" id="vlog"></div>`)
+    .replace('<div class="vempty">empty</div>', list.length ? list.map(e => vgrpHtml(e, list)).filter(Boolean).join("") : '<div class="vempty">empty</div>');
+}
+function vgrpHtml(e, list) {  // first entry of each category renders its whole group
+  if (list.find(x => x.cat === e.cat) !== e) return "";
+  const rows = list.filter(x => x.cat === e.cat);
+  return `<div class="vgrp" data-cat="${esc(e.cat)}"><div class="vghead">${esc(e.cat)} <b>${rows.length}</b></div>${rows.map(x => vrow(x)).join("")}</div>`;
 }
 function vaultAdd(e) {
   const v = $("vault"); if (!v) return;
   const em = v.querySelector(".vempty"); if (em) em.remove();
-  if (v.querySelector(`[data-ph="${CSS.escape(e.ph)}"]`)) return;
-  v.insertAdjacentHTML("beforeend", vrow(e, "new hot"));
-  const el = v.lastElementChild; el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (v.querySelector(`.vrow[data-ph="${CSS.escape(e.ph)}"]`)) return;
+  let g = v.querySelector(`.vgrp[data-cat="${CSS.escape(e.cat)}"]`);
+  if (!g) { v.insertAdjacentHTML("beforeend", vgroup(e.cat)); g = v.lastElementChild; }
+  g.insertAdjacentHTML("beforeend", vrow(e, "new hot"));
+  const n = g.querySelector(".vghead b"); n.textContent = g.querySelectorAll(".vrow").length;
+  const el = g.lastElementChild; follow(el);
   setTimeout(() => el.classList.remove("hot"), 900);
+}
+// reveal: a deliberate human gesture (press and hold), local only, hides itself, logged without the value
+let holdTimer = null;
+function revealable() { return INFO.reveal; }
+document.addEventListener("pointerdown", ev => {
+  const row = ev.target.closest && ev.target.closest(".vrow");
+  if (!row || !revealable() || row.classList.contains("open")) return;
+  row.classList.add("holding");
+  holdTimer = setTimeout(() => { row.classList.remove("holding"); reveal(row); }, 900);
+});
+["pointerup", "pointerleave", "pointercancel"].forEach(t => document.addEventListener(t, () => {
+  clearTimeout(holdTimer); document.querySelectorAll(".vrow.holding").forEach(r => r.classList.remove("holding"));
+}, true));
+async function reveal(row) {
+  const ph = row.dataset.ph, e = vault().find(x => x.ph === ph);
+  if (!e) return;
+  const vv = row.querySelector(".vval");
+  vv.textContent = "confirm with Touch ID…"; row.classList.add("asking");
+  let r;
+  try { r = await fetch("/api/reveal", { method: "POST", body: JSON.stringify({ ph }) }).then(x => x.json()); }
+  catch (err) { r = { error: String(err) }; }
+  row.classList.remove("asking");
+  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const log = $("vlog");
+  if (!r.value) {
+    vv.textContent = "denied"; row.classList.add("denied");
+    if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} reveal of ${esc(ph)} denied</div>`);
+    setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("denied"); }, 1800);
+    return;
+  }
+  vv.textContent = r.value; row.classList.add("open");
+  const how = r.via === "touchid" ? "Touch ID" : "hold";
+  if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
+  setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("open"); }, 10000);
 }
 function vaultHot(ph, on) {
   const el = $("vault") && $("vault").querySelector(`[data-ph="${CSS.escape(ph)}"]`);
-  if (el) { el.classList.toggle("hot", on); if (on) el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  if (el) { el.classList.toggle("hot", on); if (on) follow(el); }
 }
 // a line as the LLM wrote it: real values shown as their placeholders
 function withPh(text) {
@@ -321,7 +429,7 @@ async function act() {
     let k = 0, seen = new Set();
     for (const el of st.querySelectorAll("#code .sec")) {
       el.classList.replace("red", "scan");
-      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      follow(el);
       await sleep(550);
       el.classList.replace("scan", "green");
       el.firstChild.textContent = el.dataset.ph;
@@ -357,12 +465,24 @@ async function act() {
     caption("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
     return;
   }
+  if (step === 6) {
+    const r = await fetch("/api/reread", { method: "POST" }).then(x => x.json());
+    if (r.error) { $("err").textContent = "Error: " + r.error; return; }
+    $("code").innerHTML = `<div class="file">${esc(r.path)}</div><pre class="code">${r.rows.map(row => lineHtml(row[1], "mask", "hidden")).join("\n")}</pre>`;
+    await xray($("code"), el => el.classList.replace("hidden", "green"), 3200);
+    $("rr").outerHTML = `<div class="check"><span class="ok">✓</span>${r.hits} placeholders</div>
+      <div class="check"><span class="ok" style="color:${r.leaked.length ? "var(--red)" : "var(--green)"}">${r.leaked.length ? "✗" : "✓"}</span>${r.leaked.length} real values (${r.checked} checked)</div>
+      ${r.leaked.length ? "" : `<div class="check"><span class="ok">✓</span>the new password too</div>`}
+      <p style="color:var(--muted);font-size:18px;margin:4px 0 0">The agent only ever works on a masked copy. Reading a file twice changes nothing.</p>`;
+    caption("Later, the agent opens config.py again.", r.leaked.length ? `Warning: ${r.leaked.length} real value(s) visible.` : "Still only placeholders. Elwind masks a fresh copy on every turn.");
+    return;
+  }
   if (step === 5) {
     if (!(data.restored_ok && data.diff.length)) return;
     caption("Elwind puts the real values back in.", "Read from the vault, on this laptop. The LLM never saw them.");
     for (const el of st.querySelectorAll(".diff .sec")) {
       el.classList.replace("green", "scan"); vaultHot(el.dataset.ph, true);
-      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      follow(el);
       await sleep(550);
       el.classList.replace("scan", "back"); el.textContent = el.dataset.val;
       await sleep(350); vaultHot(el.dataset.ph, false);
@@ -382,7 +502,7 @@ async function act() {
 function next() {
   if (loading) return;
   if (busy) { rush(); return; }
-  if ([2, 3, 5].includes(step) && data && !acted) {
+  if ([2, 3, 5, 6].includes(step) && data && !acted) {
     acted = true; busy = true; hurry = false; btn();
     act().catch(e => { $("err").textContent = "Error: " + e.message; }).finally(() => { busy = false; hurry = false; btn(); });
     return;

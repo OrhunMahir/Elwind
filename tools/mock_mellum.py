@@ -12,7 +12,9 @@ This tool reads labels; it is dev tooling only and never part of the image.
 It also imitates the key: x-ratelimit-* headers, a tokens-per-minute and requests-per-minute window with
 429 + Retry-After, ~260 completion tokens per item, latency = completion tokens / (160 tok/s * speed),
 and optional faults (--fail 0.1 = 10% of requests answer 500, --empty 0.05 = empty content, --drop 0.05 =
-an item is left out of the answer).
+an item is left out of the answer). --fp-rate/--fn-rate give one-sided errors instead of --accuracy: real
+Mellum2 mostly calls decoys SECRET (recall 0.987, precision 0.92 on sample 5). --unsure turns a share of the
+wrong answers into `N: UNSURE`, to measure what an "I don't know" answer is worth.
 """
 import argparse
 import ast
@@ -199,9 +201,14 @@ class H(BaseHTTPRequestHandler):
                 if st.rng.random() < a.drop:
                     continue
                 truth = st.is_secret(v)
-                if st.rng.random() > a.accuracy:
-                    truth = not truth
-                lines.append(f"{n}: {'SECRET' if truth else 'SAFE'}")
+                if a.fp_rate is not None or a.fn_rate is not None:  # one-sided errors, like the real model
+                    wrong = st.rng.random() < ((a.fn_rate or 0.0) if truth else (a.fp_rate or 0.0))
+                else:
+                    wrong = st.rng.random() > a.accuracy
+                if wrong and st.rng.random() < a.unsure:
+                    lines.append(f"{n}: UNSURE")  # a model that says it does not know instead of guessing
+                    continue
+                lines.append(f"{n}: {'SECRET' if truth != wrong else 'SAFE'}")
         time.sleep(ct / (160.0 * a.speed))
         if fail:
             return self.send(500, {"error": "internal"}, hdr)
@@ -215,6 +222,10 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--labels", default="bench/dev")
     ap.add_argument("--accuracy", type=float, default=1.0)
+    ap.add_argument("--fp-rate", type=float, default=None,
+                    help="share of non-secrets answered SECRET (with --fn-rate: replaces --accuracy for items)")
+    ap.add_argument("--fn-rate", type=float, default=None, help="share of secrets answered SAFE")
+    ap.add_argument("--unsure", type=float, default=0.0, help="share of the wrong answers given as UNSURE instead")
     ap.add_argument("--ctx-accuracy", type=float, default=None, help="accuracy of the docs answer (default --accuracy)")
     ap.add_argument("--ctx-mode", choices=["noisy", "wrong"], default="noisy", help="docs answer: noisy or wrong on purpose")
     ap.add_argument("--speed", type=float, default=20.0, help="time compression; 1 = real Mellum2 speed")
