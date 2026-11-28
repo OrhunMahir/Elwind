@@ -331,7 +331,51 @@ SYSTEM = ("You are a coding assistant working on a project. Values written as ty
           "FILE: relative/path\n```\n<complete new content>\n```")
 
 
+VAULT_HELP = ("Elwind Vault, handled on this machine, never sent to any LLM:\n"
+              "  /vault        what Elwind hides in this project (first characters only)\n"
+              "  /copy <PH>    Touch ID, then the real value goes to the clipboard (concealed, cleared after 30 s);\n"
+              "                it is never written into this chat")
+
+
+def vault_command(s: Session, text: str) -> str | None:
+    """/vault and /copy: answered locally, before anything is sanitized or sent. None = not a vault command."""
+    parts = text.split()
+    if not parts or parts[0] not in ("/vault", "/copy"):
+        return None
+    import elwind_vault as vault
+    if not s.known:  # first turn: fill the session vault with the same path a normal turn uses, then wipe
+        s.sanitize("")
+        s.wipe()
+    if parts[0] == "/vault":
+        if not s.known:
+            return "Elwind Vault: nothing hidden in this project."
+        rows = sorted(s.known.items(), key=lambda kv: kv[0])
+        lines = [f"- `{ph}` {vault.peek(v)}" for ph, v in rows]
+        return f"Elwind Vault · {len(rows)} value(s) hidden from the AI\n" + "\n".join(lines) + "\n\n" + VAULT_HELP
+    if len(parts) != 2:
+        return VAULT_HELP
+    ph = parts[1]
+    if ph not in s.known:
+        return f"{ph} is not in this session's vault. /vault lists what is."
+    ok, why = vault.owner_ok(f"copy {ph} from the Elwind vault")
+    if not ok:
+        log(f"vault copy {ph}: {why}")
+        return f"Not copied ({why.removeprefix('refused: ')})."
+    clip = vault.helper("elwind_clip")
+    if clip is None:
+        return "Not copied: the clipboard helper is not available on this machine."
+    p = subprocess.Popen([str(clip), str(vault.CLEAR_AFTER)], stdin=subprocess.PIPE, start_new_session=True)
+    p.stdin.write(s.known[ph].encode())
+    p.stdin.close()
+    log(f"vault copy {ph}: confirmed by the owner (value not logged)")
+    return f"{ph} is on your clipboard, concealed from clipboard history, cleared in {vault.CLEAR_AFTER} s."
+
+
 def run_turn(s: Session, blocks: list) -> str:
+    local = vault_command(s, prompt_text(blocks).strip())
+    if local is not None:
+        policy.audit(s.cwd, s.policy, {"session": s.id, "policy": s.policy["source"], "decision": "vault_local"})
+        return local
     tid = "sanitize-" + uuid.uuid4().hex[:6]
     tool(s.id, tid, "Elwind: sanitizing workspace", "in_progress", kind="read", new=True)
     user_real = prompt_text(blocks)
@@ -415,8 +459,16 @@ def for_chat(answer: str) -> str:
 
 
 
+def announce(sid: str):
+    notify(sid, {"sessionUpdate": "available_commands_update", "availableCommands": [
+        {"name": "vault", "description": "Elwind Vault: what is hidden from the AI (local)"},
+        {"name": "copy", "description": "Touch ID, then copy a hidden value (local, never in chat)",
+         "input": {"hint": "<PLACEHOLDER>"}}]})
+
+
 def handle(msg: dict):
     mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+    after = None
     try:
         if method == "initialize":
             res = {"protocolVersion": 1,
@@ -432,6 +484,7 @@ def handle(msg: dict):
             SESSIONS[s.id] = s
             log("new session", s.id, s.cwd)
             res = {"sessionId": s.id}
+            after = lambda sid=s.id: announce(sid)  # noqa: E731  once Air knows the session id
         elif method == "session/prompt":
             s = SESSIONS[params["sessionId"]]
             s.cancelled = False
@@ -458,6 +511,8 @@ def handle(msg: dict):
         return
     if mid is not None:
         send({"jsonrpc": "2.0", "id": mid, "result": res})
+    if after:
+        after()
 
 
 def main():
