@@ -46,6 +46,11 @@ def main():
             bad_reveal = 200
         except urllib.error.HTTPError as e:
             bad_reveal = e.code
+        try:
+            opener.open(urllib.request.Request(base + "/api/copy", b'{"ph": "<SECRET_1>"}'), timeout=30)
+            copy_code = 200
+        except urllib.error.HTTPError as e:
+            copy_code = e.code
         rr = json.loads(opener.open(urllib.request.Request(base + "/api/reread", b"{}"), timeout=120).read())
     finally:
         srv.terminate()
@@ -66,6 +71,7 @@ def main():
     check(d.get("restored_ok") is True, "edit written back and restored")
     added = "\n".join(x["t"] for x in d.get("diff", []) if x.get("k") == "+")
     check("Zt8kq2Lmv0pQ" in added and "TIMEOUT = 30" in added, "diff has the real typed password and TIMEOUT 30")
+    check(copy_code == 403, "copy refused without a confirmed reveal")
     check(bad_reveal == 403, "vault reveal refuses a placeholder that is not in the vault")
     check(not rr.get("error") and rr.get("leaked") == [] and rr.get("hits", 0) >= 5,
           f"turn 2 re-read: only placeholders ({rr.get('hits')} placeholders, leaked {rr.get('leaked')})")
