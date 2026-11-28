@@ -209,7 +209,14 @@ STRONG_KEY = re.compile(
     r"auth(?!or|entic\w*_?(method|type|mode|url|endpoint|uri))|credential|creds?\b|salt|nonce|"
     r"signing|signature|session[_\-.]?(key|id|secret)|cookie|bearer|consumer[_\-.]?key|client[_\-.]?key|"
     r"master[_\-.]?key|encryption[_\-.]?key|enc[_\-.]?key|aes[_\-.]?key|hmac|otp|totp|mfa|pin\b|passphrase|"
-    r"(^|[_\-.])key$|^key[_\-.]|Key$|webhook|dsn|conn(ection)?[_\-.]?str)")
+    r"(^|[_\-.])key$|^key[_\-.]|Key$|webhook|dsn|conn(ection)?[_\-.]?str|"
+    # credential words that survive renaming: synonyms and other languages (hand-written list)
+    r"passcode|pass[_\-.]?phrase|secret[_\-.]?word|kennwort|passwort|sifre|şifre|parola|contrase(?:ñ|n)a|senha|"
+    r"has(?:l|ł)o|wachtwoord|losenord|salasana|mot[_\-.]?de[_\-.]?passe|\bmdp\b|\bclave\b|zugang|geheim|segreto|"
+    r"segredo|secreto|gizli|anahtar|schl(?:ue|ü)ssel|chiave|llave|jeton|confidential|hidden[_\-.]?val|"
+    r"private[_\-.]?val|access[_\-.]?code|client[_\-.]?code|unlock|sesame|pepper|(^|[_\-.])tok($|[_\-.])|authz|"
+    r"login[_\-.]?(data|info|pw|pass|code)|access[_\-.]?info|(svc|service|partner|vendor|app)[_\-.]?(key|code|token)|"
+    r"session[_\-.]?ticket)")
 SAFE_KEY = re.compile(
     r"(?i)(_?id$|_?ids$|key_?id|_at$|_on$|algo|algorithm|_file$|file$|_path$|path$|_dir$|_name$|name$|header|"
     r"_env$|env_?var|_type$|type$|_len$|length|size|count|version|ver$|hash|digest|sha\d*|md5|checksum|"
@@ -800,6 +807,20 @@ NEUTRAL_LETTERS = os.environ.get("NEUTRAL_LETTERS", "1") == "1"
 PW_KEY = re.compile(r"(?i)passw|passwd|pwd|(^|[_\-.])pw($|[_\-.])|pass($|[_\-.]|word)|passphrase|_pass$|^pass")
 
 
+NEUTRAL_PWSHAPE = os.environ.get("NEUTRAL_PWSHAPE", "1") == "1"
+
+
+def pw_shaped(v: str) -> bool:
+    """letters + digits + a symbol, 8-40 chars, no spaces, not a path/url/version/identifier"""
+    if not (8 <= len(v) <= 40) or re.search(r"\s", v) or not v.isascii():
+        return False
+    if not (re.search(r"[A-Za-z]", v) and re.search(r"\d", v) and re.search(r"[!@#$%^&*?~+=]", v.rstrip("="))):
+        return False
+    if re.search(r"://|^[/~.]|\d+\.\d+\.\d+|[{}()<>\[\];,|\\]", v) or v.count("@") > 1 or EMAIL_RE.fullmatch(v):
+        return False
+    return not expression_like(v)
+
+
 def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if not v or len(v) > 400:
         return 0.0
@@ -869,6 +890,8 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         return 0.55 if len(v) >= 16 and r >= 0.6 else 0.2
     if r >= 0.85:
         return 0.85
+    if NEUTRAL_PWSHAPE and ctx is not None and not ctx.text_resource and pw_shaped(v):
+        return 0.45  # gray: password shape under a renamed key (masking it outright cost val -0.6, heldout_dev -1.2)
     if NEUTRAL_LETTERS and len(v) >= 8 and v.isalpha() and v.islower() and not pronounceable(v) and ctx is not None \
             and not ctx.text_resource:
         return 0.5  # random letters under a renamed key
