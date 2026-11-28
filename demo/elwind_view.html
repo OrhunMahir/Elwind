@@ -57,18 +57,23 @@
   #result:empty { display: none; }
   .vault { font: 17px/1.5 "JetBrains Mono", ui-monospace, Menlo, monospace;
     background-image: repeating-linear-gradient(transparent 0 47px, rgba(255,200,87,.10) 47px 48px); min-height: 100%; }
-  .vrow { display: grid; grid-template-columns: auto auto 1fr; column-gap: 10px; padding: 6px 6px; border-radius: 8px; transition: background .45s var(--ease), box-shadow .45s var(--ease); }
+  .vrow { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; column-gap: 10px; padding: 6px 6px; border-radius: 8px; transition: background .45s var(--ease), box-shadow .45s var(--ease); }
   .vrow.new { animation: fade .5s var(--ease) both; }
   .vrow.hot { background: rgba(255,200,87,.16); box-shadow: inset 3px 0 0 var(--amber); }
   .vph { color: var(--green); } .varr { color: var(--muted); } .vval { color: var(--text); word-break: break-all; }
   .vgrp { margin-bottom: 10px; }
   .vghead { font: 600 13px -apple-system, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 6px 6px 2px; }
   .vghead b { color: var(--amber); margin-left: 4px; }
-  .vrow { position: relative; cursor: pointer; user-select: none; overflow: hidden; }
+  .vrow { position: relative; user-select: none; overflow: hidden; }
+  .veye { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; color: var(--muted); transition: color .2s, background .2s; }
+  .veye:hover, .veye:focus-visible { color: var(--amber); background: rgba(255,200,87,.12); }
+  .veye svg { width: 16px; height: 16px; }
+  .vrow.open .veye { color: var(--amber); }
+  .vrow.asking .veye { animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
   .vrow .vbar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--amber); }
-  .vrow.holding .vbar { width: 100%; transition: width .9s linear; }
   .vrow.open { background: rgba(255,200,87,.10); }
-  .vcopy { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 4px 12px; font-size: 13px; border-radius: 8px; background: var(--amber); color: #0b0f17; }
+  .vcopy { position: absolute; right: 38px; top: 50%; transform: translateY(-50%); min-width: 0; padding: 4px 12px; font-size: 13px; border-radius: 8px; background: var(--amber); color: #0b0f17; }
   .vcopy:disabled { background: var(--panel2); color: var(--green); opacity: 1; }
   .vrow.asking .vval { color: var(--accent); font-style: italic; }
   .vrow.denied .vval { color: var(--red); }
@@ -345,8 +350,10 @@ function vault() {
 }
 // a projector is a leak too: the vault only ever shows the first characters
 function peek(v) { return v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••"; }
+const EYE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 function vrow(e, cls = "") {
-  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}" title="hold to reveal for 10 s"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span><i class="vbar"></i></div>`;
+  const eye = INFO.reveal ? `<button class="veye" title="reveal for 10 s (Touch ID)" aria-label="reveal ${esc(e.ph)}">${EYE}</button>` : "";
+  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span>${eye}<i class="vbar"></i></div>`;
 }
 // grouped by category: one heading per kind, rows under it
 function vgroup(cat) {
@@ -354,7 +361,7 @@ function vgroup(cat) {
 }
 function vaultPanel(list) {
   return panel("🔒 Elwind Vault · local only", "var(--amber)",
-    `<div class="vnote">in memory, this session only, never sent · hold a row, confirm with Touch ID, visible for 10 s</div><div class="vault" id="vault"><div class="vempty">empty</div></div><div class="vlog" id="vlog"></div>`)
+    `<div class="vnote">in memory, this session only, never sent · click 👁, confirm with Touch ID, visible for 10 s</div><div class="vault" id="vault"><div class="vempty">empty</div></div><div class="vlog" id="vlog"></div>`)
     .replace('<div class="vempty">empty</div>', list.length ? list.map(e => vgrpHtml(e, list)).filter(Boolean).join("") : '<div class="vempty">empty</div>');
 }
 function vgrpHtml(e, list) {  // first entry of each category renders its whole group
@@ -373,18 +380,23 @@ function vaultAdd(e) {
   const el = g.lastElementChild; follow(el);
   setTimeout(() => el.classList.remove("hot"), 900);
 }
-// reveal: a deliberate human gesture (press and hold), local only, hides itself, logged without the value
-let holdTimer = null;
 function revealable() { return INFO.reveal; }
-document.addEventListener("pointerdown", ev => {
-  const row = ev.target.closest && ev.target.closest(".vrow");
-  if (!row || !revealable() || row.classList.contains("open")) return;
-  row.classList.add("holding");
-  holdTimer = setTimeout(() => { row.classList.remove("holding"); reveal(row); }, 900);
+// reveal: click the eye, the Mac owner confirms with Touch ID, the value shows for 10 s, logged without the value
+document.addEventListener("click", ev => {
+  const eye = ev.target.closest && ev.target.closest(".veye");
+  if (!eye || !revealable()) return;
+  const row = eye.closest(".vrow");
+  if (row.classList.contains("asking")) return;
+  if (row.classList.contains("open")) return hide(row);
+  reveal(row);
 });
-["pointerup", "pointerleave", "pointercancel"].forEach(t => document.addEventListener(t, () => {
-  clearTimeout(holdTimer); document.querySelectorAll(".vrow.holding").forEach(r => r.classList.remove("holding"));
-}, true));
+function hide(row) {
+  const e = vault().find(x => x.ph === row.dataset.ph);
+  clearTimeout(row._t);
+  row.querySelector(".vval").textContent = peek(e ? e.val : "");
+  row.classList.remove("open");
+  const cb = row.querySelector(".vcopy"); if (cb) cb.remove();
+}
 async function reveal(row) {
   const ph = row.dataset.ph, e = vault().find(x => x.ph === ph);
   if (!e) return;
@@ -408,9 +420,9 @@ async function reveal(row) {
   cb.onpointerdown = ev => ev.stopPropagation();
   cb.onclick = ev => { ev.stopPropagation(); copyValue(ph, e, cb); };
   row.appendChild(cb);
-  const how = r.via === "touchid" ? "Touch ID" : "hold";
+  const how = r.via === "touchid" ? "Touch ID" : "click (no Touch ID on this machine)";
   if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
-  setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("open"); cb.remove(); }, 10000);
+  row._t = setTimeout(() => hide(row), 10000);
 }
 // copy like a password manager: only right after a confirmed reveal, cleared from the clipboard after 30 s
 async function copyValue(ph, e, cb) {
