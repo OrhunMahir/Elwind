@@ -1,4 +1,4 @@
-"""Classes of synthetic secrets the final test found leaking, and two look-alikes that must stay unmasked.
+"""Classes of secrets the final test found leaking, and their look-alikes that must stay unmasked.
 
     python3 tools/tests/test_rules_synthgaps.py
 """
@@ -38,6 +38,13 @@ cases = [
     ("two capitalised words across a tab", "docs/changes.txt", "15-JUN-1998\tV4.9    Madison \tAdd network settings, contact the owner.\n",
      [], ["Madison \tAdd"]),
     ("a person with a cue", "docs/oncall.md", "On-call contact this quarter: Lina Koch.\n", ["Lina Koch"], []),
+    # a list of values under a credential key
+    ("list of tokens under a credential key", "spec/cassette.yml",
+     'string: \'{"id":7,"tokens":["2c917bb67244fd50","a97be6f7c9332305"],"state":"online"}\'\n',
+     ["2c917bb67244fd50", "a97be6f7c9332305"], []),
+    ("list of secret names", "deploy/app.yaml", 'secrets: ["database-credentials", "registry-pull-secret"]\n', [],
+     ["database-credentials", "registry-pull-secret"]),
+    ("list of lexer tokens", "src/lexer.py", 'tokens = ["identifier_name", "keyword_value"]\n', [], ["identifier_name", "keyword_value"]),
 ]
 bad = 0
 for name, rel, text, want, never in cases:
