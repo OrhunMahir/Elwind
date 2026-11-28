@@ -47,6 +47,15 @@ set -a; . ./.env; set +a
 tools/mellum_score.sh <who> "<what changed>" 5 1     # sample 5 repos, seed 1, logs usage
 ```
 
+Only humans run this; agents hand over the command.
+
+- Identical requests are answered from `results/mellum_cache/` (git-ignored, never in the Docker image) and
+  cost nothing. Use `MELLUM_NO_CACHE=1` to measure timing or the model's variance with fresh calls.
+- The script prints what is left of the 2,000,000 tokens before and after the run. To only look:
+  `tools/mellum_score.sh --budget`. It counts logged runs only.
+- Tokens are counted by the cache proxy (`tools/mellum_cache.py`), which sits between the gateway and Mellum2,
+  so the gateway needs no usage logging of its own. Failed or interrupted runs are logged too.
+
 ## Rough cost table
 
 | Run | Tokens (estimate) |
