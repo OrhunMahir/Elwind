@@ -61,6 +61,14 @@ Every turn checks what actually left: all vault values are searched in the outgo
 shown in Air. The vault (placeholder -> real value) stays in memory for the session; temp copies and the
 mapping file are deleted after every turn and at exit.
 
+## Move to .env (`elwind_envfix.py`)
+
+Masking protects the LLM call; this fixes the cause. `python3 acp/elwind_envfix.py --project DIR` lists hardcoded
+secrets in Python assignments (values shown only by their first characters). `--apply` asks y/N per secret, then
+writes the value to `.env`, replaces the literal with `os.environ["NAME"]`, adds `import os` and git-ignores `.env`.
+Logs are never edited (listed as a warning), other file types are listed for a manual move, and a value already
+in git history gets "rotate this key". No value ever goes on a command line.
+
 ## Compatibility check
 
 `tools/acp_sdk/check.py` drives the agent with the official ACP TypeScript SDK (`@agentclientprotocol/sdk`,
