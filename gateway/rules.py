@@ -708,7 +708,14 @@ def trivial_private(ip: str) -> bool:
         return True
     if o[0] == 172 and o[1] in (17, 18) and o[2] == 0:
         return True
-    return o[3] in (0, 255)
+    if o[3] in (0, 255):
+        return True
+    if len(set(o[1:])) == 1 or len(set(o)) <= 2:
+        return True  # 10.1.1.1, 10.10.10.1, 10.80.88.88
+    d = [o[i + 1] - o[i] for i in range(3)]
+    if all(x == 1 for x in d) or all(x == -1 for x in d) or (len(set(d[1:])) == 1 and abs(d[1]) == 1):
+        return True  # 10.11.12.13, 10.9.8.7
+    return all(x % 10 == 0 or x in (1, 2, 11, 22, 33, 44, 55, 66, 77, 88, 99, 111, 222) for x in o[1:])
 
 
 def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
