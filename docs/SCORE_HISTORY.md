@@ -58,4 +58,5 @@ blind is score-only). A change is kept only if none of val, synth, heldout_blind
 |---|---|---|---|---|---|---|---|---|
 | 11-28 12:30 | main 8c4c3da (rules v30) | 90.74 | 83.85 | 74.61 | 83.39 | 92.54 | 0 | baseline for the protocol |
 | 11-28 12:30 | rules v35 | 91.36 | 90.20 | 76.85 | 84.91 | 92.51 | 0 | reversed/escaped/n-way literals, webhooks, define(), JSON-escaped views, CIDR, names; linear-time quoted-string regex |
+| 11-28 12:50 | rules v38 | 91.47 | 90.20 | 82.38 | 85.84 | 93.01 | 0 | signed AWS URLs, otpauth, NKEY seeds, byte arrays, UUID keys; S3 bucket rule measured and left off (heldout_dev +2.6, val -0.12, blind -0.02) |
 

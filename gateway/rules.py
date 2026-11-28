@@ -119,7 +119,7 @@ def ident_like(v: str) -> bool:
     if any(re.fullmatch(r"(?i)pub|public|peer|priv|private|key|cf|zero|alice|bob|carol|test|sample|example|default", x)
            for x in segs):
         return True
-    return sum(1 for x in segs if re.fullmatch(r"[A-Z]{2,}\d*[A-Z]*\d*", x)) >= 2
+    return sum(1 for x in segs if re.fullmatch(r"[A-Z]{3,}\d*", x)) >= 2
 
 
 def sequential_hex(v: str) -> bool:
@@ -150,7 +150,8 @@ def randomness(v: str) -> float:
         return 0.0  # colours, ENV_VAR_NAMES
     if DATE_RE.match(v) or VERSION_RE.match(v) or NUM_RE.match(v) or UUID_RE.match(v):
         return 0.0
-    if PATHLIKE_RE.match(v) or v.startswith(("http://", "https://")):
+    if v.startswith(("http://", "https://")) or (PATHLIKE_RE.match(v) and not (
+            n >= 16 and v.count("/") <= 2 and classes(v.replace("/", "")) >= 3 and not v.startswith(("/", "~", ".")))):
         return 0.0
     if re.match(r"^[\w.-]+\.(?:pem|key|crt|cer|json|ya?ml|txt|conf|cfg|ini|env|p12|pfx|jks|log|sh|py|js|dll|so|exe|"
                 r"dylib|jar|zip|gz|png|jpe?g|svg|html?|css|xml|md|csv|lock|toml|tf|rb|go|java|ts)$", v, re.I):
@@ -214,12 +215,12 @@ SAFE_KEY = re.compile(
 
 
 def key_class(key: str) -> str:
-    k = key.strip("\"'` ")
+    k = re.sub(r"\d+$", "", key.strip("\"'` "))
     if not k:
         return "none"
     if re.search(r"(?i)public|publishable|^_g[a-z]{1,3}$|^utm_|analytics|tracking", k):
         return "safe"
-    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw\w*|pwd|token|session_?id|sess_?id|sid)$", k):
+    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw(or)?d|passwd|pwd|pass|token|session_?id|sess_?id|sid)$", k):
         return "safe"
     if STRONG_KEY.search(k):
         return "strong"
@@ -229,7 +230,9 @@ def key_class(key: str) -> str:
 # ----------------------------------------------------------------------------------------- known formats
 
 KNOWN = [
-    (r"\b(?:AKIA|ASIA|AGPA|AIDA|AROA|ANPA|ANVA|AIPA)[0-9A-Z]{16}\b", 0.95),
+    (r"\b(?:AKIA|ASIA|AGPA|AIDA|AROA|ANPA|ANVA|AIPA)[0-9A-Z]{16,17}\b", 0.95),
+    (r"(?:X-Amz-Credential|AWSAccessKeyId|x-amz-security-token|X-Amz-Security-Token)=([^&\s\"'<>]{8,})", 0.95),
+    (r"\botpauth://[th]otp/[^\s\"'<>]*?secret=([A-Z2-7]{16,})", 0.95),
     (r"\bgh[pousr]_[A-Za-z0-9]{30,}\b", 0.97),
     (r"\bgithub_pat_[A-Za-z0-9_]{30,}\b", 0.97),
     (r"\bglpat-[A-Za-z0-9_\-]{20,}\b", 0.97),
@@ -245,7 +248,8 @@ KNOWN = [
     (r"\beyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}", 0.92),
     (r"\bv[1-4]\.(?:local|public)\.[A-Za-z0-9_\-]{20,}(?:\.[A-Za-z0-9_\-]+)?", 0.95),
     (r"\bk[1-4]\.(?:local|public|secret|lid|pid|sid|local-wrap|secret-wrap|local-pw|secret-pw|seal)\.[A-Za-z0-9_\-]{20,}", 0.95),
-    (r"\bS[UACNOPX][A-Z2-7]{55}\b", 0.95),  # nkey seeds
+    (r"\bS[UACNOPX][A-Z2-7]{54,56}\b", 0.95),  # nkey seeds
+    (r"\b[UNACO][A-Z2-7]{55}\b", 0.75),  # nkey public keys (labelled as keys in CredData)
     (r"\bAC[0-9a-f]{32}\b", 0.85),  # twilio account sid
     (r"\bSK[0-9a-f]{32}\b", 0.85),
     (r"\bkey-[0-9a-z]{32}\b", 0.9),  # mailgun
@@ -470,7 +474,7 @@ ASSIGN_RE = re.compile(
     r"(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q))[^\\\n])*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
 CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
-SETTER_RE = re.compile(r"\.(?:set|with|put)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
+SETTER_RE = re.compile(r"\.(?:[sS]et|[wW]ith|[pP]ut)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
 PUTKV_RE = re.compile(r"(?:put|set|setenv|Setenv|setProperty|add|header|setHeader|append|define|const_set|putenv|"
                       r"set_config|config|configure|env)\(\s*[\"'](?P<key>[\w.\-]+)[\"']\s*,"
                       r"\s*(?:[A-Za-z_][\w.]*\(\s*)?(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
@@ -487,6 +491,8 @@ CHARCODE_RE = re.compile(
     r"\[?\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]?")
 NUMLIST_RE = re.compile(r"\[\s*(?P<nums>\d{2,3}(?:\s*,\s*\d{2,3}){5,})\s*\]")
 CONCAT_RE = re.compile(r"(?:([\"'])[^\"'\n]{1,200}\1\s*(?:\+|\.|\|\|)\s*){1,30}([\"'])[^\"'\n]{1,200}\2")
+HEXBYTES_RE = re.compile(r"(?P<key>[A-Za-z_]\w*)\s*(?:\[\s*\w*\s*\])*\s*=\s*\{\s*"
+                         r"(?P<v>(?:0[xX][0-9a-fA-F]{2}\s*,\s*){7,63}0[xX][0-9a-fA-F]{2})")
 ESC_LIT_RE = re.compile(r"(?P<q>[\"'])(?P<v>(?:[^\"'\\\n]|\\.){4,400}?)(?P=q)")
 REVERSE_RE = re.compile(r"(?P<q>[\"'])(?P<v>[^\"'\n]{4,200})(?P=q)\s*(?:\[::-1\]|\.split\(\s*[\"']{2}\s*\)\.reverse\(\)"
                         r"\.join\(\s*[\"']{2}\s*\)|\.reverse\b|\.reversed\(\))|(?:strrev|reverse|reversed|StrReverse)\(\s*"
@@ -804,8 +810,10 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.0
         if expression_like(v) and not re.search(r"[!@#$%^&*?]", v.strip("()[]{}")):
             return 0.0
-        if re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")) and r < 0.6:
+        if re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")) and r < 0.6 and not UUID_RE.match(v):
             return 0.0  # bare `key:` is mostly a map key / React key
+        if UUID_KEYS and UUID_RE.match(v) and not re.search(r"(?i)id$|uuid|guid|request|trace|correlation", key):
+            return 0.6  # UUID used as an API key / token
         if ident_like(v) or sequential_hex(v):
             return 0.15
         if r >= 0.5:
@@ -818,7 +826,7 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         if has_alpha and re.search(r"[!@#$%^&*?~+=]", v) and len(v) >= 6:
             return 0.7
         pw_key = PW_KEY.search(key)
-        if pw_key and len(v) >= 4 and (v.isalpha() or v.isdigit() or re.fullmatch(r"[A-Za-z]+[-_.][A-Za-z]+", v)):
+        if pw_key and len(v) >= 4 and not (ctx is not None and ctx.text_resource) and (v.isalpha() or v.isdigit() or re.fullmatch(r"[A-Za-z]+[-_.][A-Za-z]+", v)):
             return 0.6  # human passwords under a password key: short words, PINs
         if v.isalpha() and len(v) >= 5:
             return 0.55 if not pronounceable(v) else 0.4
@@ -935,6 +943,7 @@ class _SubMatch:
         return self.m.end(g) + self.base
 
 
+UUID_KEYS = os.environ.get("UUID_KEYS", "1") == "1"
 BARE_LITERALS = os.environ.get("BARE_LITERALS", "0") == "1"  # measured: tune -1.9 (parse + collateral), val +0.2
 CLI_STRONG = os.environ.get("CLI_STRONG", "0") == "1"  # measured: val -0.06
 CMD_PATTERNS = [
@@ -946,6 +955,12 @@ CMD_PATTERNS = [
     (re.compile(r"(?<![\w-])(?:mysql|mysqldump|mysqladmin|mariadb)\b[^\n]*?\s-p(?P<q>['\"]?)(?P<v>[^\s'\"$-][^\s'\"]{2,80})(?P=q)"), "v"),
     (re.compile(r"(?i)\b(?:sshpass|smbclient|net\s+use)\b[^\n]*?\s-p\s+(?P<q>['\"]?)(?P<v>[^\s'\"$][^\s'\"]{2,80})(?P=q)"), "v"),
 ]
+
+
+S3_CONTEXT = os.environ.get("S3_CONTEXT", "0") == "1"  # measured: heldout_dev +2.6 but val -0.12, blind -0.02: off
+S3_RES = [re.compile(r"\b((?:[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])\.s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com)\b"),
+          re.compile(r"(?<=//)s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com/([a-z0-9][a-z0-9.-]{2,62}[a-z0-9])\b"),
+          re.compile(r"\bs3://([a-z0-9][a-z0-9.-]{2,62}[a-z0-9])\b")]
 
 
 def assign_matches(line: str):
@@ -980,6 +995,12 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if doc_example(v):
                 continue
             fc.add(off + m.start(g), off + m.end(g), sc, "known", ln)
+    # S3 buckets: only next to signed-URL parameters or a bucket key (bare bucket hosts are mostly public)
+    if "amazonaws.com" in line or "s3://" in line:
+        if S3_CONTEXT and re.search(r"(?i)X-Amz-|AWSAccessKeyId=|Signature=|bucket", line):
+            for rx in S3_RES:
+                for m in rx.finditer(line):
+                    fc.add(off + m.start(1), off + m.end(1), 0.75, "s3", ln)
     # URL credentials
     for m in URL_CRED_RE.finditer(line):
         pw = m.group("pw")
@@ -1123,6 +1144,11 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         if sc >= 0.5:
             for s, e in parts:
                 fc.add(off + s, off + e, sc, "concat", ln)
+    # C/Java byte arrays under a key name: byte Key128[16] = {0x7a, 0x8c, ...}
+    if "0x" in line:
+        for m in HEXBYTES_RE.finditer(line):
+            if key_class(m.group("key")) == "strong" and not sequential_hex(re.sub(r"0x|[\s,]", "", m.group("v"))):
+                fc.add(off + m.start("v"), off + m.end("v"), 0.8, "hexbytes", ln)
     # reversed literals: "...."[::-1], '...'.split('').reverse().join(''), strrev('...')
     for m in (REVERSE_RE.finditer(line) if not long_line else ()):
         g = "v" if m.group("v") else "v2"
