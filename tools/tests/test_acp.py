@@ -27,7 +27,7 @@ class Fake(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         text = "\n".join(m["content"] for m in body["messages"])
         SEEN.append(text)
-        m = re.search(r'STRIPE_KEY = "(<SECRET_\d+>)"', text)
+        m = re.search(r'STRIPE_KEY = "(<[A-Z_]+_\d+>)"', text)
         ph = m.group(1) if m else "MISSING"
         cfg = re.search(r"FILE: app/config.py\n```\n(.*?)```", text, re.S).group(1)
         new = cfg.replace("TIMEOUT = 5", "TIMEOUT = 30")
@@ -83,7 +83,7 @@ def main():
     leaked = [s for s in secrets + [typed] if s in sent]
     assert not leaked, f"leaked to the LLM: {leaked}"
     cfg = (ws / "app" / "config.py").read_text()
-    assert "TIMEOUT = 30" in cfg and secrets[1] in cfg and "<SECRET_" not in cfg, cfg
+    assert "TIMEOUT = 30" in cfg and secrets[1] in cfg and not re.search(r"<[A-Z_]+_\d+>", cfg), cfg
     answer = [n for n in notes if n["params"]["update"]["sessionUpdate"] == "agent_message_chunk"][0]
     assert secrets[1] in answer["params"]["update"]["content"]["text"]
     print("ACP test ok: handshake, nothing leaked, edit restored into the real workspace")

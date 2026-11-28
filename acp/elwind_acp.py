@@ -37,7 +37,38 @@ import elwind_policy as policy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GW = ROOT / "gateway" / "gateway.py"
-PH = re.compile(r"<SECRET_\d+>")
+PH = re.compile(r"<[A-Z][A-Z_]*_\d+>")      # typed placeholders: <DB_PASSWORD_1>, <API_KEY_2>, ...
+GW_PH = re.compile(rb"<SECRET_\d+>")        # what the gateway writes
+
+
+def kind(value: str, line: str) -> str:
+    """a meaningful placeholder name, so the LLM keeps the context ("privacy without making the AI dumber")"""
+    v, before = value, line.split(value)[0][-40:] if value in line else ""
+    if re.search(r"://[^\s:/@]*:" + re.escape(v) + "@", line) or re.search(r"(?i)pass|pwd", before):
+        return "DB_PASSWORD" if re.search(r"(?i)db|database|postgres|mysql|mongo|redis", line) else "PASSWORD"
+    if re.search(r"(?i)^(sk|rk)_(live|test)_", v):
+        return "STRIPE_KEY"
+    if re.match(r"AKIA|ASIA", v):
+        return "AWS_KEY"
+    if re.match(r"gh[pousr]_|github_pat_", v):
+        return "GITHUB_TOKEN"
+    if v.startswith("-----BEGIN"):
+        return "PRIVATE_KEY"
+    if re.fullmatch(r"(?:\d{1,3}\.){3}\d{1,3}", v):
+        return "INTERNAL_IP"
+    if re.fullmatch(r"[\w.+-]+@[\w-]+\.[\w.-]+", v):
+        return "EMAIL"
+    if re.fullmatch(r"\+?[\d ()/-]{8,}", v):
+        return "PHONE"
+    if re.fullmatch(r"[A-Z][a-z]+(?: [A-Z][a-z]+)+", v):
+        return "PERSON_NAME"
+    if re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::\d+)?", v, re.I):
+        return "INTERNAL_HOST"
+    if re.search(r"(?i)token|bearer|jwt", before):
+        return "TOKEN"
+    if re.search(r"(?i)key|secret|auth", before):
+        return "API_KEY"
+    return "SECRET"
 OUT_LOCK = threading.Lock()
 
 
@@ -104,6 +135,7 @@ class Session:
         self.cancelled = False
         self.policy = policy.load(self.cwd, log)
         self.held = 0
+        self.known: dict = {}  # session vault: typed placeholder -> real value, grows over the turns, memory only
         log("policy:", self.policy["source"], "guard", self.policy["guard"], "audit", self.policy["audit"])
 
     def wipe(self):
@@ -122,20 +154,67 @@ class Session:
         args = ["--mellum"] if os.environ.get("MELLUM_KEY") and os.environ.get("VG_OFFLINE") != "1" else ["--route"]
         subprocess.run([sys.executable, str(GW), *args, "sanitize", "--in", str(raw), "--out", str(shadow),
                         "--map", str(mp)], check=True, stdout=subprocess.DEVNULL)
-        self.mapping = json.loads(mp.read_text())
+        self.mapping = self.typed(raw, shadow, json.loads(mp.read_text()))
+        mp.write_text(json.dumps(self.mapping))
         self.by_value = sorted(((v, k) for k, v in self.mapping.items()), key=lambda x: -len(x[0]))
         masked_prompt = (shadow / PROMPT_FILE).read_text()
         (shadow / PROMPT_FILE).unlink()
         return shadow, mp, self.mask(masked_prompt)
 
+    def typed(self, raw: Path, shadow: Path, gw_map: dict) -> dict:
+        """<SECRET_n> -> <KIND_k> in the shadow copy, and every value seen earlier in this session masked too,
+        even where this turn's detector did not flag it (the session vault only grows)."""
+        files = [p for p in shadow.rglob("*") if p.is_file()]
+        ctx: dict = {}
+        for p in files:
+            for line in p.read_bytes().decode("utf-8", "surrogateescape").splitlines():
+                for m in GW_PH.finditer(line.encode("utf-8", "surrogateescape")):
+                    ctx.setdefault(m.group(0).decode(), line)
+        by_val = {v: ph for ph, v in self.known.items()}  # stable names across turns
+        count: dict = {}
+        for ph in self.known:
+            k = ph[1:-1].rsplit("_", 1)
+            count[k[0]] = max(count.get(k[0], 0), int(k[1]))
+        rename, new_map = {}, {}
+        for gph, v in sorted(gw_map.items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]) or 0)):
+            if v in by_val:
+                t = by_val[v]
+            else:
+                k = kind(v, ctx.get(gph, "").replace(gph, v))
+                count[k] = count.get(k, 0) + 1
+                t = f"<{k}_{count[k]}>"
+                by_val[v] = t
+            rename[gph.encode()] = t.encode()
+            new_map[t] = v
+        extra = sorted(((v, t) for v, t in by_val.items() if t not in new_map and len(v) >= 4), key=lambda x: -len(x[0]))
+        for p in files:
+            b = GW_PH.sub(lambda m: rename.get(m.group(0), m.group(0)), p.read_bytes())
+            for v, t in extra:  # known from an earlier turn, not flagged now: still never leaves
+                vb = v.encode("utf-8", "surrogateescape")
+                if vb in b:
+                    b = b.replace(vb, t.encode())
+                    new_map[t] = v
+            p.write_bytes(b)
+        self.known.update(new_map)
+        return new_map
+
+    def restore_files(self, shadow: Path, changed: list) -> None:
+        """placeholders back to real values, bytes in and out (same as the gateway's restore, typed names)"""
+        for f in changed:
+            src = (shadow / f).read_bytes().decode("utf-8", "surrogateescape")
+            out = PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), src)
+            dst = self.cwd / f
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(out.encode("utf-8", "surrogateescape"))
+
     def mask(self, text: str) -> str:
-        for v, ph in self.by_value:
+        for v, ph in sorted(((v, k) for k, v in self.known.items()), key=lambda x: -len(x[0])):
             if len(v) >= 4:
                 text = text.replace(v, ph)
         return text
 
     def unmask(self, text: str) -> str:
-        return PH.sub(lambda m: self.mapping.get(m.group(0), m.group(0)), text)
+        return PH.sub(lambda m: self.known.get(m.group(0), m.group(0)), text)
 
 
 def prompt_text(blocks: list) -> str:
@@ -199,10 +278,10 @@ def confirm_send(sid: str, n: int) -> bool:
 
 def real_values_in(s: "Session", text: str) -> int:
     """egress check: how many vault values appear in what is about to leave (should always be 0)"""
-    return sum(1 for v in s.mapping.values() if len(v) >= 4 and v in text)
+    return sum(1 for v in s.known.values() if len(v) >= 4 and v in text)
 
 
-SYSTEM = ("You are a coding assistant working on a project. Values written as <SECRET_n> are hidden from you by a "
+SYSTEM = ("You are a coding assistant working on a project. Values written as typed placeholders like <DB_PASSWORD_1> or <API_KEY_2> are hidden from you by a "
           "privacy gateway; keep every placeholder exactly as written. To change a file, answer with a block\n"
           "FILE: relative/path\n```\n<complete new content>\n```")
 
@@ -262,14 +341,7 @@ def run_turn(s: Session, blocks: list) -> str:
     if changed:
         tid3 = "restore-" + uuid.uuid4().hex[:6]
         tool(s.id, tid3, f"Elwind: restoring {len(changed)} changed file(s)", "in_progress", kind="edit", new=True)
-        rest = s.work / "restored"
-        shutil.rmtree(rest, ignore_errors=True)
-        subprocess.run([sys.executable, str(GW), "restore", "--in", str(shadow), "--out", str(rest), "--map", str(mp)],
-                       check=True, stdout=subprocess.DEVNULL)
-        for f in changed:
-            dst = s.cwd / f
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(rest / f, dst)
+        s.restore_files(shadow, changed)
         tool(s.id, tid3, "", "completed", text="\n".join(changed))
     real_answer = s.unmask(answer)
     s.history += [{"role": "user", "content": user_real}, {"role": "assistant", "content": real_answer}]
