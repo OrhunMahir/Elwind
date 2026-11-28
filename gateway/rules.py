@@ -283,6 +283,8 @@ KNOWN = [
     (r"\bsl\.[A-Za-z0-9_\-]{100,}", 0.9),
     (r"\bsk-(?:proj-|ant-[a-z0-9]+-)?[A-Za-z0-9_\-]{20,}\b", 0.9),
     (r"\bAGE-SECRET-KEY-1[0-9A-Z]{58}\b", 0.97),
+    (r"\bdp\.(?:pt|st(?:\.[a-z0-9_\-]{1,40})?|sa|ct|scim|audit)\.[A-Za-z0-9]{40,44}\b", 0.95),  # doppler tokens
+    (r"\bhf_[A-Za-z0-9]{34}\b", 0.9),  # hugging face user access tokens
     (r"\bgl(?:sa|c|rt|dt|ft|imt|ptt)_[A-Za-z0-9_\-]{20,}", 0.95),
     (r"\beyJrIjoi[A-Za-z0-9+/=]{20,}", 0.95),
     (r"\b\d{8,10}:AA[A-Za-z0-9_\-]{33}\b", 0.95),  # telegram bot
@@ -568,8 +570,8 @@ def decoded_secretness(t: str) -> float:
     for rx, s in KNOWN_RE:
         if rx.search(t):
             return s
-    if t.startswith("-----BEGIN"):
-        return 0.95
+    if t.startswith("-----BEGIN"):  # an encoded PEM: only private keys are secret, certificates and public keys are not
+        return 0.95 if PEM_BEGIN_RE.match(t) else 0.0
     r = randomness(t)
     if r >= 0.5:
         return r
@@ -1272,7 +1274,11 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     if ("\\x" in line or "\\u" in line) and len(line) <= 4000:
         for m in ESC_LIT_RE.finditer(line):
             v = m.group("v")
-            if len(re.findall(r"\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}", v)) < 4:
+            n_esc = len(re.findall(r"\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}", v))
+            km = re.search(r"([A-Za-z_][\w.\-\[\]]*)[\"']?\s*(?::=|=>|[:=(])\s*[^=:]*$", line[:m.start()])
+            kc = key_class(km.group(1)) if km else "neutral"
+            # a credential key's value may carry just one or two escaped symbols (JSON writers escape + = @ &)
+            if n_esc < (1 if kc == "strong" else 4):
                 continue
             try:
                 dec = re.sub(r"\\x([0-9a-fA-F]{2})|\\u([0-9a-fA-F]{4})",
@@ -1281,8 +1287,6 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 continue
             if not dec.isprintable():
                 continue
-            km = re.search(r"([A-Za-z_][\w.\-\[\]]*)[\"']?\s*(?::=|=>|[:=(])\s*[^=:]*$", line[:m.start()])
-            kc = key_class(km.group(1)) if km else "neutral"
             sc = max(value_score(km.group(1) if km else "", dec, kc, fc, line), decoded_secretness(dec))
             if kc != "safe" and sc >= 0.5:
                 fc.add(off + m.start("v"), off + m.end("v"), max(sc, 0.75), "escaped", ln)
@@ -1315,7 +1319,7 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             km = re.search(r"([A-Za-z_][\w.\-]*)[\"']?\s*(?::=|=>|[:=])\s*[\"']?$", pre)
             if km and key_class(km.group(1)) == "safe":
                 continue
-            if re.search(r"(?i)(integrity|sha\d+[-:]|data:|base64,|font|image|png|jpe?g|gif|woff|svg|node_id)",
+            if re.search(r"(?i)(integrity|sha\d+[-:]|(?<![\w-])data:|base64,|font|image|png|jpe?g|gif|woff|svg|node_id)",
                          pre[-60:]):
                 continue
             fc.add(off + m.start(), off + m.start() + len(v), max(ds, 0.75), "decoded", ln)

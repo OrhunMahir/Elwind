@@ -59,6 +59,21 @@ class MutateTest(unittest.TestCase):
                 names.add(out.split()[0].rsplit("_", 1)[0])
         self.assertEqual(len(names), 3, names)
 
+    def test_format_defined_values_keep_their_format(self):
+        # values whose format is fixed by a public spec must stay valid examples of that format after mutation
+        import re
+        sys.path.insert(0, str(ROOT / "tools"))
+        import mutate_creddata as m
+        nkey = "SU" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567" + "ABCDEFGHIJKLMNOPQRSTUV"  # 2 + 54 base32 chars
+        for seed in range(20):
+            m.R.seed(seed)
+            self.assertRegex(m.fresh(nkey, "NKEY Seed"), r"^SU[A-Z2-7]{54}$")
+            self.assertRegex(m.fresh("AROAJ2UCCR6DPCEXAMPL", "AWS Client ID"), r"^AROA[A-Z0-9]{16}$")
+            self.assertRegex(m.fresh("JBSWY3DPEHPK3PXPJBSWY3DP", "Key"), r"^[A-Z2-7]{24}$")
+            fb = m.fresh("my-app-1234.firebaseio.com", "Firebase Domain")
+            self.assertTrue(fb.endswith(".firebaseio.com") and fb != "my-app-1234.firebaseio.com", fb)
+            self.assertTrue(re.fullmatch(r"[0-9a-f]{32}", m.fresh("0123456789abcdef0123456789abcdef", "Key")))
+
 
 if __name__ == "__main__":
     unittest.main()
