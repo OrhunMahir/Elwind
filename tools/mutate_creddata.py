@@ -7,12 +7,13 @@ SRC is a bench dir (<repo>/ + <repo>.labels.json), e.g. ../heldout-bench/bench_h
 the heldout_blind half of tools/heldout_split.py (sha256(repo id) first byte odd). Per repo:
 
 1. Values: every single-form, single-line secret of 6+ chars gets a fresh random value of the same kind
-   (digit -> digit, lower -> lower, upper -> upper, hex stays hex, everything else kept). All occurrences in
+   (same character classes, valid IPs in the same range, hosts in the same zone). All occurrences in
    the files where it is labelled change, so a repeated value stays one value. PEM body lines get fresh
    base64 of the same length.
-2. Names: on secret lines, the key or variable in front of the value is renamed with a random synonym
-   (password -> passwd / kennwort / pass_phrase ..., token -> auth_tok ..., keeping the case style).
-3. Format: quote style swaps, spacing around `=` and `:`, and flat YAML <-> flat JSON (line count kept).
+2. Names: on secret lines, the longest word of the key or variable in front of the value is replaced by a
+   word made up for this run (an abbreviation of it, a pronounceable new word, or both), keeping the case
+   style. There is no fixed synonym list: every seed gives different names.
+3. Format: quote style swaps, spacing around `=`, and flat YAML <-> flat JSON (line count kept).
 
 Line counts never change, and every label string (forms, decoy values, whole lines) gets the same edit as
 the file, so labels stay exact. A line edit that would break a label is dropped. Never inspect the output
@@ -39,20 +40,6 @@ except ImportError:
 HEX = set("0123456789abcdefABCDEF")
 B64 = string.ascii_letters + string.digits + "+/"
 
-SYNONYMS = {
-    "password": ["passwd", "pwd", "pass_phrase", "kennwort", "sifre", "secret_word", "login_pw", "contrasena"],
-    "passwd": ["password", "pw", "passcode", "zugang"],
-    "pwd": ["pw", "passwd", "passcode"],
-    "secret": ["confidential", "private_val", "geheim", "hidden_value"],
-    "token": ["tok", "auth_tok", "bearer", "jeton", "session_ticket"],
-    "apikey": ["api_access", "svc_key", "client_code"],
-    "api_key": ["api_access", "service_key", "client_code", "partner_key"],
-    "key": ["k", "sig", "access_code", "anahtar"],
-    "auth": ["authz", "creds", "login"],
-    "credential": ["creds", "login_data", "access_info"],
-    "salt": ["seed", "pepper", "nonce_base"],
-}
-SYN_RE = re.compile("|".join(sorted(map(re.escape, SYNONYMS), key=len, reverse=True)), re.I)
 KEY_BEFORE = re.compile(r"([A-Za-z_][\w.-]*)([\"']?\s*(?::=|=>|[:=])\s*[\"']?\s*)$")
 
 
@@ -154,16 +141,43 @@ def like_case(src: str, word: str) -> str:
     return word
 
 
+TOKEN_MAP: dict = {}  # filled per run from the seed: one source word -> one new word, so names stay consistent
+
+
+def abbrev(word: str) -> str:
+    """A short form built from the word itself: first letter plus a few of its consonants."""
+    cons = [c for c in word[1:] if c not in VOWELS]
+    n = R.randint(1, 3)
+    return word[0] + "".join(cons[:n]) if cons else word[:2]
+
+
+def new_word(word: str) -> str:
+    low = word.lower()
+    if low not in TOKEN_MAP:
+        k = R.random()
+        if k < 0.3:
+            rep = abbrev(low)
+        elif k < 0.6:
+            rep = pronounceable(R.randint(4, 9))
+        elif k < 0.8:
+            rep = abbrev(low) + R.choice(["_", ""]) + pronounceable(R.randint(3, 5))
+        else:
+            rep = pronounceable(R.randint(3, 5)) + R.choice(["_", ""]) + abbrev(low)
+        TOKEN_MAP[low] = rep
+    return like_case(word, TOKEN_MAP[low])
+
+
 def rename_key(line: str, start: int) -> str:
+    """Rename the longest word of the key or variable in front of the value (per-run random word, same case)."""
     m = KEY_BEFORE.search(line[:start])
     if not m:
         return line
     key = m.group(1)
-    s = SYN_RE.search(key)
-    if not s:
+    words = [w for w in re.finditer(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", key) if len(w.group(0)) >= 3]
+    if not words:
         return line
-    syn = like_case(s.group(0), R.choice(SYNONYMS[s.group(0).lower()]))
-    new_key = key[:s.start()] + syn + key[s.end():]
+    w = max(words, key=lambda x: len(x.group(0)))
+    new_key = key[:w.start()] + new_word(w.group(0)) + key[w.end():]
     return line[:m.start(1)] + new_key + line[m.end(1):]
 
 
@@ -213,6 +227,23 @@ def json_to_yaml(lines):
     return out + ["..."]
 
 
+def labels_ok(text: str, secs, forms, decoys) -> bool:
+    lines = text.split("\n")
+    for s, fs in zip(secs, forms):
+        if s.get("multiline"):
+            if not all(x in text for x in fs):
+                return False
+        elif s["line"] > len(lines) or fs[0] not in lines[s["line"] - 1]:
+            return False
+    for d in decoys:
+        if d["line"] > len(lines):
+            return False
+        line = lines[d["line"] - 1]
+        if ("value" in d and d["value"] not in line) or ("whole_line" in d and d["whole_line"] != line):
+            return False
+    return True
+
+
 def mutate_repo(src: Path, lab: dict, dst: Path, p_rename: float, p_format: float, p_file: float):
     shutil.copytree(src, dst, symlinks=False)
     secrets, decoys = lab["secrets"], lab["decoys"]
@@ -251,14 +282,20 @@ def mutate_repo(src: Path, lab: dict, dst: Path, p_rename: float, p_format: floa
             new = repl[old]
             if old == new or old not in text:
                 continue
-            text = text.replace(old, new)
+            # tentative: a value can overlap a decoy or another secret only partly (the replacement then cuts
+            # through that label); keep the change only if every label of the file still lines up
+            t2 = text.replace(old, new)
+            s2 = [[x.replace(old, new) for x in s["forms"]] for s in secs]
+            d2 = [{k: (v.replace(old, new) if k in ("value", "whole_line") else v) for k, v in d.items()} for d in fdecoys]
+            if not labels_ok(t2, secs, s2, d2):
+                stats["values_skipped"] = stats.get("values_skipped", 0) + 1
+                continue
+            text = t2
+            for s, forms in zip(secs, s2):
+                s["forms"] = forms
+            for d, nd in zip(fdecoys, d2):
+                d.update(nd)
             stats["values"] += 1
-            for s in secs:
-                s["forms"] = [x.replace(old, new) for x in s["forms"]]
-            for d in fdecoys:
-                for k in ("value", "whole_line"):
-                    if k in d:
-                        d[k] = d[k].replace(old, new)
         lines = text.split("\n")
         before_edits = (list(lines), json.dumps(secs), json.dumps(fdecoys))
         # 2 + 3. per-line edits on single-line secret lines
@@ -323,6 +360,8 @@ def mutate_repo(src: Path, lab: dict, dst: Path, p_rename: float, p_format: floa
                 st = lines[s["line"] - 1].find(s["forms"][0])
                 if st >= 0:
                     s["start"], s["end"] = st, st + len(s["forms"][0])
+        if not labels_ok("\n".join(lines), secs, [x["forms"] for x in secs], fdecoys):
+            raise SystemExit(f"internal error: labels of {f} do not line up after mutation")
         p.write_bytes("\n".join(lines).encode("utf-8", errors="surrogateescape"))
     for f, nf in renames.items():
         if (dst / nf).exists():
