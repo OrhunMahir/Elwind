@@ -1,3 +1,5 @@
 date	who	what	sample	seed	repos	requests	prompt_tokens	completion_tokens	total_tokens	cumulative_tokens	score
 11-28 11:26	batu	router+mellum v1 gray zone	5	1	5	56	23918	90313	114231	114231	83.69
 11-28 12:06	orhun	mellum v2 revisit, rules v22	5	1	5	7	6165	26653	32818	147049	96.44
+11-28 12:52	orhun	A/B #23 context OFF (MELLUM_PREV=0 MELLUM_REPO_CTX=0)	5	1	5	11	11008	67397	78405	225454	95.3
+11-28 12:54	orhun	A/B #23 context ON (defaults)	5	1	5	8	8829	33757	42586	268040	95.73
