@@ -68,7 +68,29 @@ def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: flo
             v = router.fallback(c, rules.MASK)
         if v:
             spans[rel].append((c.start, c.end))
+    if os.environ.get("VG_PROPAGATE", "1") == "1":
+        propagate(files, spans)
     return spans
+
+
+def propagate(files: dict, spans: dict, min_len: int = int(os.environ.get("VG_PROP_MIN", 20))):
+    """A value masked once is masked at every other exact occurrence in the repo (no trace left anywhere)."""
+    vals = set()
+    for rel, ss in spans.items():
+        t = files[rel]
+        for s, e in ss:
+            v = t[s:e]
+            if len(v) >= min_len and "\n" not in v:
+                vals.add(v)
+    if not vals:
+        return
+    alts = sorted(vals, key=len, reverse=True)
+    for i in range(0, len(alts), 500):
+        rx = re.compile(r"(?<![\w])(?:" + "|".join(re.escape(v) for v in alts[i:i + 500]) + r")(?![\w])")
+        for rel, t in files.items():
+            hits = [m.span() for m in rx.finditer(t)]
+            if hits:
+                spans.setdefault(rel, []).extend(hits)
 
 
 def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=False, use_mellum=False):
