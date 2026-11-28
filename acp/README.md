@@ -66,3 +66,15 @@ mapping file are deleted after every turn and at exit.
 `tools/acp_sdk/check.py` drives the agent with the official ACP TypeScript SDK (`@agentclientprotocol/sdk`,
 strict schema) against a fake LLM: initialize, session/new, a prompt with a typed password, then checks that
 nothing real reached the LLM and the edit landed in the workspace. See the header of that file to run it.
+
+## Elwind Vault on your own project
+
+```bash
+python3 acp/elwind_vault.py ~/code/my-app                       # what Elwind hides: placeholder, kind, file:line, first characters
+python3 acp/elwind_vault.py ~/code/my-app --reveal '<DB_PASSWORD_1>'   # Touch ID, then 10 s on this terminal line
+python3 acp/elwind_vault.py ~/code/my-app --copy '<DB_PASSWORD_1>'     # Touch ID, then concealed clipboard, cleared after 30 s
+```
+
+Same path as the agent's first turn (gateway, typed placeholders, `.elwind.toml` exclusions), offline, no tokens.
+Reveal and copy ask the Mac owner every time and have no fallback, so an agent with a shell cannot read a value
+on its own. Reveal refuses pipes and files. Values are never logged and never passed on a command line.

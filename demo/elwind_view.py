@@ -290,7 +290,18 @@ def serve(demo: Demo, port: int, open_browser: bool):
             self.end_headers()
             self.wfile.write(body)
 
+        def _local(self) -> bool:
+            """only this page may talk to this server: blocks DNS rebinding (Host) and other sites' posts (Origin)"""
+            port = self.server.server_address[1]
+            host = self.headers.get("Host", "")
+            if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+                return False
+            origin = self.headers.get("Origin")
+            return origin is None or origin == f"http://{host}"
+
         def do_GET(self):
+            if not self._local():
+                return self._send(403, b"forbidden", "text/plain")
             if self.path in ("/", "/index.html"):
                 html = PAGE.read_text().replace("__DEFAULT_TASK__", json.dumps(DEFAULT_TASK))
                 self._send(200, html.encode(), "text/html; charset=utf-8")
@@ -302,6 +313,8 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
+            if not self._local():
+                return self._send(403, b'{"error": "forbidden"}', "application/json")
             if self.path == "/api/reveal":
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
                 ph = str(body.get("ph", ""))
