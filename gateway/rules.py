@@ -884,6 +884,69 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
     return -1.0  # public address: decided by its line (see detect_line)
 
 
+# Word passphrases under a credential key (three or more plain words joined by . - _, as password managers and the
+# organizers' generator write them) scored 0.15 as "weak words". tune: 63 distinct values, all labelled secrets, none
+# on heldout_dev. The score 0.72 is its own routing bucket on purpose: the rules decide, Mellum2 is not asked.
+PASSPHRASE = os.environ.get("PASSPHRASE", "1") == "1"
+PASSPHRASE_RE = re.compile(r"[a-z]{2,14}(?:[._-][a-z]{2,14}){2,5}\d{0,3}")
+# segments that name a credential or a config concept: a value built from them is a name, not a passphrase
+PASS_CRED = re.compile(r"auth|token|secret|passw|pwd|cred|key|user|login|admin|sign|cert|config|crypt|hash|priv|session|"
+                       r"cookie|bearer|basic|oauth|jwt|saml|ldap|sso|api")
+PASS_STOP = frozenset("""
+a an the my your our this that these those some any all no not none null nil yes on off true false and or for with without
+when where what which who how to of in at by from into as is are be was has have do does can will should must new old current
+next prev previous last first second initial final temp tmp default custom common generic global local remote internal external
+public shared simple plain raw real actual valid invalid wrong bad good correct incorrect empty full long short big small
+random unique secure insecure safe unsafe strong weak super very really silly dummy fake mock stub sample example demo test
+tests testing tester foo bar baz qux lorem ipsum hello world changeme change replace insert enter put set get add remove
+removed delete update create read write load save open close start stop run exec build make use using used generated encoded
+decoded redacted hidden masked placeholder todo fixme here there value values val string str text data content body payload
+message msg name names title label description desc id ids uid guid uuid account accounts root guest owner member role roles
+group groups client clients server servers service services app apps application sdk web site host hosts hostname port ports
+url uri urls link path paths file files dir directory folder conf cfg settings setting options option params param args arg
+env environment dev development prod production staging qa uat sandbox live db database mysql postgres postgresql pg redis
+mongo mongodb sqlite oracle mssql sql smtp imap ftp sftp ssh ssl tls http https tcp udp dns ip vpn proxy gateway ca pem crt
+csr rsa dsa aes sha md hmac nonce salt digest access refresh reset verify verification confirm confirmation activation invite
+recovery otp totp mfa pin code codes status state type kind mode level version release tag tags branch commit repo repository
+project org organization team company tenant domain realm scope scopes audience issuer provider store storage bucket cache
+queue topic stream event events hook hooks webhook callback redirect request response req res header headers query form
+field fields input output result results error errors exception warning info debug log logs logger trace metric metrics json
+xml yaml yml html css js ts py rb go java php sh txt md csv ini toml lock github gitlab bitbucket google aws amazon azure gcp
+microsoft apple facebook twitter slack stripe paypal twilio sendgrid mailgun docker kube kubernetes helm terraform ansible
+jenkins travis ci cd cli gui ui node npm yarn pip gem maven gradle spring django rails flask laravel react vue angular
+android ios linux windows mac macos mobile desktop browser email mail phone address number count size length limit max min
+timeout interval duration time date enable enabled disable disabled active inactive allow allowed deny denied require
+required optional readonly master slave primary secondary replica main base core util utils helper helpers lib libs module
+modules package packages plugin plugins extension component components controller model models view views template
+templates layout page pages index home dashboard profile target source control parent child item items list array map object
+class method function func handler manager factory builder parser matcher filter rule rules policy policies permission
+permissions grant grants license trust truststore vault wallet payment intent shop order cart checkout billing invoice
+subscription plan
+""".split())
+PASS_HARD = frozenset("test tests testing example examples sample dummy fake changeme change replace insert enter here me "
+                      "please placeholder redacted removed invalid unknown default demo mock stub fixture your my avoid "
+                      "plaintext foo bar baz todo fixme lorem ipsum hello world pass none null one two three".split())
+PASS_TLD = frozenset("com net org io dev app cloud local internal lan corp invalid test example pem crt cer json yml yaml xml "
+                     "html htm js ts py rb go java php sh txt md log conf cfg ini properties lock svc cluster gz zip".split())
+
+
+def passphrase_like(v: str, line: str) -> bool:
+    """three or more unrelated lowercase words joined by . - _ : a word passphrase, as password managers generate them"""
+    if not PASSPHRASE_RE.fullmatch(v):
+        return False
+    segs = re.split(r"[._-]", v.rstrip("0123456789"))
+    if len(set(segs)) < len(segs) or any(PASS_CRED.search(s) or s in PASS_HARD for s in segs):
+        return False
+    if segs[-1] in PASS_STOP or sum(1 for s in segs if s in PASS_STOP) > 1:
+        return False  # resource names end in their type (agent-tls, billing-db); one common word in a passphrase is fine
+    if "." in v:
+        if segs[-1] in PASS_TLD or segs[0] == "www":
+            return False
+        if f'"{v}"' not in line and f"'{v}'" not in line:
+            return False  # a dotted name counts only as a string literal
+    return True
+
+
 WEAK_WORDS = re.compile(r"(?i)test|example|sample|dummy|fake|changeme|plaintext|avoid|your|placeholder|"
                         r"password|passwd|secret|redacted|removed|invalid|unknown|default|demo\b|mock|stub|fixture|"
                         r"^token\d*$|^user\d*$|^admin\d*$|^key\d*$|^pass\d*$|^secret\d*$|^value\d*$")
@@ -925,14 +988,17 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.0
         if re.match(r"^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$", v) or re.match(r"^#[0-9a-fA-F]{3,8}$", v):
             return 0.0
+        bare_key = bool(re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")))  # bare `key:` is mostly a map key / React key
+        if PASSPHRASE and not bare_key and passphrase_like(v, line):
+            return 0.72
         if WEAK_WORDS.search(v) and r < 0.85:
             return 0.15
         if not v.isascii() and not (re.search(r"\d", v) or re.search(r"[!@#$%^&*?]", v)):
             return 0.0
         if expression_like(v) and not re.search(r"[!@#$%^&*?]", v.strip("()[]{}")):
             return 0.0
-        if re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")) and r < 0.6 and not UUID_RE.match(v):
-            return 0.0  # bare `key:` is mostly a map key / React key
+        if bare_key and r < 0.6 and not UUID_RE.match(v):
+            return 0.0
         if re.match(r"^0[xX][0-9a-fA-F]+$", v) or re.match(r"^(String|Int|Integer|Boolean|Bool|Float|Double|ID|Object|"
                                                          r"Number|Date|Long|Bytes|Text|Any)[!?]?$", v):
             return 0.0  # numeric constants, schema type names
