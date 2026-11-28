@@ -51,8 +51,8 @@ git -C /tmp/billing diff
 - Line `request sent: ... N placeholders, 0 real values` = proof that nothing real went out
   (`outbox/request.txt` in the kept folder is the exact request).
 - `git diff`: the agent's change is in the real project and the real DB URL / key are back, byte for byte.
-- With your own cloud key: `LLM_URL`, `LLM_KEY`, `LLM_MODEL` point the built-in agent at any OpenAI-compatible
-  model. Or wrap any CLI agent: `elwind_wrap.py --project /tmp/billing -- <agent-cli> "<task>"`.
+- The built-in agent always uses Mellum2 (the challenge allows no other model). Do not set `LLM_URL`, `LLM_KEY`
+  or `LLM_MODEL`: they no longer exist, and in the pitch only `MELLUM_KEY` is set.
 
 ## 3. Inside JetBrains Air (60 s, bonus)
 

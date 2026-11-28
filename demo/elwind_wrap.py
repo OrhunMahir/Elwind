@@ -9,7 +9,7 @@
               the agent's answer is restored before it is printed
 
 Without an agent command the built-in mini agent is used: it sends the sanitized file(s) and the task to an
-OpenAI-compatible chat endpoint (LLM_URL / LLM_KEY / LLM_MODEL; defaults to Mellum2 via MELLUM_KEY) and, with
+Mellum2 chat endpoint (MELLUM_KEY; no other model) and, with
 --edit, writes the returned file back into the shadow copy.
 """
 from __future__ import annotations
@@ -44,9 +44,10 @@ def snapshot(d: Path) -> dict:
 
 
 def chat(messages) -> str:
-    url = os.environ.get("LLM_URL") or os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
-    key = os.environ.get("LLM_KEY") or os.environ.get("MELLUM_KEY", "")
-    model = os.environ.get("LLM_MODEL") or "JetBrains/Mellum2.1-12B-A2.5B-Thinking"
+    # Mellum2 only (challenge rule): no switch to another model or endpoint, MELLUM_URL is the proxy/test hook
+    url = os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
+    key = os.environ.get("MELLUM_KEY", "")
+    model = "JetBrains/Mellum2.1-12B-A2.5B-Thinking"
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, "max_tokens": 6000}).encode()
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})

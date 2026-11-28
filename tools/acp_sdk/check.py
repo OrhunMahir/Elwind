@@ -28,9 +28,10 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     ws = Path(tempfile.mkdtemp()) / "ws"
     shutil.copytree(ROOT / "demo" / "sample_app", ws)
-    env = dict(os.environ, LLM_URL=f"http://127.0.0.1:{srv.server_port}", LLM_KEY="x", NO_PROXY="127.0.0.1",
+    env = dict(os.environ, MELLUM_URL=f"http://127.0.0.1:{srv.server_port}", MELLUM_KEY="x", VG_OFFLINE="1",
+               NO_PROXY="127.0.0.1",
                ELWIND_ENV="/nonexistent")
-    for k in ("MELLUM_KEY", "VG_DOWNSTREAM"):
+    for k in ("VG_DOWNSTREAM",):
         env.pop(k, None)
     r = subprocess.run(["node", "client.mjs", str(ROOT / "acp" / "elwind-acp"), str(ws)], cwd=prefix, env=env,
                        capture_output=True, text=True, timeout=120)
