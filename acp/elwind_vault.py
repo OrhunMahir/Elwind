@@ -40,22 +40,26 @@ def peek(v: str) -> str:
     return v[:1] + "•••" if len(v) <= 6 else v[:4] + "••••"
 
 
-def collect(project: Path) -> list[dict]:
-    """[{ph, kind, value, where}] for the project, via the agent's own Session (offline)"""
+def collect(project: Path, skip_dirs=None) -> list[dict]:
+    """[{ph, kind, value, where}] for the project, via the agent's own Session (offline).
+    skip_dirs=() scans build/, .idea/, node_modules/ & co too (the pre-commit hook: what is staged gets checked)"""
     os.environ["VG_OFFLINE"] = "1"
     import elwind_acp as acp
     acp.log = lambda *a: None
-    s = acp.Session(str(project))
+    s = acp.Session(str(project), skip_dirs)
     try:
         shadow, _mp, _ = s.sanitize("")
         where: dict = {}
+        files: dict = {}
         for p in sorted(shadow.rglob("*")):
             if not p.is_file():
                 continue
             for i, line in enumerate(p.read_bytes().decode("utf-8", "surrogateescape").splitlines(), 1):
                 for m in acp.PH.finditer(line):
                     where.setdefault(m.group(0), f"{p.relative_to(shadow)}:{i}")
-        rows = [{"ph": ph, "kind": ph[1:-1].rsplit("_", 1)[0], "value": v, "where": where.get(ph, "?")}
+                    files.setdefault(m.group(0), []).append(f"{p.relative_to(shadow)}:{i}")
+        rows = [{"ph": ph, "kind": ph[1:-1].rsplit("_", 1)[0], "value": v, "where": where.get(ph, "?"),
+                 "all": files.get(ph, [])}
                 for ph, v in s.mapping.items()]
         return sorted(rows, key=lambda r: (r["kind"], int(r["ph"][1:-1].rsplit("_", 1)[1])))
     finally:

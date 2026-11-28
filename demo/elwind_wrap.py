@@ -95,9 +95,22 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="only sanitize and show what the agent would see")
     ap.add_argument("rest", nargs=argparse.REMAINDER, help="task, or -- agent command ...")
     a = ap.parse_args()
-    proj = a.project.resolve()
     work = Path(tempfile.mkdtemp(prefix="elwind-"))
-    raw, shadow, mp, outbox = work / "raw", work / "shadow", work / "mapping.json", work / "outbox"
+    side = Path(tempfile.mkdtemp(prefix="elwind-shadow-"))  # the agent's folder: nothing real next to it
+    try:
+        run(a, work, side)
+    finally:
+        if a.keep:
+            print(f"\nkept: shadow copy {side}, request/response and mapping {work}")
+        else:
+            shutil.rmtree(work, ignore_errors=True)
+            shutil.rmtree(side, ignore_errors=True)
+
+
+def run(a, work: Path, side: Path):
+    proj = a.project.resolve()
+    raw, mp, outbox = work / "raw", work / "mapping.json", work / "outbox"
+    shadow = side / proj.name
     outbox.mkdir()
     # symlinks are left out: a key under a harmless name, or a folder outside the project, is never read
     shutil.copytree(proj, raw, ignore=lambda d, names: [x for x in names if x in SKIP or os.path.islink(os.path.join(d, x))])
@@ -107,6 +120,7 @@ def main():
     subprocess.run([sys.executable, str(GW), *gw_args, "sanitize", "--in", str(raw), "--out", str(shadow),
                     "--map", str(mp)], check=True)
     mapping = json.loads(mp.read_text())
+    shutil.rmtree(raw, ignore_errors=True)  # the real copy goes before any agent runs
     print(f"      {len(mapping)} sensitive values replaced by placeholders (mapping stays on this machine)")
     for ph, v in list(mapping.items())[:12]:
         shown = v[:4] + "…" if len(v) > 6 else "…"
@@ -151,10 +165,6 @@ def main():
         print("      no file changes")
     restored = PH.sub(lambda m: mapping.get(m.group(0), m.group(0)), answer)
     print(f"\n{C['b']}agent answer (restored):{C['x']}\n{restored.strip()[:4000]}")
-    if a.keep:
-        print(f"\nshadow copy and the exact request/response: {work}")
-    else:
-        shutil.rmtree(work, ignore_errors=True)
 
 
 if __name__ == "__main__":
