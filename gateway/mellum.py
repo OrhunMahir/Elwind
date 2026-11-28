@@ -3,6 +3,7 @@
 - Only candidates with LO <= score < HI are sent; identical values are asked once.
 - Most uncertain first (score closest to 0.5), batched per file so the model sees related lines together.
 - Fails closed: a batch without a clear verdict (error, 429 until the deadline, cut-off answer) is masked.
+- An explicit `N: UNSURE` is not a missing verdict: that candidate keeps the rules' decision (MELLUM_UNSURE=0: masked).
 - Candidates never asked because the time budget ran out fall back to the rule score (score >= MID).
 """
 from __future__ import annotations
@@ -29,10 +30,19 @@ SAFE = anything else: placeholders, example/documentation values, test fixtures 
   checksums, commit ids, UUIDs, versions, identifiers, variable or env-var names, public well-known hosts and
   IPs (github, npm, DNS resolvers, docker defaults), role mailboxes (security@, press@, noreply@), public
   publishable keys, sample tokens from documentation, plain words.
+Decoys that look random but are SAFE: sha1/sha256/md5 digests and integrity hashes, UUIDs/GUIDs, build or
+  version ids, obvious placeholders (containing EXAMPLE, xxx, changeme, dummy or your_..._here, or one
+  character repeated), template or env references (${VAR}, {{ var }}, os.environ[...]).
+Where a value sits (README, docs, tests) does not make it SAFE on its own: judge the value itself.
+Random-looking alone is not enough for SECRET either: decide from the value, the key name and the line.
+If you cannot tell, answer `N: UNSURE`; the gateway then keeps its own rule-based decision.
 
-Answer with exactly one line per candidate, `N: SECRET` or `N: SAFE`, nothing else.
+Answer with exactly one line per candidate, `N: SECRET`, `N: SAFE` or `N: UNSURE`, nothing else.
 
 """
+
+
+UNSURE = object()  # the model's explicit "cannot tell"; distinct from a missing line, which fails closed
 
 
 def note(msg: str):
@@ -206,10 +216,15 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
             ans = ask(head + "\n".join(lines), budget)  # single value: one more try, then fail closed
         got = {}
         if ans:
-            for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE)", ans, re.I):
-                got[int(m.group(1))] = m.group(2).upper() == "SECRET"
+            for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE|UNSURE)", ans, re.I):
+                got[int(m.group(1))] = {"SECRET": True, "SAFE": False}.get(m.group(2).upper(), UNSURE)
         for n, (v, cs) in enumerate(items, 1):
-            vd = got.get(n, True)  # fail closed
+            vd = got.get(n, True)  # no line for it: fail closed
+            if vd is UNSURE:
+                if os.environ.get("MELLUM_UNSURE", "1") != "1":
+                    vd = True  # UNSURE switched off: treat like no answer
+                else:
+                    continue  # explicit "don't know": no verdict, the rules' decision stands (router.fallback)
             for r, c in cs:
                 verdicts[(r, c.start, c.end)] = vd
 
