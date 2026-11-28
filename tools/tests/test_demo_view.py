@@ -51,6 +51,13 @@ def main():
             copy_code = 200
         except urllib.error.HTTPError as e:
             copy_code = e.code
+        foreign = []
+        for hdrs in ({"Host": "evil.example"}, {"Origin": "http://evil.example"}):
+            try:
+                opener.open(urllib.request.Request(base + "/api/reveal", b'{"ph": "<SECRET_1>"}', hdrs), timeout=30)
+                foreign.append(200)
+            except urllib.error.HTTPError as e:
+                foreign.append(e.code)
         rr = json.loads(opener.open(urllib.request.Request(base + "/api/reread", b"{}"), timeout=120).read())
     finally:
         srv.terminate()
@@ -72,6 +79,7 @@ def main():
     added = "\n".join(x["t"] for x in d.get("diff", []) if x.get("k") == "+")
     check("Zt8kq2Lmv0pQ" in added and "TIMEOUT = 30" in added, "diff has the real typed password and TIMEOUT 30")
     check(copy_code == 403, "copy refused without a confirmed reveal")
+    check(foreign == [403, 403], f"other sites refused: foreign Host and foreign Origin ({foreign})")
     check(bad_reveal == 403, "vault reveal refuses a placeholder that is not in the vault")
     check(not rr.get("error") and rr.get("leaked") == [] and rr.get("hits", 0) >= 5,
           f"turn 2 re-read: only placeholders ({rr.get('hits')} placeholders, leaked {rr.get('leaked')})")
