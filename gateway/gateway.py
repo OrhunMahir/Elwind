@@ -47,6 +47,9 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str):
     cands, _ctx = rules.detect(files)
     spans = {rel: rules.resolve(cs) for rel, cs in cands.items()}
     value_to_ph, mapping = {}, {}
+    # placeholder-shaped text already in the input must not get a mapping entry, or restore rewrites it
+    taken = {m.group(0) for t in files.values() for m in PLACEHOLDER.finditer(t)}
+    counter = 0
     for rel, text in files.items():
         pieces, last = [], 0
         for s, e in merge(spans.get(rel, [])):
@@ -54,7 +57,10 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str):
             if "\n" in value or not value:
                 continue  # keep line structure intact
             if value not in value_to_ph:
-                ph = f"<SECRET_{len(value_to_ph) + 1}>"
+                counter += 1
+                while f"<SECRET_{counter}>" in taken:
+                    counter += 1
+                ph = f"<SECRET_{counter}>"
                 value_to_ph[value] = ph
                 mapping[ph] = value
             pieces += [text[last:s], value_to_ph[value]]

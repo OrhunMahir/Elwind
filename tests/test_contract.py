@@ -198,9 +198,6 @@ class RestoreOfflineTest(unittest.TestCase):
 class PreexistingPlaceholderTest(unittest.TestCase):
     """Input that already contains placeholder-shaped text must still round-trip byte for byte."""
 
-    # Known gap on main: gateway.py numbers placeholders from 1 even when the input already contains
-    # "<SECRET_1>", and restore then rewrites that literal text. Remove the decorator with the fix.
-    @unittest.expectedFailure
     def test_literal_placeholder_in_input(self):
         extra = {"docs/template.md": "Replace <SECRET_1> and <SECRET_2> with your own values.\n",
                  "docs/also.py": f'X = "<SECRET_1>"\nY = "{K1}"\n'}
