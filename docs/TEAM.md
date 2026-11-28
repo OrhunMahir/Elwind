@@ -5,7 +5,7 @@ Two people, one repo. Keep this file short and current. Pull before you push, ne
 | Area | Owner | Files |
 |---|---|---|
 | Rule detector, offline score, dev split, score history | Orhun | `gateway/rules.py`, `tools/split.py`, `tools/analyze.py`, `tools/diag.py`, `docs/SCORE_HISTORY.md` |
-| Mellum2 layer: gray-zone routing, batching, time/token budget, fail-closed | Batu | `gateway/mellum.py`, `gateway/router.py`, `gateway/routing.json`, `tools/calib.py` |
+| Mellum2 layer: gray-zone routing, batching, time/token budget, fail-closed (Mellum2 only revisits unreliable rule decisions; offline = plain rules) | Batu | `gateway/mellum.py`, `gateway/router.py`, `gateway/routing.json`, `tools/calib.py` |
 | Docker image check, agent demo (shadow-folder wrapper), ACP agent for JetBrains Air (bonus) | Batu | `demo/`, `acp/` |
 | Shared, change in small steps | both | `gateway/gateway.py`, `gateway/Dockerfile`, `MELLUM_BUDGET.md`, `mellum_usage.tsv` |
 

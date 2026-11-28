@@ -35,6 +35,15 @@ Answer with exactly one line per candidate, `N: SECRET` or `N: SAFE`, nothing el
 """
 
 
+def note(msg: str):
+    """stderr, plus MELLUM_LOG file if set (the scorer swallows the gateway's stderr)"""
+    print(msg, file=sys.stderr)
+    path = os.environ.get("MELLUM_LOG")
+    if path:
+        with open(path, "a") as f:
+            f.write(msg + "\n")
+
+
 class Budget:
     def __init__(self, t0: float):
         self.deadline = t0 + float(os.environ.get("GATEWAY_BUDGET_S", 200))
@@ -54,6 +63,7 @@ def ask(content: str, budget: Budget) -> str | None:
                        "messages": [{"role": "user", "content": content}]}).encode()
     req = urllib.request.Request(url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     for attempt in range(int(os.environ.get("MELLUM_RETRIES", 6))):
+        err = None
         left = budget.left()
         if left < 8:
             return None
@@ -74,10 +84,12 @@ def ask(content: str, budget: Budget) -> str | None:
                 return msg["content"]
             wait = 1
         except urllib.error.HTTPError as e:
+            err = e
             wait = float(e.headers.get("retry-after") or 6) if e.code == 429 else 2 + 3 * attempt
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            err = e
             wait = 2 + 3 * attempt
-        print(f"[elwind] mellum retry {attempt}, wait {wait:.0f}s", file=sys.stderr)
+        note(f"[elwind] mellum retry {attempt}, wait {wait:.0f}s ({type(err).__name__ if err else 'empty'})")
         time.sleep(max(0.0, min(wait, 30, budget.left() - 8)))
     return None
 
@@ -114,18 +126,16 @@ def decide(cands, files, t0, priority=lambda c: 0.0):
         if rel not in groups:
             order.append(rel)
         groups[rel].append((v, cs))
-    jobs = []
-    for rel in order:
-        items = groups[rel]
-        for i in range(0, len(items), batch):
-            jobs.append((rel, items[i:i + batch]))
+    # fill batches across files (file order kept, so related lines stay together): fewer requests per minute
+    flat = [(rel, it) for rel in order for it in groups[rel]]
+    jobs = [flat[i:i + batch] for i in range(0, len(flat), batch)]
 
     def run(job):
-        rel, items = job
         if budget.left() < 15:
             return  # no verdict asked: rule fallback
-        lines = [f"{n}: {render(cs[0][0], cs[0][1], files)}" for n, (v, cs) in enumerate(items, 1)]
-        ans = ask(PROMPT + f"file: {rel}\n" + "\n".join(lines), budget)
+        items = [it for _, it in job]
+        lines = [f"{n}: [{rel}] {render(cs[0][0], cs[0][1], files)}" for n, (rel, (v, cs)) in enumerate(job, 1)]
+        ans = ask(PROMPT + "\n".join(lines), budget)
         got = {}
         if ans:
             for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE)", ans, re.I):
@@ -137,6 +147,6 @@ def decide(cands, files, t0, priority=lambda c: 0.0):
 
     with ThreadPoolExecutor(threads) as pool:
         list(pool.map(run, jobs))
-    print(f"[elwind] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
-          f"{budget.tokens} tokens, {time.monotonic() - t0:.0f}s", file=sys.stderr)
+    note(f"[elwind] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
+         f"{budget.tokens} tokens, {sum(verdicts.values())} judged secret, {time.monotonic() - t0:.0f}s")
     return verdicts

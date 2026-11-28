@@ -3,10 +3,12 @@
 routing.json holds, per (kind, score) bucket of rules.py, the share of candidates that were real secrets on
 the tune split (`tools/calib.py --split tune --write`). Only statistics, no values. Buckets:
 
-  p >= ASK_HI           mask right away (rules are reliable here)
-  p <  ASK_LO           drop right away (almost always a decoy)
-  in between            gray zone: ask Mellum2; without an answer use p >= FALLBACK
-  unknown bucket        (rules changed since the table was made) -> the rules' own threshold
+  rules mask, p >= ASK_HI         mask (rules are reliable here)
+  rules mask, p <  ASK_HI         gray zone: ask Mellum2
+  rules drop, p >= ASK_DROP_MIN   gray zone: ask Mellum2 (rules may be missing real secrets here)
+  rules drop, otherwise           drop
+  unknown bucket                  rules decide (re-run tools/calib.py after rules.py changes)
+Without a Mellum2 verdict the rules' decision stands, so offline output equals plain rules.
 
 Within the gray zone the most uncertain buckets (p near 0.5) and the ones with the most
 weight are asked first, so a tight Mellum2 budget is spent where it moves the score most.
@@ -18,8 +20,7 @@ import os
 from pathlib import Path
 
 ASK_HI = float(os.environ.get("VG_ASK_HI", 0.85))
-ASK_LO = float(os.environ.get("VG_ASK_LO", 0.12))
-FALLBACK = float(os.environ.get("VG_FALLBACK", 0.25))
+ASK_DROP_MIN = float(os.environ.get("VG_ASK_DROP_MIN", 0.30))
 
 _TABLE = None
 
@@ -38,24 +39,22 @@ def bucket_p(c):
 
 
 def route(c, mask_threshold=0.5) -> str:
+    """Mellum2 only revisits rule decisions whose bucket is unreliable; offline the rules decide."""
     p = bucket_p(c)
+    masked = c.score >= mask_threshold
     if p is None:
-        return "mask" if c.score >= mask_threshold else "drop"
-    if p >= ASK_HI:
-        return "mask"
-    if p < ASK_LO:
-        return "drop"
-    return "ask"
+        return "mask" if masked else "drop"
+    if masked:
+        return "mask" if p >= ASK_HI else "ask"
+    return "ask" if p >= ASK_DROP_MIN else "drop"
 
 
 def fallback(c, mask_threshold=0.5) -> bool:
-    p = bucket_p(c)
-    if p is None:
-        return c.score >= mask_threshold
-    return p >= FALLBACK
+    """no Mellum2 verdict (not asked in time): keep the rules' decision"""
+    return c.score >= mask_threshold
 
 
 def priority(c) -> float:
-    """lower = ask first"""
+    """lower = ask first: buckets closest to a coin flip"""
     p = bucket_p(c)
     return abs((0.5 if p is None else p) - 0.5)
