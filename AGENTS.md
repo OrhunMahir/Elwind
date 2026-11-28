@@ -26,6 +26,7 @@ Before any call to Mellum2 read [`MELLUM_BUDGET.md`](MELLUM_BUDGET.md) and follo
 ~2M-token budget are shared by the whole team. Offline first, `--sample` only, one Mellum2 run at a time,
 log every run in `mellum_usage.tsv`. Our gateway lives in `gateway/` (Dockerfile `gateway/Dockerfile`);
 the dev split is made by `tools/split.py`, scores are logged in `docs/SCORE_HISTORY.md`.
+The locked test split is judge-only and lives outside the repo; never score it (`docs/TEAM.md`).
 
 ## Guards (setup once per clone)
 

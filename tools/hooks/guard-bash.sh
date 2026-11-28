@@ -26,6 +26,15 @@ printf '%s' "$cmd" | sed -E 's/mellum_score\.sh[[:space:]]+--budget//g' |
   block "running tools/mellum_score.sh (give the human the command instead)"
 has '(^|[[:space:];&|(])(curl|wget|http|https|nc)[[:space:]][^;&|]*tum-hackathon-api' && block "calling the Mellum2 API"
 
+# The locked test split (tools/locked.py): judge only. A judge session is started by Orhun with ELWIND_JUDGE=1
+# in its environment; writing ELWIND_JUDGE=1 into the command does not count.
+if [ "$ELWIND_JUDGE" != 1 ]; then
+  has 'locked-test|splits/test([^A-Za-z0-9_-]|$)|elwind_judge|elwind_locked_test|--judge([^A-Za-z0-9_-]|$)' &&
+    block "the locked test split is for the judge only (tune on tune, validate on val)"
+  has '(--split[=[:space:]]+|run\.sh[[:space:]]+)["'\'']?test(["'\'']|[[:space:];&|)]|$)' &&
+    block "the locked test split is for the judge only (tune on tune, validate on val)"
+fi
+
 # Commits and main.
 has 'git[^|;&]*push[^|;&]*(--force([^-]|$)|[[:space:]]-f([[:space:]]|$)|[[:space:]]\+[^[:space:]]+)' && block "force push (use --force-with-lease on your own branch only)"
 has 'git[^|;&]*push[^|;&]*([[:space:]:])(main|master)([[:space:];&|]|$)' && block "push to main; open a PR"

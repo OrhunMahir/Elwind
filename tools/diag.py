@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "gateway"))
 sys.path.insert(0, str(ROOT / "organizers"))
 import rules  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+import locked  # noqa: E402
 
 CRED_LIKE = re.compile(
     r"(?i)(?:pass|pwd|secret|token|api[_-]?key|auth|credential|private[_-]?key|access[_-]?key|salt)\w*[\"']?\s*(?::=|=>|[:=])"
@@ -127,7 +129,9 @@ def main():
     ap.add_argument("--what", default="")
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--min", type=float, default=rules.MASK)
+    ap.add_argument("--judge", action="store_true", help="judge only, with ELWIND_JUDGE=1: allow the locked test split")
     a = ap.parse_args()
+    a.bench = locked.guard(a.bench, a.judge)
     repos = sorted(p.parent / p.name.removesuffix(".labels.json") for p in a.bench.glob("*.labels.json"))
     tot = defaultdict(lambda: defaultdict(int))
     exs = []

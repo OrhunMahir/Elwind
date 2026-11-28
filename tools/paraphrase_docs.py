@@ -12,7 +12,11 @@ Only for measurement; nothing here is used by the gateway.
 import argparse
 import re
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import locked  # noqa: E402
 
 VARIANTS = {
     1: [
@@ -74,7 +78,9 @@ if __name__ == "__main__":
     ap.add_argument("src", type=Path)
     ap.add_argument("dst", type=Path)
     ap.add_argument("--variant", type=int, default=1, choices=sorted(VARIANTS))
+    ap.add_argument("--judge", action="store_true", help="judge only, with ELWIND_JUDGE=1: allow the locked test split")
     a = ap.parse_args()
+    a.src = locked.guard(a.src, a.judge)
     if a.dst.exists():
         shutil.rmtree(a.dst)
     a.dst.mkdir(parents=True)
