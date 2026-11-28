@@ -113,6 +113,25 @@ TESTVEC_KEY = re.compile(r"(?i)^(iv|aad|tag|ct|pt|ciphertext|plaintext|input|out
                          r"checksum|crc|etag|hash|fingerprint|thumbprint|signature_alg|kdf|prf|mac_alg)$")
 
 
+def ident_like(v: str) -> bool:
+    """SECP521R1_RFC5903-Peer-PUBLIC, ALICE_cf_sect409k1, Bob-25519-PUBLIC: names of keys, not keys"""
+    if not IDENT_CONST.match(v):
+        return False
+    segs = re.split(r"[_:-]", v)
+    if any(re.fullmatch(r"(?i)pub|public|peer|priv|private|key|cf|zero|alice|bob|carol|test|sample|example|default", x)
+           for x in segs):
+        return True
+    return sum(1 for x in segs if re.fullmatch(r"[A-Z]{2,}\d*[A-Z]*\d*", x)) >= 2
+
+
+def sequential_hex(v: str) -> bool:
+    if not HEX_RE.match(v) or len(v) < 16 or len(v) % 2:
+        return False
+    b = bytes.fromhex(v)
+    steps = sum(1 for i in range(len(b) - 1) if (b[i + 1] - b[i]) % 256 in (0, 1))
+    return steps >= 0.8 * (len(b) - 1)
+
+
 def expression_like(v: str) -> bool:
     if EXPR_CHARS.search(v) or DOTTED_IDENT.match(v) or HEX_PAIRS.match(v):
         return True
@@ -191,6 +210,8 @@ def key_class(key: str) -> str:
     k = key.strip("\"'` ")
     if not k:
         return "none"
+    if re.search(r"(?i)public|publishable", k):
+        return "safe"
     if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token)$", k):
         return "safe"
     if STRONG_KEY.search(k):
@@ -388,7 +409,9 @@ STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q)).)*)(?P=q)")
 # key  op  value  (value quoted or bare)
 ASSIGN_RE = re.compile(
     r"(?P<key>[A-Za-z_$@][\w.\-$\[\]@]*?)(?P<kq>[\"'`]?)\]?\s*(?P<op>:=|=>|->|\?=|\+=|=|:|\bis\b|\bto\b)\s*"
-    r"(?:(?:new\s+)?[A-Za-z_][\w.]*\(\s*)?"  # String("x"), types.StringValue("x"), new Credential("x")
+    r"(?:(?:new\s+)?(?![\w.]*(?i:get|set|load|read|fetch|request|create|generate|parse|format|build|compute|hash|"
+    r"encrypt|decrypt|sign|check|verify|validate|assert|expect|contains|starts|ends|equals|lookup|find|query|call|"
+    r"invoke|exec|run|send|post|put|open|connect|login|auth))[A-Za-z_][\w.]*\(\s*)?"  # String("x"), new Credential("x")
     r"(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q)).)*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
 CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
@@ -542,6 +565,22 @@ def mine_repo(files: dict) -> RepoCtx:
     return ctx
 
 
+ENV_TOKEN = re.compile(r"(?i)(^|[-_])(prod|production|stage|staging|stg|dev|qa|uat|replica|primary|secondary|master|"
+                       r"slave|standby|internal|int|corp|db|\d{1,3})([-_]|$)")
+DOMAIN_INTERNAL = re.compile(r"(?i)-(internal|intra|corp|ops|int|priv|private|lan)\.[a-z]+$")
+EXTRA_PUBLIC = re.compile(r"(?i)(^|\.)(googleusercontent\.com|gravatar\.com|sentry\.io|github\.io|wikimedia\.org|"
+                          r"wikipedia\.org|freedesktop\.org|gnome\.org|kde\.org|opensuse\.org|debian\.(org|net)|"
+                          r"jenkins\.io|typeform\.com|auth0\.com|okta\.com|heroku(app)?\.com|herokuapp\.com|"
+                          r"netlify\.(app|com)|vercel\.(app|com)|appveyor\.com|travis-ci\.(org|com)|circleci\.com|"
+                          r"codecov\.io|sonarcloud\.io|mysql\.com|postgresql\.org|mongodb\.(com|org)|redis\.io|"
+                          r"elastic\.co|grafana\.(com|net)|prometheus\.io|nginx\.(org|com)|launchpad\.net|"
+                          r"fedoraproject\.org|centos\.org|ubuntu\.com|snapcraft\.io|flathub\.org|brew\.sh|"
+                          r"cloudflare\.net|akamaihd\.net|azureedge\.net|blob\.core\.windows\.net|digitalocean\.com|"
+                          r"rubyonrails\.org|nodejs\.org|npmjs\.org|bintray\.com|jfrog\.io|gitbook\.io|medium\.com|"
+                          r"apps\.apple\.com|play\.google\.com|loadimpact\.com|domain\.com|mydomain\.com|yourdomain\.com|"
+                          r"company\.com|corp\.com|acme\.com|foo\.com|bar\.com|test\.com|sample\.com)$")
+
+
 def host_score(h: str, ctx: RepoCtx) -> float:
     h = h.lower().rstrip(".")
     if FILE_EXT_TLD.search(h) and not INTERNAL_SUFFIX.search(h):
@@ -549,7 +588,7 @@ def host_score(h: str, ctx: RepoCtx) -> float:
     if not TLD_OK.search(h):
         return 0.0
     labels = h.split(".")
-    if len(labels) < 2:
+    if len(labels) < 2 or labels[0].isdigit():
         return 0.0
     if h in ctx.public_hosts:
         return 0.0
@@ -557,21 +596,47 @@ def host_score(h: str, ctx: RepoCtx) -> float:
         return 0.9
     for z in ctx.internal_zones:
         if h.endswith("." + z) or h == z:
-            return 0.85
-    if PUBLIC_DOMAINS.search(h):
-        if re.search(r"\.(rds|cache|redshift)\.amazonaws\.com$|\.compute\.internal$", h):
-            return 0.9
+            return 0.85 if not PUBLIC_LABEL.match(labels[0]) or len(labels) > 3 else 0.5
+    if re.search(r"\.(rds|cache|redshift)\.amazonaws\.com$|\.compute\.internal$|\.svc\.cluster\.local$", h):
+        return 0.9
+    if PUBLIC_DOMAINS.search(h) or EXTRA_PUBLIC.search(h) or "localhost" in h or "example" in h:
         return 0.0
-    if INTERNAL_SUFFIX.search(h):
+    first = labels[0]
+    if re.search(r"(?i)\.(internal|intranet|intra|corp|lan|priv|private|localdomain|consul|vpn|office)$", h):
         return 0.85
+    if DOMAIN_INTERNAL.search(h):
+        return 0.1 if PUBLIC_LABEL.match(first) and len(labels) == 3 else 0.8
+    if h.endswith(".local"):
+        return 0.45
     if len(labels) >= 3:
-        first = labels[0]
         if PUBLIC_LABEL.match(first):
             return 0.1
-        if INFRA_LABEL.match(first) or re.search(r"\d", first):
-            return 0.7
-        return 0.35
+        infra = INFRA_LABEL.match(first)
+        env = ENV_TOKEN.search(first) or any(ENV_TOKEN.fullmatch(x) for x in labels[1:-2])
+        if infra and env:
+            return 0.8
+        if infra or env:
+            return 0.45
+        return 0.3
     return 0.1
+
+
+def boost_domains(cands_by_file: dict, files: dict):
+    """company domains: if a registrable domain has a confidently internal host, its other non-public hosts are
+    internal too (same zone)."""
+    strong = set()
+    hosts = []
+    for rel, cs in cands_by_file.items():
+        for c in cs:
+            if c.kind == "host":
+                h = files[rel][c.start:c.end].lower()
+                dom = ".".join(h.split(".")[-2:])
+                hosts.append((c, h, dom))
+                if c.score >= 0.75:
+                    strong.add(dom)
+    for c, h, dom in hosts:
+        if dom in strong and c.score < 0.6 and not PUBLIC_LABEL.match(h.split(".")[0]) and h.count(".") >= 2:
+            c.score = 0.6
 
 
 def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
@@ -601,7 +666,8 @@ def ip_score(ip: str, net: str | None, ctx: RepoCtx) -> float:
 
 
 WEAK_WORDS = re.compile(r"(?i)test|example|sample|dummy|fake|changeme|plaintext|avoid|your|placeholder|"
-                        r"password|passwd|secret|redacted|removed|invalid|unknown|default|demo\b|mock|stub|fixture")
+                        r"password|passwd|secret|redacted|removed|invalid|unknown|default|demo\b|mock|stub|fixture|"
+                        r"^token\d*$|^user\d*$|^admin\d*$|^key\d*$|^pass\d*$|^secret\d*$|^value\d*$")
 
 
 def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
@@ -627,11 +693,16 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.0
         if re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")) and r < 0.6:
             return 0.0  # bare `key:` is mostly a map key / React key
+        if ident_like(v) or sequential_hex(v):
+            return 0.15
         if r >= 0.5:
             return 0.9
-        if re.search(r"\d", v) and re.search(r"[A-Za-z]", v):
+        if re.search(r"\d+\.\d+(\.\d+)?", v) or re.match(r"^\d+:[A-Za-z]+$", v) or DOTTED_IDENT.match(v.strip(".")):
+            return 0.1  # versions, ips, error tables, dotted names
+        has_alpha = bool(re.search(r"[A-Za-z]", v))
+        if has_alpha and re.search(r"\d", v):
             return 0.75
-        if re.search(r"[^\w\s]", v) and len(v) >= 6:
+        if has_alpha and re.search(r"[!@#$%^&*?~+=]", v) and len(v) >= 6:
             return 0.7
         if v.isalpha() and len(v) >= 5:
             return 0.55 if not pronounceable(v) else 0.4
@@ -937,6 +1008,7 @@ def detect(files: dict) -> tuple[dict, dict]:
         fc = FileCtx(rel, text, ctx)
         detect_file(fc)
         allc[rel] = fc.cands
+    boost_domains(allc, files)
     return allc, ctx
 
 
