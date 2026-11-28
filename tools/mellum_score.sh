@@ -2,6 +2,8 @@
 # Mellum2 measurement on a fixed sample, with response cache and token accounting (see MELLUM_BUDGET.md).
 # Humans only. usage: tools/mellum_score.sh <who> "<what>" [sample=5] [seed=1] [bench=bench/dev]
 #   MELLUM_NO_CACHE=1                ask Mellum2 again instead of using results/mellum_cache/
+#   MELLUM_TOKEN_CAP=N               hard token limit for this run (default 100000; above 200000 needs
+#                                    MELLUM_CAP_OVERRIDE=1). Past it no more requests, the rules decide.
 #   tools/mellum_score.sh --budget   only show what is left of the budget (no key, no calls)
 set -e
 budget=2000000
@@ -12,7 +14,13 @@ remaining() {
 }
 if [ "$1" = "--budget" ]; then remaining; exit 0; fi
 who=$1; what=$2; sample=${3:-5}; seed=${4:-1}; bench=${5:-bench/dev}
-[ -n "$who" ] && [ -n "$what" ] || { sed -n '3,5p' "$0"; exit 2; }
+[ -n "$who" ] && [ -n "$what" ] || { sed -n '3,7p' "$0"; exit 2; }
+cap=${MELLUM_TOKEN_CAP:-100000}
+case "$cap" in ''|*[!0-9]*) echo "MELLUM_TOKEN_CAP must be a whole number of tokens"; exit 2;; esac
+[ "$cap" -gt 0 ] || { echo "MELLUM_TOKEN_CAP must be > 0 (a run without a cap is not allowed)"; exit 2; }
+if [ "$cap" -gt 200000 ] && [ "$MELLUM_CAP_OVERRIDE" != 1 ]; then
+  echo "MELLUM_TOKEN_CAP=$cap is above 200000; set MELLUM_CAP_OVERRIDE=1 if Orhun agreed to that"; exit 2
+fi
 [ -n "$MELLUM_KEY" ] || { echo "MELLUM_KEY not set (see MELLUM_BUDGET.md)"; exit 1; }
 remaining
 [ "$used" -lt "$budget" ] || { echo "budget used up, not running"; exit 1; }
@@ -28,17 +36,23 @@ finish() {
   status=$?
   trap - EXIT INT TERM
   if [ -n "$proxy" ]; then kill "$proxy" 2>/dev/null || true; wait "$proxy" 2>/dev/null || true; fi
-  python3 - "$log" "$rep" "$ledger" "$who" "$what" "$sample" "$seed" <<'PY' || status=1
+  python3 - "$log" "$rep" "$ledger" "$who" "$what" "$sample" "$seed" "$cap" <<'PY' || status=1
 import json, sys, datetime, csv, os
-log, rep, ledger, who, what, sample, seed = sys.argv[1:]
-req = hits = pt = ct = 0
+log, rep, ledger, who, what, sample, seed, cap = sys.argv[1:]
+req = hits = pt = ct = capped = 0
 for line in open(log):
     u = json.loads(line)
     if u.get("cached"):
         hits += 1
         continue
+    if u.get("capped"):
+        capped += 1
+        continue
     req += 1; pt += u.get("prompt_tokens", 0); ct += u.get("completion_tokens", 0)
 s = json.load(open(rep))["summary"] if os.path.exists(rep) else None
+if capped:
+    what += f" (cap {cap} reached, {capped} requests not sent)"
+    print(f"token cap {cap} reached: {capped} requests not sent, the rules decided those candidates")
 if s is None:
     print("run failed, see results/mellum_last.log")
     if not req:
@@ -51,7 +65,7 @@ row = [f"{datetime.datetime.now():%m-%d %H:%M}", who, what if s else what + " (F
 open(ledger, "a").write("\t".join(row) + "\n")
 if s:
     print(f"score {s['score']}  recall {s['recall_weighted']}  precision {s['decoy_precision']}")
-print(f"requests {req}  cache hits {hits}  tokens {pt+ct}")
+print(f"requests {req}  cache hits {hits}  tokens {pt+ct} (cap {cap})")
 PY
   remaining
   rm -rf "$tmp"
@@ -60,7 +74,8 @@ PY
 trap finish EXIT
 trap 'exit 130' INT TERM
 
-python3 tools/mellum_cache.py --cache "$cache" --usage "$log" --port-file "$tmp/port" \
+echo "token cap for this run: $cap"
+python3 tools/mellum_cache.py --cache "$cache" --usage "$log" --port-file "$tmp/port" --token-cap "$cap" \
   --upstream "${MELLUM_URL:-https://tum-hackathon-api.labs.jb.gg}" &
 proxy=$!
 i=0
