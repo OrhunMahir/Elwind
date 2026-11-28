@@ -81,8 +81,8 @@ def ask(content: str, budget: Budget) -> str | None:
         if left < 8 or budget.down:
             return None
         try:
-            resp = urllib.request.urlopen(req, timeout=min(180, left))
-            data = json.loads(resp.read())
+            with urllib.request.urlopen(req, timeout=min(180, left)) as resp:
+                data = json.loads(read_body(resp, budget.deadline - 4))
             usage = data.get("usage", {}) or {}
             with budget.lock:
                 budget.requests += 1
@@ -94,8 +94,9 @@ def ask(content: str, budget: Budget) -> str | None:
                                             "completion_tokens": usage.get("completion_tokens", 0)}) + "\n")
             budget.net_fail = 0
             msg = data["choices"][0]["message"]
-            if msg.get("content"):
-                return msg["content"]
+            content = text_of(msg.get("content"))
+            if content:
+                return content
             # empty: thinking used up max_tokens. The same prompt at temperature 0 runs out again, so do not
             # resend it; the caller splits the batch instead (smaller batch = shorter thinking)
             note("[elwind] mellum empty answer (thinking hit max_tokens)")
@@ -117,12 +118,59 @@ def ask(content: str, budget: Budget) -> str | None:
     return None
 
 
+def read_body(resp, deadline: float) -> bytes:
+    """the socket timeout bounds each read, not the whole answer: a body that trickles in is cut at the deadline"""
+    buf = bytearray()
+    while True:
+        chunk = resp.read1(65536) if hasattr(resp, "read1") else resp.read(65536)
+        if not chunk:
+            return bytes(buf)
+        buf += chunk
+        if time.monotonic() > deadline:
+            raise TimeoutError("answer still arriving at the time budget")
+
+
+def text_of(content) -> str:
+    """message content is a string, or a list of OpenAI content parts; anything else counts as no answer"""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "".join(p.get("text", "") for p in content if isinstance(p, dict) and isinstance(p.get("text"), str))
+    return ""
+
+
+VERDICT = re.compile(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE|UNSURE)(?![\w-])(.*)$", re.I)
+WORD = re.compile(r"\b(SECRET|SAFE|UNSURE)\b", re.I)
+
+
+def parse_verdicts(ans: str) -> dict:
+    """number -> True (SECRET) / False (SAFE) / UNSURE. The verdict must be a whole word ("1: SAFELY ..." and
+    "1: Safe-looking ..." give nothing, so fail closed); a short reason after it is fine, but a second verdict
+    word on the line ("1: SAFE? no. SECRET") makes it SECRET. Reasoning inside <think>
+    is not an answer; an unclosed <think> means it was cut off, so there is no answer. Two different
+    answers for one number: SECRET."""
+    if "</think>" in ans:
+        ans = ans.rsplit("</think>", 1)[-1]
+    elif "<think>" in ans.lower():
+        return {}
+    got = {}
+    for m in VERDICT.finditer(ans):
+        n, val = int(m.group(1)), {"SECRET": True, "SAFE": False}.get(m.group(2).upper(), UNSURE)
+        if any(w.upper() != m.group(2).upper() for w in WORD.findall(m.group(3))):
+            val = True
+        if n in got and got[n] is not val:
+            val = True
+        got[n] = val
+    return got
+
+
 def retry_after(v, default=6.0) -> float:
     """Retry-After is seconds or an HTTP date (RFC 9110); anything unreadable waits the default"""
     if not v:
         return default
     try:
-        return max(0.0, float(v))
+        f = float(v)
+        return max(0.0, f) if f == f else default  # NaN waits the default
     except ValueError:
         pass
     try:
@@ -245,10 +293,7 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
             return
         if ans == "":
             ans = ask(head + "\n".join(lines), budget)  # single value: one more try, then fail closed
-        got = {}
-        if ans:
-            for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE|UNSURE)", ans, re.I):
-                got[int(m.group(1))] = {"SECRET": True, "SAFE": False}.get(m.group(2).upper(), UNSURE)
+        got = parse_verdicts(ans) if ans else {}
         for n, (v, cs) in enumerate(items, 1):
             g = got.get(n)
             count([(v, cs)], "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE")

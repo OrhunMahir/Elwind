@@ -311,6 +311,7 @@
 </div>
 <script>
 const DEFAULT_TASK = __DEFAULT_TASK__;
+let lastTask = DEFAULT_TASK;  // Restart and an error keep what the presenter typed
 const PROOF_ONLY = __PROOF_ONLY__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -523,7 +524,7 @@ function agent(done) {
   const a = $("agent");
   $("achips").innerHTML = data && step >= 4 ? `<span class="pill"><b>${data.protected}</b> placeholders</span> <span class="pill"><b>${data.request_chars.toLocaleString()}</b> characters sent</span>` : "";
   if (step === 0) {
-    a.innerHTML = `<div class="arow"><span class="lab">Task</span><input class="task" id="task" value="${esc(DEFAULT_TASK)}" spellcheck="false"></div>
+    a.innerHTML = `<div class="arow"><span class="lab">Task</span><input class="task" id="task" value="${esc(lastTask)}" spellcheck="false"></div>
       <div class="note">A normal request a developer would type. Enter starts.</div>`;
     return;
   }
@@ -560,6 +561,8 @@ function agent(done) {
     h += "</div>";
   }
   a.innerHTML = h;
+  const pg = a.querySelectorAll(".prog");  // small screens: keep the newest progress line in view
+  if (step >= 4 && pg.length) a.scrollTop = pg[pg.length - 1].offsetTop - a.offsetTop;
 }
 
 async function run(task) {
@@ -597,7 +600,7 @@ async function show() {
       : "The rules decide what is sensitive (rehearsal: Mellum2 is not called). Nothing has left the laptop yet.");
     agent(false);
     loading = true; busy = true; btn();
-    try { data = await pending; } catch (e) { $("err").textContent = "Error: " + e.message; step = 0; loading = false; busy = false; show(); return; }
+    try { data = await pending; } catch (e) { const msg = "Error: " + e.message; step = 0; loading = false; busy = false; show(); $("err").textContent = msg; return; }
     finally { loading = false; busy = false; }
     modeChip();
     btn();
@@ -653,7 +656,8 @@ async function show() {
     counters(data.protected, data.leaked.length);
     vaultRender(vault());
     if (!restoreOk()) {
-      headline("The LLM did not return a usable edit this time.", esc(data.error || "no code block in the answer"));
+      if (data.restored_ok && !data.diff.length) headline("No change was needed.", "The LLM returned the file unchanged for this task; try a task that edits the config.");
+      else headline("The LLM did not return a usable edit this time.", esc(data.error || "no code block in the answer"));
       liveTabs("model"); viewMasked();
       agent(false);
       return;
@@ -768,6 +772,7 @@ document.addEventListener("click", ev => {
   reveal(row);
 });
 function hide(row) {
+  if (!row.isConnected || !data) return;  // a reveal timer that fires after Restart
   const e = shown().find(x => x.ph === row.dataset.ph);
   clearTimeout(row._t);
   row.querySelector(".vval").textContent = peek(e ? e.val : "");
@@ -905,7 +910,7 @@ function next() {
     return;
   }
   if (step === STEPS - 1) { step = 0; data = null; acted = false; RR = null; modeChip(); show(); return; }
-  if (step === 0) { pending = run(($("task") || {}).value || DEFAULT_TASK); data = null; RR = null; }
+  if (step === 0) { lastTask = ($("task") || {}).value || DEFAULT_TASK; pending = run(lastTask); data = null; RR = null; }
   if (step < STEPS - 1) { step++; acted = false; show(); }
 }
 function back() { if (busy) return; if (step > 0) { step--; acted = false; show(); } }
@@ -916,6 +921,7 @@ let PROOF = null, PASTED = null, SCORES = null, PTAB = "model";
 const PTABS = ["original", "model", "restored", "paste"];
 const cur = () => PASTED || PROOF;
 async function loadProof() {
+  if (!cur()) { $("pcode").innerHTML = `<div class="center">loading…</div>`; proofStatus(); }
   if (!SCORES) SCORES = await fetch("/api/scores").then(r => r.json()).catch(() => null);
   proofSide();
   try {
@@ -931,14 +937,15 @@ function proofTabs() {
   $("ptabs").innerHTML = PTABS.map(k => k === "paste"
     ? `<button data-k="paste" class="${PTAB === k ? "on" : ""}">+ paste your own</button>`
     : `<button data-k="${k}" class="${PTAB === k ? "on" : ""}"><b>${esc(f)}</b>${lab[k]}</button>`).join("");
-  $("ptabs").querySelectorAll("button").forEach(b => b.onclick = () => { PTAB = b.dataset.k; proofRender(); });
+  $("ptabs").querySelectorAll("button").forEach(b => b.onclick = () => { PTAB = b.dataset.k; proofRender(true); });
 }
 function proofLines(r, mode) {
   // marks in original coordinates: masked spans, gray zone, dropped ("looks secret, is not")
   const gray = r.gray || [];
   const isGray = s => gray.some(g => g.start < s.end && s.start < g.end);
   const drops = (r.decisions || []).filter(d => d.route === "drop" && !r.spans.some(s => s.start < d.end && d.start < s.end));
-  const T = r.original;
+  const CP = Array.from(r.original);  // offsets from Python count code points, not UTF-16 units (emoji)
+  const T = { slice: (a, b) => CP.slice(a, b).join("") };
   const marks = [
     ...r.spans.map(s => ({ ...s, kind: "span" })),
     ...(mode === "original" ? drops.map(d => ({ start: d.start, end: d.end, kind: "drop", title: `${d.kinds.join(" + ")} ${d.score.toFixed(2)}: below the threshold, not masked` })) : []),
@@ -966,7 +973,7 @@ function proofLines(r, mode) {
   lines.push(curL);
   return lines;
 }
-function proofRender() {
+function proofRender(focus = false) {
   proofTabs();
   const r = cur();
   const pasting = PTAB === "paste";
@@ -974,7 +981,7 @@ function proofRender() {
   $("pcode").hidden = pasting;
   $("pcrumbrow").hidden = pasting;
   $("prun").hidden = !PASTED;
-  if (pasting) { setTimeout(() => $("psrc").focus(), 0); }
+  if (pasting && focus) setTimeout(() => $("psrc").focus(), 0);  // arrow keys must keep cycling tabs
   if (!r) return;
   crumb($("pcrumb"), r.source === "pasted" ? "pasted" : projName(r.project || INFO.project), r.file);
   $("pwidget").innerHTML = PTAB === "model"
