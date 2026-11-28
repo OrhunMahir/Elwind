@@ -5,6 +5,13 @@
 # off: mask silently | notify: mask and say so in the chat (default) | confirm: ask "Send masked / Don't send"
 guard = "notify"
 
+[restore]
+# When the AI's edit puts a hidden value somewhere new and risky (a print or log call, a comment, a new docs or
+# log file), Elwind does not write the real value there blindly.
+# confirm: ask "Keep placeholder / Restore real value" (default; no answer = keep) | keep: always keep the
+# placeholder there | off: restore everywhere (what other masking tools do)
+guard = "confirm"
+
 [send]
 # Files that never leave the laptop, not even masked. Always on, on top of this list:
 # .env, .env.*, *.pem, *.key, *.p12, *.pfx, *.keystore, *.jks, id_rsa*, id_ecdsa*, id_ed25519*, .npmrc, .pypirc, .netrc

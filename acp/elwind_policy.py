@@ -29,12 +29,13 @@ POLICY_FILE = ".elwind.toml"
 AUDIT_DIR = ".elwind"
 GUARDS = ("off", "notify", "confirm")
 # key material and env files are never sent, masked or not: there is nothing an agent needs from them
+RESTORE_GUARDS = ("confirm", "keep", "off")
 DEFAULT_NEVER = [".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "*.keystore", "*.jks",
                  "id_rsa*", "id_ecdsa*", "id_ed25519*", ".npmrc", ".pypirc", ".netrc", f"{AUDIT_DIR}/**"]
 
 
 def load(cwd: Path, log=lambda *a: None) -> dict:
-    pol = {"guard": "notify", "never": list(DEFAULT_NEVER), "audit": False, "source": "defaults"}
+    pol = {"guard": "notify", "never": list(DEFAULT_NEVER), "audit": False, "restore": "confirm", "source": "defaults"}
     f = cwd / POLICY_FILE
     if not f.is_file():
         return pol
@@ -52,6 +53,11 @@ def load(cwd: Path, log=lambda *a: None) -> dict:
     elif g is not None:
         log(f"{POLICY_FILE}: prompt.guard must be one of {GUARDS}, got {g!r}; 'notify' used")
     pol["never"] += [str(x) for x in (d.get("send") or {}).get("never", []) if str(x).strip()]
+    rg = (d.get("restore") or {}).get("guard")
+    if rg in RESTORE_GUARDS:
+        pol["restore"] = rg
+    elif rg is not None:
+        log(f"{POLICY_FILE}: restore.guard must be one of {RESTORE_GUARDS}, got {rg!r}; 'confirm' used")
     pol["audit"] = bool((d.get("audit") or {}).get("enabled", False))
     pol["source"] = POLICY_FILE
     return pol

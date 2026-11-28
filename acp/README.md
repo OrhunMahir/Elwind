@@ -97,3 +97,12 @@ Every `git commit` then checks the staged content with the same detector (offlin
 env files (`.env`, `*.pem`, `id_rsa`, ...) and files with values Elwind would mask stop the commit; the output
 shows placeholders and first characters only. `.env.example` is scanned, not blocked. Override:
 `git commit --no-verify`. A secret that was already pushed has to be rotated.
+
+## Restore guard: the way back in
+
+Masking protects what leaves. Restoring blindly can leak on the way back: if the AI adds
+`print("key:", <STRIPE_KEY_1>)` or writes a placeholder into a comment or a README, a plain restore writes the real
+key there. Elwind checks every line the AI changed. A placeholder that lands somewhere new and risky (a print or log
+call, a comment, a docs or log file) is not expanded blindly. `[restore] guard` in `.elwind.toml`:
+`confirm` (default) asks "Keep placeholders there / Restore real values", and no answer keeps them; `keep` never
+asks; `off` restores everywhere. Lines the AI did not touch are always restored. Test: `tools/tests/test_acp_restore_guard.py`.
