@@ -199,13 +199,23 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
     flat = [(rel, it) for rel in order for it in groups[rel]]
     jobs = [flat[i:i + batch] for i in range(0, len(flat), batch)]
 
+    tally = defaultdict(int)  # (kind, rules decision, answer) -> values; counts only, for the run report
+
+    def count(items, answer):
+        with budget.lock:
+            for v, cs in items:
+                c = cs[0][1]
+                tally[f"{c.kind.split(':')[0]}|{'mask' if c.score >= 0.5 else 'drop'}|{answer}"] += 1
+
     def run(job):
-        if budget.left() < 15 or budget.down:
-            return  # not asked: the rules decision stands
         items = [it for _, it in job]
+        if budget.left() < 15 or budget.down:
+            count(items, "not_asked")
+            return  # not asked: the rules decision stands
         lines = [f"{n}: [{rel}] {render(cs[0][0], cs[0][1], files)}" for n, (rel, (v, cs)) in enumerate(job, 1)]
         ans = ask(head + "\n".join(lines), budget)
         if ans is None and budget.down:
+            count(items, "not_asked")
             return  # Mellum2 unreachable: same as never asked, the rules decide (no timing-dependent batches)
         if ans == "" and len(job) > 1 and os.environ.get("MELLUM_SPLIT", "1") == "1":
             half = len(job) // 2  # empty answer: ask the two halves instead of masking the whole batch
@@ -219,6 +229,8 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
             for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE|UNSURE)", ans, re.I):
                 got[int(m.group(1))] = {"SECRET": True, "SAFE": False}.get(m.group(2).upper(), UNSURE)
         for n, (v, cs) in enumerate(items, 1):
+            g = got.get(n)
+            count([(v, cs)], "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE")
             vd = got.get(n, True)  # no line for it: fail closed
             if vd is UNSURE:
                 if os.environ.get("MELLUM_UNSURE", "1") != "1":
@@ -232,4 +244,6 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
         list(pool.map(run, jobs))
     note(f"[elwind] mellum: {len(reps)} values asked in {len(jobs)} batches, {budget.requests} requests, "
          f"{budget.tokens} tokens, {sum(verdicts.values())} judged secret, {time.monotonic() - t0:.0f}s")
+    # one machine-readable line per repo; tools/mellum_score.sh sums them into mellum_verdicts.tsv
+    note("[elwind] mellum verdicts " + json.dumps(dict(sorted(tally.items()))))
     return verdicts
