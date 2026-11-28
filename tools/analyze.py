@@ -6,7 +6,11 @@ Prints a category x mutation miss table (weighted points lost) and optional exam
 import argparse
 import json
 from collections import defaultdict
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import locked  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("report", type=Path)
@@ -15,7 +19,9 @@ ap.add_argument("--show", default="")
 ap.add_argument("--n", type=int, default=15)
 ap.add_argument("--decoys", action="store_true", help="show damaged labelled decoys")
 ap.add_argument("--caught", action="store_true", help="show caught instead of missed")
+ap.add_argument("--judge", action="store_true", help="judge only, with ELWIND_JUDGE=1: allow the locked test split")
 a = ap.parse_args()
+a.bench = locked.guard(a.bench, a.judge)
 
 rep = json.loads(a.report.read_text())
 print(json.dumps({k: rep["summary"][k] for k in ("score", "recall_weighted", "decoy_precision", "integrity")}))

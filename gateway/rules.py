@@ -50,7 +50,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([T ][\d:.]+Z?([+-]\d{2}:?\d{2})?)?$")
 VERSION_RE = re.compile(r"^v?\d+(\.\d+){1,3}([-+.][\w.]+)?$")
 NUM_RE = re.compile(r"^[+-]?\d+([.,]\d+)?$")
 PATHLIKE_RE = re.compile(r"^(~?/|\./|\.\./|[A-Za-z]:\\|\$\{?\w+\}?/)|^[\w.-]+/[\w./-]+$")
-TEMPLATE_RE = re.compile(r"\$\{|\{\{|\}\}|<[A-Za-z_\-]+>|%\(|%[sdv]\b|%\[\d+\][sdv]|\$t\(|^\$[A-Za-z_]|\$\(|^@[A-Za-z_]+@$|^\{[A-Za-z_]+\}$|"
+TEMPLATE_RE = re.compile(r"#\{|^@[A-Za-z_]\w*$|\$\{|\{\{|\}\}|<[A-Za-z_\-]+>|%\(|%[sdv]\b|%\[\d+\][sdv]|\$t\(|^\$[A-Za-z_]|\$\(|^@[A-Za-z_]+@$|^\{[A-Za-z_]+\}$|"
                          r"process\.env|os\.environ|getenv|ENV\[|System\.getenv")
 PLACEHOLDER_WORDS = re.compile(
     r"(?i)^(?:x{3,}|\*{3,}|\.{3,}|-+|_+|#+|0+|1234\d*|null|nil|none|true|false|yes|no|on|off|undefined|empty|"
@@ -209,7 +209,14 @@ STRONG_KEY = re.compile(
     r"auth(?!or|entic\w*_?(method|type|mode|url|endpoint|uri))|credential|creds?\b|salt|nonce|"
     r"signing|signature|session[_\-.]?(key|id|secret)|cookie|bearer|consumer[_\-.]?key|client[_\-.]?key|"
     r"master[_\-.]?key|encryption[_\-.]?key|enc[_\-.]?key|aes[_\-.]?key|hmac|otp|totp|mfa|pin\b|passphrase|"
-    r"(^|[_\-.])key$|^key[_\-.]|Key$|webhook|dsn|conn(ection)?[_\-.]?str)")
+    r"(^|[_\-.])key$|^key[_\-.]|Key$|webhook|dsn|conn(ection)?[_\-.]?str|"
+    # credential words that survive renaming: synonyms and other languages (hand-written list)
+    r"passcode|pass[_\-.]?phrase|secret[_\-.]?word|kennwort|passwort|sifre|şifre|parola|contrase(?:ñ|n)a|senha|"
+    r"has(?:l|ł)o|wachtwoord|losenord|salasana|mot[_\-.]?de[_\-.]?passe|\bmdp\b|\bclave\b|zugang|geheim|segreto|"
+    r"segredo|secreto|gizli|anahtar|schl(?:ue|ü)ssel|chiave|llave|jeton|confidential|hidden[_\-.]?val|"
+    r"private[_\-.]?val|access[_\-.]?code|client[_\-.]?code|unlock|sesame|pepper|(^|[_\-.])tok($|[_\-.])|authz|"
+    r"login[_\-.]?(data|info|pw|pass|code)|access[_\-.]?info|(svc|service|partner|vendor|app)[_\-.]?(key|code|token)|"
+    r"session[_\-.]?ticket)")
 SAFE_KEY = re.compile(
     r"(?i)(_?id$|_?ids$|key_?id|_at$|_on$|algo|algorithm|_file$|file$|_path$|path$|_dir$|_name$|name$|header|"
     r"_env$|env_?var|_type$|type$|_len$|length|size|count|version|ver$|hash|digest|sha\d*|md5|checksum|"
@@ -477,12 +484,12 @@ STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q))[^\\\n])*)(?P=q)")
 # key  op  value  (value quoted or bare)
 ASSIGN_RE = re.compile(
     r"(?P<key>[A-Za-z_$@][\w.\-$\[\]@]*?)(?P<kq>[\"'`]?)\]?\s*(?P<op>:=|=>|->|\?=|\+=|===|==|=|:|\bis\b|\bto\b)\s*"
-    r"(?:(?:new\s+)?(?![\w.]*(?i:get|set|load|read|fetch|request|create|generate|parse|format|build|compute|hash|"
+    r"(?:\[\]byte\(\s*)?(?:(?:new\s+)?(?![\w.]*(?i:get|set|load|read|fetch|request|create|generate|parse|format|build|compute|hash|"
     r"encrypt|decrypt|sign|check|verify|validate|assert|expect|contains|starts|ends|equals|lookup|find|query|call|"
     r"invoke|exec|run|send|post|put|open|connect|login|auth))[A-Za-z_][\w.]*\(\s*)?"  # String("x"), new Credential("x")
     r"(?:[@bBrRuU](?=[\"']))?(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q))[^\\\n])*|[^\s,;)\]}\"'`<>&]+))(?(q)(?P=q))")
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
-CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
+CLI_FLAG_RE = re.compile(r"(?:^|[\s\"'\[,(])(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
 SETTER_RE = re.compile(r"\.(?:[sS]et|[wW]ith|[pP]ut)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
 PUTKV_RE = re.compile(r"(?:put|set|setenv|Setenv|setProperty|add|header|setHeader|append|define|const_set|putenv|"
                       r"set_config|config|configure|env)\(\s*[\"'](?P<key>[\w.\-]+)[\"']\s*,"
@@ -688,13 +695,15 @@ def host_score(h: str, ctx: RepoCtx) -> float:
     for z in ctx.internal_zones:
         if h.endswith("." + z) or h == z:
             return 0.85 if not PUBLIC_LABEL.match(labels[0]) or len(labels) > 3 else 0.5
-    if re.search(r"\.(rds|cache|redshift)\.amazonaws\.com$|\.compute\.internal$|\.svc\.cluster\.local$", h):
+    if re.search(r"(^ip-\d+-\d+-\d+-\d+\.)|\.compute\.internal$|\.ec2\.internal$", h):
+        return 0.45  # AWS private DNS names: examples in docs more often than not
+    if re.search(r"\.(rds|cache|redshift)\.amazonaws\.com$|\.svc\.cluster\.local$", h):
         return 0.9
     if PUBLIC_DOMAINS.search(h) or EXTRA_PUBLIC.search(h) or "localhost" in h or "example" in h:
         return 0.0
     first = labels[0]
     if re.search(r"(?i)\.(internal|intranet|intra|corp|lan|priv|private|localdomain|consul|vpn|office)$", h):
-        return 0.85
+        return 0.85 if len(labels) >= 3 else 0.4  # okio.internal, save.internal: packages / event names
     if DOMAIN_INTERNAL.search(h):
         return 0.1 if PUBLIC_LABEL.match(first) and len(labels) == 3 else 0.8
     if h.endswith(".local"):
@@ -798,6 +807,20 @@ NEUTRAL_LETTERS = os.environ.get("NEUTRAL_LETTERS", "1") == "1"
 PW_KEY = re.compile(r"(?i)passw|passwd|pwd|(^|[_\-.])pw($|[_\-.])|pass($|[_\-.]|word)|passphrase|_pass$|^pass")
 
 
+NEUTRAL_PWSHAPE = os.environ.get("NEUTRAL_PWSHAPE", "1") == "1"
+
+
+def pw_shaped(v: str) -> bool:
+    """letters + digits + a symbol, 8-40 chars, no spaces, not a path/url/version/identifier"""
+    if not (8 <= len(v) <= 40) or re.search(r"\s", v) or not v.isascii():
+        return False
+    if not (re.search(r"[A-Za-z]", v) and re.search(r"\d", v) and re.search(r"[!@#$%^&*?~+=]", v.rstrip("="))):
+        return False
+    if re.search(r"://|^[/~.]|\d+\.\d+\.\d+|[{}()<>\[\];,|\\]", v) or v.count("@") > 1 or EMAIL_RE.fullmatch(v):
+        return False
+    return not expression_like(v)
+
+
 def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if not v or len(v) > 400:
         return 0.0
@@ -821,6 +844,13 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.0
         if re.match(r"(?i)^(the_)?key$", key.strip("\"'` ")) and r < 0.6 and not UUID_RE.match(v):
             return 0.0  # bare `key:` is mostly a map key / React key
+        if re.match(r"^0[xX][0-9a-fA-F]+$", v) or re.match(r"^(String|Int|Integer|Boolean|Bool|Float|Double|ID|Object|"
+                                                         r"Number|Date|Long|Bytes|Text|Any)[!?]?$", v):
+            return 0.0  # numeric constants, schema type names
+        if ":" in v and all(is_placeholder(x) or WEAK_WORDS.search(x) for x in v.split(":", 1)):
+            return 0.0  # user:pass, admin:admin
+        if re.match(r"(?i)^(ignored?|unused|none|n/a|tbd|secret!?|password!?)$", v):
+            return 0.0
         if UUID_KEYS and UUID_RE.match(v) and not re.search(r"(?i)id$|uuid|guid|request|trace|correlation", key):
             return 0.6  # UUID used as an API key / token
         if ident_like(v) or sequential_hex(v):
@@ -837,6 +867,8 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         pw_key = PW_KEY.search(key)
         if pw_key and len(v) >= 4 and not (ctx is not None and ctx.text_resource) and (v.isalpha() or v.isdigit() or re.fullmatch(r"[A-Za-z]+[-_.][A-Za-z]+", v)):
             return 0.6  # human passwords under a password key: short words, PINs
+        if v.isalpha() and len(v) >= 6 and (not pronounceable(v) or len(re.findall(r"[a-z][A-Z]|[A-Z][a-z]", v)) >= 4):
+            return 0.6  # random letters / mixed-case runs under a credential key
         if v.isalpha() and len(v) >= 5:
             return 0.55 if not pronounceable(v) else 0.4
         return 0.35
@@ -858,6 +890,8 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         return 0.55 if len(v) >= 16 and r >= 0.6 else 0.2
     if r >= 0.85:
         return 0.85
+    if NEUTRAL_PWSHAPE and ctx is not None and not ctx.text_resource and pw_shaped(v):
+        return 0.45  # gray: password shape under a renamed key (masking it outright cost val -0.6, heldout_dev -1.2)
     if NEUTRAL_LETTERS and len(v) >= 8 and v.isalpha() and v.islower() and not pronounceable(v) and ctx is not None \
             and not ctx.text_resource:
         return 0.5  # random letters under a renamed key
@@ -1059,11 +1093,12 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
         key, v, q = m.group("key"), m.group("val"), m.group("q")
         if not v:
             continue
-        if m.group("op") in ("is", "to") and not CRED_WORDS.search(key):
+        if m.group("op") in ("is", "to") and (not CRED_WORDS.search(key) or (not q and randomness(v) < 0.5)):
             continue
         rest = line[m.end():m.end() + 3].lstrip()
         if rest.startswith(("+", ".", "[", "(")) and q and not re.match(
-                r"\.(?:decode\w*|toByteArray|getBytes|encode|bytes|as_bytes|unhex\w*|fromhex|strip|trim)\b",
+                r"\.(?:decode\w*|toByteArray|getBytes|encode|bytes|as_bytes|unhex\w*|fromhex|strip|trim|freeze|dup|to_s|"
+                r"toString|toCharArray|intern)\b",
                 line[m.end():m.end() + 20].lstrip()):
             continue  # part of an expression (concatenation handled separately)
         bare_cfg = False  # measured: val -0.51 with no recall gain there
@@ -1134,12 +1169,21 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             if re.search(r"[A-Za-z_][\w.\-]*[\"']?\s*(?::=|=>|[:=])\s*$", pre):
                 continue  # keyed literal: handled by the assignment rules
             fc.add(off + m.start("v"), off + m.end("v"), 0.6, "bare", ln)
+    # quoted "KEY=VALUE" strings: docker -e "SA_PASSWORD=...", env: ["TOKEN=..."]
+    if "=" in line and not long_line:
+        for m in STR_RE.finditer(line):
+            em = re.fullmatch(r"([A-Za-z_][\w.-]{1,60})=([^\s=][^\s]{2,200})", m.group("v"))
+            if em and key_class(em.group(1)) == "strong":
+                sc = value_score(em.group(1), em.group(2), "strong", fc, line)
+                if sc >= 0.5:
+                    st = off + m.start("v") + em.start(2)
+                    fc.add(st, st + len(em.group(2)), sc, "envstr", ln)
     # URL query parameters with credential names: ?private_token=...&, &api_key=...
     if ("?" in line or "&" in line) and not long_line:
         for m in QUERY_PARAM_RE.finditer(line):
             key, v = m.group("key"), m.group("val")
             if key_class(key) == "strong" and not is_placeholder(v) and not WEAK_WORDS.search(v) and \
-                    not expression_like(v):
+                    not expression_like(v) and not re.search(r"(?i)signature$|^sig$|hash$|checksum$", key):
                 sc = value_score(key, v, "strong", fc, line)
                 if sc >= 0.5:
                     fc.add(off + m.start("val"), off + m.end("val"), sc, "query", ln)
@@ -1347,6 +1391,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             continue
         r = randomness(v)
         s = seg_start + m.start()
+        if re.fullmatch(r"[A-Z2-7]{50,}", v) or re.fullmatch(r"\d{4}-(present|now|\d{4})", v):
+            continue  # NATS/base32 public ids in docs, copyright ranges
         if r >= 0.6:
             fc.add(off + s, off + s + len(v), 0.55 + 0.4 * (r - 0.55), "prose", ln)
         elif re.search(r"\d", v) and re.search(r"[A-Za-z]", v) and not re.match(r"^v?\d+(\.\d+)+", v) and \

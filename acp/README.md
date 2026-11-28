@@ -42,9 +42,24 @@ behind Elwind on the shadow copy -> restore changed files into your real workspa
 ## Options
 
 - `VG_DOWNSTREAM`: any CLI agent; the masked prompt is passed as its last argument and it runs inside the shadow copy.
-- Without it: built-in chat against `LLM_URL`/`LLM_KEY`/`LLM_MODEL` (OpenAI-compatible), default Mellum2.
+- Without it: built-in chat with Mellum2 (`MELLUM_KEY`). No other model can be configured: the challenge allows Mellum2 only.
 - `VG_OFFLINE=1`: rules + routing only, no Mellum2 calls in the sanitizer (saves the team budget during rehearsals).
 - Logs go to stderr. Each turn shows three tool calls in Air: sanitize (how many values masked), downstream agent, restore.
+
+## Policy (`.elwind.toml`, optional, per repo)
+
+Template: [`elwind.example.toml`](elwind.example.toml). Copy it to the repo root.
+
+- `prompt.guard`: `notify` (default) masks secrets in your message and says so; `confirm` asks in Air
+  (*Send masked* / *Don't send*, ACP `session/request_permission`; no answer = not sent); `off` masks silently.
+  A secret in the message is always masked: the guard only decides how much you are told or asked.
+- `send.never`: files that never leave the laptop, not even masked. Key files and `.env*` are always held back.
+- `audit.enabled`: `.elwind/audit.jsonl`, one line per turn: values masked, files held back, guard decision,
+  characters sent and the egress check (real values in what was sent; always 0). Never a value.
+
+Every turn checks what actually left: all vault values are searched in the outgoing request, and the count is
+shown in Air. The vault (placeholder -> real value) stays in memory for the session; temp copies and the
+mapping file are deleted after every turn and at exit.
 
 ## Compatibility check
 

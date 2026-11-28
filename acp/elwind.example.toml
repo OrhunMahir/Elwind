@@ -1,0 +1,15 @@
+# .elwind.toml: optional per-repo policy for the Elwind ACP agent. Copy to the repo root and commit it,
+# so the whole team works under the same rules. Missing file = the defaults shown here.
+
+[prompt]
+# off: mask silently | notify: mask and say so in the chat (default) | confirm: ask "Send masked / Don't send"
+guard = "notify"
+
+[send]
+# Files that never leave the laptop, not even masked. Always on, on top of this list:
+# .env, .env.*, *.pem, *.key, *.p12, *.pfx, *.keystore, *.jks, id_rsa*, id_ecdsa*, id_ed25519*, .npmrc, .pypirc, .netrc
+never = []
+
+[audit]
+# .elwind/audit.jsonl: one line per turn with counts and decisions, never a value or a secret's location
+enabled = false

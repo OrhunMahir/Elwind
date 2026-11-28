@@ -42,6 +42,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import locked  # noqa: E402
 DEFAULT_GATEWAY = f"{sys.executable} {ROOT / 'gateway' / 'gateway.py'}"
 PH_ANY = re.compile(r"<SECRET_\d+>")
 
@@ -206,6 +208,7 @@ def check_repo(repo: Path, gateway: list, args, scorer, use_unshare: bool) -> di
 
 
 def pick_repos(args) -> list:
+    locked.guard_all(args.repo or [args.bench], args.judge)
     if args.repo:
         return [Path(r) for r in args.repo]
     labels = sorted(Path(args.bench).glob("*.labels.json"))
@@ -232,6 +235,7 @@ def main():
     ap.add_argument("--soft", default="", help="comma-separated check names that are reported but do not fail "
                     "the run, e.g. --soft parse (parse breaks cost score, they do not void the repo)")
     ap.add_argument("--report", type=Path, help="write per-repo results as json")
+    ap.add_argument("--judge", action="store_true", help="judge only, with ELWIND_JUDGE=1: allow the locked test split")
     args = ap.parse_args()
 
     scorer = load_scorer()

@@ -25,8 +25,10 @@ jobs:
         run: sh scripts/check-banned.sh
       - name: Guard tests
         run: sh tools/tests/test_guards.sh
+      - name: Locked test split stays locked
+        run: python3 tools/tests/test_locked.py
       - name: Mellum2 layer and ACP agent against fake servers (no key)
-        run: python3 tools/tests/test_mellum.py && python3 tools/tests/test_acp.py
+        run: python3 tools/tests/test_mellum.py && python3 tools/tests/test_acp.py && python3 tools/tests/test_acp_policy.py && python3 tools/tests/test_demo_view.py && python3 tools/tests/test_mutate_creddata.py
       - name: No AI attribution in this PR's commits
         if: github.event_name == 'pull_request'
         env:
