@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 PROMPT = """You are a security reviewer inside a privacy gateway. Code is about to be sent to an external LLM.
 For each numbered candidate decide if the VALUE must be hidden.
@@ -218,6 +219,7 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
     flat = [(rel, it) for rel in order for it in groups[rel]]
     jobs = [flat[i:i + batch] for i in range(0, len(flat), batch)]
 
+    answers = {}  # (rel, start, end) -> what Mellum2 said; positions only, for MELLUM_VERDICTS_OUT
     tally = defaultdict(int)  # (kind, rules decision, answer) -> values; counts only, for the run report
 
     def count(items, answer):
@@ -250,6 +252,8 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
         for n, (v, cs) in enumerate(items, 1):
             g = got.get(n)
             count([(v, cs)], "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE")
+            for r, c in cs:
+                answers[(r, c.start, c.end)] = "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE"
             vd = got.get(n, True)  # no line for it: fail closed
             if vd is UNSURE:
                 if os.environ.get("MELLUM_UNSURE", "1") != "1":
@@ -265,4 +269,13 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
          f"{budget.tokens} tokens, {sum(verdicts.values())} judged secret, {time.monotonic() - t0:.0f}s")
     # one machine-readable line per repo; tools/mellum_score.sh sums them into mellum_verdicts.tsv
     note("[elwind] mellum verdicts " + json.dumps(dict(sorted(tally.items()))))
+    out = os.environ.get("MELLUM_VERDICTS_OUT")
+    if out:  # demo only (the presenter page shows who decided each value); offsets and answers, never a value
+        rows = [{"file": r, "start": c.start, "end": c.end,
+                 "answer": answers.get((r, c.start, c.end), "not_asked"),
+                 "masked": verdicts.get((r, c.start, c.end))} for r, c in cands]
+        try:
+            Path(out).write_text(json.dumps({"tokens": budget.tokens, "requests": budget.requests, "rows": rows}))
+        except OSError as e:
+            note(f"[elwind] could not write MELLUM_VERDICTS_OUT: {e}")
     return verdicts

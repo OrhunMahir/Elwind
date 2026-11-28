@@ -1,31 +1,50 @@
 # Elwind live demo (runbook)
 
 Goal for the jury: a real agent fixes code in a project full of secrets, and nothing sensitive ever leaves
-the laptop. Three parts, about 3 minutes. Practise once with `VG_OFFLINE=1` (no Mellum2 tokens).
+the laptop. Three parts, about 3 minutes. Practise with `--fake` (no Mellum2 tokens).
 
-## Pitch order: the demo page first, then Air
+## Pitch order: the presenter page first, then Air
 
-```bash
-python3 demo/elwind_view.py --fake   # rehearsal: local stand-in LLM, no key, nothing leaves the laptop
-python3 demo/elwind_view.py          # live: uses MELLUM_KEY from the repo .env (Mellum2 judge + LLM call)
-```
-
-Opens http://127.0.0.1:8765. Six steps, one click (or →/Space) each, ← goes back:
-the task, the secrets turning red with their category, each one becoming a `<SECRET_n>`, the typed password
-masked too, the exact request the LLM gets (checked: 0 real values in it), and the fix written back with the
-real values. Works on a copy of `demo/sample_app`, so nothing needs resetting. Then show the same flow in
-JetBrains Air (section 3 / `acp/README.md`).
-
-### Pitch panel (scores + paste-anything masking)
+One command, one window, two tabs (Live demo and Proof), one server:
 
 ```bash
-python3 demo/pitch_panel.py          # http://127.0.0.1:8790, fully offline, never calls Mellum2
+python3 demo/elwind_view.py --fake   # rehearsal: local stand-in LLM, no key, 0 Mellum2 tokens
+python3 demo/elwind_view.py          # live: MELLUM_KEY from the repo .env (Mellum2 judge + LLM call); agree it with Orhun, log it
 ```
 
-Two tabs. *Live masking*: paste any code, the real gateway (`--route`, no key, exactly the image's offline
-path) masks it; red = secret, green = placeholder, dashed = gray zone Mellum2 would judge online, with a token
-estimate. *Scores*: rules only vs mock Mellum2 vs real Mellum2 on every held-out set, read from
-`demo/pitch_scores.json` (update the numbers there). The panel drops `MELLUM_KEY` from its environment at start.
+Opens http://127.0.0.1:8765 (the next free port if that one is busy; the terminal prints the real one).
+Nothing on the page comes from the network, so it looks the same with Wi-Fi off.
+
+Keys: `1` Live demo, `2` Proof. In the Live demo: → / Space / Enter / PageDown forward, ← / PageUp back, a second press
+skips a running animation. Typing in the task box does not advance; Enter does. In Proof: ← / → switch the editor tabs.
+
+**Live demo, seven steps** (editor in the middle, Elwind Vault on the right, the agent at the bottom):
+
+| Step | What the jury sees |
+|---|---|
+| 1 Task | the file as it is, and the request a developer would type |
+| 2 Find | a scan line runs over the file, every secret gets a red squiggle and its category |
+| 3 Mask (press) | each secret becomes a blue `<SECRET_n>`, top to bottom; the vault fills, grouped by category |
+| 4 Prompt (press) | the typed password is caught too: "You typed" with the squiggle, "Sent as" with the placeholder |
+| 5 Request | exactly what the LLM got, checked: all real values searched in the request, found 0 |
+| 6 Restore (press) | the model's edit with placeholders, changed lines marked green, then the real values back |
+| 7 Re-read (press) | turn 2: the agent opens the file again and gets a fresh masked copy, the new password too |
+
+The vault reveals one value at a time with Touch ID (or a click where there is none), visible for 10 s, copy only
+inside that window. The agent window names the same three steps the ACP agent shows in Air. The top bar says
+`rehearsal · 0 Mellum2 tokens spent` or `live · Mellum2 · N tokens this run` (measured, not estimated).
+
+**Proof tab**: the file of the run you just saw (same placeholders as the Live demo), in three editor tabs
+(original, what the model gets, restored), plus *paste your own*: any code, masked by the real gateway offline.
+*Who decided* lists every value the rules looked at: rule and score, masked by the rules, dropped, or the gray zone
+(amber), with Mellum2's real answer after a live run (`secret`, `not a secret`, `no answer: masked`). Values only
+show their first characters. Right side: the scores from `demo/pitch_scores.json` (update the numbers there) and
+the team's Mellum2 budget. The Proof path never calls Mellum2 and starts its gateway without the key.
+
+`python3 demo/pitch_panel.py` still serves the Proof tab alone (port 8790, fully offline), e.g. on a second laptop.
+
+Works on a copy of `demo/sample_app`, so nothing needs resetting. Then show the same flow in JetBrains Air
+(section 3 / `acp/README.md`).
 
 ## 0. Setup (before the pitch)
 

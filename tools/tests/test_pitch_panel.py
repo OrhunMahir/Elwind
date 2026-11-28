@@ -38,8 +38,8 @@ def main():
                 time.sleep(0.2)
         else:
             sys.exit("FAIL: panel did not start")
-        if "Elwind pitch panel" not in page:
-            fail.append("page title missing")
+        if "Elwind" not in page or "__PROOF_ONLY__" in page or "const PROOF_ONLY = true" not in page:
+            fail.append("page not served as the Proof tab")
         scores = json.loads(op.open(base + "/api/scores", timeout=5).read())
         if not scores["rows"] or len(scores["columns"]) != 3:
             fail.append("score table malformed")
@@ -60,6 +60,25 @@ def main():
                 fail.append(f"{v[:4]}... not masked")
         if "3f2c9e1a7b" not in r["masked"]:
             fail.append("BUILD_SHA (a decoy) was masked")
+        # who decided: one row per value (two rules on one value merge), the gray zone stays masked offline
+        rows = r.get("decisions") or []
+        routes = [d["route"] for d in rows]
+        if routes.count("mask") < 4 or "ask" not in routes:
+            fail.append(f"decision rows: {routes}")
+        if len({(d["start"], d["end"]) for d in rows}) != len(rows):
+            fail.append("the same value appears twice in the decision table")
+        if any(d["route"] == "ask" and (d.get("decided") != "offline" or not d["ph"]) for d in rows):
+            fail.append("gray zone offline: must be the rules' decision and masked")
+        if any(d["route"] in ("mask", "ask") and not d["ph"] for d in rows):
+            fail.append("a masked row has no placeholder")
+        if any(len(d["preview"]) > 9 or "sk_live_4eC3" in d["preview"] for d in rows):
+            fail.append("the decision table shows more than a preview of a value")
+        stripe = [d for d in rows if d["ph"] and "known" in d["kinds"]]
+        if not stripe or stripe[0]["score"] < 0.9:
+            fail.append("Stripe key row missing or not merged with its highest score")
+        proof = json.loads(op.open(base + "/api/proof", timeout=60).read())
+        if proof.get("source") != "offline" or proof.get("leaked") or not proof.get("decisions"):
+            fail.append("/api/proof (the sample, offline) malformed")
         bad = urllib.request.Request(base + "/api/mask", b"{}", {"Content-Type": "application/json",
                                                                 "Origin": "http://evil.example"})
         try:
