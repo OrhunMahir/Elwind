@@ -415,6 +415,9 @@ ulrike ute valerie vera veronika viktoria wiebke yasmin zoe alexandra annika ant
 brigitte carina carla carolin caroline celine christina cornelia diana elif ella emma fabienne fiona
 mila nina noemi paulina pauline ronja sophia stella tessa thea tina vivien helen helene
 """.split())
+PERSON_CUE = re.compile(r"(?i)on-?call|contact|owner|customer|client|manager|send (it )?to|ask\b|call\b|responsible|"
+                        r"employee|tenant|patient|account holder|assignee|reports? to|lead\b|admin(istrator)?\b|"
+                        r"\|\s*[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß]+\s*\||home|address|birthday|born|salary|iban")
 NAME_RE = re.compile(r"\b([A-ZÄÖÜ][a-zäöüß]{1,14})\s+([A-ZÄÖÜ][a-zäöüß]{2,20}(?:-[A-ZÄÖÜ][a-zäöüß]{2,20})?)\b")
 FAKE_PERSON = re.compile(r"(?i)^(john|jane|max|erika|maria|john|richard|joe|jane)\s+(doe|mustermann|musterfrau|roe|"
                          r"public|bloggs|smith)$")
@@ -1174,7 +1177,8 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             full = m.group(0)
             if first.lower() not in FIRST_NAMES or FAKE_PERSON.match(full) or full in ctx.fake_people:
                 continue
-            fc.add(off + m.start(), off + m.end(), 0.6, "name", ln)
+            cue = PERSON_CUE.search(line) or "@" in line or PHONE_RE.search(line) or fc.ext == ".csv"
+            fc.add(off + m.start(), off + m.end(), 0.6 if cue else 0.3, "name", ln)
     # free text / comments: credential word + random token
     if long_line or not CRED_WORDS.search(line):
         return
