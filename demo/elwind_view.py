@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import signal
 import difflib
 import json
 import os
@@ -74,8 +75,10 @@ def segments(orig_line: str, san_line: str, mapping: dict, cats: dict) -> tuple[
     left, right = [], []
     pos = 0
     for m in PH.finditer(san_line):
+        if m.group(0) not in mapping:
+            continue  # placeholder-shaped text the user typed: plain text, not a protected value
         before = san_line[pos:m.start()]
-        val = mapping.get(m.group(0), m.group(0))
+        val = mapping[m.group(0)]
         cat = cats.setdefault(m.group(0), category(val, orig_line))
         left += [{"t": before}, {"t": val, "ph": m.group(0), "cat": cat}]
         right += [{"t": before}, {"t": m.group(0), "ph": m.group(0), "cat": cat}]
@@ -120,6 +123,7 @@ class Demo:
     def __init__(self, project: Path, edit: str, fake: bool):
         self.project, self.edit, self.fake = project, edit, fake
         self.lock = threading.Lock()
+        self.plock = threading.Lock()  # Proof tab: its own lock, so it answers while a run waits on the LLM
         self.vault: dict = {}  # placeholder -> value of the last run, in memory only (hold-to-reveal)
         self.vault2: dict = {}  # the same for turn 2 (re-read): a fresh mapping, other numbers
         self.last = None  # (work dir, restored project, sanitizer flag, real values) of the last run, for re-read
@@ -146,8 +150,15 @@ class Demo:
             return self._run(task)
 
     def _run(self, task: str) -> dict:
-        t0 = time.monotonic()
         work = Path(tempfile.mkdtemp(prefix="elwind-view-"))
+        try:
+            return self._turn(task, work)
+        except BaseException:
+            shutil.rmtree(work, ignore_errors=True)  # a failed gateway/restore leaves no copy with real values
+            raise
+
+    def _turn(self, task: str, work: Path) -> dict:
+        t0 = time.monotonic()
         raw, shadow, mp, rest = work / "raw", work / "shadow", work / "mapping.json", work / "restored"
         shutil.copytree(self.project, raw, ignore=shutil.ignore_patterns(*SKIP))
         (raw / PROMPT_FILE).write_text(task + "\n")  # the typed message shares placeholders with the code
@@ -180,7 +191,7 @@ class Demo:
                 f"Return the complete new content of {self.edit} in one fenced code block.")
         request = SYS_MSG + "\n\n" + user
         leaked = sorted({v for v in mapping.values() if len(v) >= 4 and v in request})
-        sent_ph = set(PH.findall(request))  # what this request protects (the repo-wide map can hold more)
+        sent_ph = set(PH.findall(request)) & set(mapping)  # what this request protects (the repo-wide map can hold more)
         cats = {k: v for k, v in cats.items() if k in sent_ph}
         verdicts = None  # rehearsal or VG_OFFLINE: router offline, the rules decide the gray zone
         if flag == "--mellum":
@@ -193,11 +204,12 @@ class Demo:
         for p in sorted(raw.rglob("*")):
             if p.is_file() and p.name != PROMPT_FILE:
                 files_in[str(p.relative_to(raw))] = p.read_bytes().decode("utf-8", "surrogateescape")
-        self.proof_src = {"rel": self.edit, "text": (raw / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
-                          "masked": (shadow / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
-                          "mapping": mapping, "files": files_in, "ms": round(t_san * 1000), "verdicts": verdicts,
-                          "tokens": mellum_tokens}
-        self.proof_cache = None
+        with self.plock:
+            self.proof_src = {"rel": self.edit, "text": (raw / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
+                              "masked": (shadow / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
+                              "mapping": mapping, "files": files_in, "ms": round(t_san * 1000), "verdicts": verdicts,
+                              "tokens": mellum_tokens}
+            self.proof_cache = None
         t1 = time.monotonic()
         llm_tokens = 0
         try:
@@ -243,7 +255,7 @@ class Demo:
 
     def proof(self) -> dict | None:
         """the Proof tab for the run the Live demo just did: same file, same placeholders"""
-        with self.lock:
+        with self.plock:
             src = self.proof_src
             if not src:
                 return None
@@ -465,6 +477,7 @@ def main():
     load_env()
     demo = Demo(a.project.resolve(), a.edit, a.fake)
     atexit.register(lambda: demo.last and shutil.rmtree(demo.last[0], ignore_errors=True))
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # atexit runs on SIGTERM too: the work copy goes
     serve(demo, a.port, not a.no_browser)
 
 
