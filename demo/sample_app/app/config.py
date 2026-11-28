@@ -1,4 +1,4 @@
-"""Billing service settings (demo project for VeilGate; every value here is fake)."""
+"""Billing service settings (demo project for Elwind; every value here is fake)."""
 import os
 
 DB_URL = "postgres://billing:Wq7!vR2pLx9z@billing-db-01.corp.elwind-internal.net:5432/billing"

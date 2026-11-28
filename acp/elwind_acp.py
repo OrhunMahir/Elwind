@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""VeilGate as an ACP agent (Agent Client Protocol, JSON-RPC 2.0 over stdio) for JetBrains Air.
+"""Elwind as an ACP agent (Agent Client Protocol, JSON-RPC 2.0 over stdio) for JetBrains Air.
 
-The user chats in Air as usual. For every prompt VeilGate
+The user chats in Air as usual. For every prompt Elwind
   1. sanitizes the workspace into a shadow copy and masks the prompt itself (same placeholders),
   2. hands the masked prompt to the agent behind it, which only ever works on the shadow copy:
-       VG_DOWNSTREAM="claude -p"     any CLI agent; the masked prompt is appended as the last argument
+       VG_DOWNSTREAM="aider --yes --message"     any CLI agent; the masked prompt is appended as the last argument
        (unset)                        built-in: OpenAI-compatible chat at LLM_URL/LLM_KEY/LLM_MODEL
                                       (falls back to Mellum2 with MELLUM_KEY)
   3. restores the files the agent changed back into the real workspace and the answer back into the chat.
 
 ~/.jetbrains/acp.json:
-  {"VeilGate": {"command": "python3", "args": ["/path/to/Elwind/acp/veilgate_acp.py"],
-                "env": {"MELLUM_KEY": "...", "VG_DOWNSTREAM": "claude -p"}}}
+  {"Elwind": {"command": "python3", "args": ["/path/to/Elwind/acp/elwind_acp.py"],
+                "env": {"MELLUM_KEY": "...", "VG_DOWNSTREAM": "aider --yes --message"}}}
 
 Standard library only. Logs go to stderr (Air shows them in the agent log), never stdout.
 """
@@ -39,7 +39,7 @@ OUT_LOCK = threading.Lock()
 
 
 def log(*a):
-    print("[veilgate-acp]", *a, file=sys.stderr, flush=True)
+    print("[elwind-acp]", *a, file=sys.stderr, flush=True)
 
 
 def send(msg: dict):
@@ -69,7 +69,7 @@ def snapshot(d: Path) -> dict:
     return {str(p.relative_to(d)): hashlib.sha256(p.read_bytes()).hexdigest() for p in d.rglob("*") if p.is_file()}
 
 
-PROMPT_FILE = ".veilgate-prompt.md"
+PROMPT_FILE = ".elwind-prompt.md"
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".idea", "build", "dist", ".gradle", "target"}
 
 
@@ -83,7 +83,7 @@ class Session:
     def __init__(self, cwd: str):
         self.id = "vg-" + uuid.uuid4().hex[:12]
         self.cwd = Path(cwd).resolve()
-        self.work = Path(tempfile.mkdtemp(prefix="veilgate-acp-"))
+        self.work = Path(tempfile.mkdtemp(prefix="elwind-acp-"))
         self.history: list[dict] = []  # restored (real) text, masked again on every turn
         self.cancelled = False
 
@@ -146,7 +146,7 @@ SYSTEM = ("You are a coding assistant working on a project. Values written as <S
 
 def run_turn(s: Session, blocks: list) -> str:
     tid = "sanitize-" + uuid.uuid4().hex[:6]
-    tool(s.id, tid, "VeilGate: sanitizing workspace", "in_progress", kind="read", new=True)
+    tool(s.id, tid, "Elwind: sanitizing workspace", "in_progress", kind="read", new=True)
     user_real = prompt_text(blocks)
     shadow, mp, user_masked = s.sanitize(user_real)
     n_prompt = len(PH.findall(user_masked))
@@ -181,7 +181,7 @@ def run_turn(s: Session, blocks: list) -> str:
     changed = [f for f, h in after.items() if before.get(f) != h]
     if changed:
         tid3 = "restore-" + uuid.uuid4().hex[:6]
-        tool(s.id, tid3, f"VeilGate: restoring {len(changed)} changed file(s)", "in_progress", kind="edit", new=True)
+        tool(s.id, tid3, f"Elwind: restoring {len(changed)} changed file(s)", "in_progress", kind="edit", new=True)
         rest = s.work / "restored"
         shutil.rmtree(rest, ignore_errors=True)
         subprocess.run([sys.executable, str(GW), "restore", "--in", str(shadow), "--out", str(rest), "--map", str(mp)],
@@ -208,7 +208,7 @@ def handle(msg: dict):
                                          "promptCapabilities": {"image": False, "audio": False,
                                                                 "embeddedContext": True}},
                    "authMethods": [],
-                   "agentInfo": {"name": "veilgate", "title": "VeilGate (Elwind)", "version": "0.1.0"}}
+                   "agentInfo": {"name": "elwind", "title": "Elwind", "version": "0.1.0"}}
         elif method == "authenticate":
             res = {}
         elif method == "session/new":

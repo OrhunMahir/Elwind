@@ -1,7 +1,7 @@
-"""VeilGate demo: put any coding agent behind the gateway.
+"""Elwind demo: put any coding agent behind the gateway.
 
-    python3 demo/veilgate_wrap.py --project ~/code/myapp -- claude -p "fix the db retry logic"
-    python3 demo/veilgate_wrap.py --project demo/sample_app --edit app/config.py "add a timeout to the db client"
+    python3 demo/elwind_wrap.py --project ~/code/myapp -- aider --yes --message "fix the db retry logic"
+    python3 demo/elwind_wrap.py --project demo/sample_app --edit app/config.py "add a timeout to the db client"
 
 1. sanitize   the project into a shadow copy (secrets -> <SECRET_n>, mapping stays local)
 2. agent      runs on the shadow copy only: the agent / cloud LLM never sees a real value
@@ -84,7 +84,7 @@ def main():
     ap.add_argument("rest", nargs=argparse.REMAINDER, help="task, or -- agent command ...")
     a = ap.parse_args()
     proj = a.project.resolve()
-    work = Path(tempfile.mkdtemp(prefix="veilgate-"))
+    work = Path(tempfile.mkdtemp(prefix="elwind-"))
     shadow, mp, outbox = work / "shadow", work / "mapping.json", work / "outbox"
     outbox.mkdir()
     gw_args = ["--mellum"] if os.environ.get("MELLUM_KEY") and not os.environ.get("VG_OFFLINE") else ["--route"]
