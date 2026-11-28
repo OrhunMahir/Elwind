@@ -211,7 +211,7 @@ def key_class(key: str) -> str:
         return "none"
     if re.search(r"(?i)public|publishable|^_g[a-z]{1,3}$|^utm_|analytics|tracking", k):
         return "safe"
-    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token)$", k):
+    if SAFE_KEY.search(k) and not re.search(r"(?i)(secret|passw|token|session_?id|sess_?id|sid)$", k):
         return "safe"
     if STRONG_KEY.search(k):
         return "strong"
@@ -846,21 +846,40 @@ def split_vars(fc: FileCtx):
                 fc.add(s0, e0, sc, "splitvar", text.count("\n", 0, s0) + 1)
 
 
+class _SubMatch:
+    """an ASSIGN_RE match inside a value, with offsets shifted to the outer line"""
+
+    def __init__(self, m, base):
+        self.m, self.base = m, base
+
+    def group(self, g):
+        return self.m.group(g)
+
+    def start(self, g=0):
+        return self.m.start(g) + self.base
+
+    def end(self, g=0):
+        return self.m.end(g) + self.base
+
+
 def assign_matches(line: str):
-    """ASSIGN_RE matches, also inside quoted values that hold more key=value / "k":"v" pairs (JSON in a YAML
-    string, cookies, query strings)."""
-    pos, n = 0, 0
-    while pos < len(line) and n < 400:
-        m = ASSIGN_RE.search(line, pos)
-        if not m:
-            return
-        n += 1
-        yield m
+    """ASSIGN_RE matches, plus one level inside quoted values that hold more pairs (JSON inside a YAML
+    string, cookies, query strings). Bounded: values over 600 chars are not re-scanned."""
+    for m in ASSIGN_RE.finditer(line):
         v = m.group("val") or ""
-        nest = len(line) <= 2000 and re.search(r"[:=]", v) and m.start("val") > m.start()
-        pos = m.start("val") if nest else m.end()
-        if pos <= m.start():
-            pos = m.start() + 1
+        if m.group("q"):
+            yield m
+            if 6 < len(v) <= 600 and re.search(r"[:=]", v):
+                base = m.start("val")
+                for sm in ASSIGN_RE.finditer(v):
+                    yield _SubMatch(sm, base)
+        elif "=" in v.rstrip("=") and re.match(r"^[A-Za-z_][\w.-]*=", v):
+            # bare `Cookie: a=1; b=2` / `?x=1&y=2`: the pairs are the assignments, not the whole run
+            base = m.start("val")
+            for sm in ASSIGN_RE.finditer(line[base:base + 600]):
+                yield _SubMatch(sm, base)
+        else:
+            yield m
 
 
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
