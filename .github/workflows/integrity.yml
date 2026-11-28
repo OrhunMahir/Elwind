@@ -55,7 +55,6 @@ jobs:
           diff organizers/docker_gateway.sh "$RUNNER_TEMP/docker_gateway.sh" || true
       - name: unit tests through the image
         run: GATEWAY_CMD="$RUNNER_TEMP/docker_gateway.sh elwind-gw" python3 -m unittest tests.test_contract -v
-        run: python3 -m unittest tests.test_contract -v
       - name: contract on a dev sample through docker_gateway.sh (no network)
         run: |
           python3 tools/integrity_check.py --gateway "$RUNNER_TEMP/docker_gateway.sh elwind-gw" \

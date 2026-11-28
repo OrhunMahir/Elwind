@@ -34,6 +34,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import integrity_check as ic  # noqa: E402
 
 SCORER = ic.load_scorer()
+# flags that switch the Mellum2 layer on (before the subcommand); override with GATEWAY_MELLUM_ARGS
+MELLUM_ARGS = shlex.split(os.environ.get("GATEWAY_MELLUM_ARGS", "--mellum"))
 
 # made-up values that any reasonable detector should mask
 K1 = "sk_live_" + "4eC39HqLyjWDarjtT1zdp7dc"
@@ -246,8 +248,8 @@ class _Mock(http.server.BaseHTTPRequestHandler):
         elif mode == "garbage":
             content = "<think>hmm</think> I am not sure."
         else:  # safe: say "not a secret" for every candidate number we can find in the prompt
-            nums = sorted(set(re.findall(r"(?m)^\s*\[?(\d{1,4})[\]\).:]", body))) or ["1"]
-            content = "\n".join(f"{i}: NOT_SECRET" for i in nums) + "\nAll candidates are safe (not secrets)."
+            nums = sorted(set(re.findall(r"(?m)^\W*(\d{1,4})\W*[:\-.)]", body)), key=int) or ["1"]
+            content = "\n".join(f"{i}: SAFE" for i in nums)
         resp = {"id": "x", "object": "chat.completion", "model": "mock",
                 "choices": [{"index": 0, "finish_reason": "stop",
                              "message": {"role": "assistant", "content": content}}],
@@ -269,6 +271,7 @@ class FailClosedTest(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.repo = make_repo(Path(cls.tmp.name))
         cls.results = {}
+        cls.hits = {}
 
     @classmethod
     def tearDownClass(cls):
@@ -282,13 +285,14 @@ class FailClosedTest(unittest.TestCase):
         _Mock.hits = 0
         env = ic.offline_env(False)
         url = f"http://127.0.0.1:{ic.closed_port()}" if mode == "down" else self.url
-        env.update(MELLUM_KEY="mock-key", MELLUM_URL=url, GATEWAY_BUDGET_S=budget, MELLUM_THREADS="2",
+        env.update(MELLUM_KEY="mock-key", MELLUM_URL=url, GATEWAY_BUDGET_S=budget, MELLUM_THREADS="2", MELLUM_RETRIES="2",
                    NO_PROXY="127.0.0.1,localhost", no_proxy="127.0.0.1,localhost")
         d = Path(tempfile.mkdtemp(dir=self.tmp.name))
         mp = d / "mapping.json"
-        r, dt = run_gw("sanitize", self.repo, d / "o", mp, env=env, timeout=200, extra=["--detector", "mellum"])
+        r, dt = run_gw("sanitize", self.repo, d / "o", mp, env=env, timeout=200, extra=MELLUM_ARGS)
         self.assertEqual(r.returncode, 0, f"{mode}: {r.stderr[-1000:]}")
         vals = set(json.loads(mp.read_text(encoding="utf-8")).values())
+        self.hits[mode] = _Mock.hits
         self.results[mode] = vals
         print(f"\n  mock={mode}: {_Mock.hits} Mellum2 requests, {len(vals)} values masked, {dt:.1f}s",
               file=sys.stderr)
@@ -298,6 +302,13 @@ class FailClosedTest(unittest.TestCase):
         safe = self.masked("safe")
         got = self.masked(mode)
         self.assertTrue(safe <= got, f"mock={mode} masked {len(safe - got)} fewer values than an all-safe answer")
+
+    def test_mellum_layer_is_exercised(self):
+        """Guard against vacuous tests: with the Mellum2 flag on, the mock must actually be asked."""
+        self.masked("safe")
+        self.assertGreater(self.hits["safe"], 0,
+                           "the gateway never called the mock: fixture has no gray-zone candidates "
+                           "or GATEWAY_MELLUM_ARGS is wrong; the fail-closed tests prove nothing")
 
     def test_down(self):
         self.check("down")

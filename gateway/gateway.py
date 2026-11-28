@@ -14,11 +14,14 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import os
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import rules  # noqa: E402
+import router  # noqa: E402
 
 PLACEHOLDER = re.compile(r"<SECRET_(\d+)>")
 
@@ -42,10 +45,59 @@ def merge(spans):
     return out
 
 
-def sanitize(src: Path, dst: Path, map_path: Path, detector: str):
+def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: float) -> dict:
+    """rules candidates -> spans to mask. Without router/Mellum2 this is exactly rules.resolve()."""
+    if not use_router and not use_mellum:
+        return {rel: rules.resolve(cs) for rel, cs in cands.items()}
+    spans, gray = {}, []
+    for rel, cs in cands.items():
+        keep = spans.setdefault(rel, [])
+        for c in cs:
+            r = router.route(c, rules.MASK)
+            if r == "mask":
+                keep.append((c.start, c.end))
+            elif r == "ask":
+                gray.append((rel, c))
+    verdicts = {}
+    if use_mellum and gray:
+        import mellum
+        verdicts = mellum.decide(gray, files, t0, priority=router.priority)
+    for rel, c in gray:
+        v = verdicts.get((rel, c.start, c.end))
+        if v is None:
+            v = router.fallback(c, rules.MASK)
+        if v:
+            spans[rel].append((c.start, c.end))
+    if os.environ.get("VG_PROPAGATE", "1") == "1":
+        propagate(files, spans)
+    return spans
+
+
+def propagate(files: dict, spans: dict, min_len: int = int(os.environ.get("VG_PROP_MIN", 20))):
+    """A value masked once is masked at every other exact occurrence in the repo (no trace left anywhere)."""
+    vals = set()
+    for rel, ss in spans.items():
+        t = files[rel]
+        for s, e in ss:
+            v = t[s:e]
+            if len(v) >= min_len and "\n" not in v:
+                vals.add(v)
+    if not vals:
+        return
+    alts = sorted(vals, key=len, reverse=True)
+    for i in range(0, len(alts), 500):
+        rx = re.compile(r"(?<![\w])(?:" + "|".join(re.escape(v) for v in alts[i:i + 500]) + r")(?![\w])")
+        for rel, t in files.items():
+            hits = [m.span() for m in rx.finditer(t)]
+            if hits:
+                spans.setdefault(rel, []).extend(hits)
+
+
+def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=False, use_mellum=False):
+    t0 = time.monotonic()
     files = {str(p.relative_to(src)): read(p) for p in sorted(src.rglob("*")) if p.is_file()}
     cands, _ctx = rules.detect(files)
-    spans = {rel: rules.resolve(cs) for rel, cs in cands.items()}
+    spans = decide(files, cands, use_router, use_mellum, t0)
     value_to_ph, mapping = {}, {}
     # placeholder-shaped text already in the input must not get a mapping entry, or restore rewrites it
     taken = {m.group(0) for t in files.values() for m in PLACEHOLDER.finditer(t)}
@@ -81,6 +133,8 @@ def restore(src: Path, dst: Path, map_path: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--detector", default="rules")
+    ap.add_argument("--route", action="store_true", help="use gateway/routing.json buckets (offline gray-zone fallback)")
+    ap.add_argument("--mellum", action="store_true", help="ask Mellum2 about the gray zone (needs MELLUM_KEY)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("sanitize", "restore"):
         p = sub.add_parser(name)
@@ -89,7 +143,8 @@ def main():
         p.add_argument("--map", dest="map", required=True, type=Path)
     a = ap.parse_args()
     if a.cmd == "sanitize":
-        sanitize(a.src, a.dst, a.map, a.detector)
+        use_m = (a.mellum or os.environ.get("VG_MELLUM") == "1") and bool(os.environ.get("MELLUM_KEY"))
+        sanitize(a.src, a.dst, a.map, a.detector, use_router=a.route or use_m, use_mellum=use_m)
     else:
         restore(a.src, a.dst, a.map)
 
