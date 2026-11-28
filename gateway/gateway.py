@@ -96,7 +96,11 @@ def propagate(files: dict, spans: dict, min_len: int = int(os.environ.get("VG_PR
 def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=False, use_mellum=False):
     t0 = time.monotonic()
     files = {str(p.relative_to(src)): read(p) for p in sorted(src.rglob("*")) if p.is_file()}
-    cands, ctx = rules.detect(files)
+    if use_mellum:  # Mellum2 reads the repo's docs once (internal zones, networks, people), then the rules run
+        import context
+        cands, ctx = context.detect(files, t0)
+    else:
+        cands, ctx = rules.detect(files)
     spans = decide(files, cands, use_router, use_mellum, t0, ctx)
     value_to_ph, mapping = {}, {}
     # placeholder-shaped text already in the input must not get a mapping entry, or restore rewrites it

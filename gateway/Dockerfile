@@ -6,5 +6,5 @@
 # (or with no network) the rules decide, so the image never fails because Mellum2 is unreachable.
 FROM python:3.12-slim
 WORKDIR /app
-COPY gateway.py rules.py router.py mellum.py routing.json /app/
+COPY gateway.py rules.py router.py mellum.py context.py routing.json /app/
 ENTRYPOINT ["python", "/app/gateway.py", "--mellum"]

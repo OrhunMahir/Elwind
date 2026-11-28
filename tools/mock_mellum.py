@@ -44,15 +44,83 @@ def parse_items(prompt):
 
 
 def load_truth(bench: Path):
-    secrets, decoys = set(), set()
+    secrets, decoys, by_repo = set(), set(), {}
     for lab in bench.rglob("*.labels.json"):
         d = json.loads(lab.read_text())
+        infra, dec = {}, set()
         for s in d["secrets"]:
             secrets.update(f for f in s["forms"] if f and len(f) >= 3)
+            if s["category"] in ("Internal Host", "Internal IP"):
+                for f in s["forms"]:
+                    infra[f] = s["category"]
+            elif s["category"].startswith("PII"):
+                for f in s["forms"]:
+                    infra[f] = "PII"
         for x in d["decoys"]:
             if x.get("value"):
                 decoys.add(x["value"])
-    return secrets, decoys
+                dec.add(x["value"])
+        if infra:
+            by_repo[d["repo"]] = (infra, dec)
+    return secrets, decoys, by_repo
+
+
+HOSTLIKE = re.compile(r"^(?:[a-z0-9-]+\.)+[a-z]{2,}$")
+IPLIKE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
+NAMELIKE = re.compile(r"^[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß-]+$")
+
+
+def context_answer(st, prompt, rng, accuracy, mode="noisy"):
+    """the repo-docs prompt of gateway/context.py: list the labelled facts that occur in the shown lines.
+    mode "noisy": each fact is left out with probability 1 - accuracy, or (half of those) given the opposite kind.
+    mode "wrong": plausible but wrong on purpose: public hosts and IPs listed as internal, internal hosts as
+    public, the domains of public hosts as internal zones, real people as invented, internal nets left out."""
+    shown = prompt.split("Lines:", 1)[-1]
+    # which repo is this? the one whose labelled internal hosts/IPs occur most in the shown lines
+    best, hits = None, 0
+    for repo, (infra, _dec) in st.by_repo.items():
+        n = sum(1 for v in infra if v in shown)
+        if n > hits:
+            best, hits = repo, n
+    if best is None:
+        return []
+    infra, dec = st.by_repo[best]
+    facts = []
+    if mode == "wrong":
+        out = []
+        for v, cat in infra.items():
+            if v in shown and cat == "Internal Host":
+                out.append(f"PUBLIC_HOST: {v}")
+            elif v in shown and cat == "PII" and NAMELIKE.match(v):
+                out.append(f"FAKE_PERSON: {v}")
+        for v in dec:
+            if v in shown and HOSTLIKE.match(v):
+                out.append(f"INTERNAL_HOST: {v}")
+                out.append(f"INTERNAL_ZONE: {'.'.join(v.split('.')[-2:])}")
+            elif v in shown and IPLIKE.match(v):
+                out.append(f"INTERNAL_NET: {v}")
+        return sorted(set(out))
+    for v, cat in infra.items():
+        if v in shown and cat != "PII":
+            facts.append(("INTERNAL_NET" if cat == "Internal IP" else "INTERNAL_HOST", v))
+    for v in dec:
+        if v in shown:
+            if HOSTLIKE.match(v):
+                facts.append(("PUBLIC_HOST", v))
+            elif IPLIKE.match(v):
+                facts.append(("PUBLIC_IP", v))
+            elif NAMELIKE.match(v):
+                facts.append(("FAKE_PERSON", v))
+    flip = {"INTERNAL_HOST": "PUBLIC_HOST", "PUBLIC_HOST": "INTERNAL_HOST", "INTERNAL_NET": "PUBLIC_IP",
+            "PUBLIC_IP": "INTERNAL_NET", "FAKE_PERSON": None}
+    out = []
+    for k, v in sorted(facts):
+        if rng.random() > accuracy:
+            if rng.random() < 0.5 and flip[k]:
+                out.append(f"{flip[k]}: {v}")
+            continue
+        out.append(f"{k}: {v}")
+    return out
 
 
 class State:
@@ -61,7 +129,7 @@ class State:
         self.lock = threading.Lock()
         self.window = deque()  # (time, tokens)
         self.rng = random.Random(a.seed)
-        self.secrets, self.decoys = load_truth(Path(a.labels))
+        self.secrets, self.decoys, self.by_repo = load_truth(Path(a.labels))
         self.secret_index = {}
         for f in self.secrets:  # index by 8-char chunks for fast overlap lookups
             for i in range(0, max(1, len(f) - 7), 4):
@@ -98,9 +166,10 @@ class H(BaseHTTPRequestHandler):
         a = st.a
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
         prompt = body["messages"][-1]["content"]
-        items = parse_items(prompt)
+        is_ctx = "INTERNAL_ZONE:" in prompt
+        items = [] if is_ctx else parse_items(prompt)
         pt = len(prompt) // 3
-        ct = 260 * len(items) + 10
+        ct = 900 if is_ctx else 260 * len(items) + 10
         now = time.monotonic()
         with st.lock:
             while st.window and st.window[0][0] < now - 60:
@@ -122,7 +191,10 @@ class H(BaseHTTPRequestHandler):
             st.total["tokens"] += pt + ct
             fail = st.rng.random() < a.fail
             empty = st.rng.random() < a.empty
-            lines = []
+            lines = context_answer(st, prompt, st.rng, a.accuracy if a.ctx_accuracy is None else a.ctx_accuracy,
+                                   a.ctx_mode) if is_ctx else []
+            if is_ctx and not lines:
+                lines = ["NONE"]
             for n, v in items:
                 if st.rng.random() < a.drop:
                     continue
@@ -143,6 +215,8 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--labels", default="bench/dev")
     ap.add_argument("--accuracy", type=float, default=1.0)
+    ap.add_argument("--ctx-accuracy", type=float, default=None, help="accuracy of the docs answer (default --accuracy)")
+    ap.add_argument("--ctx-mode", choices=["noisy", "wrong"], default="noisy", help="docs answer: noisy or wrong on purpose")
     ap.add_argument("--speed", type=float, default=20.0, help="time compression; 1 = real Mellum2 speed")
     ap.add_argument("--rpm", type=int, default=10_000)
     ap.add_argument("--tpm", type=int, default=10_000_000)
