@@ -605,6 +605,14 @@ class FileCtx:
         self.repo = repo_ctx
         self.cands: list[Cand] = []
         self.text_resource = is_text_resource(rel, text)
+        self.cur_ln = 0
+        self._user_lines = None
+
+    def near_user(self, ln: int) -> bool:
+        if self._user_lines is None:
+            self._user_lines = {i for i, _, l in line_spans(self.text) if USER_KEY_RE.search(l)} \
+                if len(self.text) < 2_000_000 else set()
+        return any(i in self._user_lines for i in range(ln - 2, ln + 3) if i != ln)
 
     def add(self, s, e, score, kind, ln, **meta):
         if e <= s:
@@ -627,9 +635,16 @@ class RepoCtx:
         self.company_domains: set[str] = set()
 
 
+DOC_HOSTS = os.environ.get("DOC_HOSTS", "0") == "1"  # measured: costs precision, no recall on fresh paraphrases
 ZONE_HINT = re.compile(r"(?i)(our own machines|private zone|internal zone|not reachable|none of these are reachable|"
                        r"internal only|internal hosts|our servers|belongs? to us|our zone|our network|"
-                       r"intranet|behind the vpn|private network|internal network)")
+                       r"intranet|behind the vpn|private network|internal network|"
+                       r"\binternal (?:only|use|hosts?|services?|machines?|zone|domain|dns)\b|"
+                       r"\bprivate (?:zone|domain|dns|hosts?|subnet|range|block)\b|not (?:publicly )?(?:reachable|exposed|accessible|routable|public)|"
+                       r"only (?:from|inside|within|via|over) (?:the )?(?:vpn|office|intranet|lan|our)|behind (?:the |our )?"
+                       r"(?:vpn|firewall|bastion|nat)|on-?prem|self-?hosted|we (?:run|operate|host|own)|owned by us|"
+                       r"\bours\b|our (?:own )?(?:hosts?|machines?|boxes|infrastructure|infra|domain|subnet|range|block|"
+                       r"address(?:es)?|ips?|datacenter|data center))")
 NET_RE = re.compile(r"\b(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/\d{1,2})\b")
 
 
@@ -642,9 +657,20 @@ def mine_repo(files: dict) -> RepoCtx:
             low = line.lower()
             if ZONE_HINT.search(line):
                 for m in re.finditer(r"`([a-z0-9.-]+\.[a-z]{2,})`|zone\s+[`'\"]?([a-z0-9.-]+\.[a-z]{2,})", line, re.I):
-                    z = (m.group(1) or m.group(2)).lower()
+                    z0 = m.group(1) or m.group(2)
+                    z = z0.lower()
+                    if z0 != z or not TLD_OK.search(z) or FILE_EXT_TLD.search(z) or re.search(
+                            r"your|(^|\.)my|example|sample|placeholder|domain\.(com|tld)|\.tld$|"
+                            r"^(config|settings|app|src|lib|test|tests|module)\.", z):
+                        continue  # `SHA.new`, `agent.deepLivenessProbe`: code names, not DNS zones
                     if not PUBLIC_DOMAINS.search(z):
                         ctx.internal_zones.add(z)
+                if DOC_HOSTS and not re.search(
+                        r"(?i)\bnot ours\b|third[- ]party|vendor|they (?:run|operate)|public|external", line):
+                    for hm in HOST_RE.finditer(line):
+                        h = hm.group(1).lower()
+                        if h.count(".") >= 2 and not PUBLIC_DOMAINS.search(h) and not FILE_EXT_TLD.search(h):
+                            ctx.internal_hosts.add(h)
                 for m in NET_RE.finditer(line):
                     try:
                         ctx.internal_nets.append(ipaddress.ip_network(m.group(1), strict=False))
@@ -807,6 +833,9 @@ NEUTRAL_LETTERS = os.environ.get("NEUTRAL_LETTERS", "1") == "1"
 PW_KEY = re.compile(r"(?i)passw|passwd|pwd|(^|[_\-.])pw($|[_\-.])|pass($|[_\-.]|word)|passphrase|_pass$|^pass")
 
 
+CRED_NEIGHBOR = os.environ.get("CRED_NEIGHBOR", "0") == "1"  # measured: val -0.01, synth +0.01: off
+USER_KEY_RE = re.compile(r"(?i)(?:^|[\s\"'{,(_.-])(user(?:name)?|login|account|uid|principal|benutzer|kullanici|usuario|"
+                         r"utilisateur|db_?user|admin_?user)[\"']?\s*(?::=|=>|[:=])\s*\S")
 NEUTRAL_PWSHAPE = os.environ.get("NEUTRAL_PWSHAPE", "1") == "1"
 
 
@@ -891,6 +920,8 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if r >= 0.85:
         return 0.85
     if NEUTRAL_PWSHAPE and ctx is not None and not ctx.text_resource and pw_shaped(v):
+        if CRED_NEIGHBOR and ctx.near_user(ctx.cur_ln):
+            return 0.6  # next to a user / login / account line: a credential pair, whatever the key is called
         return 0.45  # gray: password shape under a renamed key (masking it outright cost val -0.6, heldout_dev -1.2)
     if NEUTRAL_LETTERS and len(v) >= 8 and v.isalpha() and v.islower() and not pronounceable(v) and ctx is not None \
             and not ctx.text_resource:
@@ -1039,6 +1070,7 @@ def unescape_view(s: str) -> str:
 
 
 def detect_line(fc: FileCtx, ln: int, off: int, line: str):
+    fc.cur_ln = ln
     ctx = fc.repo
     is_comment = bool(COMMENT_START.match(line))
     long_line = len(line) > 600
