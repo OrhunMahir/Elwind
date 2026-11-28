@@ -459,7 +459,7 @@ def line_spans(text: str):
 
 
 # quoted string literals on a line
-STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q)).)*)(?P=q)")
+STR_RE = re.compile(r"(?P<q>\"|'|`)(?P<v>(?:\\.|(?!(?P=q))[^\\\n])*)(?P=q)")
 
 # key  op  value  (value quoted or bare)
 ASSIGN_RE = re.compile(
@@ -467,13 +467,13 @@ ASSIGN_RE = re.compile(
     r"(?:(?:new\s+)?(?![\w.]*(?i:get|set|load|read|fetch|request|create|generate|parse|format|build|compute|hash|"
     r"encrypt|decrypt|sign|check|verify|validate|assert|expect|contains|starts|ends|equals|lookup|find|query|call|"
     r"invoke|exec|run|send|post|put|open|connect|login|auth))[A-Za-z_][\w.]*\(\s*)?"  # String("x"), new Credential("x")
-    r"(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q)).)*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
+    r"(?P<q>[\"'`])?(?P<val>(?(q)(?:\\.|(?!(?P=q))[^\\\n])*|[^\s,;)\]}\"'`<>]+))(?(q)(?P=q))")
 XML_ELEM_RE = re.compile(r"<(?P<key>[A-Za-z_][\w.\-:]*)(?:\s[^>]*)?>(?P<val>[^<>\n]{4,200})</(?P=key)>")
 CLI_FLAG_RE = re.compile(r"(?:^|\s)(?P<key>--?[A-Za-z][\w\-]*)(?:=|\s+)(?P<q>[\"']?)(?P<val>[^\s\"']{4,})(?P=q)")
-SETTER_RE = re.compile(r"\.(?:set|with|put)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
+SETTER_RE = re.compile(r"\.(?:set|with|put)(?P<key>[A-Z]\w*)\(\s*(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
 PUTKV_RE = re.compile(r"(?:put|set|setenv|Setenv|setProperty|add|header|setHeader|append|define|const_set|putenv|"
                       r"set_config|config|configure|env)\(\s*[\"'](?P<key>[\w.\-]+)[\"']\s*,"
-                      r"\s*(?:[A-Za-z_][\w.]*\(\s*)?(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q)).)+)(?P=q)")
+                      r"\s*(?:[A-Za-z_][\w.]*\(\s*)?(?P<q>[\"'])(?P<val>(?:\\.|(?!(?P=q))[^\\\n])+)(?P=q)")
 AUTH_HDR_RE = re.compile(
     r"(?i)\b(?:basic|bearer|ntlm|negotiate|digest|token|apikey|api-key|sso-key|key)\s+([A-Za-z0-9+/=._~\-]{8,}=*)")
 URL_CRED_RE = re.compile(r"(?i)\b[a-z][a-z0-9+.\-]*://(?P<user>[^\s:/@\"'<>]{1,64}):(?P<pw>[^\s@/\"'<>]{1,128})@"

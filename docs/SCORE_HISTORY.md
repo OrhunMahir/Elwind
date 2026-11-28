@@ -46,3 +46,16 @@ Score = 100 × F1(recall, decoy precision) × integrity (organizers/score.py).
 | 11-28 11:58 | rules v27 | val | 88.77 | 0.9147 | 0.8623 | 1.0 | 0 | |
 | 11-28 12:01 | rules v28 | tune | 92.27 | 0.9324 | 0.9131 | 1.0 | 0 | |
 | 11-28 12:01 | rules v28 | val | 89.85 | 0.9147 | 0.8829 | 1.0 | 0 | |
+| 11-28 12:01 | rules v29 (person-name context) | val | 90.49 | 0.9147 | 0.8954 | 1.0 | 0 | name recall unchanged (recall 0.9147 before and after) |
+| 11-28 12:04 | rules v30 (= main 8c4c3da) | val | 90.74 | 0.9147 | 0.9002 | 1.0 | 0 | |
+
+From here every rules change is reported on four sets (anti-overfit protocol): `val` (dev split),
+`synth` (holdout_synth seed 2026, PR #16 generator; optimistic for rules that targeted its classes),
+`heldout_dev` / `heldout_blind` (101 CredData repos outside dev, split by `tools/heldout_split.py`;
+blind is score-only). A change is kept only if none of val, synth, heldout_blind drops.
+
+| When (CET) | Version | val | synth | heldout_dev | heldout_blind | tune | Mellum tokens | Note |
+|---|---|---|---|---|---|---|---|---|
+| 11-28 12:30 | main 8c4c3da (rules v30) | 90.74 | 83.85 | 74.61 | 83.39 | 92.54 | 0 | baseline for the protocol |
+| 11-28 12:30 | rules v35 | 91.36 | 90.20 | 76.85 | 84.91 | 92.51 | 0 | reversed/escaped/n-way literals, webhooks, define(), JSON-escaped views, CIDR, names; linear-time quoted-string regex |
+
