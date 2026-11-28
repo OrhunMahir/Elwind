@@ -61,7 +61,11 @@ def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: flo
     verdicts = {}
     if use_mellum and gray:
         import mellum
-        verdicts = mellum.decide(gray, files, t0, priority=router.priority, ctx=ctx)
+        try:
+            verdicts = mellum.decide(gray, files, t0, priority=router.priority, ctx=ctx)
+        except Exception as e:  # noqa: BLE001  a crash would count every secret of the repo as leaked
+            print(f"[elwind] mellum layer failed, rules decide: {e!r}", file=sys.stderr)
+            verdicts = {}
     for rel, c in gray:
         v = verdicts.get((rel, c.start, c.end))
         if v is None:
@@ -98,7 +102,11 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=Fal
     files = {str(p.relative_to(src)): read(p) for p in sorted(src.rglob("*")) if p.is_file()}
     if use_mellum:  # Mellum2 reads the repo's docs once (internal zones, networks, people), then the rules run
         import context
-        cands, ctx = context.detect(files, t0)
+        try:
+            cands, ctx = context.detect(files, t0)
+        except Exception as e:  # noqa: BLE001  same: fall back to the rules alone
+            print(f"[elwind] context step failed, rules only: {e!r}", file=sys.stderr)
+            cands, ctx = rules.detect(files)
     else:
         cands, ctx = rules.detect(files)
     spans = decide(files, cands, use_router, use_mellum, t0, ctx)
