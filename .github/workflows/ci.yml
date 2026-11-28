@@ -28,7 +28,7 @@ jobs:
       - name: Locked test split stays locked
         run: python3 tools/tests/test_locked.py
       - name: Mellum2 layer and ACP agent against fake servers (no key)
-        run: python3 tools/tests/test_mellum.py && python3 tools/tests/test_context.py && python3 tools/tests/test_mellum_cap.py && python3 tools/tests/test_acp.py && python3 tools/tests/test_acp_policy.py && python3 tools/tests/test_acp_turns.py && python3 tools/tests/test_acp_guard_modes.py && python3 tools/tests/test_acp_restore_guard.py && python3 tools/tests/test_acp_vault_cmd.py && python3 tools/tests/test_vault_cli.py && python3 tools/tests/test_precommit.py && python3 tools/tests/test_demo_view.py && python3 tools/tests/test_pitch_panel.py && python3 tools/tests/test_envfix.py && python3 tools/tests/test_mutate_creddata.py
+        run: python3 tools/tests/test_mellum.py && python3 tools/tests/test_context.py && python3 tools/tests/test_mellum_cap.py && python3 tools/tests/test_acp.py && python3 tools/tests/test_acp_policy.py && python3 tools/tests/test_acp_turns.py && python3 tools/tests/test_acp_guard_modes.py && python3 tools/tests/test_acp_restore_guard.py && python3 tools/tests/test_acp_vault_cmd.py && python3 tools/tests/test_acp_hardening.py && python3 tools/tests/test_vault_cli.py && python3 tools/tests/test_precommit.py && python3 tools/tests/test_demo_view.py && python3 tools/tests/test_pitch_panel.py && python3 tools/tests/test_envfix.py && python3 tools/tests/test_mutate_creddata.py
       - name: No AI attribution in this PR's commits
         if: github.event_name == 'pull_request'
         env:
