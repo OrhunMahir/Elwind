@@ -45,6 +45,17 @@ cases = [
     ("list of secret names", "deploy/app.yaml", 'secrets: ["database-credentials", "registry-pull-secret"]\n', [],
      ["database-credentials", "registry-pull-secret"]),
     ("list of lexer tokens", "src/lexer.py", 'tokens = ["identifier_name", "keyword_value"]\n', [], ["identifier_name", "keyword_value"]),
+    # word passphrases under a credential key
+    ("word passphrase, hyphens", "conf/db.yaml", "db:\n  user: app\n  password: nordwind-kupfer-lampe\n", ["nordwind-kupfer-lampe"], []),
+    ("word passphrase, underscores and digits", "conf/app.py", 'DEPLOY_SECRET = "apfel_wolke_segel42"\n', ["apfel_wolke_segel42"], []),
+    ("word passphrase, dots, as a string", "conf/app.py", 'DEPLOY_SECRET = "nordwind.kupfer.lampe"\n', ["nordwind.kupfer.lampe"], []),
+    ("config-map key reference", "deploy/cm.yaml", "configMapKeyRef:\n  name: agent-config\n  key: enable-node-routes\n", [],
+     ["enable-node-routes"]),
+    ("name built from credential words", "deploy/app.yaml", "secretName: registry-pull-credentials\n", [], ["registry-pull-credentials"]),
+    ("placeholder phrase", "deploy/app.yaml", "password: please-change-me\n", [], ["please-change-me"]),
+    ("translation key", "src/i18n.js", 'password: "auth.fields.password",\n', [], ["auth.fields.password"]),
+    ("resource name ending in its type", "deploy/app.yaml", "secret: billing-db-staging\n", [], ["billing-db-staging"]),
+    ("auth method name", "conf/idp.toml", 'token_endpoint_auth_method = "client-secret-post"\n', [], ["client-secret-post"]),
 ]
 bad = 0
 for name, rel, text, want, never in cases:
