@@ -31,9 +31,10 @@ SAFE = anything else: placeholders, example/documentation values, test fixtures 
   IPs (github, npm, DNS resolvers, docker defaults), role mailboxes (security@, press@, noreply@), public
   publishable keys, sample tokens from documentation, plain words.
 Decoys that look random but are SAFE: sha1/sha256/md5 digests and integrity hashes, UUIDs/GUIDs, build or
-  version ids, keys and tokens shown in README or docs examples, values in tests/fixtures/mocks or named
-  test/fake/dummy/example/sample/changeme, template or env references (${VAR}, {{ var }}, os.environ[...]).
-Random-looking alone is not enough for SECRET: decide from the key name, the file and the line.
+  version ids, obvious placeholders (containing EXAMPLE, xxx, changeme, dummy or your_..._here, or one
+  character repeated), template or env references (${VAR}, {{ var }}, os.environ[...]).
+Where a value sits (README, docs, tests) does not make it SAFE on its own: judge the value itself.
+Random-looking alone is not enough for SECRET either: decide from the value, the key name and the line.
 If you cannot tell, answer `N: UNSURE`; the gateway then keeps its own rule-based decision.
 
 Answer with exactly one line per candidate, `N: SECRET`, `N: SAFE` or `N: UNSURE`, nothing else.
