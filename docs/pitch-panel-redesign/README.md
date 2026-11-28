@@ -1,7 +1,10 @@
 # Pitch panel redesign: the IDE look, as one program
 
-Status: Saturday 28.11, 17:30 Berlin. Mockups and notes only. Nothing in `demo/`, `acp/` or `gateway/` is
-changed on this branch (`builder2/pitch-ide-redesign`). **Batu builds it from here**; section 6 is written for him.
+Status: Saturday 28.11, evening. **Built (way 2, one server)**: `python3 demo/elwind_view.py [--fake]` serves one page
+with both tabs; `demo/pitch_panel.html` is gone, `demo/pitch_panel.py` is the Proof backend (and still serves the
+Proof tab alone). Runbook: `docs/DEMO.md`. Open points of 6.8, as decided: way 2; one server; "paste your own" is a
+fourth editor tab in Proof; the start command stays `demo/elwind_view.py`. Still open from 6.7: one live run with
+the real key (Orhun), and the projector check. The rest of this file is the brief it was built from.
 
 ## 1. Where we stand
 

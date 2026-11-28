@@ -1,12 +1,14 @@
-"""Elwind live view: one page that shows what Elwind does, side by side.
+"""Elwind presenter page: one window, two tabs (Live demo and Proof), one server.
 
     python3 demo/elwind_view.py                 # http://127.0.0.1:8765, demo/sample_app, LLM = Mellum2 (MELLUM_KEY)
     python3 demo/elwind_view.py --fake          # rehearsal: a local stand-in LLM, no key, no tokens
     python3 demo/elwind_view.py --project DIR --edit path/in/project
 
-Columns: 1) your code, secrets highlighted  2) exactly what the LLM receives  3) the edit, restored with the real
-values. The counter is measured, not claimed: every real value from the mapping is searched in the request text
-that left the machine. The real project is never modified; the agent works on a temporary copy.
+Live demo: seven steps, from the task to the re-read, in an IDE layout (editor, vault, agent). The counter is
+measured, not claimed: every real value from the mapping is searched in the request text that left the machine.
+The real project is never modified; the agent works on a temporary copy.
+Proof: who decided each value of the last run, and the measured scores (backend in demo/pitch_panel.py). The Proof
+path never calls Mellum2 and starts its gateway children without the key.
 Standard library only. Settings come from the environment (MELLUM_KEY; Mellum2 is the only model) or the repo .env.
 """
 from __future__ import annotations
@@ -83,9 +85,10 @@ def segments(orig_line: str, san_line: str, mapping: dict, cats: dict) -> tuple[
     return left, right
 
 
-def chat(messages, fake: bool) -> str:
+def chat(messages, fake: bool) -> tuple[str, int]:
+    """the answer and the tokens it cost (0 in rehearsal)"""
     if fake:
-        return fake_llm(messages[-1]["content"])
+        return fake_llm(messages[-1]["content"]), 0
     # Mellum2 only (challenge rule): no switch to another model or endpoint, MELLUM_URL is the proxy/test hook
     url = os.environ.get("MELLUM_URL", "https://tum-hackathon-api.labs.jb.gg")
     key = os.environ.get("MELLUM_KEY", "")
@@ -94,7 +97,8 @@ def chat(messages, fake: bool) -> str:
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
     data = json.loads(urllib.request.urlopen(req, timeout=240).read())
-    return data["choices"][0]["message"].get("content") or ""
+    tokens = int((data.get("usage") or {}).get("total_tokens") or 0)
+    return data["choices"][0]["message"].get("content") or "", tokens
 
 
 def fake_llm(user: str) -> str:
@@ -117,7 +121,20 @@ class Demo:
         self.project, self.edit, self.fake = project, edit, fake
         self.lock = threading.Lock()
         self.vault: dict = {}  # placeholder -> value of the last run, in memory only (hold-to-reveal)
+        self.vault2: dict = {}  # the same for turn 2 (re-read): a fresh mapping, other numbers
         self.last = None  # (work dir, restored project, sanitizer flag, real values) of the last run, for re-read
+        self.proof_src = None  # inputs of the last run for the Proof tab (computed when the tab asks)
+        self.proof_cache = None
+
+    def child_env(self) -> dict:
+        """rehearsal: the gateway children get no key either, so nothing can reach Mellum2 (VG_MELLUM=1 included)"""
+        if not self.fake:
+            return dict(os.environ)
+        return {k: v for k, v in os.environ.items() if k not in ("MELLUM_KEY", "MELLUM_URL", "VG_MELLUM",
+                                                                  "CONTEXT_MELLUM")}
+
+    def original(self) -> str:
+        return (self.project / self.edit).read_text(errors="replace")
 
     def mode(self):
         if self.fake:
@@ -135,11 +152,16 @@ class Demo:
         shutil.copytree(self.project, raw, ignore=shutil.ignore_patterns(*SKIP))
         (raw / PROMPT_FILE).write_text(task + "\n")  # the typed message shares placeholders with the code
         flag = "--route" if self.fake or os.environ.get("VG_OFFLINE") == "1" else "--mellum"
-        subprocess.run([sys.executable, str(GW), flag, "sanitize", "--in", str(raw), "--out", str(shadow),
-                        "--map", str(mp)], check=True, capture_output=True)
+        env, vfile = self.child_env(), work / "verdicts.json"
+        if flag == "--mellum":
+            env["MELLUM_VERDICTS_OUT"] = str(vfile)  # who decided what, offsets only: for the Proof tab
+        r = subprocess.run([sys.executable, str(GW), flag, "sanitize", "--in", str(raw), "--out", str(shadow),
+                            "--map", str(mp)], check=True, capture_output=True, env=env)
         t_san = time.monotonic() - t0
+        m_tok = re.search(r"\[elwind\] mellum: .*?(\d+) tokens", r.stderr.decode(errors="replace"))
+        mellum_tokens = int(m_tok.group(1)) if m_tok else 0
         mapping = json.loads(mp.read_text())
-        self.vault = dict(mapping)
+        self.vault, self.vault2 = dict(mapping), {}
         cats: dict = {}
         files = []
         for rel in [self.edit]:  # exactly the file(s) that go into the request
@@ -160,22 +182,43 @@ class Demo:
         leaked = sorted({v for v in mapping.values() if len(v) >= 4 and v in request})
         sent_ph = set(PH.findall(request))  # what this request protects (the repo-wide map can hold more)
         cats = {k: v for k, v in cats.items() if k in sent_ph}
+        verdicts = None  # rehearsal or VG_OFFLINE: router offline, the rules decide the gray zone
+        if flag == "--mellum":
+            verdicts = {}
+            if vfile.exists():
+                for v in json.loads(vfile.read_text()).get("rows", []):
+                    if v.get("file") == self.edit:
+                        verdicts[(v["start"], v["end"])] = v
+        files_in = {}
+        for p in sorted(raw.rglob("*")):
+            if p.is_file() and p.name != PROMPT_FILE:
+                files_in[str(p.relative_to(raw))] = p.read_bytes().decode("utf-8", "surrogateescape")
+        self.proof_src = {"rel": self.edit, "text": (raw / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
+                          "masked": (shadow / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
+                          "mapping": mapping, "files": files_in, "ms": round(t_san * 1000), "verdicts": verdicts,
+                          "tokens": mellum_tokens}
+        self.proof_cache = None
         t1 = time.monotonic()
+        llm_tokens = 0
         try:
-            answer = chat([{"role": "system", "content": SYS_MSG}, {"role": "user", "content": user}], self.fake)
+            answer, llm_tokens = chat([{"role": "system", "content": SYS_MSG}, {"role": "user", "content": user}],
+                                      self.fake)
             err = ""
         except Exception as e:  # noqa: BLE001  shown on the page
             answer, err = "", f"{type(e).__name__}: {e}"
         t_llm = time.monotonic() - t1
         m = re.search(r"```[\w+-]*\n(.*?)```", answer, re.S)
-        diff, restored_ok = [], False
+        diff, restored_ok, after, changed = [], False, [], []
         if m:
             new = m.group(1).rstrip("\n") + ("\n" if code.endswith("\n") else "")
             (shadow / self.edit).write_text(new)
             subprocess.run([sys.executable, str(GW), "restore", "--in", str(shadow), "--out", str(rest), "--map",
-                            str(mp)], check=True, capture_output=True)
+                            str(mp)], check=True, capture_output=True, env=self.child_env())
             before = (raw / self.edit).read_text(errors="replace").splitlines()
             after = (rest / self.edit).read_text(errors="replace").splitlines()
+            for tag, _, _, j1, j2 in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
+                if tag in ("replace", "insert"):
+                    changed += list(range(j1, j2))
             for line in difflib.unified_diff(before, after, lineterm="", n=2):
                 if line.startswith(("---", "+++")):
                     continue
@@ -194,7 +237,25 @@ class Demo:
         return {"mode": self.mode(), "project": self.project.name, "edit": self.edit, "files": files,
                 "task_left": task_left, "task_right": task_right, "protected": len(sent_ph), "repo_total": len(mapping), "by_cat": by_cat,
                 "leaked": leaked, "request_chars": len(request), "answer": answer, "error": err, "diff": diff,
-                "restored_ok": restored_ok, "t_sanitize": round(t_san, 1), "t_llm": round(t_llm, 1)}
+                "restored_ok": restored_ok, "t_sanitize": round(t_san, 1), "t_llm": round(t_llm, 1),
+                "after": after, "changed": changed, "live": flag == "--mellum",
+                "mellum_tokens": mellum_tokens, "llm_tokens": llm_tokens}
+
+    def proof(self) -> dict | None:
+        """the Proof tab for the run the Live demo just did: same file, same placeholders"""
+        with self.lock:
+            src = self.proof_src
+            if not src:
+                return None
+            if self.proof_cache is None:
+                import pitch_panel  # noqa: PLC0415  the Proof backend; it never reads the key
+                out = pitch_panel.summary(src["rel"], src["text"], src["masked"], src["mapping"], src["files"],
+                                          src["ms"], src["verdicts"], "live" if src["verdicts"] is not None else
+                                          "rehearsal")
+                out["project"] = self.project.name
+                out["mellum_tokens"] = src["tokens"]
+                self.proof_cache = out
+            return self.proof_cache
 
 
     def reread(self) -> dict:
@@ -207,8 +268,9 @@ class Demo:
             shadow, mp = work / "shadow2", work / "mapping2.json"
             shutil.rmtree(shadow, ignore_errors=True)
             subprocess.run([sys.executable, str(GW), flag, "sanitize", "--in", str(rest), "--out", str(shadow),
-                            "--map", str(mp)], check=True, capture_output=True)
+                            "--map", str(mp)], check=True, capture_output=True, env=self.child_env())
             mapping = json.loads(mp.read_text())
+            self.vault2 = dict(mapping)
             o_lines = (rest / self.edit).read_text(errors="replace").split("\n")
             s_text = (shadow / self.edit).read_text(errors="replace")
             cats: dict = {}
@@ -271,6 +333,7 @@ def owner_auth(reason: str) -> str:
 
 
 PAGE = (Path(__file__).with_name("elwind_view.html"))
+SCORES = Path(__file__).with_name("pitch_scores.json")
 
 
 def REVEAL_OK(demo: Demo) -> bool:
@@ -302,13 +365,28 @@ def serve(demo: Demo, port: int, open_browser: bool):
         def do_GET(self):
             if not self._local():
                 return self._send(403, b"forbidden", "text/plain")
+            import pitch_panel  # noqa: PLC0415  Proof routes; imported here so this module stays importable by it
             if self.path in ("/", "/index.html"):
-                html = PAGE.read_text().replace("__DEFAULT_TASK__", json.dumps(DEFAULT_TASK))
-                self._send(200, html.encode(), "text/html; charset=utf-8")
+                self._send(200, pitch_panel.page(False, DEFAULT_TASK), "text/html; charset=utf-8")
             elif self.path == "/api/info":
                 reveal = REVEAL_OK(demo)
+                try:
+                    rules_v = json.loads(SCORES.read_text()).get("version", "")
+                except (OSError, ValueError):
+                    rules_v = ""
+                live = not demo.fake and os.environ.get("VG_OFFLINE") != "1"
                 self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name, "reveal": reveal,
-                                            "edit": demo.edit}).encode(), "application/json")
+                                            "edit": demo.edit, "live": live, "key": bool(os.environ.get("MELLUM_KEY")),
+                                            "rules": rules_v, "proof_only": False}).encode(), "application/json")
+            elif self.path == "/api/original":
+                self._send(200, json.dumps({"path": demo.edit, "text": demo.original()}).encode(), "application/json")
+            elif self.path == "/api/proof":
+                out = demo.proof()
+                if out is None:
+                    return self._send(*pitch_panel.get_route("/api/proof"))
+                self._send(200, json.dumps(out).encode(), "application/json")
+            elif pitch_panel.get_route(self.path):
+                self._send(*pitch_panel.get_route(self.path))
             else:
                 self._send(404, b"not found", "text/plain")
 
@@ -318,25 +396,33 @@ def serve(demo: Demo, port: int, open_browser: bool):
             if self.path == "/api/reveal":
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
                 ph = str(body.get("ph", ""))
-                if not REVEAL_OK(demo) or ph not in demo.vault:
+                vault = demo.vault2 if body.get("turn") == 2 else demo.vault
+                if not REVEAL_OK(demo) or ph not in vault:
                     return self._send(403, b'{"error": "not revealable"}', "application/json")
                 how = owner_auth(f"reveal {ph} from the Elwind vault")
                 if how == "denied":
                     print(f"reveal {ph}: denied", flush=True)
                     return self._send(403, b'{"error": "denied"}', "application/json")
-                REVEALED[ph] = time.monotonic()
                 print(f"reveal {ph}: confirmed by {'Touch ID / password' if how == 'touchid' else 'hold gesture'}"
                       " (value not logged)", flush=True)
-                return self._send(200, json.dumps({"value": demo.vault[ph], "via": how}).encode(), "application/json")
+                REVEALED[(body.get("turn") == 2, ph)] = time.monotonic()
+                return self._send(200, json.dumps({"value": vault[ph], "via": how}).encode(), "application/json")
             if self.path == "/api/copy":
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
                 ph = str(body.get("ph", ""))
-                if ph not in demo.vault or time.monotonic() - REVEALED.get(ph, -99) > 10.5:
+                turn2 = body.get("turn") == 2
+                vault = demo.vault2 if turn2 else demo.vault
+                if ph not in vault or time.monotonic() - REVEALED.get((turn2, ph), -99) > 10.5:
                     return self._send(403, b'{"error": "reveal it first"}', "application/json")
-                if local_copy(demo.vault[ph]):
+                if local_copy(vault[ph]):
                     print(f"copy {ph}: on the clipboard (concealed), cleared in {CLEAR_AFTER}s (value not logged)", flush=True)
                     return self._send(200, json.dumps({"via": "server", "clear": CLEAR_AFTER}).encode(), "application/json")
                 return self._send(200, json.dumps({"via": "browser", "clear": CLEAR_AFTER}).encode(), "application/json")
+            if self.path == "/api/mask":  # Proof tab, paste your own code: offline, never the key
+                import pitch_panel  # noqa: PLC0415
+                n = int(self.headers.get("Content-Length") or 0)
+                raw = self.rfile.read(n) if n <= pitch_panel.MAX_INPUT * 4 else b""
+                return self._send(*pitch_panel.post_mask(raw, n))
             if self.path == "/api/reread":
                 try:
                     return self._send(200, json.dumps(demo.reread()).encode(), "application/json")
