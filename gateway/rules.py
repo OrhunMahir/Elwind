@@ -102,7 +102,7 @@ def is_placeholder(v: str) -> bool:
 
 
 EXPR_CHARS = re.compile(r"[()\[\]{}<>|\\,;\s\"'`]|==|!=|&&|\+\+|->|::|\*\*")
-DOTTED_IDENT = re.compile(r"^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)+$")
+DOTTED_IDENT = re.compile(r"^[A-Za-z0-9_$][\w$]*(\.[A-Za-z_$][\w$]*)+$")
 HEX_PAIRS = re.compile(r"^([0-9A-Fa-f]{2}[:-]){3,}[0-9A-Fa-f]{0,2}:?$")
 IDENT_CONST = re.compile(r"^[A-Za-z0-9]+([_:-][A-Za-z0-9]+)+$")
 TESTVEC_KEY = re.compile(r"(?i)^(iv|aad|tag|ct|pt|ciphertext|plaintext|input|output|in|out|msg|message|result|expected|"
@@ -127,7 +127,7 @@ def sequential_hex(v: str) -> bool:
         return False
     b = bytes.fromhex(v)
     steps = sum(1 for i in range(len(b) - 1) if (b[i + 1] - b[i]) % 256 in (0, 1))
-    return steps >= 0.8 * (len(b) - 1)
+    return steps >= 0.6 * (len(b) - 1)
 
 
 def expression_like(v: str) -> bool:
@@ -170,6 +170,14 @@ def randomness(v: str) -> float:
             and len(alpha_parts) >= 2 and sum(len(p) for p in alpha_parts) >= 0.7 * len(re.sub(r"\W", "", v)):
         if re.search(r"[_.|/-]", v) or re.search(r"[a-z][A-Z]", v):
             return 0.15
+    # separator-joined names where most letters sit in real words: kgpe-d16_server-whiptail, s2s-read-timeout
+    if re.search(r"[_.:/-]", v) and not re.search(r"[+=]", v):
+        letters = sum(len(p) for p in alpha_parts)
+        wordy = sum(len(p) for p in alpha_parts if len(p) >= 3 and pronounceable(p))
+        if letters and wordy >= 0.6 * letters and len(parts) >= 3:
+            return 0.2
+    if re.match(r"^[\w.-]+:\d{2,5}$", v) or re.match(r"^[a-z]+://", v) or re.search(r"[#@]v?\d|#/|\.html?#", v):
+        return 0.0  # host:port, URLs, anchors, pinned actions
     if n >= 16 and k >= 3 and e >= 3.5:
         return 0.95
     if n >= 12 and k >= 3 and e >= 3.2:
