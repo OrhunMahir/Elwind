@@ -139,6 +139,16 @@ def main():
     check(P("1: SECRET\n1: SAFE") == {1: True}, "conflicting lines for one number: SECRET")
     check(P("<think>1: SAFE") == {}, "unclosed <think>: no verdict")
     check(P("<think>1: SAFE maybe</think>\n1: SECRET") == {1: True}, "only the text after </think> counts")
+    # the real model often copies the placeholder of the answer format: "N: SECRET" on every line
+    check(P("N: SECRET\nN: SAFE\nN: UNSURE", 3) == {1: True, 2: False, 3: mellum.UNSURE}, "unnumbered lines count by position")
+    check(P("N: SECRET\nN: SAFE", 3) == {}, "one line short: nothing is read")
+    check(P("N: SECRET\nN: SAFE\nN: SAFE", 2) == {}, "one line too many: nothing is read")
+    check(P("N: SECRET\nN: SAFE") == {}, "no expected count: nothing is read")
+    check(P("1: SECRET\nN: SAFE", 2) == {1: True}, "a numbered line: only numbered lines count")
+    check(P("Verdicts:\nN: SECRET\nN: SAFE", 2) == {}, "a line that is not a verdict: nothing is read")
+    check(P("N: NOT SAFE", 1) == {} and P("Not SAFE", 1) == {}, "NOT SAFE is not SAFE")
+    check(P("N: SAFE? no. SECRET\nN: SAFE", 2) == {1: True, 2: False}, "second verdict word on an unnumbered line: SECRET")
+    check(P("- N: **SAFE**\n- N: **SECRET**", 2) == {1: False, 2: True}, "unnumbered markdown lines")
     sys.exit(0 if ok else 1)
 
 

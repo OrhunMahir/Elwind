@@ -143,12 +143,19 @@ VERDICT = re.compile(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE|UNSURE)(?![\
 WORD = re.compile(r"\b(SECRET|SAFE|UNSURE)\b", re.I)
 
 
-def parse_verdicts(ans: str) -> dict:
+# "N: SECRET": the real model often copies the placeholder letter of the answer format instead of the number
+UNNUMBERED = re.compile(r"^\W*(?:[A-Za-z]\W*[:\-.)])?\s*\**\s*(SECRET|SAFE|UNSURE)(?![\w-])(.*)$", re.I)
+
+
+def parse_verdicts(ans: str, expect: int = 0) -> dict:
     """number -> True (SECRET) / False (SAFE) / UNSURE. The verdict must be a whole word ("1: SAFELY ..." and
     "1: Safe-looking ..." give nothing, so fail closed); a short reason after it is fine, but a second verdict
     word on the line ("1: SAFE? no. SECRET") makes it SECRET. Reasoning inside <think>
     is not an answer; an unclosed <think> means it was cut off, so there is no answer. Two different
-    answers for one number: SECRET."""
+    answers for one number: SECRET.
+    Lines without a number ("N: SECRET", the answer format copied literally) count by position, but only if no
+    line has a number, every line is a verdict and there are exactly `expect` of them: one line too few or
+    too many and nothing is read (fail closed)."""
     if "</think>" in ans:
         ans = ans.rsplit("</think>", 1)[-1]
     elif "<think>" in ans.lower():
@@ -161,6 +168,15 @@ def parse_verdicts(ans: str) -> dict:
         if n in got and got[n] is not val:
             val = True
         got[n] = val
+    if not got and expect and os.environ.get("MELLUM_UNNUMBERED", "1") == "1":
+        lines = [ln for ln in ans.splitlines() if ln.strip()]
+        ms = [UNNUMBERED.match(ln) for ln in lines]
+        if len(lines) == expect and all(ms):
+            for n, m in enumerate(ms, 1):
+                val = {"SECRET": True, "SAFE": False}.get(m.group(1).upper(), UNSURE)
+                if any(w.upper() != m.group(1).upper() for w in WORD.findall(m.group(2))):
+                    val = True
+                got[n] = val
     return got
 
 
@@ -293,7 +309,7 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
             return
         if ans == "":
             ans = ask(head + "\n".join(lines), budget)  # single value: one more try, then fail closed
-        got = parse_verdicts(ans) if ans else {}
+        got = parse_verdicts(ans, len(items)) if ans else {}
         for n, (v, cs) in enumerate(items, 1):
             g = got.get(n)
             count([(v, cs)], "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE")
