@@ -1,27 +1,77 @@
 #!/bin/sh
-# Mellum2 measurement on a fixed sample, with token accounting (see MELLUM_BUDGET.md).
-# usage: tools/mellum_score.sh <who> "<what>" [sample=5] [seed=1] [bench=bench/dev]
+# Mellum2 measurement on a fixed sample, with response cache and token accounting (see MELLUM_BUDGET.md).
+# Humans only. usage: tools/mellum_score.sh <who> "<what>" [sample=5] [seed=1] [bench=bench/dev]
+#   MELLUM_NO_CACHE=1                ask Mellum2 again instead of using results/mellum_cache/
+#   tools/mellum_score.sh --budget   only show what is left of the budget (no key, no calls)
 set -e
+budget=2000000
+ledger=${MELLUM_LEDGER:-mellum_usage.tsv}
+remaining() {
+  used=$(awk -F'\t' 'NR > 1 && $11 != "" {u = $11} END {print u + 0}' "$ledger")
+  echo "budget: used $used, remaining $((budget - used)) of $budget tokens (logged runs only)"
+}
+if [ "$1" = "--budget" ]; then remaining; exit 0; fi
 who=$1; what=$2; sample=${3:-5}; seed=${4:-1}; bench=${5:-bench/dev}
-[ -n "$MELLUM_KEY" ] || { echo "MELLUM_KEY not set (set -a; . ./.env; set +a)"; exit 1; }
+[ -n "$who" ] && [ -n "$what" ] || { sed -n '3,5p' "$0"; exit 2; }
+[ -n "$MELLUM_KEY" ] || { echo "MELLUM_KEY not set (see MELLUM_BUDGET.md)"; exit 1; }
+remaining
+[ "$used" -lt "$budget" ] || { echo "budget used up, not running"; exit 1; }
+
 mkdir -p results
-log=$(mktemp); export MELLUM_USAGE_LOG=$log
-rep=results/mellum_$(date +%m%d_%H%M).json
-python3 organizers/score.py --bench "$bench" --sample "$sample" --seed "$seed" --jobs 1 \
-  --gateway "python3 gateway/gateway.py --mellum" --report "$rep" > /dev/null 2> results/mellum_last.log
-python3 - "$log" "$rep" "$who" "$what" "$sample" "$seed" <<'PY'
-import json, sys, datetime, csv
-log, rep, who, what, sample, seed = sys.argv[1:]
-req = pt = ct = 0
+tmp=$(mktemp -d); log=$tmp/usage.jsonl; : > "$log"
+rep=results/mellum_$(date +%m%d_%H%M%S).json
+cache=results/mellum_cache
+[ -z "$MELLUM_NO_CACHE" ] || cache=$tmp/cache
+proxy=
+# Runs on every exit, so tokens spent by a failed or interrupted run are logged too.
+finish() {
+  status=$?
+  trap - EXIT INT TERM
+  if [ -n "$proxy" ]; then kill "$proxy" 2>/dev/null || true; wait "$proxy" 2>/dev/null || true; fi
+  python3 - "$log" "$rep" "$ledger" "$who" "$what" "$sample" "$seed" <<'PY' || status=1
+import json, sys, datetime, csv, os
+log, rep, ledger, who, what, sample, seed = sys.argv[1:]
+req = hits = pt = ct = 0
 for line in open(log):
-    u = json.loads(line); req += 1; pt += u.get("prompt_tokens", 0); ct += u.get("completion_tokens", 0)
-rows = list(csv.reader(open("mellum_usage.tsv"), delimiter="\t"))
+    u = json.loads(line)
+    if u.get("cached"):
+        hits += 1
+        continue
+    req += 1; pt += u.get("prompt_tokens", 0); ct += u.get("completion_tokens", 0)
+s = json.load(open(rep))["summary"] if os.path.exists(rep) else None
+if s is None:
+    print("run failed, see results/mellum_last.log")
+    if not req:
+        sys.exit(0)
+rows = list(csv.reader(open(ledger), delimiter="\t"))
 cum = int(rows[-1][10]) if len(rows) > 1 else 0
-s = json.load(open(rep))["summary"]
-row = [f"{datetime.datetime.now():%m-%d %H:%M}", who, what, sample, seed, str(s["repos"]), str(req), str(pt), str(ct),
-       str(pt + ct), str(cum + pt + ct), str(s["score"])]
-open("mellum_usage.tsv", "a").write("\t".join(row) + "\n")
-print(f"score {s['score']}  recall {s['recall_weighted']}  precision {s['decoy_precision']}  "
-      f"requests {req}  tokens {pt+ct}  cumulative {cum+pt+ct} / 2000000")
+row = [f"{datetime.datetime.now():%m-%d %H:%M}", who, what if s else what + " (FAILED RUN)", sample, seed,
+       str(s["repos"]) if s else "0", str(req), str(pt), str(ct),
+       str(pt + ct), str(cum + pt + ct), str(s["score"]) if s else "-"]
+open(ledger, "a").write("\t".join(row) + "\n")
+if s:
+    print(f"score {s['score']}  recall {s['recall_weighted']}  precision {s['decoy_precision']}")
+print(f"requests {req}  cache hits {hits}  tokens {pt+ct}")
 PY
-rm -f "$log"
+  remaining
+  rm -rf "$tmp"
+  exit "$status"
+}
+trap finish EXIT
+trap 'exit 130' INT TERM
+
+python3 tools/mellum_cache.py --cache "$cache" --usage "$log" --port-file "$tmp/port" \
+  --upstream "${MELLUM_URL:-https://tum-hackathon-api.labs.jb.gg}" &
+proxy=$!
+i=0
+while [ ! -s "$tmp/port" ]; do
+  i=$((i + 1))
+  if [ "$i" -gt 50 ] || ! kill -0 "$proxy" 2>/dev/null; then echo "cache proxy did not start"; exit 1; fi
+  sleep 0.1
+done
+# The proxy counts the tokens. The gateway talks to it instead of Mellum2.
+unset MELLUM_USAGE_LOG
+MELLUM_URL="http://127.0.0.1:$(cat "$tmp/port")" NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost \
+  python3 organizers/score.py --bench "$bench" --sample "$sample" --seed "$seed" --jobs 1 \
+  --gateway "python3 gateway/gateway.py ${MELLUM_GATEWAY_ARGS:---mellum}" --report "$rep" \
+  > /dev/null 2> results/mellum_last.log

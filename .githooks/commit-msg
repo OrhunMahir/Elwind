@@ -1,0 +1,11 @@
+#!/bin/sh
+# Remove AI attribution lines so commits carry only the human author.
+# Enable once per clone: git config core.hooksPath .githooks
+file="$1"
+tmp="$(mktemp)"
+grep -viE '^[[:space:]]*co-authored-by:.*(claude|anthropic|openai|codex|copilot|cursor|gemini|junie|chatgpt|devin)|^[[:space:]]*claude-session:|generated (with|by) .*(claude|codex|copilot|chatgpt|cursor|gemini|junie)|^[[:space:]]*https://claude\.ai/(code|project)|^[[:space:]]*🤖' "$file" > "$tmp" || true
+# Drop trailing blank lines left behind.
+awk 'NF {for (i = 0; i < blank; i++) print ""; blank = 0; print; next} {blank++}' "$tmp" > "$file"
+rm -f "$tmp"
+[ -s "$file" ] || { echo "commit-msg: empty message after removing attribution lines" >&2; exit 1; }
+exit 0
