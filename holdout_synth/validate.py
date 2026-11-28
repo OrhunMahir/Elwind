@@ -10,25 +10,28 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "organizers"))
 import score  # noqa: E402
 
-bench = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out"
+args = [x for x in sys.argv[1:] if not x.startswith("--")]
+CHECK_PARSE = "--no-parse" not in sys.argv  # CredData originals often do not parse; the scorer skips those
+bench = Path(args[0]) if args else ROOT / "out"
 bad, parse_bad, n = 0, collections.Counter(), 0
 for lp in sorted(glob.glob(str(bench / "*.labels.json"))):
     d = json.load(open(lp, encoding="utf-8"))
     repo = bench / d["repo"]
     for s in d["secrets"]:
-        t = (repo / s["file"]).read_text(encoding="utf-8")
+        t = (repo / s["file"]).read_bytes().decode("utf-8", "surrogateescape")
         if s["multiline"]:
             ok = all(x in t for x in s["forms"])
         else:
             ok = s["forms"][0] in t.split("\n")[s["line"] - 1]
         if not ok:
             bad += 1
-            print("secret not found:", lp, s["id"], s["kind"])
+            print("secret not found:", lp, s["id"], s.get("kind", s["category"]))
     for x in d["decoys"]:
-        if x["value"] not in (repo / x["file"]).read_text(encoding="utf-8").split("\n")[x["line"] - 1]:
+        line = (repo / x["file"]).read_bytes().decode("utf-8", "surrogateescape").split("\n")[x["line"] - 1]
+        if ("value" in x and x["value"] not in line) or ("whole_line" in x and x["whole_line"] != line):
             bad += 1
             print("decoy not found:", lp, x)
-    for p in repo.rglob("*"):
+    for p in repo.rglob("*") if CHECK_PARSE else ():
         if p.is_file():
             n += 1
             if score.parses(p, p.read_text(encoding="utf-8")) is False:
