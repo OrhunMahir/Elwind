@@ -222,6 +222,32 @@ class Demo:
 
 AUTH_SRC = Path(__file__).with_name("touchid") / "elwind_auth.swift"
 AUTH_BIN = Path.home() / ".elwind" / "bin" / "elwind-auth"
+CLIP_SRC = Path(__file__).with_name("touchid") / "elwind_clip.swift"
+CLIP_BIN = Path.home() / ".elwind" / "bin" / "elwind-clip"
+REVEALED: dict = {}  # placeholder -> time of the last confirmed reveal; copy is allowed only inside that window
+CLEAR_AFTER = 30
+
+
+def build(src: Path, dst: Path) -> bool:
+    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+        return True
+    if sys.platform != "darwin" or not shutil.which("swiftc"):
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["swiftc", "-O", str(src), "-o", str(dst)], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"{dst.name} did not build:", r.stderr[-300:], flush=True)
+    return r.returncode == 0
+
+
+def local_copy(value: str) -> bool:
+    """macOS: concealed clipboard entry, cleared after CLEAR_AFTER s if unchanged; value via stdin only"""
+    if not build(CLIP_SRC, CLIP_BIN):
+        return False
+    p = subprocess.Popen([str(CLIP_BIN), str(CLEAR_AFTER)], stdin=subprocess.PIPE, start_new_session=True)
+    p.stdin.write(value.encode())
+    p.stdin.close()
+    return True
 
 
 def owner_auth(reason: str) -> str:
@@ -285,9 +311,19 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 if how == "denied":
                     print(f"reveal {ph}: denied", flush=True)
                     return self._send(403, b'{"error": "denied"}', "application/json")
+                REVEALED[ph] = time.monotonic()
                 print(f"reveal {ph}: confirmed by {'Touch ID / password' if how == 'touchid' else 'hold gesture'}"
                       " (value not logged)", flush=True)
                 return self._send(200, json.dumps({"value": demo.vault[ph], "via": how}).encode(), "application/json")
+            if self.path == "/api/copy":
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                ph = str(body.get("ph", ""))
+                if ph not in demo.vault or time.monotonic() - REVEALED.get(ph, -99) > 10.5:
+                    return self._send(403, b'{"error": "reveal it first"}', "application/json")
+                if local_copy(demo.vault[ph]):
+                    print(f"copy {ph}: on the clipboard (concealed), cleared in {CLEAR_AFTER}s (value not logged)", flush=True)
+                    return self._send(200, json.dumps({"via": "server", "clear": CLEAR_AFTER}).encode(), "application/json")
+                return self._send(200, json.dumps({"via": "browser", "clear": CLEAR_AFTER}).encode(), "application/json")
             if self.path == "/api/reread":
                 try:
                     return self._send(200, json.dumps(demo.reread()).encode(), "application/json")
