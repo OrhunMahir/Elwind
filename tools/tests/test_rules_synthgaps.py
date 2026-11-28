@@ -19,6 +19,9 @@ def masked(rel: str, text: str) -> list[str]:
 
 TOKEN = "q7Lw2ZrX9bN4tVc8YpHs3KdF6mJg1RaE"
 DIGEST = "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+PAYLOAD = "Qm8xT2vLk4Zr9WpN6sYh3JdB7cGf1UaE5oMiX0Rt"
+T3A, T3B, T3V = f"r7.depot.{PAYLOAD}", f"m3.audit-log.{PAYLOAD}.eyJraWQiOiJhMSJ9", f"v2.public.{PAYLOAD}"
+CLASS, PROP = "JdbcConnectionPoolBackedDataSourceFactory2", "parentElementWithScrollContainerLevel0"
 cases = [
     # a credential next to its endpoint in a list / tuple, with no key name
     ("endpoint + token pair", "src/client.js",
@@ -56,6 +59,12 @@ cases = [
     ("translation key", "src/i18n.js", 'password: "auth.fields.password",\n', [], ["auth.fields.password"]),
     ("resource name ending in its type", "deploy/app.yaml", "secret: billing-db-staging\n", [], ["billing-db-staging"]),
     ("auth method name", "conf/idp.toml", 'token_endpoint_auth_method = "client-secret-post"\n', [], ["client-secret-post"]),
+    # a three-part token under a header the known formats do not list, with a key that names no credential
+    ("three-part token, other header, JSON", "conf/build.json", f'{{"render_ref": "{T3A}"}}\n', [T3A], []),
+    ("three-part token, other header, env file", "deploy/app.env", f"PAGE_REV={T3B}\n", [T3B], []),
+    ("three-part token, standard header", "conf/build.json", f'{{"render_ref": "{T3V}"}}\n', [T3V], []),
+    ("dotted class name with a long tail", "src/Pool.java", f"import h2.jdbc.{CLASS};\n", [], [CLASS]),
+    ("dotted property path with a long tail", "src/ui.js", f"const el = e2.target.{PROP};\n", [], [PROP]),
 ]
 bad = 0
 for name, rel, text, want, never in cases:
