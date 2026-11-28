@@ -1,0 +1,61 @@
+# Gateway contract checks: no Mellum2, no secrets, no network for the gateway.
+# Hard failures: missing/extra files, changed line counts, bad mapping, inconsistent placeholders,
+# restore not byte-identical, restore needing network, > 300 s per repo per command.
+# Parse breaks are reported (they cost score) but do not fail the job.
+name: integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: unit tests (hand-made repos, mock Mellum2)
+        run: python3 -m unittest discover -s tests -v
+      - name: contract on a dev sample (local python)
+        run: python3 tools/integrity_check.py --sample 40 --seed 1 --jobs 4 --soft parse --report results/ci_integrity_local.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrity-local
+          path: results/ci_integrity_local.json
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: docker build (must finish within 10 minutes)
+        run: |
+          start=$(date +%s)
+          timeout 600 docker build -t elwind-gw gateway/
+          echo "build took $(( $(date +%s) - start ))s"
+      - name: unit tests through the image
+        env:
+          GATEWAY_CMD: organizers/docker_gateway.sh elwind-gw
+        run: python3 -m unittest tests.test_contract -v
+      - name: contract on a dev sample through docker_gateway.sh (no network)
+        run: |
+          python3 tools/integrity_check.py --gateway "organizers/docker_gateway.sh elwind-gw" \
+            --sample 10 --seed 1 --jobs 2 --soft parse --report results/ci_integrity_docker.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrity-docker
+          path: results/ci_integrity_docker.json
