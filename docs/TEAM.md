@@ -61,6 +61,9 @@ Tune on `tune`; validate on `val`, holdout_synth, heldout_dev and reworded docs.
 5. After any `rules.py` change that moves scores, run `python3 tools/calib.py --split tune --write` (offline)
    and commit the new `routing.json`.
 6. Batu does not edit `rules.py`. Miss classes go to the notes below.
+7. Final routing: the last `routing.json` is calibrated on the last `rules.py`. Orhun posts "rules frozen"
+   on the PR of his last rules change (target: Sun 29.11 07:00 Berlin). Batu then opens one recalibration PR
+   on that main. A recalibration PR whose rules version is no longer main's is closed, not merged.
 
 An alternative rule detector written in parallel before we synced is parked on branch `batu/alt-detector`
 (`alt/`). It is not the submission; only harvest ideas from it.
