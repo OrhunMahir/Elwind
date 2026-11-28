@@ -108,7 +108,7 @@ def files_of(d: Path) -> set:
 def check_repo(repo: Path, gateway: list, args, scorer, use_unshare: bool) -> dict:
     res = {"repo": repo.name, "fail": []}
     fail = res["fail"]
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         tmp = Path(tmp)
         out, back, mp = tmp / "out", tmp / "restored", tmp / "map" / "mapping.json"
         mp.parent.mkdir()
