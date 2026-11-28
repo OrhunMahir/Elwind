@@ -5,6 +5,7 @@ Checks on demo/sample_app, whose gray zone holds one candidate the rules mask an
   all SAFE       -> neither masked (subset of rules)
   HTTP 500       -> fail closed: same as all SECRET
   cut-off answer -> the unanswered candidate is masked
+  empty answer   -> the batch is split and the halves asked (no blanket fail-closed for a whole batch)
   no server      -> circuit opens fast, the rules decide (same as --route)
 and restore(sanitize(x)) == x every time. Probes are the fixture's own fake values, not dev data.
 
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "demo" / "sample_app"
 GW = ROOT / "gateway" / "gateway.py"
 MODE = {"m": "secret"}
+SIZES = []  # (mode, items per request) seen by the fake server
 # probes: PW is gray (urlcred, unreliable bucket, rules mask it); HOST is masked by a confident host rule since
 # rules v35 (internal DSN host), while the rules-dropped gray candidate (email span over it, 0.3) is still asked
 PROBES = {"pw": "Wq7!vR2pLx9z", "host": "billing-db-01.corp.elwind-internal.net"}
@@ -40,10 +42,22 @@ class Fake(BaseHTTPRequestHandler):
         prompt = body["messages"][0]["content"]
         nums = [int(n) for n in re.findall(r"(?m)^(\d+): \[", prompt)]
         m = MODE["m"]
+        SIZES.append((m, len(nums)))
         if m == "error":
             self.send_response(500)
             self.end_headers()
             return
+        if m == "empty_big" and len(nums) > 1:
+            content = ""  # thinking ran out on a big batch; single items get an answer
+            out = json.dumps({"choices": [{"message": {"content": content}}], "usage": {}}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+            return
+        if m == "empty_big":
+            m = "safe"
         if m == "cut":
             nums = nums[:-1]  # last candidate gets no verdict, the others SAFE
         verdict = "SAFE" if m in ("safe", "cut") else "SECRET"
@@ -91,7 +105,7 @@ def main():
 
     rules_only, _ = run(url, ["--route"])  # no --mellum: never calls the server
     res = {}
-    for m in ("secret", "safe", "error", "cut"):
+    for m in ("secret", "safe", "error", "cut", "empty_big"):
         MODE["m"] = m
         res[m], _ = run(url, ["--mellum"])
     srv.shutdown()
@@ -109,6 +123,9 @@ def main():
     check(res["safe"] == {"host"}, "all SAFE unhides the gray password, the confident host stays hidden")
     check(res["error"] == {"pw", "host"}, "HTTP 500 fails closed (everything asked is hidden)")
     check(res["cut"] - res["safe"], "cut-off answer: the unanswered candidate stays hidden")
+    eb = [n for m, n in SIZES if m == "empty_big"]
+    check(res["empty_big"] == res["safe"] and (max(eb) == 1 or eb.count(1) >= 2),
+          f"empty answer on a batch: halves are asked, their verdicts count (request sizes {eb})")
     check(down == rules_only, "Mellum2 unreachable: rules decide")
     check(dt < 30, f"Mellum2 unreachable: circuit opens fast ({dt:.1f}s)")
     sys.exit(0 if ok else 1)

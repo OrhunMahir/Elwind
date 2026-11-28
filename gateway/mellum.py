@@ -85,7 +85,10 @@ def ask(content: str, budget: Budget) -> str | None:
             msg = data["choices"][0]["message"]
             if msg.get("content"):
                 return msg["content"]
-            wait = 1
+            # empty: thinking used up max_tokens. The same prompt at temperature 0 runs out again, so do not
+            # resend it; the caller splits the batch instead (smaller batch = shorter thinking)
+            note("[elwind] mellum empty answer (thinking hit max_tokens)")
+            return ""
         except urllib.error.HTTPError as e:
             err = e
             wait = float(e.headers.get("retry-after") or 6) if e.code == 429 else 2 + 3 * attempt
@@ -194,6 +197,13 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
         ans = ask(head + "\n".join(lines), budget)
         if ans is None and budget.down:
             return  # Mellum2 unreachable: same as never asked, the rules decide (no timing-dependent batches)
+        if ans == "" and len(job) > 1 and os.environ.get("MELLUM_SPLIT", "1") == "1":
+            half = len(job) // 2  # empty answer: ask the two halves instead of masking the whole batch
+            run(job[:half])
+            run(job[half:])
+            return
+        if ans == "":
+            ans = ask(head + "\n".join(lines), budget)  # single value: one more try, then fail closed
         got = {}
         if ans:
             for m in re.finditer(r"(?m)^\W*(\d+)\W*[:\-.)]\s*\**\s*(SECRET|SAFE)", ans, re.I):
