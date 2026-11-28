@@ -29,7 +29,11 @@ import threading
 import traceback
 import urllib.request
 import uuid
+import atexit
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import elwind_policy as policy  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 GW = ROOT / "gateway" / "gateway.py"
@@ -72,10 +76,23 @@ PROMPT_FILE = ".elwind-prompt.md"
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".idea", "build", "dist", ".gradle", "target"}
 
 
-def copy_workspace(src: Path, dst: Path):
+def copy_workspace(src: Path, dst: Path, never=()) -> int:
+    """copy minus build dirs and the policy's never-send files; returns how many files were held back"""
+    held = [0]
+
     def ignore(d, names):
-        return [n for n in names if n in SKIP_DIRS]
+        out = []
+        base = Path(d).relative_to(src).as_posix()
+        for n in names:
+            rel = n if base == "." else f"{base}/{n}"
+            if n in SKIP_DIRS:
+                out.append(n)
+            elif policy.never_sent(rel, list(never)):
+                out.append(n)
+                held[0] += 1
+        return out
     shutil.copytree(src, dst, ignore=ignore, symlinks=False, ignore_dangling_symlinks=True)
+    return held[0]
 
 
 class Session:
@@ -85,13 +102,22 @@ class Session:
         self.work = Path(tempfile.mkdtemp(prefix="elwind-acp-"))
         self.history: list[dict] = []  # restored (real) text, masked again on every turn
         self.cancelled = False
+        self.policy = policy.load(self.cwd, log)
+        self.held = 0
+        log("policy:", self.policy["source"], "guard", self.policy["guard"], "audit", self.policy["audit"])
+
+    def wipe(self):
+        """temp copies and the mapping file go after every turn; the vault stays in memory only"""
+        for n in ("raw", "shadow", "restored", "mapping.json"):
+            q = self.work / n
+            shutil.rmtree(q, ignore_errors=True) if q.is_dir() else q.unlink(missing_ok=True)
 
     def sanitize(self, prompt: str = ""):
         """Workspace AND the user's message go through the same detector, so they share placeholders."""
         raw, shadow, mp = self.work / "raw", self.work / "shadow", self.work / "mapping.json"
         for d in (raw, shadow):
             shutil.rmtree(d, ignore_errors=True)
-        copy_workspace(self.cwd, raw)
+        self.held = copy_workspace(self.cwd, raw, self.policy["never"])
         (raw / PROMPT_FILE).write_text(prompt)
         args = ["--mellum"] if os.environ.get("MELLUM_KEY") and os.environ.get("VG_OFFLINE") != "1" else ["--route"]
         subprocess.run([sys.executable, str(GW), *args, "sanitize", "--in", str(raw), "--out", str(shadow),
@@ -139,6 +165,43 @@ def chat(messages: list) -> str:
     return data["choices"][0]["message"].get("content") or ""
 
 
+PENDING: dict[int, list] = {}
+REQ_LOCK = threading.Lock()
+REQ_ID = [10_000]
+
+
+def request(method: str, params: dict, timeout: float = 900):
+    """agent -> client request; the main loop hands the response back. None on timeout."""
+    with REQ_LOCK:
+        REQ_ID[0] += 1
+        rid = REQ_ID[0]
+        PENDING[rid] = [threading.Event(), None]
+    send({"jsonrpc": "2.0", "id": rid, "method": method, "params": params})
+    PENDING[rid][0].wait(timeout)
+    return PENDING.pop(rid)[1]
+
+
+def confirm_send(sid: str, n: int) -> bool:
+    """prompt guard 'confirm': Air shows two buttons. Anything but an explicit 'send' keeps the message here."""
+    tid = "guard-" + uuid.uuid4().hex[:6]
+    title = f"Your message contains {n} sensitive value(s). They are masked. Send the masked message?"
+    tool(sid, tid, title, "pending", new=True)
+    r = request("session/request_permission", {
+        "sessionId": sid,
+        "toolCall": {"toolCallId": tid, "title": title, "kind": "other", "status": "pending"},
+        "options": [{"optionId": "send", "name": "Send masked", "kind": "allow_once"},
+                    {"optionId": "cancel", "name": "Don't send", "kind": "reject_once"}]})
+    out = ((r or {}).get("result") or {}).get("outcome") or {}
+    ok = out.get("outcome") == "selected" and out.get("optionId") == "send"
+    tool(sid, tid, "", "completed" if ok else "failed", text="Sent masked." if ok else "Not sent. Nothing left this machine.")
+    return ok
+
+
+def real_values_in(s: "Session", text: str) -> int:
+    """egress check: how many vault values appear in what is about to leave (should always be 0)"""
+    return sum(1 for v in s.mapping.values() if len(v) >= 4 and v in text)
+
+
 SYSTEM = ("You are a coding assistant working on a project. Values written as <SECRET_n> are hidden from you by a "
           "privacy gateway; keep every placeholder exactly as written. To change a file, answer with a block\n"
           "FILE: relative/path\n```\n<complete new content>\n```")
@@ -150,9 +213,21 @@ def run_turn(s: Session, blocks: list) -> str:
     user_real = prompt_text(blocks)
     shadow, mp, user_masked = s.sanitize(user_real)
     n_prompt = len(PH.findall(user_masked))
+    held = f" {s.held} file(s) held back by policy (keys, .env, ...)." if s.held else ""
     tool(s.id, tid, "", "completed", text=f"{len(s.mapping)} sensitive values in the workspace replaced by "
                                            f"placeholders ({n_prompt} in your message). Real values never leave "
-                                           f"this machine.")
+                                           f"this machine.{held}")
+    pol = s.policy
+    rec = {"session": s.id, "policy": pol["source"], "guard": pol["guard"], "masked_values": len(s.mapping),
+           "masked_in_message": n_prompt, "files_held_back": s.held}
+    if n_prompt and pol["guard"] == "confirm" and not confirm_send(s.id, n_prompt):
+        policy.audit(s.cwd, pol, {**rec, "decision": "not_sent"})
+        s.wipe()
+        return "Not sent. Your message stayed on this machine."
+    if n_prompt and pol["guard"] == "notify":
+        tid_g = "guard-" + uuid.uuid4().hex[:6]
+        tool(s.id, tid_g, f"Hold on: your message contains {n_prompt} sensitive value(s). Masked before sending.",
+             "completed", new=True)
     before = snapshot(shadow)
     down = os.environ.get("VG_DOWNSTREAM")
     tid2 = "agent-" + uuid.uuid4().hex[:6]
@@ -161,21 +236,26 @@ def run_turn(s: Session, blocks: list) -> str:
     if down:
         hist = "".join(f"\n[{m['role']}]: {s.mask(m['content'])}" for m in s.history[-6:])
         task = (f"Earlier conversation:{hist}\n\n" if hist else "") + user_masked
+        outgoing = task + "".join(p.read_text(errors="replace") for p in shadow.rglob("*")
+                                  if p.is_file() and p.stat().st_size < 1_000_000)
         r = subprocess.run(shlex.split(down) + [task], cwd=shadow, capture_output=True, text=True, timeout=1800)
         answer = r.stdout if r.returncode == 0 else (r.stdout + "\n" + r.stderr[-2000:])
     else:
         files = [p for p in sorted(shadow.rglob("*")) if p.is_file() and p.stat().st_size < 15000][:10]
         ctx = "\n\n".join(f"FILE: {p.relative_to(shadow)}\n```\n{p.read_text(errors='replace')}\n```" for p in files)
-        msgs = [{"role": "system", "content": SYSTEM + "\n\nProject files:\n" + ctx}]
+        msgs = [{"role": "system", "content": SYSTEM + "\n\nProject files:\n" + s.mask(ctx)}]
         msgs += [{"role": m["role"], "content": s.mask(m["content"])} for m in s.history[-6:]]
         msgs.append({"role": "user", "content": user_masked})
+        outgoing = json.dumps(msgs, ensure_ascii=False)
         answer = chat(msgs)
         for m in re.finditer(r"FILE:\s*(\S+)\s*\n```[\w+-]*\n(.*?)```", answer, re.S):
             target = (shadow / m.group(1)).resolve()
             if str(target).startswith(str(shadow.resolve())):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(m.group(2))
-    tool(s.id, tid2, "", "completed")
+    leaks = real_values_in(s, outgoing)
+    tool(s.id, tid2, "", "completed", text=f"Checked what left: {len(outgoing):,} characters, "
+                                            f"{leaks} real value(s) in it.")
     # restore changed files into the real workspace
     after = snapshot(shadow)
     changed = [f for f, h in after.items() if before.get(f) != h]
@@ -193,10 +273,14 @@ def run_turn(s: Session, blocks: list) -> str:
         tool(s.id, tid3, "", "completed", text="\n".join(changed))
     real_answer = s.unmask(answer)
     s.history += [{"role": "user", "content": user_real}, {"role": "assistant", "content": real_answer}]
+    policy.audit(s.cwd, pol, {**rec, "decision": "sent", "downstream": "cli" if down else "chat",
+                              "chars_sent": len(outgoing), "real_values_sent": leaks, "files_changed": len(changed)})
+    s.wipe()
     return real_answer
 
 
 SESSIONS: dict[str, Session] = {}
+atexit.register(lambda: [shutil.rmtree(x.work, ignore_errors=True) for x in SESSIONS.values()])
 FILE_BLOCK = re.compile(r"FILE:\s*(\S+)\s*\n```[\w+-]*\n.*?```", re.S)
 
 
@@ -215,7 +299,7 @@ def handle(msg: dict):
                                          "promptCapabilities": {"image": False, "audio": False,
                                                                 "embeddedContext": True}},
                    "authMethods": [],
-                   "agentInfo": {"name": "elwind", "title": "Elwind", "version": "0.1.0"}}
+                   "agentInfo": {"name": "elwind", "title": "Elwind", "version": "0.2.0"}}
         elif method == "authenticate":
             res = {}
         elif method == "session/new":
@@ -262,7 +346,11 @@ def main():
         except ValueError:
             continue
         if "method" not in msg:
-            continue  # responses to our requests (none issued)
+            slot = PENDING.get(msg.get("id"))
+            if slot:  # response to one of our requests (session/request_permission)
+                slot[1] = msg
+                slot[0].set()
+            continue
         if msg["method"] == "session/prompt":
             threading.Thread(target=handle, args=(msg,), daemon=True).start()
         else:
