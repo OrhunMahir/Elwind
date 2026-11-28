@@ -5,6 +5,7 @@ Checks on demo/sample_app, whose gray zone holds one candidate the rules mask an
   all SAFE       -> neither masked (subset of rules)
   HTTP 500       -> fail closed: same as all SECRET
   cut-off answer -> the unanswered candidate is masked
+  all UNSURE     -> no verdicts, the rules decide (MELLUM_UNSURE=0: masked like no answer)
   empty answer   -> the batch is split and the halves asked (no blanket fail-closed for a whole batch)
   no server      -> circuit opens fast, the rules decide (same as --route)
 and restore(sanitize(x)) == x every time. Probes are the fixture's own fake values, not dev data.
@@ -60,7 +61,7 @@ class Fake(BaseHTTPRequestHandler):
             m = "safe"
         if m == "cut":
             nums = nums[:-1]  # last candidate gets no verdict, the others SAFE
-        verdict = "SAFE" if m in ("safe", "cut") else "SECRET"
+        verdict = "SAFE" if m in ("safe", "cut") else "UNSURE" if m.startswith("unsure") else "SECRET"
         content = "\n".join(f"{n}: {verdict}" for n in nums)
         out = json.dumps({"choices": [{"message": {"content": content}}],
                           "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}).encode()
@@ -79,15 +80,20 @@ def free_port():
     return p
 
 
-def run(url, extra_args=()):
+JUDGED = {}  # mode -> "N judged secret" from the gateway's stderr summary
+
+
+def run(url, extra_args=(), extra_env=None):
     tmp = Path(tempfile.mkdtemp())
     env = dict(os.environ, MELLUM_URL=url, MELLUM_KEY="fake-test-key", MELLUM_RETRIES="2",
-               MELLUM_TRIP="2", GATEWAY_BUDGET_S="60", NO_PROXY="127.0.0.1", no_proxy="127.0.0.1")
+               MELLUM_TRIP="2", GATEWAY_BUDGET_S="60", NO_PROXY="127.0.0.1", no_proxy="127.0.0.1", **(extra_env or {}))
     t = time.monotonic()
     args = [sys.executable, str(GW), *extra_args, "sanitize", "--in", str(APP), "--out", str(tmp / "s"),
             "--map", str(tmp / "m.json")]
-    subprocess.run(args, env=env, check=True, capture_output=True)
+    r = subprocess.run(args, env=env, check=True, capture_output=True, text=True)
     dt = time.monotonic() - t
+    m = re.search(r"(\d+) judged secret", r.stderr)
+    JUDGED[MODE["m"]] = int(m.group(1)) if m else None
     subprocess.run([sys.executable, str(GW), "restore", "--in", str(tmp / "s"), "--out", str(tmp / "r"),
                     "--map", str(tmp / "m.json")], check=True, capture_output=True)
     for p in APP.rglob("*"):
@@ -105,10 +111,13 @@ def main():
 
     rules_only, _ = run(url, ["--route"])  # no --mellum: never calls the server
     res = {}
-    for m in ("secret", "safe", "error", "cut", "empty_big"):
+    for m in ("secret", "safe", "error", "cut", "empty_big", "unsure"):
         MODE["m"] = m
         res[m], _ = run(url, ["--mellum"])
+    MODE["m"] = "unsure_off"
+    res["unsure_off"], _ = run(url, ["--mellum"], {"MELLUM_UNSURE": "0"})
     srv.shutdown()
+    MODE["m"] = "down"
     down, dt = run(f"http://127.0.0.1:{free_port()}", ["--mellum"])  # nothing listens there
 
     ok = True
@@ -126,6 +135,10 @@ def main():
     eb = [n for m, n in SIZES if m == "empty_big"]
     check(res["empty_big"] == res["safe"] and (max(eb) == 1 or eb.count(1) >= 2),
           f"empty answer on a batch: halves are asked, their verdicts count (request sizes {eb})")
+    check(res["unsure"] == rules_only and JUDGED.get("unsure") == 0,
+          f"all UNSURE: no verdicts, the rules decide ({sorted(res['unsure'])}, judged {JUDGED.get('unsure')})")
+    check(res["unsure_off"] == {"pw", "host"} and (JUDGED.get("unsure_off") or 0) >= 1,
+          f"MELLUM_UNSURE=0: UNSURE fails closed like no answer (judged {JUDGED.get('unsure_off')})")
     check(down == rules_only, "Mellum2 unreachable: rules decide")
     check(dt < 30, f"Mellum2 unreachable: circuit opens fast ({dt:.1f}s)")
     sys.exit(0 if ok else 1)
