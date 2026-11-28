@@ -121,7 +121,7 @@
    "id": 7
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 3,
    "start": 8,
    "end": 35,
@@ -136,7 +136,7 @@
    "id": 8
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 4,
    "start": 12,
    "end": 27,
@@ -151,7 +151,7 @@
    "id": 9
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 5,
    "start": 11,
    "end": 24,
@@ -166,7 +166,7 @@
    "id": 10
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 6,
    "start": 16,
    "end": 52,
@@ -181,7 +181,7 @@
    "id": 11
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 11,
    "start": 19,
    "end": 51,
@@ -345,25 +345,25 @@
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 7,
    "value": "29e642dc-2362-4c70-8ae2-b1a7ba1a6838",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 8,
    "value": "dc7f8a7636bcba41a58aa6f5316621a8bdbec96a",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 9,
    "value": "${DB_PASSWORD}",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 10,
    "value": "your-api-key-here",
    "source": "synthetic"

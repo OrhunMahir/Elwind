@@ -266,7 +266,7 @@ def filler_py(f, n):
 
 # ---------------------------------------------------------------- templates: each returns a list of F
 def t_env(c):
-    f = F(R.choice([".env", ".env.production", "deploy/.env.staging", "config/app.env"]))
+    f = F(R.choice([".env.local", ".env.production", "deploy/.env.staging", "config/app.env"]))
     pw, ip, host = password(), internal_ip(), internal_host(c)
     k1, a1 = api_key()
     var = R.choice(["DB_PASSWD", "PG_PASS", "MYSQL_PWD", "DB_KENNWORT", "VERITABANI_SIFRE", "BD_CLAVE",

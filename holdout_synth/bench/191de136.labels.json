@@ -171,7 +171,7 @@
    "id": 11
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 3,
    "start": 8,
    "end": 38,
@@ -186,7 +186,7 @@
    "id": 12
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 4,
    "start": 10,
    "end": 31,
@@ -201,7 +201,7 @@
    "id": 13
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 5,
    "start": 11,
    "end": 25,
@@ -216,7 +216,7 @@
    "id": 14
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 6,
    "start": 12,
    "end": 51,
@@ -758,25 +758,25 @@
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 7,
    "value": "ae26872e-cf4a-4078-8d22-979cc2c6772a",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 8,
    "value": "0bbc7eb5da1ad86c50ef21ef210b004e3756c76d",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 9,
    "value": "$(cat /run/secrets/pg_pw)",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 10,
    "value": "changeme-in-prod",
    "source": "synthetic"

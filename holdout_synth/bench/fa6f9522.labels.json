@@ -105,7 +105,7 @@
    "id": 6
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 3,
    "start": 8,
    "end": 41,
@@ -120,7 +120,7 @@
    "id": 7
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 4,
    "start": 12,
    "end": 28,
@@ -135,7 +135,7 @@
    "id": 8
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 5,
    "start": 11,
    "end": 26,
@@ -150,7 +150,7 @@
    "id": 9
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 6,
    "start": 12,
    "end": 51,
@@ -165,7 +165,7 @@
    "id": 10
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 11,
    "start": 19,
    "end": 51,
@@ -374,25 +374,25 @@
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 7,
    "value": "b849c610-d584-4bf8-8de6-c6b6b0be25ff",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 8,
    "value": "4ed65fbb852c13e7e231943f9e1d8a0c562478f2",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 9,
    "value": "${{ secrets.DEPLOY_TOKEN }}",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 10,
    "value": "your-api-key-here",
    "source": "synthetic"

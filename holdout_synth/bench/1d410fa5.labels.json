@@ -137,7 +137,7 @@
    "id": 9
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 3,
    "start": 8,
    "end": 36,
@@ -152,7 +152,7 @@
    "id": 10
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 4,
    "start": 9,
    "end": 20,
@@ -167,7 +167,7 @@
    "id": 11
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 5,
    "start": 11,
    "end": 23,
@@ -182,7 +182,7 @@
    "id": 12
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 6,
    "start": 12,
    "end": 68,
@@ -301,25 +301,25 @@
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 7,
    "value": "3e637af9-035f-452c-8a60-8d19eacfff36",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 8,
    "value": "01c1a5073e3a1f6445f660432fd284ac37b681db",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 9,
    "value": "process.env.STRIPE_KEY",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 10,
    "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
    "source": "synthetic"

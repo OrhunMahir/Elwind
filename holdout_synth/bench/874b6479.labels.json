@@ -424,7 +424,7 @@
    "id": 28
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 3,
    "start": 8,
    "end": 42,
@@ -439,7 +439,7 @@
    "id": 29
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 4,
    "start": 9,
    "end": 20,
@@ -454,7 +454,7 @@
    "id": 30
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 5,
    "start": 11,
    "end": 26,
@@ -469,7 +469,7 @@
    "id": 31
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 6,
    "start": 12,
    "end": 44,
@@ -667,25 +667,25 @@
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 7,
    "value": "c7f02adf-337f-42d5-b5d1-e72708afa708",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 8,
    "value": "9d4eb11d21b6f9593cff7054e270a0fae6b51228",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 9,
    "value": "os.environ['API_KEY']",
    "source": "synthetic"
   },
   {
-   "file": ".env",
+   "file": ".env.local",
    "line": 10,
    "value": "AKIAIOSFODNN7EXAMPLE",
    "source": "synthetic"
