@@ -1,0 +1,31 @@
+{
+ "note": "Real-Mellum2 subset of the final test. Drawn 2026-11-28 at main 8ca0d54: random.Random(seed).sample(sorted(pool), n), pool = repos of the split whose gray zone holds at most max_gray distinct values (counted offline, no key). val = dev val split (tools/split.py), blind = heldout_blind half (tools/heldout_split.py). No locked test repo.",
+ "seed": 20261129,
+ "max_gray": 40,
+ "val": [
+  "1a2de400",
+  "1e007c58",
+  "55f8a676",
+  "6482c382",
+  "87e029df",
+  "8d217d6c",
+  "afdd01d8",
+  "c2127ffb",
+  "f7ae636a",
+  "ff527e6f"
+ ],
+ "blind": [
+  "07715e92",
+  "110f8d35",
+  "4db30bbe",
+  "6ea17253",
+  "7f0408de",
+  "8bc560cd",
+  "92f440ce",
+  "d94d550a"
+ ],
+ "n_val": 10,
+ "n_blind": 8,
+ "asked_values_offline": 216,
+ "mock_requests": 40
+}
