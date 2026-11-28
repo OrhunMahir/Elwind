@@ -11,6 +11,7 @@ import socket
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -40,6 +41,11 @@ def main():
             raise SystemExit("FAIL server did not start")
         req = urllib.request.Request(base + "/api/run", b"{}", {"Content-Type": "application/json"})
         d = json.loads(opener.open(req, timeout=120).read())
+        try:
+            opener.open(urllib.request.Request(base + "/api/reveal", b'{"ph": "<SECRET_999>"}'), timeout=30)
+            bad_reveal = 200
+        except urllib.error.HTTPError as e:
+            bad_reveal = e.code
         rr = json.loads(opener.open(urllib.request.Request(base + "/api/reread", b"{}"), timeout=120).read())
     finally:
         srv.terminate()
@@ -60,6 +66,7 @@ def main():
     check(d.get("restored_ok") is True, "edit written back and restored")
     added = "\n".join(x["t"] for x in d.get("diff", []) if x.get("k") == "+")
     check("Zt8kq2Lmv0pQ" in added and "TIMEOUT = 30" in added, "diff has the real typed password and TIMEOUT 30")
+    check(bad_reveal == 403, "vault reveal refuses a placeholder that is not in the vault")
     check(not rr.get("error") and rr.get("leaked") == [] and rr.get("hits", 0) >= 5,
           f"turn 2 re-read: only placeholders ({rr.get('hits')} placeholders, leaked {rr.get('leaked')})")
     check("Zt8kq2Lmv0pQ" not in json.dumps([[x for x in r[1]] for r in rr.get("rows", [])]),

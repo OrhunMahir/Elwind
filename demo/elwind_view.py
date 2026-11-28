@@ -116,6 +116,7 @@ class Demo:
     def __init__(self, project: Path, edit: str, fake: bool):
         self.project, self.edit, self.fake = project, edit, fake
         self.lock = threading.Lock()
+        self.vault: dict = {}  # placeholder -> value of the last run, in memory only (hold-to-reveal)
         self.last = None  # (work dir, restored project, sanitizer flag, real values) of the last run, for re-read
 
     def mode(self):
@@ -138,6 +139,7 @@ class Demo:
                         "--map", str(mp)], check=True, capture_output=True)
         t_san = time.monotonic() - t0
         mapping = json.loads(mp.read_text())
+        self.vault = dict(mapping)
         cats: dict = {}
         files = []
         for rel in [self.edit]:  # exactly the file(s) that go into the request
@@ -218,7 +220,36 @@ class Demo:
                     "checked": len(values), "leaked": leaked}
 
 
+AUTH_SRC = Path(__file__).with_name("touchid") / "elwind_auth.swift"
+AUTH_BIN = Path.home() / ".elwind" / "bin" / "elwind-auth"
+
+
+def owner_auth(reason: str) -> str:
+    """'touchid' if the Mac owner confirmed (Touch ID or login password), 'denied' if not,
+    'unavailable' if this machine cannot ask (not a Mac, no swiftc): the page then accepts its own hold gesture."""
+    if sys.platform != "darwin":
+        return "unavailable"
+    if not AUTH_BIN.exists() or AUTH_BIN.stat().st_mtime < AUTH_SRC.stat().st_mtime:
+        if not shutil.which("swiftc"):
+            return "unavailable"
+        AUTH_BIN.parent.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["swiftc", "-O", str(AUTH_SRC), "-o", str(AUTH_BIN)], capture_output=True, text=True)
+        if r.returncode != 0:
+            print("touch id helper did not build:", r.stderr[-300:], flush=True)
+            return "unavailable"
+    try:
+        code = subprocess.run([str(AUTH_BIN), reason], timeout=90).returncode
+    except subprocess.TimeoutExpired:
+        return "denied"
+    return {0: "touchid", 2: "unavailable"}.get(code, "denied")
+
+
 PAGE = (Path(__file__).with_name("elwind_view.html"))
+
+
+def REVEAL_OK(demo: Demo) -> bool:
+    """reveal only for the bundled sample project, whose values are fake by design"""
+    return demo.project == (ROOT / "demo" / "sample_app").resolve()
 
 
 def serve(demo: Demo, port: int, open_browser: bool):
@@ -238,12 +269,25 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 html = PAGE.read_text().replace("__DEFAULT_TASK__", json.dumps(DEFAULT_TASK))
                 self._send(200, html.encode(), "text/html; charset=utf-8")
             elif self.path == "/api/info":
-                self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name,
+                reveal = REVEAL_OK(demo)
+                self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name, "reveal": reveal,
                                             "edit": demo.edit}).encode(), "application/json")
             else:
                 self._send(404, b"not found", "text/plain")
 
         def do_POST(self):
+            if self.path == "/api/reveal":
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                ph = str(body.get("ph", ""))
+                if not REVEAL_OK(demo) or ph not in demo.vault:
+                    return self._send(403, b'{"error": "not revealable"}', "application/json")
+                how = owner_auth(f"reveal {ph} from the Elwind vault")
+                if how == "denied":
+                    print(f"reveal {ph}: denied", flush=True)
+                    return self._send(403, b'{"error": "denied"}', "application/json")
+                print(f"reveal {ph}: confirmed by {'Touch ID / password' if how == 'touchid' else 'hold gesture'}"
+                      " (value not logged)", flush=True)
+                return self._send(200, json.dumps({"value": demo.vault[ph], "via": how}).encode(), "application/json")
             if self.path == "/api/reread":
                 try:
                     return self._send(200, json.dumps(demo.reread()).encode(), "application/json")

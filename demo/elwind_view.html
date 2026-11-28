@@ -61,7 +61,19 @@
   .vrow.new { animation: fade .5s var(--ease) both; }
   .vrow.hot { background: rgba(255,200,87,.16); box-shadow: inset 3px 0 0 var(--amber); }
   .vph { color: var(--green); } .varr { color: var(--muted); } .vval { color: var(--text); word-break: break-all; }
-  .vcat { grid-column: 3; color: var(--muted); font: 13px -apple-system, sans-serif; }
+  .vgrp { margin-bottom: 10px; }
+  .vghead { font: 600 13px -apple-system, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding: 6px 6px 2px; }
+  .vghead b { color: var(--amber); margin-left: 4px; }
+  .vrow { position: relative; cursor: pointer; user-select: none; overflow: hidden; }
+  .vrow .vbar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--amber); }
+  .vrow.holding .vbar { width: 100%; transition: width .9s linear; }
+  .vrow.open { background: rgba(255,200,87,.10); }
+  .vrow.asking .vval { color: var(--accent); font-style: italic; }
+  .vrow.denied .vval { color: var(--red); }
+  .vrow.open .vval { color: var(--amber); }
+  .vrow.open .vbar { width: 100%; animation: drain 10s linear forwards; }
+  @keyframes drain { from { width: 100%; } to { width: 0; } }
+  .vlog { font: 13px ui-monospace, Menlo, monospace; color: var(--muted); margin-top: 8px; max-height: 64px; overflow: hidden; }
   .vnote { color: var(--amber); opacity: .8; font-size: 14px; margin-bottom: 8px; }
   .vempty { color: var(--muted); font: italic 17px -apple-system, sans-serif; padding: 8px 6px; }
   .banner { margin-top: 18px; border-radius: 14px; padding: 16px 20px; font-size: 22px; display: flex; gap: 14px; align-items: center; animation: fade .45s var(--ease) both; }
@@ -149,7 +161,8 @@ function rush() { hurry = true; [...waiters].forEach(w => w()); }
 const LABELS = ["Task", "Find", "Mask", "Prompt", "Request", "Restore", "Re-read"];
 const STEPS = 7;
 
-fetch("/api/info").then(r => r.json()).then(i => $("mode").textContent = i.mode);
+let INFO = { reveal: false };
+fetch("/api/info").then(r => r.json()).then(i => { INFO = i; $("mode").textContent = i.mode; });
 
 function caption(main, sub) {
   $("caption").innerHTML = `<div class="fade">${main}${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
@@ -331,19 +344,66 @@ function vault() {
 // a projector is a leak too: the vault only ever shows the first characters
 function peek(v) { return v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••"; }
 function vrow(e, cls = "") {
-  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span><span class="vcat">${esc(e.cat)}</span></div>`;
+  return `<div class="vrow ${cls}" data-ph="${esc(e.ph)}" title="hold to reveal for 10 s"><span class="vph">${esc(e.ph)}</span><span class="varr">→</span><span class="vval">${esc(peek(e.val))}</span><i class="vbar"></i></div>`;
+}
+// grouped by category: one heading per kind, rows under it
+function vgroup(cat) {
+  return `<div class="vgrp" data-cat="${esc(cat)}"><div class="vghead">${esc(cat)} <b>0</b></div></div>`;
 }
 function vaultPanel(list) {
   return panel("🔒 Elwind Vault · local only", "var(--amber)",
-    `<div class="vnote">in memory, this session only, never sent, never shown in full</div><div class="vault" id="vault">${list.length ? list.map(e => vrow(e)).join("") : `<div class="vempty">empty</div>`}</div>`);
+    `<div class="vnote">in memory, this session only, never sent · hold a row, confirm with Touch ID, visible for 10 s</div><div class="vault" id="vault"><div class="vempty">empty</div></div><div class="vlog" id="vlog"></div>`)
+    .replace('<div class="vempty">empty</div>', list.length ? list.map(e => vgrpHtml(e, list)).filter(Boolean).join("") : '<div class="vempty">empty</div>');
+}
+function vgrpHtml(e, list) {  // first entry of each category renders its whole group
+  if (list.find(x => x.cat === e.cat) !== e) return "";
+  const rows = list.filter(x => x.cat === e.cat);
+  return `<div class="vgrp" data-cat="${esc(e.cat)}"><div class="vghead">${esc(e.cat)} <b>${rows.length}</b></div>${rows.map(x => vrow(x)).join("")}</div>`;
 }
 function vaultAdd(e) {
   const v = $("vault"); if (!v) return;
   const em = v.querySelector(".vempty"); if (em) em.remove();
-  if (v.querySelector(`[data-ph="${CSS.escape(e.ph)}"]`)) return;
-  v.insertAdjacentHTML("beforeend", vrow(e, "new hot"));
-  const el = v.lastElementChild; follow(el);
+  if (v.querySelector(`.vrow[data-ph="${CSS.escape(e.ph)}"]`)) return;
+  let g = v.querySelector(`.vgrp[data-cat="${CSS.escape(e.cat)}"]`);
+  if (!g) { v.insertAdjacentHTML("beforeend", vgroup(e.cat)); g = v.lastElementChild; }
+  g.insertAdjacentHTML("beforeend", vrow(e, "new hot"));
+  const n = g.querySelector(".vghead b"); n.textContent = g.querySelectorAll(".vrow").length;
+  const el = g.lastElementChild; follow(el);
   setTimeout(() => el.classList.remove("hot"), 900);
+}
+// reveal: a deliberate human gesture (press and hold), local only, hides itself, logged without the value
+let holdTimer = null;
+function revealable() { return INFO.reveal; }
+document.addEventListener("pointerdown", ev => {
+  const row = ev.target.closest && ev.target.closest(".vrow");
+  if (!row || !revealable() || row.classList.contains("open")) return;
+  row.classList.add("holding");
+  holdTimer = setTimeout(() => { row.classList.remove("holding"); reveal(row); }, 900);
+});
+["pointerup", "pointerleave", "pointercancel"].forEach(t => document.addEventListener(t, () => {
+  clearTimeout(holdTimer); document.querySelectorAll(".vrow.holding").forEach(r => r.classList.remove("holding"));
+}, true));
+async function reveal(row) {
+  const ph = row.dataset.ph, e = vault().find(x => x.ph === ph);
+  if (!e) return;
+  const vv = row.querySelector(".vval");
+  vv.textContent = "confirm with Touch ID…"; row.classList.add("asking");
+  let r;
+  try { r = await fetch("/api/reveal", { method: "POST", body: JSON.stringify({ ph }) }).then(x => x.json()); }
+  catch (err) { r = { error: String(err) }; }
+  row.classList.remove("asking");
+  const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const log = $("vlog");
+  if (!r.value) {
+    vv.textContent = "denied"; row.classList.add("denied");
+    if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} reveal of ${esc(ph)} denied</div>`);
+    setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("denied"); }, 1800);
+    return;
+  }
+  vv.textContent = r.value; row.classList.add("open");
+  const how = r.via === "touchid" ? "Touch ID" : "hold";
+  if (log) log.insertAdjacentHTML("afterbegin", `<div>${t} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
+  setTimeout(() => { vv.textContent = peek(e.val); row.classList.remove("open"); }, 10000);
 }
 function vaultHot(ph, on) {
   const el = $("vault") && $("vault").querySelector(`[data-ph="${CSS.escape(ph)}"]`);
