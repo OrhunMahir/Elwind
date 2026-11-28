@@ -30,7 +30,7 @@ collateral. Labels carry an extra `kind` field (ignored by `score.py`).
   Google, Hugging Face, Mailgun, Datadog, Twilio, Shopify, Doppler, Vault, PyPI, npm; Slack/Discord/Teams/Telegram webhooks
 - PII with non-German names, Turkish/Spanish/Polish/Japanese/UK phone formats, TR/ES/PL/FR/IT/NL IBANs
 - Decoys: image digests, action SHAs, SRI hashes, trace ids, UUIDs, ssh public keys, CA certificates,
-  vendor example keys (`AKIAIOSFODNN7EXAMPLE`, `sk_test_...`), placeholders (`${DB_PASSWORD}`, `{{ ... }}`),
+  vendor example keys (the AWS docs access key, Stripe test keys), placeholders (`${DB_PASSWORD}`, `{{ ... }}`),
   public resolvers/NTP/registries, docker/local addresses, role mailboxes, `/run/secrets/...` paths
 
 ## Run

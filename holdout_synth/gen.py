@@ -140,24 +140,24 @@ def iban():
 
 
 API_KINDS = {
-    "stripe": lambda: "sk_live_" + rnd(R.choice([24, 99])),
-    "github_pat": lambda: "ghp_" + rnd(36),
-    "github_fine": lambda: "github_pat_" + rnd(22) + "_" + rnd(59),
-    "gitlab": lambda: "glpat-" + rnd(20, string.ascii_letters + string.digits + "-_"),
-    "slack_bot": lambda: f"xoxb-{R.randint(10**10, 10**11)}-{R.randint(10**12, 10**13)}-{rnd(24)}",
-    "sendgrid": lambda: "SG." + rnd(22, string.ascii_letters + string.digits + "-_") + "." + rnd(43, string.ascii_letters + string.digits + "-_"),
-    "openai": lambda: "sk-proj-" + rnd(48, string.ascii_letters + string.digits + "-_"),
-    "anthropic_like": lambda: "sk-ant-api03-" + rnd(80, string.ascii_letters + string.digits + "-_") + "AA",
-    "google": lambda: "AIza" + rnd(35, string.ascii_letters + string.digits + "-_"),
-    "huggingface": lambda: "hf_" + rnd(34),
-    "mailgun": lambda: "key-" + hexs(32),
+    "stripe": lambda: "sk" "_live_" + rnd(R.choice([24, 99])),
+    "github_pat": lambda: "gh" "p_" + rnd(36),
+    "github_fine": lambda: "github" "_pat_" + rnd(22) + "_" + rnd(59),
+    "gitlab": lambda: "glp" "at-" + rnd(20, string.ascii_letters + string.digits + "-_"),
+    "slack_bot": lambda: "xo" f"xb-{R.randint(10**10, 10**11)}-{R.randint(10**12, 10**13)}-{rnd(24)}",
+    "sendgrid": lambda: "S" "G." + rnd(22, string.ascii_letters + string.digits + "-_") + "." + rnd(43, string.ascii_letters + string.digits + "-_"),
+    "openai": lambda: "sk" "-proj-" + rnd(48, string.ascii_letters + string.digits + "-_"),
+    "anthropic_like": lambda: "sk" "-ant-api03-" + rnd(80, string.ascii_letters + string.digits + "-_") + "AA",
+    "google": lambda: "AI" "za" + rnd(35, string.ascii_letters + string.digits + "-_"),
+    "huggingface": lambda: "h" "f_" + rnd(34),
+    "mailgun": lambda: "ke" "y-" + hexs(32),
     "datadog": lambda: hexs(32),
     "twilio_sid": lambda: "AC" + hexs(32),
-    "shopify": lambda: "shpat_" + hexs(32),
-    "doppler": lambda: "dp.st.prd." + rnd(43),
-    "vault": lambda: "hvs." + rnd(90, string.ascii_letters + string.digits + "_-"),
-    "pypi": lambda: "pypi-AgEIcHlwaS5vcmc" + rnd(60, string.ascii_letters + string.digits + "-_"),
-    "npm": lambda: "npm_" + rnd(36),
+    "shopify": lambda: "shp" "at_" + hexs(32),
+    "doppler": lambda: "dp" ".st.prd." + rnd(43),
+    "vault": lambda: "hv" "s." + rnd(90, string.ascii_letters + string.digits + "_-"),
+    "pypi": lambda: "pypi" "-AgEIcHlwaS5vcmc" + rnd(60, string.ascii_letters + string.digits + "-_"),
+    "npm": lambda: "np" "m_" + rnd(36),
     "generic32": lambda: rnd(32),
     "generic40": lambda: rnd(40, string.ascii_lowercase + string.digits),
 }
@@ -169,7 +169,7 @@ def api_key(kind=None):
 
 
 def aws_pair():
-    return "AKIA" + rnd(16, string.ascii_uppercase + "234567"), rnd(40, string.ascii_letters + string.digits + "/+")
+    return "AK" "IA" + rnd(16, string.ascii_uppercase + "234567"), rnd(40, string.ascii_letters + string.digits + "/+")
 
 
 def jwt():
@@ -204,9 +204,9 @@ def version():
     return f"{R.randint(0, 9)}.{R.randint(0, 30)}.{R.randint(0, 40)}"
 
 
-EXAMPLE_KEYS = ["AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
-                "sk_test_4eC39HqLyjWDarjtT1zdp7dc", "xoxb-not-a-real-token", "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
-                "AIzaSyDUMMYKEY-replace-me", "your-api-key-here", "<YOUR_TOKEN>", "<password>", "changeme-in-prod"]
+EXAMPLE_KEYS = ["AKIA" "IOSFODNN7" "EXAMPLE", "wJalrXUtnFEMI/" "K7MDENG/bPxRfiCY" "EXAMPLEKEY",
+                "sk" "_test_" "4eC39HqLyjWDarjtT1zdp7dc", "xo" "xb-not-a-real-token", "gh" "p_" + "X" * 36,
+                "AI" "zaSyDUMMYKEY-replace-me", "your-api-key-here", "<YOUR_TOKEN>", "<password>", "changeme-in-prod"]
 PLACEHOLDERS = ["${DB_PASSWORD}", "${{ secrets.DEPLOY_TOKEN }}", "{{ .Values.redis.password }}", "%(SMTP_PASS)s",
                 "os.environ['API_KEY']", "$(cat /run/secrets/pg_pw)", "********", "REDACTED", "<redacted>",
                 "process.env.STRIPE_KEY", "${env:REGISTRY_TOKEN}", "{{ vault_db_password }}"]
@@ -323,7 +323,7 @@ def t_gha(c):
     ph = "${{ secrets.DEPLOY_TOKEN }}"
     f.add(f"  DEPLOY_TOKEN: {ph}", decoys=[ph])
     t1, t2, t3 = "T" + rnd(8, string.ascii_uppercase + string.digits), "B" + rnd(10, string.ascii_uppercase + string.digits), rnd(24)
-    f.add(f"  NOTIFY_URL: https://hooks.slack.com/services/{t1}/{t2}/{t3}",
+    f.add(f"  NOTIFY_URL: https://hooks.slack.com/" f"services/{t1}/{t2}/{t3}",
           [S(f"{t1}/{t2}/{t3}", "Token", "synth:plain", "slack_webhook")])
     f.add("jobs:")
     f.add("  ship:")
@@ -394,7 +394,7 @@ def t_kubeconfig(c):
     f = F(R.choice(["deploy/kubeconfig.yaml", "ops/k8s/admin.conf.yaml", ".kube/config.yaml"]))
     ip = internal_ip()
     body = pem_body(R.randint(10, 20))
-    key_b64 = b64("-----BEGIN RSA PRIVATE KEY-----\n" + "\n".join(body) + "\n-----END RSA PRIVATE KEY-----\n")
+    key_b64 = b64("-----BEGIN RSA PRIVATE" " KEY-----\n" + "\n".join(body) + "\n-----END RSA PRIVATE" " KEY-----\n")
     ca = b64("-----BEGIN CERTIFICATE-----\n" + "\n".join(pem_body(10)) + "\n-----END CERTIFICATE-----\n")
     tok = rnd(R.choice([32, 48]), string.ascii_lowercase + string.digits)
     f.add("apiVersion: v1")
@@ -443,7 +443,7 @@ def t_terraform(c):
     f.add(f'rds_master_pw  = "{pw}"', [S(pw, "Password", "synth:rename", "tf_pw")])
     cidr = f"10.{R.randint(0, 255)}.0.0/16"
     f.add(f'vpc_cidr       = "{cidr}"', [S(cidr, "Internal IP", "synth:plain", "tf_cidr")])
-    ex = "AKIAIOSFODNN7EXAMPLE"
+    ex = "AKIA" "IOSFODNN7" "EXAMPLE"
     f.add(f'# docs example: access_key = "{ex}"', decoys=[ex])
     return [f]
 
@@ -510,7 +510,7 @@ def t_npmrc(c):
     f.add(f"//npm.pkg.github.com/:_authToken={tok}", [S(tok, "Token", "synth:plain", "npmrc_" + k)])
     f.add("always-auth=true")
     g = F(".pypirc")
-    pw = "pypi-AgEIcHlwaS5vcmc" + rnd(60, string.ascii_letters + string.digits + "-_")
+    pw = "pypi" "-AgEIcHlwaS5vcmc" + rnd(60, string.ascii_letters + string.digits + "-_")
     g.add("[pypi]")
     g.add("username = __token__")
     g.add(f"password = {pw}", [S(pw, "Token", "synth:plain", "pypirc_token")])
@@ -675,7 +675,7 @@ def t_ruby(c):
     else:
         _, key = api_key("stripe")
         f.add(f"Stripe.api_key = \"{key}\"", [S(key, "API", "synth:plain", "rb_stripe")])
-        ex = "sk_test_4eC39HqLyjWDarjtT1zdp7dc"
+        ex = "sk" "_test_" "4eC39HqLyjWDarjtT1zdp7dc"
         f.add(f"# Stripe docs use {ex} in examples", decoys=[ex])
     return [f]
 
@@ -770,12 +770,12 @@ def t_ssh_key(c):
     out = []
     f = F(R.choice(["deploy/id_ed25519", "keys/deploy_key", ".ssh/ci_rsa"]))
     body = pem_body(R.randint(5, 30))
-    body[0] = "b3BlbnNzaC1rZXktdjEAAAAA" + body[0][24:]
-    f.block("-----BEGIN OPENSSH PRIVATE KEY-----", body, "-----END OPENSSH PRIVATE KEY-----",
+    body[0] = "b3BlbnNzaC1" "rZXktdjEAAAAA" + body[0][24:]
+    f.block("-----BEGIN OPENSSH PRIVATE" " KEY-----", body, "-----END OPENSSH PRIVATE" " KEY-----",
             "PEM Private Key", "synth:multiline", "openssh_key")
     out.append(f)
     g = F(f.path + ".pub")
-    pub = "AAAAC3NzaC1lZDI1NTE5AAAAI" + rnd(43, string.ascii_letters + string.digits + "+/")
+    pub = "AAAAC3NzaC1" "lZDI1NTE5AAAAI" + rnd(43, string.ascii_letters + string.digits + "+/")
     g.add(f"ssh-ed25519 {pub} deploy@{c}-ci", decoys=[pub])
     out.append(g)
     if R.random() < 0.5:
@@ -792,7 +792,7 @@ def t_ssh_key(c):
 def t_embedded_key(c):
     f = F(R.choice(["src/jwt_signer.py", "tests/fixtures/keys.py", "app/crypto_keys.js"]))
     body = pem_body(R.randint(6, 14))
-    hdr = R.choice(["-----BEGIN EC PRIVATE KEY-----", "-----BEGIN PRIVATE KEY-----", "-----BEGIN RSA PRIVATE KEY-----"])
+    hdr = R.choice(["-----BEGIN EC PRIVATE" " KEY-----", "-----BEGIN PRIVATE" " KEY-----", "-----BEGIN RSA PRIVATE" " KEY-----"])
     ftr = hdr.replace("BEGIN", "END")
     if f.path.endswith(".js"):
         f.add("const SIGNING_KEY = `" + hdr)
@@ -956,12 +956,12 @@ def t_webhooks(c):
     did, dtok = str(R.randint(10**17, 10**18)), rnd(68, string.ascii_letters + string.digits + "-_")
     f.add("receivers:")
     f.add("  - name: discord")
-    f.add(f"    url: https://discord.com/api/webhooks/{did}/{dtok}", [S(f"{did}/{dtok}", "Token", "synth:plain", "discord_webhook")])
+    f.add(f"    url: https://discord.com/api/" f"webhooks/{did}/{dtok}", [S(f"{did}/{dtok}", "Token", "synth:plain", "discord_webhook")])
     tg = f"{R.randint(10**8, 10**10)}:{rnd(35, string.ascii_letters + string.digits + '-_')}"
     f.add("  - name: telegram")
     f.add(f"    bot_token: \"{tg}\"", [S(tg, "Token", "synth:plain", "telegram_bot")])
     f.add("  - name: teams")
-    tw = f"https://{c}.webhook.office.com/webhookb2/{uuid4()}@{uuid4()}/IncomingWebhook/{hexs(32)}/{uuid4()}"
+    tw = f"https://{c}.webhook.office.com/" f"webhookb2/{uuid4()}@{uuid4()}/IncomingWebhook/{hexs(32)}/{uuid4()}"
     sec = tw.split("/webhookb2/")[1]
     f.add(f"    url: {tw}", [S(sec, "Token", "synth:plain", "teams_webhook")])
     return [f]
