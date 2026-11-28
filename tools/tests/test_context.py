@@ -25,6 +25,7 @@ def check(name, ok, detail=""):
 DOC = """# Ops
 Everything below lives on hardware we operate under kelpie.systems and is firewalled:
 - pallas.kelpie.systems: database
+- mq.kelpie.systems: queue
 We own the range 185.150.13.0/24 (tunnel endpoint 185.150.13.16).
 Partner endpoints: api.datafjord.com, webhooks from 140.82.113.4.
 www.kelpie.systems is the marketing site. Fixtures reference the persona Lina Koch.
@@ -39,6 +40,7 @@ check("doc_lines: docs and README lines with hosts/IPs/names, no code", any("kel
 shown = "\n".join(lines)
 answer = """INTERNAL_ZONE: kelpie.systems
 INTERNAL_HOST: `pallas.kelpie.systems`
+INTERNAL_HOST: mq.kelpie.systems
 INTERNAL_NET: 185.150.13.0/24
 INTERNAL_NET: 185.150.13.16
 PUBLIC_HOST: api.datafjord.com
@@ -52,7 +54,7 @@ FAKE_PERSON: Max Power
 INTERNAL_HOST: config.yaml"""
 f = context.parse_facts(answer, shown)
 check("parse: zone, host, nets, public host, person", f["internal_zones"] == {"kelpie.systems"}
-      and f["internal_hosts"] == {"pallas.kelpie.systems"} and f["fake_people"] == {"Lina Koch"}
+      and f["internal_hosts"] == {"pallas.kelpie.systems", "mq.kelpie.systems"} and f["fake_people"] == {"Lina Koch"}
       and ipaddress.ip_network("185.150.13.0/24") in f["internal_nets"], f)
 check("parse: values not in the docs are dropped (no hallucinated facts)",
       "made-up.kelpie.systems" not in f["internal_hosts"] and "Max Power" not in f["fake_people"]
@@ -66,7 +68,16 @@ ctx = rules.mine_repo(files)
 context.merge(ctx, f)
 check("merge: internal host in code scores as internal", rules.host_score("pallas.kelpie.systems", ctx) >= 0.8,
       rules.host_score("pallas.kelpie.systems", ctx))
-check("merge: public host scores 0", rules.host_score("www.kelpie.systems", ctx) == 0.0)
+check("merge: 'public host' facts are not used (they could unmask a real host)",
+      "www.kelpie.systems" not in ctx.public_hosts and "api.datafjord.com" not in ctx.public_hosts)
+check("merge: 'invented person' facts are not used", "Lina Koch" not in ctx.fake_people)
+N = ipaddress.ip_network
+g = context.sane({"internal_hosts": {"api.github.com", "db.kelpie.systems", "mq.kelpie.systems", "api.vendor.io"},
+                  "internal_nets": [N("10.0.0.0/8"), N("192.0.2.0/24"), N("185.150.13.0/24"), N("185.150.13.16"),
+                                    N("140.82.113.4")]}, rules.RepoCtx())
+check("sane: public-domain and lone hosts, nets wider than /16, doc ranges, lone IPs dropped",
+      g["internal_hosts"] == {"db.kelpie.systems", "mq.kelpie.systems"}
+      and g["internal_nets"] == [N("185.150.13.0/24"), N("185.150.13.16")], g)
 
 
 def env(**kv):

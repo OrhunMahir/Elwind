@@ -13,7 +13,11 @@ Safety
 - One request per repo, at most CONTEXT_MAX_LINES doc lines; skipped if no doc line names a host, IP or person.
 - Every value Mellum2 returns must occur verbatim in the doc lines it was shown, hosts and zones must look
   like DNS names, networks must parse; anything else is ignored (no hallucinated facts).
-- A public host is only accepted if it is not also listed as internal.
+- Only facts that make the gateway mask more are used (internal hosts and networks). "Public host",
+  "invented person" and zones are parsed but not used: wrong ones unmask real secrets or whole zones, and
+  right ones add nothing over the rules (measured with tools/mock_mellum.py, see the PR). Internal hosts
+  under well-known public domains or listed public by the rules, and networks wider than /16 or
+  overlapping documentation ranges, are dropped.
 - No answer (no key, no network, 429, timeout, empty answer) -> exactly rules.detect(files).
 - Its own deadline: CONTEXT_BUDGET_S (default 40 s) and never past t0 + GATEWAY_BUDGET_S.
 
@@ -174,15 +178,50 @@ def ask(prompt: str, deadline: float) -> str | None:
     return None
 
 
+# Which facts are used. Only facts that make the gateway mask MORE are taken from Mellum2: a wrong
+# "public host" or "invented person" would unmask a real secret (measured with tools/mock_mellum.py
+# --ctx-mode wrong: below rules-only), and with a correct answer they add nothing over the rules.
+# Zones are left out too: one wrong zone masks every host under it, and hosts + nets carry the gain.
+USED = ("internal_hosts", "internal_nets")
+WIDEST_NET = 16  # a "company network" wider than /16 is not believable
+
+
+def base_domain(h: str) -> str:
+    return ".".join(h.split(".")[-2:])
+
+
+def sane(facts: dict, ctx) -> dict:
+    """drop facts that contradict the rules or are implausible.
+
+    A company's internal machines come in groups: an internal host is kept only if another listed internal
+    host or a zone the rules found shares its domain. A single IP is kept only if it lies in a network block
+    that is kept (from Mellum2 or the rules). A lone third-party host or IP wrongly called internal is dropped.
+    """
+    hosts = {h for h in facts["internal_hosts"]
+             if h not in ctx.public_hosts and not rules.PUBLIC_DOMAINS.search(h) and not rules.EXTRA_PUBLIC.search(h)}
+    doms = {}
+    for h in hosts:
+        doms.setdefault(base_domain(h), set()).add(h)
+    zones = {base_domain(z) for z in ctx.internal_zones}
+    hosts = {h for h in hosts if len(doms[base_domain(h)]) >= 2 or base_domain(h) in zones}
+    nets = [n for n in facts["internal_nets"]
+            if n.prefixlen >= WIDEST_NET and not n.is_loopback and not n.is_multicast
+            and not any(n.overlaps(d) for d in rules.DOC_NETS)]
+    blocks = [n for n in nets if n.num_addresses > 1] + list(ctx.internal_nets)
+    nets = [n for n in nets if n.num_addresses > 1 or any(n.subnet_of(b) for b in blocks if b.version == n.version)]
+    return {"internal_hosts": hosts, "internal_nets": nets}
+
+
 def merge(ctx, facts: dict):
-    ctx.internal_zones |= facts["internal_zones"]
-    ctx.internal_hosts |= facts["internal_hosts"]
-    ctx.public_hosts |= facts["public_hosts"]
-    ctx.fake_people |= facts["fake_people"]
+    kinds = os.environ.get("CONTEXT_KINDS")  # dev knob to measure other mixes, e.g. CONTEXT_KINDS=all
+    if kinds == "all":
+        ctx.internal_zones |= facts["internal_zones"]
+        ctx.public_hosts |= facts["public_hosts"]
+        ctx.fake_people |= facts["fake_people"]
+    f = sane(facts, ctx)
+    ctx.internal_hosts |= f["internal_hosts"]
     have = set(ctx.internal_nets)
-    ctx.internal_nets += [n for n in facts["internal_nets"] if n not in have]
-    if hasattr(ctx, "public_ips"):
-        ctx.public_ips |= facts["public_ips"]
+    ctx.internal_nets += [n for n in f["internal_nets"] if n not in have]
 
 
 def read_docs(files: dict, t0: float) -> dict | None:

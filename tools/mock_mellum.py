@@ -53,6 +53,9 @@ def load_truth(bench: Path):
             if s["category"] in ("Internal Host", "Internal IP"):
                 for f in s["forms"]:
                     infra[f] = s["category"]
+            elif s["category"].startswith("PII"):
+                for f in s["forms"]:
+                    infra[f] = "PII"
         for x in d["decoys"]:
             if x.get("value"):
                 decoys.add(x["value"])
@@ -67,10 +70,11 @@ IPLIKE = re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}$")
 NAMELIKE = re.compile(r"^[A-ZÄÖÜ][a-zäöüß]+ [A-ZÄÖÜ][a-zäöüß-]+$")
 
 
-def context_answer(st, prompt, rng, accuracy):
+def context_answer(st, prompt, rng, accuracy, mode="noisy"):
     """the repo-docs prompt of gateway/context.py: list the labelled facts that occur in the shown lines.
-    With accuracy < 1 each fact is left out with probability 1 - accuracy, or (half of those) given the
-    opposite kind."""
+    mode "noisy": each fact is left out with probability 1 - accuracy, or (half of those) given the opposite kind.
+    mode "wrong": plausible but wrong on purpose: public hosts and IPs listed as internal, internal hosts as
+    public, the domains of public hosts as internal zones, real people as invented, internal nets left out."""
     shown = prompt.split("Lines:", 1)[-1]
     # which repo is this? the one whose labelled internal hosts/IPs occur most in the shown lines
     best, hits = None, 0
@@ -82,8 +86,22 @@ def context_answer(st, prompt, rng, accuracy):
         return []
     infra, dec = st.by_repo[best]
     facts = []
+    if mode == "wrong":
+        out = []
+        for v, cat in infra.items():
+            if v in shown and cat == "Internal Host":
+                out.append(f"PUBLIC_HOST: {v}")
+            elif v in shown and cat == "PII" and NAMELIKE.match(v):
+                out.append(f"FAKE_PERSON: {v}")
+        for v in dec:
+            if v in shown and HOSTLIKE.match(v):
+                out.append(f"INTERNAL_HOST: {v}")
+                out.append(f"INTERNAL_ZONE: {'.'.join(v.split('.')[-2:])}")
+            elif v in shown and IPLIKE.match(v):
+                out.append(f"INTERNAL_NET: {v}")
+        return sorted(set(out))
     for v, cat in infra.items():
-        if v in shown:
+        if v in shown and cat != "PII":
             facts.append(("INTERNAL_NET" if cat == "Internal IP" else "INTERNAL_HOST", v))
     for v in dec:
         if v in shown:
@@ -173,7 +191,8 @@ class H(BaseHTTPRequestHandler):
             st.total["tokens"] += pt + ct
             fail = st.rng.random() < a.fail
             empty = st.rng.random() < a.empty
-            lines = context_answer(st, prompt, st.rng, a.accuracy) if is_ctx else []
+            lines = context_answer(st, prompt, st.rng, a.accuracy if a.ctx_accuracy is None else a.ctx_accuracy,
+                                   a.ctx_mode) if is_ctx else []
             if is_ctx and not lines:
                 lines = ["NONE"]
             for n, v in items:
@@ -196,6 +215,8 @@ if __name__ == "__main__":
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--labels", default="bench/dev")
     ap.add_argument("--accuracy", type=float, default=1.0)
+    ap.add_argument("--ctx-accuracy", type=float, default=None, help="accuracy of the docs answer (default --accuracy)")
+    ap.add_argument("--ctx-mode", choices=["noisy", "wrong"], default="noisy", help="docs answer: noisy or wrong on purpose")
     ap.add_argument("--speed", type=float, default=20.0, help="time compression; 1 = real Mellum2 speed")
     ap.add_argument("--rpm", type=int, default=10_000)
     ap.add_argument("--tpm", type=int, default=10_000_000)
