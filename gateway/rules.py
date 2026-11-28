@@ -523,6 +523,22 @@ def decoded_secretness(t: str) -> float:
 
 # ----------------------------------------------------------------------------------------- main detector
 
+I18N_PATH = re.compile(r"(?i)(^|/)(lang|langs|locale|locales|i18n|l10n|translations?|messages|strings|res/values)"
+                       r"(/|$)|\.(po|pot|xliff|xlf|strings|resx|arb)$")
+QUOTED_VALUE_RE = re.compile(r"[:=]\s*[\"']([^\"'\n]{1,200})[\"']")
+
+
+def is_text_resource(rel: str, text: str) -> bool:
+    """translation tables and similar: values are words in some language, not credentials"""
+    if I18N_PATH.search(rel):
+        return True
+    vals = QUOTED_VALUE_RE.findall(text[:200_000])
+    if len(vals) < 20:
+        return False
+    natural = sum(1 for v in vals if " " in v.strip() or not v.isascii())
+    return natural >= 0.5 * len(vals)
+
+
 class FileCtx:
     def __init__(self, rel: str, text: str, repo_ctx: "RepoCtx"):
         self.rel = rel
@@ -531,6 +547,7 @@ class FileCtx:
         self.in_code = self.ext in CODE_EXT
         self.repo = repo_ctx
         self.cands: list[Cand] = []
+        self.text_resource = is_text_resource(rel, text)
 
     def add(self, s, e, score, kind, ln, **meta):
         if e <= s:
@@ -718,6 +735,10 @@ WEAK_WORDS = re.compile(r"(?i)test|example|sample|dummy|fake|changeme|plaintext|
                         r"^token\d*$|^user\d*$|^admin\d*$|^key\d*$|^pass\d*$|^secret\d*$|^value\d*$")
 
 
+NEUTRAL_LETTERS = os.environ.get("NEUTRAL_LETTERS", "1") == "1"
+PW_KEY = re.compile(r"(?i)passw|passwd|pwd|(^|[_\-.])pw($|[_\-.])|pass($|[_\-.]|word)|passphrase|_pass$|^pass")
+
+
 def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
     if not v or len(v) > 400:
         return 0.0
@@ -752,10 +773,15 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
             return 0.75
         if has_alpha and re.search(r"[!@#$%^&*?~+=]", v) and len(v) >= 6:
             return 0.7
+        pw_key = PW_KEY.search(key)
+        if pw_key and len(v) >= 4 and (v.isalpha() or v.isdigit() or re.fullmatch(r"[A-Za-z]+[-_.][A-Za-z]+", v)):
+            return 0.6  # human passwords under a password key: short words, PINs
         if v.isalpha() and len(v) >= 5:
             return 0.55 if not pronounceable(v) else 0.4
         return 0.35
     # neutral key name (renamed / camouflaged): rely on the value's shape
+    if ctx is not None and ctx.text_resource and r < 0.85:
+        return 0.0
     if TESTVEC_KEY.match(key.strip("\"'` ").split(".")[-1]):
         return 0.0
     if re.search(r"[=&?%]", v.rstrip("=")):
@@ -766,6 +792,9 @@ def value_score(key: str, v: str, kc: str, ctx: FileCtx, line: str) -> float:
         return 0.55 if len(v) >= 16 and r >= 0.6 else 0.2
     if r >= 0.85:
         return 0.85
+    if NEUTRAL_LETTERS and len(v) >= 8 and v.isalpha() and v.islower() and not pronounceable(v) and ctx is not None \
+            and not ctx.text_resource:
+        return 0.5  # random letters under a renamed key
     return r * 0.5
 
 
@@ -862,6 +891,18 @@ class _SubMatch:
         return self.m.end(g) + self.base
 
 
+CLI_STRONG = os.environ.get("CLI_STRONG", "0") == "1"  # measured: val -0.06
+CMD_PATTERNS = [
+    (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
+                r"login\s+password|set\s+password\s*(?:for\s+\S+\s*)?=\s*(?:password\()?)\s*(?P<q>['\"])(?P<v>[^'\"\n]{3,80})(?P=q)"), "v"),
+    (re.compile(r"(?i)ConvertTo-SecureString\s+(?:-String\s+)?(?P<q>['\"])(?P<v>[^'\"\n]{3,120})(?P=q)"), "v"),
+    (re.compile(r"CURLOPT_(?:USERPWD|PASSWORD|PROXYPASSWORD|PROXYUSERPWD|KEYPASSWD|SSLKEYPASSWD|XOAUTH2_BEARER|"
+                r"TLSAUTH_PASSWORD|PROXY_TLSAUTH_PASSWORD|SASL_AUTHZID)\s*,\s*\"(?P<v>[^\"\n]{2,200})\""), "v"),
+    (re.compile(r"(?<![\w-])(?:mysql|mysqldump|mysqladmin|mariadb)\b[^\n]*?\s-p(?P<q>['\"]?)(?P<v>[^\s'\"$-][^\s'\"]{2,80})(?P=q)"), "v"),
+    (re.compile(r"(?i)\b(?:sshpass|smbclient|net\s+use)\b[^\n]*?\s-p\s+(?P<q>['\"]?)(?P<v>[^\s'\"$][^\s'\"]{2,80})(?P=q)"), "v"),
+]
+
+
 def assign_matches(line: str):
     """ASSIGN_RE matches, plus one level inside quoted values that hold more pairs (JSON inside a YAML
     string, cookies, query strings). Bounded: values over 600 chars are not re-scanned."""
@@ -954,7 +995,9 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             key, v = m.group("key"), m.group("val")
             kc = key_class(key)
             if rx is CLI_FLAG_RE:
-                if not re.match(r"(?i)^--?(p|pass|password|passwd|pwd|token|secret|api-?key|key|auth|u|user)$", key):
+                if not re.match(r"(?i)^--?(p|pass|password|passwd|pwd|token|secret|api-?key|key|auth|u|user)$", key) and \
+                        not (CLI_STRONG and key_class(key.lstrip("-")) == "strong" and
+                             not re.search(r"(?i)file|path|env|stdin|type", key)):
                     continue
                 if key in ("-u", "--user", "-U"):
                     if ":" not in v:
@@ -970,6 +1013,16 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
             sc = value_score(key, v, kc, fc, line)
             if sc > 0.05:
                 fc.add(off + m.start("val"), off + m.end("val"), sc, f"kv:{kc}", ln, key=key)
+    # command / API forms: SQL, PowerShell, curl options, mysql -p
+    for rx, grp in CMD_PATTERNS:
+        for m in rx.finditer(line):
+            v = m.group(grp)
+            pw = v.split(":", 1)[1] if ":" in v and "CURLOPT" in line else v
+            if not v or is_placeholder(pw) or v.startswith(("$", "%", "<", "\\")) or WEAK_WORDS.search(v):
+                continue
+            if re.search(r"(?i)\b" + re.escape(pw) + r"\b", line[:m.start(grp)]) or len(set(pw)) <= 3:
+                continue  # password equal to the user name (db1/db1), xxx/yyy fillers
+            fc.add(off + m.start(grp), off + m.end(grp), 0.85, "cmd", ln)
     # positional credentials in connect/login calls: f("user", "pw", ...)
     if not long_line and re.search(r"(?i)(connect|login|log_in|signin|sign_in|authenticate|open_conn\w*|"
                                    r"credentials?)\s*\(", line):
