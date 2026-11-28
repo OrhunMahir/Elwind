@@ -211,6 +211,58 @@ class PreexistingPlaceholderTest(unittest.TestCase):
             self.assertEqual([f for f in res["fail"] if f.startswith("roundtrip")], [], res["fail"])
 
 
+class InvalidByteInSecretTest(unittest.TestCase):
+    """An invalid UTF-8 byte INSIDE a masked value (latin-1 password) must not break the mapping write."""
+
+    def test_invalid_byte_inside_password(self):
+        extra = {"latin1/app.ini": b"[db]\nuser = svc\npassword = Tr0ub4d\xe9r3xQ9zLm\n"}
+        # plain rules, and the image default without a key. The image's entrypoint already carries --mellum
+        # and organizers/docker_gateway.sh takes no flags before the subcommand, so one run covers it there
+        for flags in ([[]] if "docker" in " ".join(GATEWAY) else [[], ["--mellum"]]):
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t:
+                t = Path(t)
+                repo = make_repo(t, extra)
+                mp = t / "map" / "mapping.json"
+                mp.parent.mkdir()
+                r, _ = run_gw("sanitize", repo, t / "out", mp, extra=flags)
+                self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+                out = (t / "out" / "latin1/app.ini").read_bytes()
+                self.assertNotIn(b"Tr0ub4d", out)
+                r, _ = run_gw("restore", t / "out", t / "back", mp)
+                self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+                for rel in ic.files_of(repo):
+                    self.assertEqual((repo / rel).read_bytes(), (t / "back" / rel).read_bytes(), rel)
+
+
+class InProcessEdgeTest(unittest.TestCase):
+    """Edge inputs that crashed whole repos, checked on the gateway modules directly."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "gateway"))
+        import mellum
+        import rules
+        cls.mellum, cls.rules = mellum, rules
+
+    def test_retry_after_forms(self):
+        ra = self.mellum.retry_after
+        self.assertEqual(ra("3"), 3.0)
+        self.assertEqual(ra(None), 6.0)
+        self.assertEqual(ra("soon"), 6.0)
+        self.assertEqual(ra("Sat, 28 Nov 2020 16:00:00 GMT"), 0.0)  # in the past: no wait
+        self.assertGreater(ra("Fri, 01 Jan 2100 00:00:00 GMT"), 1e6)  # callers cap the sleep
+
+    def test_ipv6_internal_net_vs_ipv4_cidr(self):
+        ctx = self.rules.RepoCtx() if hasattr(self.rules, "RepoCtx") else None
+        if ctx is None:
+            self.skipTest("rules.RepoCtx not found")
+        import ipaddress
+        ctx.internal_nets = [ipaddress.ip_network("fd00:1234::/48"), ipaddress.ip_network("10.20.0.0/16")]
+        for ip, net in (("85.14.2.0", "/24"), ("10.20.30.0", "/24"), ("10.20.30.0", "/16")):
+            self.rules.ip_score(ip, net, ctx)  # must not raise TypeError
+        self.rules.ip_score("85.14.2.17", None, ctx)
+
+
 # ---------------------------------------------------------------------------------- fail closed
 class _Mock(http.server.BaseHTTPRequestHandler):
     mode = "safe"
@@ -239,6 +291,8 @@ class _Mock(http.server.BaseHTTPRequestHandler):
         mode = type(self).mode
         if mode == "429":
             return self._send(429, '{"error":"rate limit"}', {"Retry-After": "1"})
+        if mode == "429date":  # Retry-After may be an HTTP date (RFC 9110); it must not crash the client
+            return self._send(429, '{"error":"rate limit"}', {"Retry-After": "Sat, 28 Nov 2026 16:00:00 GMT"})
         if mode == "500":
             return self._send(500, "internal error")
         if mode == "hang":
@@ -319,6 +373,9 @@ class FailClosedTest(unittest.TestCase):
 
     def test_429(self):
         self.check("429")
+
+    def test_429_http_date(self):
+        self.check("429date")
 
     def test_empty_answer(self):
         self.check("empty")

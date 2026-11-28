@@ -101,7 +101,7 @@ def ask(content: str, budget: Budget) -> str | None:
             return ""
         except urllib.error.HTTPError as e:
             err = e
-            wait = float(e.headers.get("retry-after") or 6) if e.code == 429 else 2 + 3 * attempt
+            wait = retry_after(e.headers.get("retry-after")) if e.code == 429 else 2 + 3 * attempt
         except Exception as e:  # noqa: BLE001  no HTTP answer: DNS, refused, proxy, TLS, timeout
             err = e
             wait = 2 + 3 * attempt
@@ -114,6 +114,25 @@ def ask(content: str, budget: Budget) -> str | None:
         note(f"[elwind] mellum retry {attempt}, wait {wait:.0f}s ({type(err).__name__ if err else 'empty'})")
         time.sleep(max(0.0, min(wait, 30, budget.left() - 8)))
     return None
+
+
+def retry_after(v, default=6.0) -> float:
+    """Retry-After is seconds or an HTTP date (RFC 9110); anything unreadable waits the default"""
+    if not v:
+        return default
+    try:
+        return max(0.0, float(v))
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        from datetime import datetime, timezone
+        d = parsedate_to_datetime(v)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return max(0.0, (d - datetime.now(timezone.utc)).total_seconds())
+    except (TypeError, ValueError, IndexError, OverflowError):
+        return default
 
 
 def prev_line(text: str, ls: int) -> str:
