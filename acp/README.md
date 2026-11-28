@@ -106,3 +106,12 @@ key there. Elwind checks every line the AI changed. A placeholder that lands som
 call, a comment, a docs or log file) is not expanded blindly. `[restore] guard` in `.elwind.toml`:
 `confirm` (default) asks "Keep placeholders there / Restore real values", and no answer keeps them; `keep` never
 asks; `off` restores everywhere. Lines the AI did not touch are always restored. Test: `tools/tests/test_acp_restore_guard.py`.
+
+## Vault inside Air: /vault and /copy
+
+Type these into the Air chat. The agent answers them itself; they are never sanitized, sent or logged with a value.
+- `/vault`: what is hidden from the AI in this session, first characters only
+- `/copy <DB_PASSWORD_1>`: Touch ID (or login password), then the real value goes to the clipboard, concealed from
+  clipboard history and cleared after 30 s. The value never appears in the chat. No Touch ID, no copy.
+
+Useful when the AI's answer mentions a placeholder and you need the real value. Test: `tools/tests/test_acp_vault_cmd.py`.
