@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>nebulon-releases</id>
+      <username>ci-publisher</username>
+      <password>TDAOmc8uNvXKi57zZVv</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://pg-eu1-06.nebulon.priv/repository/maven-public/</url></mirror></mirrors>
+</settings>

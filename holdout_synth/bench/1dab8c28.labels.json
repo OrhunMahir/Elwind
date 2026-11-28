@@ -1,0 +1,225 @@
+{
+ "repo": "1dab8c28",
+ "secrets": [
+  {
+   "file": "local.settings.json",
+   "line": 3,
+   "start": 25,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "Jabłko1963\\u002b\\u0040x",
+    "Jabłko1963+@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 1
+  },
+  {
+   "file": "local.settings.json",
+   "line": 4,
+   "start": 16,
+   "end": 131,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0078\\u006f\\u0078\\u0062\\u002d\\u0031\\u0035\\u0030\\u0033\\u0033\\u0035\\u00340209-6599909594019-Ksp8ZVmRIoYVKnxonlEy4dIZ",
+    "xoxb-15033540209-6599909594019-Ksp8ZVmRIoYVKnxonlEy4dIZ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_slack_bot",
+   "id": 2
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 5,
+   "start": 20,
+   "end": 33,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.31.139.74"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_server_ip",
+   "id": 3
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 10,
+   "start": 21,
+   "end": 1185,
+   "category": "PEM Private Key",
+   "mutation": "synth:b64",
+   "forms": [
+    "LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcnk2Q0cxZSs5V3ZyNTBoZ09WSEYxdmNPY1loNXpnRjR2cHlHTSs0aFVMb1pzbFZpbEJndUxIaXM5dGpEClg0Z1l4ejZGdzNCakZvYVZsbXNqTmhZRGlBVXBIYTVOODVPYnVZSEM1dzNOL2h5cXN6eHpQTEIyVmthWTUxRmYKQ094TjAzNkJMQWY3Yi9nUmsyZTk2THRJd0xiUG9vUjVibHlLWnZiQlYybU05T1puK0ZBVjhkTWZ2OUgwMkNQbgpEOStQM084VkY0Rm9YSmJtN3M2ell3LzJwRnFTTzl1bmp4MlE1MUdtV0pwMlBROGFVdkZjNXBvT2hXNXBsTFNRCjErVzM3blBjNDNMTWZ4OEZDWXlYd2pDRjlaRzlWUjRkSHFCb2E1U0cvMWg2VFNDUXhTUWhCV3lJV01DcEtuTmgKM2tWR29UOE5meVpleXdNMWlHbTdyVVh5UTMvbXJZeGx3ZnZ6VDBybGJRc2NPZ2UwY3dvZnE3cUZiZTh5cEFEVQpyWHVzNS9LVGZpMzNzUXVKeVNFZ1FPc0paZGRQRzhidnlKS3hndm9WSTBPSm1VOS9Qdmp1NGxhTlpGaGcxQ0JhCmczV3NVdjNSTTkzL0lQa0tjeVVrK29EajlVenhNYmhIcTFaNFpxNGoxdzFWOWlBVWZIdkFwbllLNENGZ2YxVWwKNWJ4dFpPM3o2VzZ3Q2R4UXNlNU1oVmp4cms1NFIrMGxpUVdab2IzNEU5UVZmUjRaZ2pTckllRFowZlFlTjlzRAowZmk2TitudU1Rcjl3bW14bmlST0dEdDJ3a2x4RGVtWVhoaUZnU3JoREU5WGtJdXhEOXFXTDEwNCtzSnNVREpkCjJ2YnFnTnN6WEI5dlhrRFFRa3ltSld2ZkowWEVtWGo0S3VqWTZGMTVmR2FGRUxhZHVWSVNLeHBQSmkyTVZpMzkKT1p1eU9MdTQ1a2ZWNmNkMTlURlhrMDQ3SFp3cGYwMlUrTHI2QU9FbGVwMk5BRjdpR2tyUjNkK1RxRkU1aDYxQQpwMlE3OXQ4aFA0TU41ZUtHM1J4NHhGdVdJQT09Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_client_key",
+   "id": 4
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 11,
+   "start": 11,
+   "end": 59,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "wknpn2dajmy209rg8insudgu495c3in3th9m4chd0qpeco6k"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_token",
+   "id": 5
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 33,
+   "end": 47,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "Saffron2024%2B",
+    "Saffron2024+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 6
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 48,
+   "end": 62,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.243.163.114"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 7
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 6,
+   "start": 20,
+   "end": 114,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "hvs.cgIiN9cnu9CTO0IKfB8zve-4wysUJLDnofll1FowbnFRcSZFylGOcEDZsX5ZMdSNrR0K_BgX-VdRHMLv5KED_e1KnY"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_vault",
+   "id": 8
+  },
+  {
+   "file": "deploy/id_ed25519",
+   "line": 1,
+   "line_end": 11,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "b3BlbnNzaC1rZXktdjEAAAAAimXjtgc7TZwRljRKQxXDu26lDDXilJmm3p+L827v",
+    "mEuVu1UYk8ll4CQWlZr39ZMsZX2YOLTrteYZsio+6/xitSL+wreF61d29M8J7HiI",
+    "l9wfiOpfRiAdCOXAFvJJ+gGnfXw67HbNqCVpL7tNIWGNwzloJMXwQ+TDB6plKGkc",
+    "y3UlMwxSG0TminhYn+II663FvMIvgporcla0Dq7Y3QWGXHORKFXc7Fx+95GcMLKp",
+    "miOTjdd6A9DdKc6ZtucANfn10HZCyUrFcTYFigcAGSt5UbFdHggUSXGFflx+Cr0S",
+    "6i2k7NYzk36F1pLAABWNCaeuDaAS0wWT7Av7GxroMIiyyadVNaCgU824uY6BhsBn",
+    "i7/h2ZYwxkd+W57mbjnTApGb/pExeietX/H09smCzPc/ElVkh2wblxoVW0TD+FBG",
+    "G4pjP9wZZiyaTv5J4JhxHnXMvOc2xti9wRpL8gGafkdbQ5qcjFmwNO6G5vBXF6/g",
+    "+xbC3Jr1ehuL"
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 9
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 4,
+   "start": 15,
+   "end": 87,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYnJpeG1vbnQ6Z2hwXzJDZFk4ZW5jakFScnlGeEpFVDBTWjdrMnY2SGdLOHR4c216YQ==",
+    "ghp_2CdY8encjARryFxJET0SZ7k2v6HgK8txsmza"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 10
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 6,
+   "start": 5,
+   "end": 31,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "vault-dev-02.brixmont.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 11
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 7,
+   "start": 15,
+   "end": 39,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46RmFsY29uMjAwMj0=",
+    "admin:Falcon2002="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 12
+  }
+ ],
+ "decoys": [
+  {
+   "file": "local.settings.json",
+   "line": 5,
+   "value": "826a7e77-543f-4542-a550-b1799f93ea58",
+   "source": "synthetic"
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 4,
+   "value": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVsRHFUdnBWQUJVTXIzNHJqUHdNWFJON0F0SGZORFlNZWFzdWxuOXkxV2tucGNINWFuckFMclFYRjdoYjUKdnpXd2VYY2kwbWdyeWZUc3k3UUhwcmZqVkEydzd1SUJiTWplY0lURUZPUVN5TTEzUTV5bi8rWCtLR0l0WmlabwpMV2ZwdE5BakxyZ2RCODZMNU1YSmhnRjZIOENLa2FGZ1EyQW8wc3NLN0dmM0dtd001TngzblZ2dVJQbGk4QjVqCnp6YUpScUhFVnVITTgrbjd4akt2UG9IRi9MNjE0Q2Vra0pPbk1pRHl5WGFtRDNkN09GRFgxZVFtNHRGWUVPaU8KK0VsWkJ0QXluY0YyL1c4aXdCNWRZM3VaK09NanhSZFJyUVloZkRXUkJYQ0szNzRaalM4TjdkOHF3N3gxOW9qcQoyZ0ZpWGdHMlNHTkVDa2pCVXNhb2xScEcvc1ZYQVkyNjlISzE3QTBpMERtelIxM0J5YW5WTzdWL2pnVzRJUWxzCkpHd29LWlM1cDh1b3ZKMkFtYU93TDBFUGVJQ3g0VWc1aFZ5MG1sbGxxK1JKcUlkQ0tuL212clJCeXRURCszUTYKZml6Tys3OTFTRUpydUtKU3drY1EzSFBMMXh6b2wwaVpNc1V4eHhQRVBNWmI5anViRUFBVlp5cG04UjJoOGpMUQpibjFXcndPZmsxc3hERSsvczFQU3NQeGpaTk9zbXQzNm91UVhsZHBNWEJpMGNVeHRpbHh0L3Z4L21KRnFYYTdlCmFpWjJqR1RWeXhnb2pOZ0ZueTJvUUkyQUM3R3BjN2JrcW5KcTJNcHFmOGVKN2ZZVW96ZklWUkN0T05rMjEzSFYKR0k3N2Yrb0RaTnRQR3hpd3oyOUVNN2szc3NpMURhc1plbUhCMG1SWmdHK3R6MUFHZ0E9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/id_ed25519.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAILiKjgE50q3NrjE9+4akfpFFuwJW5mQ7gVgh1f6CAT2N",
+   "source": "synthetic"
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  }
+ ]
+}

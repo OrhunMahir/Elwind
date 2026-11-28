@@ -1,0 +1,511 @@
+{
+ "repo": "2399b603",
+ "secrets": [
+  {
+   "file": "deploy/.env.staging",
+   "line": 3,
+   "start": 8,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "minio-eu1.9e1b763abd2e.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 1
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 4,
+   "start": 12,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "glacier$LANTERN93"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 2
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 5,
+   "start": 11,
+   "end": 25,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.27.110.151"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 3
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 6,
+   "start": 16,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "AC87445c64e3ca868fa9566dde0ece6f48"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_twilio_sid",
+   "id": 4
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 36,
+   "end": 47,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "10.57.81.61"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_ip",
+   "id": 5
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 61,
+   "end": 76,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Do-Mi7SV0+Qq1J8"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pw",
+   "id": 6
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 100,
+   "end": 140,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "ghp_AMW6NVjWrpi9i0luvj4skVa3ByDaors5qEPP"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_github_pat",
+   "id": 7
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 77,
+   "end": 88,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Mosaic1997&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 8
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 23,
+   "end": 41,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "nexus2.orbiq.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 9
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 9,
+   "start": 78,
+   "end": 166,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "1sdiLxi65OGuOknBD3tw07zstpIbqDnvOxztahIfCayeHi0ZH+gcVPg1qFEjwX6FRt8Gcqq6BHXsFKW2g4IF7Q=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 10
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 3,
+   "start": 49,
+   "end": 60,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Falcon1982#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 11
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 4,
+   "start": 40,
+   "end": 55,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "176.250.163.141"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 12
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 5,
+   "start": 25,
+   "end": 52,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "minio-fra-04.orbiq.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 13
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 9,
+   "start": 12,
+   "end": 28,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Haruto Lindqvist"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 14
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 9,
+   "start": 30,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "haruto.lindqvist8@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 15
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 9,
+   "start": 58,
+   "end": 73,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "(086) 8084 9012"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 16
+  },
+  {
+   "file": "config/odbc.ini",
+   "line": 2,
+   "start": 7,
+   "end": 28,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "pg-uat-08.orbiq.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 17
+  },
+  {
+   "file": "config/odbc.ini",
+   "line": 4,
+   "start": 11,
+   "end": 34,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "thistle-pepper-rocket78"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 18
+  },
+  {
+   "file": "config/odbc.ini",
+   "line": 8,
+   "start": 18,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "thistle*MONTAÑA30"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 19
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TA8VFWF8F/BK7BS7VQCDM/PcEQ13BETJa50S7Tvp70ePaf"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 20
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 12,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "5s849lqbjprzsdsyqu3kz64tglmue5i5uey08v1e"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_generic40",
+   "id": 21
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 13,
+   "start": 52,
+   "end": 66,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "10.233.116.174"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 22
+  }
+ ],
+ "decoys": [
+  {
+   "file": "deploy/.env.staging",
+   "line": 7,
+   "value": "96f5be98-52d2-49c2-b8ab-069c5e18f9d5",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 8,
+   "value": "141656fb0cd4cd55556a0d0d95b4b41f0f4d583d",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 9,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 10,
+   "value": "AIzaSyDUMMYKEY-replace-me",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-iuLMFKkzXYIMRPZ8OwRRCRLM7EaeZmRxCmxwbtusaxPfPb5n+yfh52rzs58YGYO4PwIqbWR/ooQHageQAQ2sHg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-B1bnR0WCGmZealBZLQhRH0WwiT0uTOl5+TTQcJX4xR3Pq3EZr7uBh6bOGg2iUsXCh+z2irGwvD+WQHJTbqf+5A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-K6pnoloUM8sgSADU+GVJhXqM4qILtadT0ISXdx4pPhFb1Ld20CB/tG+8qM780pbNJ1BC8hyo4hgrOmO2RqQefA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-Zj8i26QTm9bQP6NS/4qPO3nwcuvm6e31B/7elO7aBoepFW0JNuq608lZoGUVszzjRJYYNzK552dEPwM1GheZhA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "235db4bdfb47",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "05e843ca7666e68432f2a403bd972ebcc7fac7c4",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "c7c55842cf807118fd433b4371531997ce4cad8e",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "caaf2fd",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "378df489a15f16e27dbee947ab3b9ab17301be13",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "72a7d91945067e3b6777d28fe5689236dc00a4b2",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 8,
+   "value": "8597d356-4905-4ffc-9ab2-1a730a154312",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "1f43791372c7bdd50671e6929b629d15eb5558d23198a962e0acee69b0e59e20",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/billing_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 12,
+   "value": "3b52ae00-7ed1-4dcd-a198-9064f884543d",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 6,
+   "value": "162.159.200.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 8,
+   "value": "www.orbiq.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 10,
+   "value": "security@orbiq.io",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 10,
+   "value": "a1d35a648d4f26c2be4569f0546f75094e080174",
+   "source": "synthetic"
+  }
+ ]
+}

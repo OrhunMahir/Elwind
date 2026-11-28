@@ -1,0 +1,406 @@
+{
+ "repo": "b702133a",
+ "secrets": [
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_GQWHIFDsf83jczUQKa8ovAcuZTMuCJxKp6Fk"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_npm",
+   "id": 1
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcCQlKSrsw6iGTSddV0_MCKpjYr96pNa1tzVLLaF3KhLTa2U8fPV-CIPKWljlw"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 2
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 3,
+   "start": 19,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "JFmiDlraX="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 3
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 4,
+   "start": 11,
+   "end": 37,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "billing1.kranichwerk.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 4
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 12,
+   "end": 32,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "güneş-nomad-jabłko88"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 5
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 56,
+   "end": 70,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.184.70"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 6
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "hpsxvks48qroZNBOhAgL4F7ie3sBWuZE"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_generic32",
+   "id": 7
+  },
+  {
+   "file": "Dockerfile",
+   "line": 3,
+   "start": 11,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_tIKqBCTjuwee4LL3oIRkBxYpxGod4ye5ANkD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_npm",
+   "id": 8
+  },
+  {
+   "file": "Dockerfile",
+   "line": 4,
+   "start": 22,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "NFasDV9pEiDUeR4N"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 9
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 26,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Montaña1994&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 10
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 47,
+   "end": 73,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "jenkins3.kranichwerk.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 11
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 3,
+   "start": 20,
+   "end": 52,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "LaC2U0nh1SdiqavZkNNXOSLJGXkshIwa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_generic32",
+   "id": 12
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 5,
+   "start": 48,
+   "end": 59,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "Kartal2006+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 13
+  },
+  {
+   "file": "src/main.ts",
+   "line": 2,
+   "start": 18,
+   "end": 58,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "ghp_SJrggnpHBizZftgxL9jsy93Vi4ZvUqkqVIm3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_github_pat",
+   "id": 14
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 91,
+   "end": 99,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Rdw2BlC+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 15
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 23,
+   "end": 49,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "pg-fra-04.kranichwerk.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 16
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 9,
+   "start": 84,
+   "end": 172,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "wtIGOWrScpcQ88bUVIIT1f9dr2cWDW6nsRx1CtKMZWK/lxE8OHl4h+rhHzQS8CNOXpKD28NKyhRlli8e1bhmBQ=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 17
+  }
+ ],
+ "decoys": [
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 7,
+   "value": "pool.ntp.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 1,
+   "value": "36eadea271aec4e659ca157cc78f4abb4c0c735578381f890495638d51333593",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 2,
+   "value": "platform@kranichwerk.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 8,
+   "value": "registry.npmjs.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 12,
+   "value": "4e1faf19-7fb7-4341-977d-0047571e34b1",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-RAtj/mPoTQZ/BQs1k3PGFGlQDnROjFEorRgD5/qN1OwUvqBG+xPrzDLJpHlOkKXmEbtYpQnFCK+GXRI9mpX+0g==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-0hugaKOowIy5IL+TqNegOERQJznqjOfHiobAz7bCN9alI3KoxCkKwkjgznzX9TlPs9t+FEzDRO9xnp3Vi7u0pg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-7IRxIxq0pD4LxPjsLnRwVn5mnCMTTfdJG1XvQRM2sY74APoAAzD8GI5hMCiE6yro2Pwu3CJOCjUcOs8p7Ffuuw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-Qxw//v/+riPubA+WHACIDPCME1FuhaLTVYci3nGEG8BSYrNdcnwlv6vMqh/4vYTnsEW1T6qaerjKOsnlannsCw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "37ba5d63ef578e3134731ad03162ca42c325055d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "f76fc7d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "25f3d3ad1c6d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "7dc57f108801d2e07cb1468eb3afb05f10c7f5be",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "f0db793",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "e16dc877e3489efa5f06b00102af35f8246e5fe4",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 8,
+   "value": "9c00e886-f5a4-49d8-8852-2c6a269fc6ae",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "os.environ['API_KEY']",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "192.168.0.0/16",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "6669c0787b5d708cb8402b950aea8160008f63e8c04e485f9fe4584dbbcf5a29",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/minio_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "<YOUR_TOKEN>",
+   "source": "synthetic"
+  }
+ ]
+}

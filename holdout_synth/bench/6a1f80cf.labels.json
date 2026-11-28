@@ -1,0 +1,507 @@
+{
+ "repo": "6a1f80cf",
+ "secrets": [
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 3,
+   "start": 14,
+   "end": 94,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmccjm1UTzSwUohtd15omgVFNx1wG9ELj-CfrW7t7Sx5Uj2OdgNx0RTMo8sA8Lu"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_pypi",
+   "id": 1
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 4,
+   "start": 22,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Meadow1967_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 2
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 7,
+   "start": 25,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Ember1987%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 3
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 7,
+   "start": 44,
+   "end": 68,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "minio-fra-02.orbiq.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 4
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 34,
+   "end": 51,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "4KsfnJ-m_Uo2u%25m",
+    "4KsfnJ-m_Uo2u%m"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 5
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 52,
+   "end": 67,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.240.116"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 6
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 6,
+   "start": 20,
+   "end": 56,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "key-a610d2051167b1a115d6fa6f1e4f5ad7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_mailgun",
+   "id": 7
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "meadow-ember-cobalt-montaña81"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 8
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 54,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap-fra-03.orbiq.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 9
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 2,
+   "start": 40,
+   "end": 72,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "redis.payments.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jdbc_host",
+   "id": 10
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 4,
+   "start": 27,
+   "end": 37,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "5HHAWGA90$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "spring_pw",
+   "id": 11
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 5,
+   "start": 28,
+   "end": 92,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "hD24Qi9j1qBxGicBcahLp2GzysWGps9lJIg4NdNnEs4MAMDVHi8T+TrKTqnfcxJ9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jwt_secret_b64",
+   "id": 12
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TM61D87TK/BTTZ1L5VAQS/c2ued6SZvYj2olkdi62IBPGn"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 13
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "rnvwwszu3bm1jk5uibsfexny1r4ih8m5ch6coigl"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_generic40",
+   "id": 14
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 64,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.18.135.2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 15
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_0JRvY0dDjYXleOZ1aDesI2e75GqeyPYQOi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 16
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "nadia.kowalski68@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 17
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 29,
+   "start": 84,
+   "end": 94,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Ember1973@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 18
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 51,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.202.208"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 19
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 3,
+   "start": 32,
+   "end": 120,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x72\\x6f\\x63\\x6b\\x65\\x74\\x2d\\x73\\x61\\x66\\x66\\x72\\x6f\\x6e\\x2d\\x73\\x6f\\x6e\\x6e\\x65\\x31\\x32",
+    "rocket-saffron-sonne12"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 20
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 4,
+   "start": 21,
+   "end": 35,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.208.220.226"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 21
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 2,
+   "start": 12,
+   "end": 37,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ledger-prod-01.orbiq.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 22
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 3,
+   "start": 11,
+   "end": 80,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_sendgrid",
+   "id": 23
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 7,
+   "start": 22,
+   "end": 165,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyODc3OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzgyMTk1MjMzfQ.qFkBNuPoQnWhNE9risP4mLdy5YBg1eDOUv-o14Xm1lR"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 24
+  }
+ ],
+ "decoys": [
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 1,
+   "value": "08abf4de3564c55a367400027b521c4e0b3cc7165e27a7b0efe964f71b0134c9",
+   "source": "synthetic"
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 2,
+   "value": "platform@orbiq.tech",
+   "source": "synthetic"
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 8,
+   "value": "pypi.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 7,
+   "value": "${MAIL_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "b3c518e19338ebff3585ca8aa94ee4e6a516c20e",
+   "source": "synthetic"
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 24,
+   "value": "34240ec2-4994-4fc0-ab66-57a6d75f29c1",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-cag1RvzJAtWZskrgyuCIt/aZjC2O6ov+bvf0miEgh2FLv/+KC9GJwQ5pQ4Zk5vwrQ21udsfJNsc0pi8dq6BibA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-ANiGj45iEfeCCGsCVmRofuOOCaXmp9Sbfww/Yb/E4TH3T43saIdxapU3KWqRxQm9Khnd2Pk+sqS2oN7CSDMDkw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-oagetJGOmJjlSCe7+1ugQcXELB4iudKUXXCC4iriWBoUZk6TTn+DCdR2zzfFVoSEr3woFTx+iBCb3AUlcCg3Xw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-fzGaHg/0C1SDIs+QfcbAKA6PucV2R6EvFaCsI3rc2QPTU1AtM86qrJi73AjfjSkYcCxbGzIAplJ10N5VIioh2Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "6ad5eb7a33c3",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "65323c31c637",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "05f7cdfe881e257c09e1b12bc963706c4596f8e4",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "5951c803b5da",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "fdbd5dfb-0dce-4e53-9197-129fc57f2a59",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "%(SMTP_PASS)s",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "069d112c710567093f844a45e8a21f1ad38a1f753ee9485f298d3e9d83e952c0",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/billing_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  }
+ ]
+}

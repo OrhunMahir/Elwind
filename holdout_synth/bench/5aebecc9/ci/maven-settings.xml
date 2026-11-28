@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>tannenhof-releases</id>
+      <username>ci-publisher</username>
+      <password>-6Nr%hzgzW22sO-8LU</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://ldap-prod-09.tannenhof.intra/repository/maven-public/</url></mirror></mirrors>
+</settings>

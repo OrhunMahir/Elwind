@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>ostwind-releases</id>
+      <username>ci-publisher</username>
+      <password>Kartal2007=</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://crm-ams.fa6cbea6cf13.eu-central-1.rds.amazonaws.com/repository/maven-public/</url></mirror></mirrors>
+</settings>

@@ -1,0 +1,6 @@
+{
+  "name": "lumenvale",
+  "version": "5.18.18",
+  "configYaml": "database:\n  host: 10.97.72.227\n  password: tundra_ORCHID56\nexporter:\n  api_key: sk-proj-KbfxdMVN69ymB2DOpoRBDqrlRgx7NxfP2bygSyssoPyxnAsM\n",
+  "replicas": 4
+}

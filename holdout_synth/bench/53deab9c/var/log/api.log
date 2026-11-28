@@ -1,0 +1,9 @@
+2026-11-27T17:59:53Z INFO GET /health 200 43ms trace=e201792507a764c8750b6924b49f5412 request_id=b51b9d04-0137-43e9-b6fb-6e4cd3d5a380
+2026-11-27T02:40:15Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNTkyOCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ3MTAxMTgyfQ.pZ5FeWs851fE9aLdKH5TK9rwAXADP1kavVtustG1ex2'} request_id=8cad3427-3127-4d25-b54c-4994f56fd554
+2026-11-27T06:43:39Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMDgyNCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzM3OTYzNDEwfQ.c9R2jKuylziumrvKOaymK9NLsdBHlRAmec_UHu4_VwH'} request_id=e2e7cf72-f727-4edb-b1a7-80ef26129735
+2026-11-27T17:53:02Z INFO GET /health 200 87ms trace=344362487f8ca9f2312635c6c45a470c request_id=45dbc2e3-2f1d-4667-aaca-d0540e82f3ef
+2026-11-27T23:58:57Z INFO GET /health 200 40ms trace=75f15c7638dcfb647af92d92cdf62841 request_id=58993ab6-2ffd-47bf-83ad-edde31f97786
+2026-11-27T02:18:26Z INFO login ok user=can.okafor@yandex.ru src=172.21.23.222 request_id=b406484e-9755-4afc-a93b-1cf114027d84
+2026-11-27T16:37:45Z WARN retry connect amqp://worker:Jab%C5%82ko1995%24@redis-eu1.4c0f63e28333.eu-west-1.rds.amazonaws.com/ attempt=3
+2026-11-27T21:22:58Z WARN retry connect amqp://worker:estrella-lantern-rocket43@billing-eu1-05.nebulon.corp/ attempt=3
+2026-11-27T07:51:10Z INFO login ok user=omar.patel97@icloud.com src=192.168.119.246 request_id=60c6db28-6b0d-4a3a-8082-bdeedf4baf47

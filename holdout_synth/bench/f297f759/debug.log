@@ -1,0 +1,12 @@
+2026-11-27T21:45:39Z INFO GET /health 200 81ms trace=36e1b03cedd4e2f24468ab5797c572cd request_id=bb6166a1-b48b-460a-b9f9-4c25d6c8b8a5
+2026-11-27T11:24:36Z INFO login ok user=lucia.rossi85@gmail.com src=192.168.110.32 request_id=979274a3-7017-41e6-9490-b32d63b873d4
+2026-11-27T16:58:50Z INFO GET /health 200 15ms trace=7ebd33251a2924894679a807dd20bb7d request_id=020c3e06-dac4-41bd-a082-dcde3d078d21
+2026-11-27T12:22:20Z INFO GET /health 200 10ms trace=41fe01c57840f3b21d443f1bb4ae3941 request_id=5f457bd8-ba61-484f-81df-7306d1201dcd
+2026-11-27T10:52:47Z INFO GET /health 200 43ms trace=afea2cb70c1fec7270da19dfb57ea4a1 request_id=88118a3d-d762-4e68-841d-b1a2dd02c62d
+2026-11-27T19:45:10Z INFO login ok user=lucia.sato@hotmail.com src=10.30.113.195 request_id=f7f4d964-d6f8-459d-9511-03d16e2979fd
+2026-11-27T06:56:11Z INFO GET /health 200 25ms trace=3d80eb09df92b2520ddd023087ad9bee request_id=84d7386d-d82a-484c-a241-531843efc5b1
+2026-11-27T15:14:35Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0OTg0MCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MTI0MzkxOH0.jw43wS3nBDOl1DCH_IExqDkmndAYgtpmdos4am_zDgf'} request_id=48dbd43d-7444-47ad-a8c9-01b2c13247ea
+2026-11-27T13:39:27Z INFO login ok user=sven.ivanova80@hotmail.com src=192.168.32.39 request_id=0267ca29-50fb-4119-a785-3a70aa51f24c
+2026-11-27T04:34:11Z INFO GET /health 200 37ms trace=5830e9e557dd4dc37ed21f1f5cc9848a request_id=71a5cfc8-e696-42b0-b279-9c32f9d6fbed
+2026-11-27T14:10:31Z INFO login ok user=ingrid.costa@web.de src=192.168.81.192 request_id=eed34b62-bfcb-4880-b751-877ac2ed4862
+2026-11-27T15:11:43Z INFO GET /health 200 41ms trace=f3199d4f04b0a449410cc5f00eb5ba4b request_id=44e9afc6-3f51-4abf-bfa5-a852735ae666

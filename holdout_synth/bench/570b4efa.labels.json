@@ -1,0 +1,484 @@
+{
+ "repo": "570b4efa",
+ "secrets": [
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_gySJZdMUYFbdBRDd1MsP2bwYj4XTOsGXdO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 1
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "theo.rossi83@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 2
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 82,
+   "end": 99,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "4=OYEpY75dgmjygJ-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 3
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "10.135.204.35"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 4
+  },
+  {
+   "file": "public/config.php",
+   "line": 3,
+   "start": 23,
+   "end": 34,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Violet2014%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 5
+  },
+  {
+   "file": "public/config.php",
+   "line": 4,
+   "start": 19,
+   "end": 40,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "nexus2.brixmont.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 6
+  },
+  {
+   "file": "public/config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "#d:MvXx{;.N|!E9T-pyN__A0o+6aJ5Rruzu|hWNp]+aT|o9%O!5exlwxUas2|y.2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 7
+  },
+  {
+   "file": "public/config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "E2%Z-gBU^CI^TM?kgJnU-1apLRSI*@]+}@@eWLb1rEPle!R,g;sj_uU1sTj0]|Qu"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 8
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 60,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Sakura1979="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 9
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 53,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "46.111.131.28"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 10
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 52,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "vault.prod.brixmont-int.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 11
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 23,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Ayşe Mensah"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 12
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 25,
+   "end": 48,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "ayse.mensah88@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 13
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 50,
+   "end": 65,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+34 635 443 779"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 14
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 4,
+   "start": 9,
+   "end": 18,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "WgnUUkTp$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_haslo",
+   "id": 15
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 5,
+   "start": 7,
+   "end": 10,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "Mos",
+    "aic2",
+    "003.",
+    "Mosaic2003."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 16
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 9,
+   "start": 16,
+   "end": 54,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_shopify",
+   "id": 17
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "gpT1+zqVD*#e"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 18
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 81,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "auth-uat.545fb0749bec.eu-west-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 19
+  },
+  {
+   "file": "setup.cfg",
+   "line": 2,
+   "start": 7,
+   "end": 30,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "etl.dev.brixmont-int.io"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 20
+  },
+  {
+   "file": "setup.cfg",
+   "line": 4,
+   "start": 11,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "xQrJcxLk3umJp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 21
+  },
+  {
+   "file": "setup.cfg",
+   "line": 8,
+   "start": 18,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "uUhMcJab-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 22
+  }
+ ],
+ "decoys": [
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "8cc8b44b-af1f-4458-bdc3-8a5555abc6af",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "162.159.200.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.brixmont.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@brixmont.tech",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 10,
+   "value": "c3dcff9b3ddd4833483781fb285ffbb612aff3a5396a8faa395c1802a7631643",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 11,
+   "value": "2f0d98da-a94b-4f1c-a06d-aa31a82aa87e",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-poUvfuZEo9T4SDdYKcf83yjh7KepqSmT6o4aZskSX2IytAcz1Pj46Y3nTitSMz0CMEYxdD99l758Ryinv0n1Ig==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-3By9XkSendcW5i9GfqaaKllLP7vT7blXYfEyC05sklw3GUJG9ofyBL6dHdRjzpPYiqWoxQuiy1nqRctaRcex4w==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-lEL0ONIUzcQfHzIhROJL9BnUxJB4rf1hwrBNUc1t/kDRuX5YBv2vIipCAU7AcMMaFTJ++s+g0XSUXdiHEFWnug==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-WwYvOYTYgoWG6uKhhkV+6ueHR99ChSK6dV4wUT2gLpptVV68+3shUYoMYTO5bQr5CBbAaxEHPlG8hmLqt9dO6Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "bb0121032137",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "2fb27b593da999939c2f62218ef15f3759835d2d",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "693529c",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "e111b5c",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "18cdd471ab288f0baac16db54ecccb24adf1a6df",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 7,
+   "value": "d7ee4f8d-fc15-4198-81c6-8e9d32bec96d",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "169.254.169.254",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "sts.amazonaws.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "3ac488602374d02a916c4024ad79bf9e561edcf636acbfdac624d3e31eb94f14",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/mysql_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "<password>",
+   "source": "synthetic"
+  }
+ ]
+}

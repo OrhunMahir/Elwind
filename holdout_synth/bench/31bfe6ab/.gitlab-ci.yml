@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"es.default.svc.cluster.local":{"auth":"Y2ktYm90OmfDvG5lxZ8tR8OcTkXFnjQy"}}}'
+  IMAGE_TAG: "7.10.1"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'cthZ9AbI#2FWgq' < schema.sql

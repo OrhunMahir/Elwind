@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"harbor-dev.97cc4179d300.eu-west-1.rds.amazonaws.com":{"auth":"Y2ktYm90OjE3OTVuTSM="}}}'
+  IMAGE_TAG: "2.19.28"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'Tundra1987*' < schema.sql

@@ -1,0 +1,8 @@
+### list invoices
+GET https://mysql-ams.e8dc83821d28.us-east-2.rds.amazonaws.com/v2/invoices
+X-Api-Key: key-02243ba707b9ac2b1ff7a4afc7a617af
+
+### refresh
+POST https://mysql-ams.e8dc83821d28.us-east-2.rds.amazonaws.com/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3MDI3MCIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MDY1NjQwMzh9.z6Z3DDQ6oVKUHwptJ5EZiXJ59PrSfpyiflCp5o1fqR_
+Accept: application/json

@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"minio-fra.99ba08ba81d6.eu-central-1.rds.amazonaws.com":{"auth":"Y2ktYm90OlNvbm5lMjAyNSQ="}}}'
+  IMAGE_TAG: "6.18.12"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'Harbor2002@' < schema.sql

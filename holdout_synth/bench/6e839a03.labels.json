@@ -1,0 +1,285 @@
+{
+ "repo": "6e839a03",
+ "secrets": [
+  {
+   "file": "alerting/receivers.yml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "418570482689058920/b1jr-4ooDAK7UeC_E-uQ-Zy10YTfn4CbgKL6v267cd2dSuVPgWHY6TfbweMQHb6y6bPX"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 1
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "9469714185:k6EbBbAq39WD1Z23Shi8Bzd3PzS9YUoZffN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 2
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 7,
+   "start": 56,
+   "end": 215,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "8a1ed5b6-1a66-4068-b9b8-a4ee136d71ff@14f28d61-81d6-464c-b9a9-b82155d70d01/IncomingWebhook/b5b014356a81eb277e8480adf1272149/ec0f993b-0d11-4467-b4c5-eb84ebaf306d"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 3
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 5,
+   "start": 26,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Nomad1972@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 4
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 9,
+   "start": 28,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Falcon2024#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 5
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 125,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 6
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 5,
+   "start": 26,
+   "end": 39,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.18.60.132"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 7
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 6,
+   "start": 46,
+   "end": 74,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczo1NHA3KzJ1PzFCQyFC",
+    "metrics:54p7+2u?1BC!B"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 8
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 4,
+   "start": 10,
+   "end": 66,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "ZbMY5jQkeYrnRRNhjMVYYtxuEu4zIysOuPeXSfIMSQKh1uXt-jorp-ks",
+    "sk-proj-tXu1hKQSMIfSXePuOsyIz4uEuxtYYVMjhNRRnrYekQj5YMbZ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_openai",
+   "id": 9
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 5,
+   "start": 22,
+   "end": 50,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "77616c642b4a4142c5814b4f3139",
+    "wald+JABŁKO19"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 10
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "SwcLD99By7HmlKTDbH0iPb10vQNblfqu",
+    "FjpYQ99Ol7UzyXGQoU0vCo10iDAoysdh"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 11
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 7,
+   "start": 32,
+   "end": 84,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "aGZfZ2dSSzM1MXhHVkNWSkVMZEdNWTlxN3JHdHZUcnZHUkFGRQ==",
+    "hf_ggRK351xGVCVJELdGMY9q7rGtvTrvGRAFE"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_huggingface",
+   "id": 12
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TZZRB0S95/BBH1A7DCYMU/kEhfl86bd9UK0yM2wq5VTJA9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 13
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 86,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "dp.st.prd.ijq1Bo6317WyE5N7XtqB6V4Jkg6SwAkkAmC5sEaQG0R"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_doppler",
+   "id": 14
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 66,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "100.86.221.209"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 15
+  }
+ ],
+ "decoys": [
+  {
+   "file": "compose.prod.yaml",
+   "line": 3,
+   "value": "48479990623f1cbb6b4d6bfac134ffac688b82e7a989cd31b1e049f93e51409f",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 8,
+   "value": "9.9.9.9",
+   "source": "synthetic"
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "19b22932d76222d69ca55898dfe38f302e6f10f9",
+   "source": "synthetic"
+  }
+ ]
+}

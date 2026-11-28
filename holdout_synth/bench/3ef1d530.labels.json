@@ -1,0 +1,320 @@
+{
+ "repo": "3ef1d530",
+ "secrets": [
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 19,
+   "end": 31,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "cP!m%QgvF-H7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_dsn_pw",
+   "id": 1
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 32,
+   "end": 59,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap-eu1-02.lumenvale.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_host",
+   "id": 2
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 7,
+   "start": 22,
+   "end": 54,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "A6iXXVEtEzpWZkwDMrDvbHXe0aJOZ0Ad"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_generic32",
+   "id": 3
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 4,
+   "start": 9,
+   "end": 18,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Wald1993+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_haslo",
+   "id": 4
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 5,
+   "start": 7,
+   "end": 9,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "vK",
+    "XK",
+    "og?",
+    "vKXKog?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 5
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 9,
+   "start": 16,
+   "end": 48,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "09f21f79c99a4f14841c75e6491bc78f"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_datadog",
+   "id": 6
+  },
+  {
+   "file": "my.cnf",
+   "line": 2,
+   "start": 7,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "rabbit-eu1.88c7527799c5.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 7
+  },
+  {
+   "file": "my.cnf",
+   "line": 4,
+   "start": 11,
+   "end": 21,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "tIzLhb7DQ*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 8
+  },
+  {
+   "file": "my.cnf",
+   "line": 8,
+   "start": 18,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Meadow2005%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 9
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "Cobalt1974\\u003d\\u0040x",
+    "Cobalt1974=@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 10
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 183,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0073\\u006b\\u005f\\u006c\\u0069\\u0076\\u0065\\u005f\\u0048\\u0062\\u0068\\u0068qtJlaFJeYIO7BePkgDCvty2TPDcn2GNvnKYr789juh5RVy89av0aDHiib1a2dTmhAaIofXhPoavrxGYL4Axg8etpUFuBabi",
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_stripe",
+   "id": 11
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 8,
+   "start": 12,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "WnZlemRhMjAxOCE=",
+    "Zvezda2018!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 12
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 11,
+   "start": 18,
+   "end": 98,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcUec5gVRI0tJdx5i1pJnIQv0p1SsPa8A01R1ubmuzHodd4mFpXB26ifwZgJIX"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_pypi",
+   "id": 13
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "255856617049844395/94cGYzWb9ov_CbVAnuBwcZxvDK1c69Wrmb2bLyt0NgA8dbF8w6GDPca44ZTHo2c466-y"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 14
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "7843887005:V6ZlCEyiZepwWlTHzXunfgvZ-cxiZcVzjpH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 15
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 7,
+   "start": 56,
+   "end": 215,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "b25eda92-0161-4e47-8f5c-f2e6cf7fc0cb@e0abfde6-7e83-4546-ada8-22d3522d460e/IncomingWebhook/77b6f3827ed832a1a4fde4260e0eda27/e337f72a-6b48-4429-8b0d-51734b1fec4e"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 16
+  },
+  {
+   "file": "nginx.conf",
+   "line": 5,
+   "start": 26,
+   "end": 39,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.62.29"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 17
+  },
+  {
+   "file": "nginx.conf",
+   "line": 6,
+   "start": 46,
+   "end": 102,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczp6ZXBoeXItbW9udGHDsWEtdHVuZHJhLWVzdHJlbGxhMTQ=",
+    "metrics:zephyr-montaña-tundra-estrella14"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 18
+  }
+ ],
+ "decoys": [
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 10,
+   "value": "170efae8ec2405bc01014e6fe3a2b6e325ffa31087740160883f024c408cf04d",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 11,
+   "value": "846002a3-7e51-4a13-a658-3765ca774a5e",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "c5c7d647-a17d-4b74-b2b5-56c2380a63f3",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 5,
+   "value": "9cb92a88-84e7-44be-a5f8-dc0b7340b397",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  },
+  {
+   "file": "nginx.conf",
+   "line": 8,
+   "value": "1.1.1.1",
+   "source": "synthetic"
+  }
+ ]
+}

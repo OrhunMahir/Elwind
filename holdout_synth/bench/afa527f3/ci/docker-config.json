@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "cmVsZWFzZS1zaWx2ZXJtb3NzOmdocF9sT0ZwaGtnU21WV0k2Q083QkU1STVjNGhyRTY4eDFxT1VLY1Y="
+    },
+    "grafana-fra-06.silvermoss.corp": {
+      "auth": "YWRtaW46UXVhcnR6MTk3OV4="
+    }
+  },
+  "credsStore": "desktop"
+}

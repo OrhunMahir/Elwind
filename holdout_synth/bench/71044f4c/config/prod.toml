@@ -1,0 +1,7 @@
+[tool.app]
+name = "lumenvale"
+version = "6.15.1"
+[database]
+url = "mysql://app:Deniz1987^@auth.payments.svc.cluster.local:3306/lumenvale"
+[integrations]
+geo_service_secret = "sk-proj-a92wACH21zAlX6eLBpTYgeOZsXpq6h9O5sLDIbNQ5uONcCcg"

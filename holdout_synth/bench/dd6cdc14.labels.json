@@ -1,0 +1,381 @@
+{
+ "repo": "dd6cdc14",
+ "secrets": [
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "706510429121338506/pzU1DEUQw7I_k93I4OP1Q_e4mwV2mSB_QHU_uupmDjL5aNTiFyuAurQm2R4HE468xBPJ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 1
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "4451721921:CD3kuM2GE7tzjHlo7JmIQLqF2VzmZ06uYXL"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 2
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 55,
+   "end": 214,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ad03c9c2-19a6-4707-a0de-028181cc7120@60e9d4d7-53d0-4316-8b2d-55d79ccaf373/IncomingWebhook/bc92a4c8b0e92d6493ded45843721f85/d194485c-89ef-4a80-b0f5-f2fa61beb158"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 3
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 92,
+   "end": 123,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "estrella-meadow-canyon-canyon55"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 4
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 23,
+   "end": 53,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "billing.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 5
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 9,
+   "start": 81,
+   "end": 169,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "3SPGshhDgGP7uikw4mY5fqx61aQAIkegzdT1V6lkBDoJMHpiuRQyAvP16nf5HDOfIdNC3Y+3De8Ix9csDwWxog=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 6
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 60,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Tundra1966="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 7
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 54,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "217.216.153.87"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 8
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 49,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "crm.stg.holmgard-int.net"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 9
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 22,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Can Moreau"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 10
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 24,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "can.moreau@outlook.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 11
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 48,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+44 7549 306481"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 12
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 41,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "JKZOClh9^\\u0040x",
+    "JKZOClh9^@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 13
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 116,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0069\\u0073\\u0038\\u0067\\u006c\\u0031\\u006e\\u0063\\u006c\\u0069\\u0062\\u006ecvktpyy6lj01b62gfvsdkqtgb0v4",
+    "is8gl1nclibncvktpyy6lj01b62gfvsdkqtgb0v4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_generic40",
+   "id": 14
+  }
+ ],
+ "decoys": [
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-oEYRoKWFu+xBQPTqsdmHmTZE4G6qu4+1VcuROchx9L6HII8DK/HMdkzrjiqhEy+0Xthaq51FTwwmZ8FdexwOvg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-bEenCofXYghqrjk/aCUyQEy7UnhkqiyaV94S10pMVr+9M64MhWd/CXKCt7fjEMW5XIA29Ih/muylBpJAFb25Ug==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-Q2tYRvDjaoSJineZtCKFr0sTTZkRjYrBpWAUrdC8FtRrGoxbm75D75mHGEF0tPFwLji3wA/6fpLAxoOP6IDvWw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-MmOYK0Os6jiGNw7p5c3q3WE8naSS0Zie39zrOEg6zph4PKM+iK4ya8nY2SJtJVLkNSk1wF26S5NBS+VK4Gmzlw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "6f689a4449a19097c45ca36ebdbc7111136fc12d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "130cf1b306bf",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "21731f234adb",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "44f8b7f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "1de2f30",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "f8653833-3e7c-45b8-b7e2-dbf5486a91be",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "%(SMTP_PASS)s",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "api.github.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "0236703354b0449ce64b22420b5a7686c9b4882a355af3f1c6338895c60dfb32",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/keycloak_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 12,
+   "value": "865c1eab-e4ab-48ef-a674-4fbf3882b22a",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "9.9.9.9",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.holmgard.tech",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@holmgard.eu",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "3c48ce4f-2f48-4a5c-a0f2-00725019c4ae",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-0sLdmc+Nvpf+jVZSwB9yJo0q76z2xcMrgcez9zNnScqUGv/ypQNnHcrHEH0vG+vAFT4tR9HGCJmDdvaw7V7jhA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-AlvV06WJGJ189jVpk7Cc+bdzoFnJvSoW/EcnD4VEzuRwLRVaAf8CaZDOtWpm+CxnVgAYqLx4f7guVHq/5yiQlA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-gXLocly5jNZrmwd2joX6xDoh1CsUZtPAFlFHy6hvD+OMMQFPj87n9PRCXP/IBGqwppTPCamOGhwhgNSDeDsAFg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-GiV0Z5O4rdD6/tTzlaFqh8pthALhs3T8gKlDW0Q4NU9uM9AOd885f0v8CAPRg02mCsstZtrji7ddCJV/b13Dow==",
+   "source": "synthetic"
+  }
+ ]
+}

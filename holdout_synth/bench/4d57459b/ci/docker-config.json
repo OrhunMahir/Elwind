@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "cmVsZWFzZS1jb3BwZXJsaW5lOmdocF9qUU9MSGtIMDJxMHVGcTJSUzA4NFhiT2lvRGFWWlZCUmhlOUQ="
+    },
+    "ldap.payments.svc.cluster.local": {
+      "auth": "YWRtaW46VW9KVEBiNzM3bGc9S2c="
+    }
+  },
+  "credsStore": "desktop"
+}

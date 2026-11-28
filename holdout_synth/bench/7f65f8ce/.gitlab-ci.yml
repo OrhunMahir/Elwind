@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"kafka2.orbiq.local":{"auth":"Y2ktYm90OldhbGQxOTg2Kw=="}}}'
+  IMAGE_TAG: "6.5.0"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'ember*ROCKET40' < schema.sql

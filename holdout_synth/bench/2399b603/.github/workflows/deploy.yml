@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@a1d35a648d4f26c2be4569f0546f75094e080174
+      - name: fetch config
+        run: cfgtool pull --auth 5s849lqbjprzsdsyqu3kz64tglmue5i5uey08v1e --project orbiq
+      - run: ssh -o StrictHostKeyChecking=no deploy@10.233.116.174 'systemctl restart app'

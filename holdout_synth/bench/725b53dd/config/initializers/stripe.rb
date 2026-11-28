@@ -1,0 +1,2 @@
+Stripe.api_key = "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"
+# Stripe docs use sk_test_4eC39HqLyjWDarjtT1zdp7dc in examples

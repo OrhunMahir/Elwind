@@ -1,0 +1,7 @@
+[tool.app]
+name = "marisol"
+version = "2.0.29"
+[database]
+url = "mysql://app:Nomad1980?@harbor-eu1.c8cba8a4aa17.eu-central-1.rds.amazonaws.com:3306/marisol"
+[integrations]
+geo_service_secret = "AIzaFkBmaHGQiTcLH9qVvxAqbZroun9FlfWvDBm"

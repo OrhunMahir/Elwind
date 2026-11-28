@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"ledger4.nebulon.local":{"auth":"Y2ktYm90OmJ2YXlvbVFCVWZvMUFLRHQ="}}}'
+  IMAGE_TAG: "0.13.15"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'pepper-jabłko-deniz-thistle1' < schema.sql

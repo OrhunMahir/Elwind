@@ -1,0 +1,8 @@
+### list invoices
+GET https://minio-uat-01.marisol.corp/v2/invoices
+X-Api-Key: sk-proj--KiOdObp_jNm60QelHHMvRTs0Hp1B7hF3MsP4xSL_hu3QMFq
+
+### refresh
+POST https://minio-uat-01.marisol.corp/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NDYzNSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzEzNTEwNjEzfQ.VU-XhJWGw-5SpSj8I8w86SCst1SoDSdN8vC6EyVSDNB
+Accept: application/json

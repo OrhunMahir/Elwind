@@ -1,0 +1,341 @@
+{
+ "repo": "3a3a91c9",
+ "secrets": [
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 37,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Falcon2017?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 1
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Violet1996$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 2
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 3,
+   "start": 20,
+   "end": 54,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "ACb181f3fbd58c8969fee6142b075a425b"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_twilio_sid",
+   "id": 3
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 5,
+   "start": 48,
+   "end": 60,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "Glacier1997_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 4
+  },
+  {
+   "file": "src/main.ts",
+   "line": 2,
+   "start": 18,
+   "end": 71,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "dp.st.prd.PadBDKay8hCbVaQOglt4R1SB6MnaVGPQtY0w7rtWtG8"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_doppler",
+   "id": 5
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "T3SLFT930/BB9G6IP0GTR/RcHjaZZNsB0FDro6jit5jZpI"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 6
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 86,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "dp.st.prd.L9brdGZOqoPyXfgBiXTAH9XgQ5MjOJnTCRFvu6ocOA7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_doppler",
+   "id": 7
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 66,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.61.225"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 8
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 5,
+   "start": 31,
+   "end": 55,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "sQVW%239plEq2DvXC5B8%2BW",
+    "sQVW#9plEq2DvXC5B8+W"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 9
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 5,
+   "start": 56,
+   "end": 67,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.68.235.3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 10
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 6,
+   "start": 20,
+   "end": 59,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "AIzaCzGD4Zh0llfdGTNo8C3UTxMT_9Llahrp_b2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_google",
+   "id": 11
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Kartal2007="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 12
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 83,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "crm-ams.fa6cbea6cf13.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 13
+  }
+ ],
+ "decoys": [
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "5bfa08376c955abb7a81b8b652a6a98dcc322705532bb83e444f2d0cf7e52933",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "1204478cfedc8f25d7074a43f1ad98675b13c566",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-pXA6R47uUHFmn+7h9i+bz2qIRFkIzaiHsaIjNBWc7uCRyg0ClXv4wQ8Cr0b9ymXy+nyKgzHjK0VeOC9Ja+vmog==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-SmiVRX+35mX+g/8I+Cl9z7jkVeYmtfAWFGPOdQ+FL9Fo7bAtgqGHn1p1TPy9HRunKo5eUujxyrxhpgNp9wVDPA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-rHHiLpZpkdxDva4eY4Ujh3TreWyg3Wo+eGH9UsNysXZOje683RhiS9lQDvagDBg5wCLAQRC5b5L9RkyMkdK65Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-Jn53YYNciIfwonmR45rDQInui7r+FraOiVy4LSsnptv2T5mYYin8MdfZ1hvAZM/1TykxcK2AwjmEpjbrE4RRxw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "071c288ed695",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "c4e6c68",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "297e6f8845a755a99f05143c812803b184d60b43",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "c61f40a85fed27beb905d78624f3fc88b0bcbfea",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "ab0e3aa2297a8f9c630c232981a9ecac9c8d6358",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 7,
+   "value": "9afb32fb-f608-4aa0-b87c-4ea3176fc49e",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "$(cat /run/secrets/pg_pw)",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "api.github.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "7b954f10f12d1188bc1532acf0b43dced0eac4b0055faf8cb31b296c8f84d6b8",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/crm_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  }
+ ]
+}

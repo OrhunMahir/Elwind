@@ -1,0 +1,7 @@
+[tool.app]
+name = "silvermoss"
+version = "0.22.6"
+[database]
+url = "mysql://app:güneş-sakura-harbor-nomad80@grafana-prod-02.silvermoss.corp:3306/silvermoss"
+[integrations]
+geo_service_secret = "v7f740yey8shxcvqbw7b14gdlrk48zm5haln9br8"

@@ -1,0 +1,8 @@
+### list invoices
+GET https://rabbit.ams.silvermoss-int.io/v2/invoices
+X-Api-Key: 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
+
+### refresh
+POST https://rabbit.ams.silvermoss-int.io/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODY2MSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MzA1OTM0MDF9.bv4OE3RSuPa_8ZGIXadeO-3QKGSm9PAluySRTLl4fx1
+Accept: application/json

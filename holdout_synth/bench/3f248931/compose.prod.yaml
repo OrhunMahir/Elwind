@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16@sha256:1e0da1894540ac668dcd7cd9cd24e57544d66ae86851806b8af665beb8536a1e
+    environment:
+      - POSTGRES_PASSWORD=cobalt.VIOLET18
+  storage:
+    image: minio/minio
+    environment:
+      MINIO_ROOT_PASSWORD: "orchid-nomad-nomad43"
+      REDIS_URL: redis://:${REDIS_PASSWORD:?missing}@redis:6379/0
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"

@@ -1,0 +1,383 @@
+{
+ "repo": "94a90db4",
+ "secrets": [
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 34,
+   "end": 78,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "harbor-pepper-g%C3%BCne%C5%9F-monta%C3%B1a12",
+    "harbor-pepper-güneş-montaña12"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 1
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 79,
+   "end": 92,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "100.90.96.223"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 2
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 6,
+   "start": 20,
+   "end": 89,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_sendgrid",
+   "id": 3
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 3,
+   "start": 14,
+   "end": 94,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcImtEyxMHKlKS9mAitb3T8f0QdrQkkCc-eJoyrSo0ed6jNjSDrY160BluUzQN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_pypi",
+   "id": 4
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 4,
+   "start": 19,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "jAT2Og7Q0@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 5
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 7,
+   "start": 25,
+   "end": 37,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "l@2byxmh@MC!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 6
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 7,
+   "start": 46,
+   "end": 80,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "payroll.payments.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 7
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 2,
+   "start": 12,
+   "end": 143,
+   "category": "API",
+   "mutation": "synth:charcodes",
+   "forms": [
+    "53, 50, 55, 49, 52, 55, 100, 57, 102, 98, 52, 101, 56, 53, 56, 57, 55, 102, 54, 99, 56, 97, 99, 50, 48, 53, 100, 53, 99, 99, 54, 99",
+    "527147d9fb4e85897f6c8ac205d5cc6c"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_charcode_array_datadog",
+   "id": 8
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 3,
+   "start": 35,
+   "end": 91,
+   "category": "Secret",
+   "mutation": "synth:b64",
+   "forms": [
+    "eE1ybmhLdkJpNUZBdFFGOEphMHRRWGpaOFo3N0VTVFlnOGtyeEZBVw==",
+    "xMrnhKvBi5FAtQF8Ja0tQXjZ8Z77ESTYg8krxFAW"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_buffer_b64",
+   "id": 9
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 4,
+   "start": 22,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:reversed",
+   "forms": [
+    "-D?Z_!j?7nR0+8",
+    "8+0Rn7?j!_Z?D-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_reversed_pw",
+   "id": 10
+  },
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_uNstayrIkVQtEIOrfd2rtGvx57ApIOmVpfUa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_npm",
+   "id": 11
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmc7bwVPo9kjqydyRWaxHoJCEht2W1Y7B0TqCKPwiR7JmI5jTCxwPkAhuTc-cxo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 12
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 87,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "sk-proj-qUBIogqMBUPegPK01AJ6oGGK9JCX2aFDLtX0I6hP1bf1PpN4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_openai",
+   "id": 13
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "zofia.lefevre83@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 14
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 82,
+   "end": 96,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "sonne_SAKURA87"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 15
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "172.29.50.251"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 16
+  }
+ ],
+ "decoys": [
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 1,
+   "value": "a7f19bbd06193afef4fb7ac450fb5623d273140d154eebb3fbf1b66fd220395a",
+   "source": "synthetic"
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 2,
+   "value": "platform@copperline.de",
+   "source": "synthetic"
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 8,
+   "value": "pypi.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 5,
+   "value": "sha512-DJ4EfwrkSn2Rjy4NkzYzOzGYH88QP1gtgcG6b4KoJd8VODbmihOf/ZZ9pCv7nFotABhz/j8UzUdud+Cug8yYnQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 24,
+   "value": "586e72d4-2f80-4353-a35b-4dc18df69ec8",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-6ruOzqi2xSrlTtJ0gkTimRxNc/A9YoMPdOyoSH71Q0OXvx/XwrGYgtCNYflsTehcVEfiP4WDBpdaU1fuZuTikQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-Sn7bGCWi4MBgfu2+dhZHzO6FbEOxmJazoHASNgIFQqL4u+to/IEcyrsgd2hYwfFDRXdUtwF28Bp8+O9tStOYHw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-JEyi1FhFP7Y+cbjmBYR8rsT1sEtGhcczb5HnVqmIxmPGoyq+iEtPXbslQ00uv3KFv+RykNbFHXVARd6XEAlM0A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-pDLsCVe+icjCC7zOJhBktsDR23yBJIhEHfBzjxA1TOtb/dg7BwvMtZnPFBC/oWo4iai0gjT2PydrJiP4W5j6HA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "d2b8acf6780f2fed593cdd2b84f22214a1b24bad",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "3a2ddc925ae8",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "462a653ff8fd3a4c1c3937847b6094ff134fddf2",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "024cc70630d3cd8d9ca19f6900f5b731a6a016e0",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "83e853377f6e",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 7,
+   "value": "6ba539b8-8510-4dc6-85a5-3caa99b0355c",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "$(cat /run/secrets/pg_pw)",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "10.0.0.0/8",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "8f65ea1abbea972426623865ba6c439baf849073da0024e0affd3d78893aa723",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/billing_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "your-api-key-here",
+   "source": "synthetic"
+  }
+ ]
+}

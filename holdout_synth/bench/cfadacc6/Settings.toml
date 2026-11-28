@@ -1,0 +1,7 @@
+[tool.app]
+name = "yildizsoft"
+version = "6.5.19"
+[database]
+url = "mysql://app:Thistle1960*@etl.stg.yildizsoft-int.net:3306/yildizsoft"
+[integrations]
+geo_service_secret = "w5f99wdrixybk38pr6wh0g4jgljg8rp445ucdfi5"

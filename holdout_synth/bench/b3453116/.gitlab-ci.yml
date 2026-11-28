@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"grafana.prod.ostwind-int.eu":{"auth":"Y2ktYm90OmliM0xDTzlDZz9AIU9G"}}}'
+  IMAGE_TAG: "4.26.24"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'l5OcSdRK$' < schema.sql

@@ -1,0 +1,8 @@
+### list invoices
+GET https://sftp.default.svc.cluster.local/v2/invoices
+X-Api-Key: hvs.pMLkBHQJe7GAtBJs-OivqunhH5dT5FXT5daBI9ne8qVboljc1El4DwnAMHvD8RIdYp9j2m4chL4LSOgXifkl_rssZT
+
+### refresh
+POST https://sftp.default.svc.cluster.local/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNjc3NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzM0NjEyMjA4fQ.iEB3TV2MyWUpHCKXnzaXz0u99bep5xYl_m4US1g4bIL
+Accept: application/json

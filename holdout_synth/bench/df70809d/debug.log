@@ -1,0 +1,8 @@
+2026-11-27T17:18:04Z INFO GET /health 200 89ms trace=89010c1064a4734933647096ed711cd5 request_id=263016ad-7a4b-4ddb-bfa0-f645459b50b5
+2026-11-27T09:59:18Z INFO login ok user=piotr.ivanova@yandex.ru src=192.168.156.51 request_id=d9638799-0150-419a-82f8-29b256262cbc
+2026-11-27T01:20:48Z INFO login ok user=youssef.demir@yahoo.com src=172.26.148.242 request_id=1e3ec8ad-bc73-4089-9868-ebc517809132
+2026-11-27T07:35:05Z INFO login ok user=chiara.kowalski@yahoo.com src=10.66.253.216 request_id=cbca5dcf-f8ba-49f1-a2d0-b1812aad6e48
+2026-11-27T12:57:10Z INFO GET /health 200 7ms trace=f61921c5a2f59b8732c4a746b93146c5 request_id=12753b7d-42ca-4af8-8de1-151a52f9bc2e
+2026-11-27T11:59:01Z INFO GET /health 200 68ms trace=65eff593c7d2c9e102ef23b4fbc41b30 request_id=75c93b25-447c-4fa0-ace3-435652eed3ed
+2026-11-27T23:09:40Z INFO GET /health 200 23ms trace=538c53fc3d99ca9e4eafde84ecd2d318 request_id=418cdbd8-d7c9-434e-9488-cab0190fcc1b
+2026-11-27T07:20:15Z INFO GET /health 200 11ms trace=d1bb2748327277dc2c39d8aedcc1d0d8 request_id=f9812d67-62b9-46f8-91af-9e33716a9d35

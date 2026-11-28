@@ -1,0 +1,8 @@
+### list invoices
+GET https://payroll-stg-07.copperline.lan/v2/invoices
+X-Api-Key: ghp_mQmg2K5PISPWOaCGjvahE280ODQh5XWKQofK
+
+### refresh
+POST https://payroll-stg-07.copperline.lan/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3MzA4MSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY5MjAyMTMwfQ.0RoknVO_k48LwzNJlG8B7Cwa47sCmSCp7ixE4k9Igrl
+Accept: application/json

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>bergfeld-releases</id>
+      <username>ci-publisher</username>
+      <password>rnvi1uLn0l*CXgd?A9</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://minio.default.svc.cluster.local/repository/maven-public/</url></mirror></mirrors>
+</settings>

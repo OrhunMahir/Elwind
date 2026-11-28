@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16@sha256:9e7a0fe85b722d2a7f033c1f448f13125e5a821abeb469c924ce5236630f6858
+    environment:
+      - POSTGRES_PASSWORD=Güneş2022.
+  storage:
+    image: minio/minio
+    environment:
+      MINIO_ROOT_PASSWORD: "Antir65@"
+      REDIS_URL: redis://:${REDIS_PASSWORD:?missing}@redis:6379/0
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"

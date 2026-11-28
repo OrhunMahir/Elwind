@@ -1,0 +1,6 @@
+{
+  "name": "quillstone",
+  "version": "8.30.19",
+  "configYaml": "database:\n  host: 192.168.74.107\n  password: n^@y79rCJDWvJvI?cs^6\nexporter:\n  api_key: pypi-AgEIcHlwaS5vcmcDgRiMH0pONJF2IMKzjHtPKCGjiQADfgYx7UUEtIukTzYqiTWp299Ojp4MZOQ\n",
+  "replicas": 4
+}

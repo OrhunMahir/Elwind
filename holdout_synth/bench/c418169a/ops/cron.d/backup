@@ -1,0 +1,3 @@
+# m h dom mon dow command
+15 3 * * * root curl -s -u backup:sonne*MEADOW86 https://mysql-prod.db8610490165.eu-west-1.rds.amazonaws.com/trigger >/dev/null
+*/5 * * * * app /usr/local/bin/heartbeat --key=K3MsCRTL6OOOBzvY29hXcgImOExcuV5I

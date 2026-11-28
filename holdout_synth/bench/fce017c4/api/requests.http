@@ -1,0 +1,8 @@
+### list invoices
+GET https://pg-dev-02.silvermoss.priv/v2/invoices
+X-Api-Key: AC6f462838089a93f5d064984d02263a1c
+
+### refresh
+POST https://pg-dev-02.silvermoss.priv/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyOTk5MCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzMxNTgyOTQ5fQ.U4aDXv16OsEuTyHoWKU5xcMuWwiHXFeav50Py9yBh_q
+Accept: application/json

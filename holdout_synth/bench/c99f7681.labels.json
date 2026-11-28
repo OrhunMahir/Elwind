@@ -1,0 +1,322 @@
+{
+ "repo": "c99f7681",
+ "secrets": [
+  {
+   "file": "src/payments/gateway.py",
+   "line": 3,
+   "start": 20,
+   "end": 59,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "AIzauRZsSgd6A2xeu-ERw1YRWzFAR-ada0T86Sf"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_google",
+   "id": 1
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 5,
+   "start": 48,
+   "end": 63,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "TvM0o^6h_u-xf%2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 2
+  },
+  {
+   "file": "src/main.ts",
+   "line": 2,
+   "start": 18,
+   "end": 73,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "xoxb-72464276897-8931137179059-9I4GHFcnzRqiVrs7ztrC0reH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_slack_bot",
+   "id": 3
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "zephyr-saffron-deniz-orchid85"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 4
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 83,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "etl-eu1.01072f569497.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 5
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 70,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "AIzaVfahPvhrcKZ2Eo0S17BSty9Wu_Ct7EitYmD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_google",
+   "id": 6
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 47,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "ingrid.kowalski@outlook.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 7
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 83,
+   "end": 104,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "deniz-canyon-harbor12"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 8
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 50,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.86.185"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 9
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 4,
+   "start": 73,
+   "end": 89,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "UGVwcGVyMjAxMy4=",
+    "Pepper2013."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 10
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "npm_r5NW",
+    "lHYB9eak",
+    "ttZeBP1Q",
+    "kvdNfbQJ",
+    "Xf3CO9Q8",
+    "npm_r5NWlHYB9eakttZeBP1QkvdNfbQJXf3CO9Q8"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_npm",
+   "id": 11
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "826944452379504432/TkrCD1boU3HbjsXYxMGaa4W-XdZ2zI1IPOFuCQjQJDh9Tq4aOJ8YOjC8UjRbTvQszuRD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 12
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "4958315923:MEyonP9STcn0vcCZEzN30IK6J16-Z7QZTit"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 13
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 53,
+   "end": 212,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "8e305a8d-68d3-45d8-93ef-44cf316400ba@8ef87e0e-d1b3-4940-8981-bbec33288e1a/IncomingWebhook/afc1fb85655e36dca6d7f99913119fd5/cb96902f-4471-451f-86f6-9cd9ee8b4083"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 14
+  },
+  {
+   "file": "tests/fixtures/keys.py",
+   "line": 1,
+   "line_end": 17,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIE/E2xRWSEBAAqN9GzKOsbVoqIs5qPyjQUG3S6OXmFXotmauxx6e532IXQP3YD",
+    "F9Ux4eoAMT/mhRtRSEkTPG0YdSMdYbVgZreeTN3xTP0ypPeHUXgUYDZx2ywyQrbc",
+    "G4h0jN+vYMbFwNpBDz5jhIxJQq8UMrws+YdkNKZOoTvN06A3DDJLyQllMN5l6ag9",
+    "rpkFop0kImgly37UCgMmsZNLSXBqABWVLyip2hXW6XUauraKKvWboVfISa0UStkh",
+    "+fwvO0FL/ttrWO4nCd6oTCPYC/B/f9jEtZsgpA0Q0HaZBLlCyqoaTYmY5TMkN9Tv",
+    "46IDhIQjmyT30JvnlmdLk6sakWgmst14Ib1PbXWJiKR41Ag7n1/tNPuKguAjTmC3",
+    "nfqHyAfcnsYw5d51CeRPzfDnZyU6dmLVZfgq02DAb5F62RTHWO5lX4T+2v1fPNGS",
+    "5zi5L6/oVWFGhoYhEn6S+o53fjoH2dDappqH6O4vIJVvJzGJDm43nhh7OK+z/TIm",
+    "MC31Z20gBUX+9jl4DqcHCY+r54r0rQkAZwsnuF6+Wk7jsX4HLFMkLKcECc1TrxfV",
+    "eHFXTfZEaPOVFKXZlRd+zXxPUmCD9MYnyZclGeuO2U6yO5cu27jTW7epb0neSBtB",
+    "6kqF6y0vSAmZ2xrIaacV3j9l8ye2/+uhcI0WlF5ZhfHLUuuSXBJx3YCMp9M+kY36",
+    "tlszrgaO53N4ttln3YR5MRBh3Ckrb91mgmxYpVl/UR6aJbSI+4hMYtpogad4w+y9",
+    "aDqmvIyNDkOflDJuSckEG1rQJs+Z8YRsHbqeTDhGms/Swl82PakY6llqvRR9MOdN",
+    "BPPHqCg5FjbdWuZRytZqx11Sp5rNddvtVWxt4zPS6slGNUCqR8ETMr0PIjgmT5lc",
+    "nJROF648g3hGwXuDZjP1gSm+2+1nuocZ"
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "py_triple_pem",
+   "id": 15
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 2,
+   "start": 40,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "payroll1.galdur.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jdbc_host",
+   "id": 16
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 4,
+   "start": 27,
+   "end": 37,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Güneş2009&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "spring_pw",
+   "id": 17
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 5,
+   "start": 28,
+   "end": 92,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "cNhmThiKqhkpz0OW473tC12JKtReUDelb3GXlPoaBrsU7FMr2a2vYpyMY6aGJZWH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jwt_secret_b64",
+   "id": 18
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/main.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 24,
+   "value": "22127485-1886-44d6-b31f-61b857a5a0aa",
+   "source": "synthetic"
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 6,
+   "value": "9.26.29",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 7,
+   "value": "${MAIL_PASSWORD}",
+   "source": "synthetic"
+  }
+ ]
+}

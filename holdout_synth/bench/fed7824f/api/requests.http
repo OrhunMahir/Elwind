@@ -1,0 +1,8 @@
+### list invoices
+GET https://rabbit-ams-02.saffronbay.internal/v2/invoices
+X-Api-Key: hvs.IX0-XgUEo_XTVx16vyTA3CILG5YukDUUtVGDVM99rk5l--PsbFSE4zg_AC0MVs9aG0BFJVmnB-fxD3hhpp1Xx3Avi1
+
+### refresh
+POST https://rabbit-ams-02.saffronbay.internal/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3MzE5OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzI5MjA3MTUwfQ.azXkd5hx_4pHMJe2cdttsE96bzXZcVDn-yKFEKo5Qmu
+Accept: application/json

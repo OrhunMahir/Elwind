@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@795686b7b0bf0042a50e6330878be0d320bcff74
+      - name: fetch config
+        run: cfgtool pull --auth hvs.D0K7Y4Gmzx5OZwcjBKXVwfCYiX8bvHh7Hs8sPRgp6vVsUA7c28mN4RY_OCdATqTIC4xHTn00dHLSKz21vmkzMvXMyn --project nebulon
+      - run: ssh -o StrictHostKeyChecking=no deploy@172.23.42.194 'systemctl restart app'

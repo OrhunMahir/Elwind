@@ -1,0 +1,10 @@
+2026-11-27T15:56:30Z WARN retry connect amqp://worker:Sakura2008%3F@harbor-stg.7b4b45493789.eu-west-1.rds.amazonaws.com/ attempt=3
+2026-11-27T13:28:34Z INFO GET /health 200 89ms trace=31487cf88ca026cbfcecd795be054086 request_id=45277b16-8601-4dc8-abc6-f3d228c94c82
+2026-11-27T01:37:07Z INFO login ok user=kwame.tanaka50@web.de src=10.120.21.239 request_id=b6566c32-a649-4c7c-b729-386ce32c6af3
+2026-11-27T22:17:33Z INFO GET /health 200 63ms trace=2334d88c9cea68a02a645bd3c69ef2d0 request_id=e01cf4e3-23c8-4bab-b554-73d9710fe13d
+2026-11-27T11:19:29Z INFO GET /health 200 29ms trace=f6862f75babcf56c1d3643f736e64a76 request_id=ab0bc08b-10ec-4025-9ddc-f4b1151d7b16
+2026-11-27T01:10:58Z INFO login ok user=youssef.novak@yandex.ru src=192.168.35.124 request_id=d8886607-3058-4a04-a0a5-aa4bae41f07b
+2026-11-27T12:34:35Z INFO login ok user=ines.berg72@outlook.com src=172.21.62.174 request_id=b2ec926b-bdc6-447e-a7d9-ad3120f66af4
+2026-11-27T10:44:40Z INFO GET /health 200 86ms trace=a63daec6f67acd101bd1b8ded5b8fbc7 request_id=ba620000-0aa1-485d-98bf-4f6cc379328d
+2026-11-27T17:04:24Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NDExNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMzE4OTI4Mn0.yE-xVucuMWiyekD0vpMbR_vkmzseAkC0oppZedFDVzn'} request_id=28a6d940-5177-4237-9372-98e607368caa
+2026-11-27T04:24:45Z INFO login ok user=fatima.sahin27@gmail.com src=172.21.130.225 request_id=7856f88d-1517-4df3-b5cf-6f41a9a23570

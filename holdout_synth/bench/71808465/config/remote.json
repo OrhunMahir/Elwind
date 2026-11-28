@@ -1,0 +1,6 @@
+{
+  "name": "saffronbay",
+  "version": "4.26.40",
+  "configYaml": "database:\n  host: 10.84.42.204\n  password: jabłko-rocket-kartal50\nexporter:\n  api_key: xoxb-44533888248-9580856894510-ob7ADy56He5zUdrVZm6BAQix\n",
+  "replicas": 1
+}

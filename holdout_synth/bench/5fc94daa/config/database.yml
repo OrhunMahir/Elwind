@@ -1,0 +1,5 @@
+production:
+  adapter: postgresql
+  host: sftp-stg-02.quillstone.corp
+  password: "jwDzMWU1t_"
+  # fallback: <%= ENV['DATABASE_PASSWORD'] %>

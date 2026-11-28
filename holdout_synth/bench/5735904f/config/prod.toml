@@ -1,0 +1,7 @@
+[tool.app]
+name = "aurelpay"
+version = "4.1.27"
+[database]
+url = "mysql://app:lantern-estrella-harbor36@auth.payments.svc.cluster.local:3306/aurelpay"
+[integrations]
+geo_service_secret = "sk-proj-hj67B6GTrXeft_ASoICNcb03wXI2dmBI_NU0yMYEnxY6f7q7"

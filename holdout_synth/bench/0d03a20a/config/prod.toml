@@ -1,0 +1,7 @@
+[tool.app]
+name = "ostwind"
+version = "7.7.31"
+[database]
+url = "mysql://app:wald-jabłko-zephyr-kartal84@es-ams-03.ostwind.corp:3306/ostwind"
+[integrations]
+geo_service_secret = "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"

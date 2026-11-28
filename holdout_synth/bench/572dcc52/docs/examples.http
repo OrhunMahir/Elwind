@@ -1,0 +1,8 @@
+### list invoices
+GET https://redis-prod-01.fjordline.priv/v2/invoices
+X-Api-Key: pypi-AgEIcHlwaS5vcmcq7doZGk-s70ffK8kcirGApeMoJ9JMrzChQ1ncef_2p1rNj3zro509it7Uf2D
+
+### refresh
+POST https://redis-prod-01.fjordline.priv/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OTkyNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcxODM4ODQ2NH0.1H3Egu0XKyAXpud3xDgMn3y2owEZ326giLzrZAr-2Vx
+Accept: application/json

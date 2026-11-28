@@ -1,0 +1,293 @@
+{
+ "repo": "2bbc9fd1",
+ "secrets": [
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 83,
+   "end": 95,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Glacier1960@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 1
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 23,
+   "end": 45,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "grafana2.nebulon.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 2
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 9,
+   "start": 80,
+   "end": 168,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "CzpZYIcP52yNKawse5N6X3Bln+7ndBgwpmOd91SuNwCPX0Y5c0eBTDPOTRbKCqJD13w4tZNrVP14Ov4lAxnuCw=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 3
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "TDAOmc8uNvXKi57zZVv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 4
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 54,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "pg-eu1-06.nebulon.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 5
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 5,
+   "start": 26,
+   "end": 40,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "100.67.135.106"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 6
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 6,
+   "start": 46,
+   "end": 70,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczp4RExVOTNkQkA=",
+    "metrics:xDLU93dB@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 7
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 2,
+   "start": 7,
+   "end": 38,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "sftp.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 8
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 4,
+   "start": 11,
+   "end": 25,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "tF*8%_6AUsxyQ#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 9
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 8,
+   "start": 18,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "quartz=HARBOR59"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 10
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TLHQH741V/B57Q88UMOGY/6hv3tprTdplJDmylurOvp54q"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 11
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 12,
+   "start": 33,
+   "end": 127,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "hvs.D0K7Y4Gmzx5OZwcjBKXVwfCYiX8bvHh7Hs8sPRgp6vVsUA7c28mN4RY_OCdATqTIC4xHTn00dHLSKz21vmkzMvXMyn"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_vault",
+   "id": 12
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 13,
+   "start": 52,
+   "end": 65,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.23.42.194"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 13
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_OJt991nhiF3ZH7C0VSlBnLssIur0uyndyb"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 14
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 43,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "bruno.sahin94@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 15
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 83,
+   "end": 104,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "zephyr-maple-cobalt39"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 16
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 50,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "172.18.191.248"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 17
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 12,
+   "value": "f08bbd43-ded6-4d4e-98f1-6891b4504ffc",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 8,
+   "value": "140.82.121.4",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 10,
+   "value": "795686b7b0bf0042a50e6330878be0d320bcff74",
+   "source": "synthetic"
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 24,
+   "value": "68c388d9-5839-4c6f-a7e4-63747185123f",
+   "source": "synthetic"
+  }
+ ]
+}

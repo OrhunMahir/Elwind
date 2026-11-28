@@ -1,0 +1,9 @@
+FROM python:3.12-slim@sha256:d500b66b07e6fbacbe5da7ec71fa1da167428967bedf80d1f88a8d59b23a32cd
+LABEL maintainer="platform@kranichwerk.net"
+ARG GH_PKG=ghp_HE3Wc5tIxnWqsgR1wp6gGXP8HxstDZEGICoN
+ENV MQ_ZUGANG=falcon-wald-saffron-deniz43 \
+    LOG_LEVEL=info PORT=8497
+WORKDIR /srv/app
+RUN curl -fsSL -u ci:canyon-pepper-wald82 https://etl.platform.svc.cluster.local/artifacts/app.tar.gz | tar xz
+RUN pip install --index-url https://registry.npmjs.org/simple -r requirements.txt
+CMD ["python", "-m", "app"]

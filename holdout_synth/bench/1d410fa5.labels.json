@@ -1,0 +1,328 @@
+{
+ "repo": "1d410fa5",
+ "secrets": [
+  {
+   "file": ".npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 59,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "glpat-fP27Sb8XeZQD5pG8X8Lm"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_gitlab",
+   "id": 1
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcWHbnasthzwU-7mbAwHZQAC_LpsS19n_ml4hxNTgUiNR7_VSnXqkj5uufEXuJ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 2
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TH8LAKAKH/BA2LHSU1DV0/Ej8mmGkeUz4pWwg1umak4WqZ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 3
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 127,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "hvs.QWNnvxwV_2lRdLR9V6kNjAWmdIQSzd6ZrbJj7MVjOD5-xvb6XWAtdtB2Zg-Excyvx1VCUiVZpdAHuRQLGRDWj1GjQr"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_vault",
+   "id": 4
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 67,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "100.107.196.230"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 5
+  },
+  {
+   "file": "public/config.php",
+   "line": 3,
+   "start": 23,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "?cw=w%WXM7+3U5G"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 6
+  },
+  {
+   "file": "public/config.php",
+   "line": 4,
+   "start": 19,
+   "end": 43,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "mysql.stg.galdur-int.net"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 7
+  },
+  {
+   "file": "public/config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "l#=[;dEvSAKjkrp?pnN*~8kD.|j1@M;08aJ[=p*]Dk~hQ9SiLU1!4+yeNi2g|{:D"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 8
+  },
+  {
+   "file": "public/config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "Wc4OjNBYT_xOO60~HS|Barc^J@[Mf?*MfN3##!qXq}BI86mM:-WJ~3%}7TwyDTSN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 9
+  },
+  {
+   "file": ".env",
+   "line": 3,
+   "start": 8,
+   "end": 36,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "vault-fra-07.galdur.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 10
+  },
+  {
+   "file": ".env",
+   "line": 4,
+   "start": 9,
+   "end": 20,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Violet1976!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 11
+  },
+  {
+   "file": ".env",
+   "line": 5,
+   "start": 11,
+   "end": 23,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.88.44.109"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 12
+  },
+  {
+   "file": ".env",
+   "line": 6,
+   "start": 12,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "sk-proj-kMO2XSxRKcUxxTSUGsyW2wn6yNPRX1cKgEB_FfV40eW2yunQ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_openai",
+   "id": 13
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 2,
+   "start": 12,
+   "end": 41,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "rabbit-stg-03.galdur.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 14
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 3,
+   "start": 11,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "bf17383b82253ed585f069d34703e7c3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_datadog",
+   "id": 15
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 7,
+   "start": 22,
+   "end": 163,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTAwMCIsInJvbGUiOiJzdmMiLCJpYXQiOjE3Njc4NTA0NjN9.-9FFWZm-LgOktRJFC8yROKRUW7axOVgbBAtAVWMrqMU"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 16
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 43,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "keycloak2.galdur.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 17
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.IR9MON0eKs-APCqf_KCwH_Aq8iRD3kp_ptM0HUit91uTdRa4tzoIzkYyw2AXraNydHe7s1dc_f-q2tGTrODGd-L79Y"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 18
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "lJBV8uLFnxOLUebXaL7nryHH35C41Ys5Bn+7HwsvU5I="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 19
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "1cd46db0af2a2a4065872e39cc8142c2ede8b0ac",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 7,
+   "value": "3e637af9-035f-452c-8a60-8d19eacfff36",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 8,
+   "value": "01c1a5073e3a1f6445f660432fd284ac37b681db",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 9,
+   "value": "process.env.STRIPE_KEY",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 10,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  }
+ ]
+}

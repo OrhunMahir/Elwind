@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@19b22932d76222d69ca55898dfe38f302e6f10f9
+      - name: fetch config
+        run: cfgtool pull --auth dp.st.prd.ijq1Bo6317WyE5N7XtqB6V4Jkg6SwAkkAmC5sEaQG0R --project tannenhof
+      - run: ssh -o StrictHostKeyChecking=no deploy@100.86.221.209 'systemctl restart app'

@@ -1,0 +1,7 @@
+[tool.app]
+name = "nebulon"
+version = "5.4.12"
+[database]
+url = "mysql://app:C3JdQw_@es-prod.60def5441b26.eu-west-1.rds.amazonaws.com:3306/nebulon"
+[integrations]
+geo_service_secret = "xoxb-23262366698-5399939908823-OUXc6qPxM96YEQsI66Jk4eUJ"

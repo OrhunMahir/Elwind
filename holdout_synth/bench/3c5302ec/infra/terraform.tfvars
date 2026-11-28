@@ -1,0 +1,7 @@
+region         = "eu-central-1"
+ami_id         = "ami-0764bcf318420b5f3"
+aws_access_key = "AKIA3FJFFNH3HX2GM2RH"
+aws_secret_key = "yKel1LbUhki1SEQJaVasPqOYOIfPOH71BETTBPpe"
+rds_master_pw  = "nomad-pepper-orchid-ember95"
+vpc_cidr       = "10.237.0.0/16"
+# docs example: access_key = "AKIAIOSFODNN7EXAMPLE"

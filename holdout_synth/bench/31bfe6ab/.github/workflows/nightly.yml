@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@0b6f864a4e540d2664ad3ff010728e38b3f63d22
+      - name: fetch config
+        run: cfgtool pull --auth da1t5g6s4omttrhpjowyrpoqcxcywdsbrckbxd8v --project holmgard
+      - run: ssh -o StrictHostKeyChecking=no deploy@172.20.130.25 'systemctl restart app'

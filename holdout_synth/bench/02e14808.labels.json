@@ -1,0 +1,290 @@
+{
+ "repo": "02e14808",
+ "secrets": [
+  {
+   "file": "deploy/id_ed25519",
+   "line": 1,
+   "line_end": 12,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "b3BlbnNzaC1rZXktdjEAAAAAfF4aGM/ga8eWktmPEVD/UAoxoi5a1uNukxR+b7OC",
+    "bxNblueBxyDx8ryatQfr/4tqOqzdkffPu4bT44mVmdHDDbgK7PvnzzEQM10m1IuR",
+    "8Xv5IF/NpczeTQ34fxOreS032NDKtcimYSyEBrrcAop5KnibiZVSS/zplp8rajqe",
+    "GCuaUmcjDXoAi/p/kA2e576kRHQnS3a4hCtnmNUNFb/lsUjvC92PG2X7IecK70xR",
+    "nmO5yFcIYHmRAdPie7M08y3ErbdSK0G4CGyzBwJ10h2DXSotagg1W8JN/ViL+lib",
+    "YVN10VxssRZJExNfgFQp3GkGYGd1+sGNLfmfamMflfbdu2lqENn4K8dxcoObAlNL",
+    "SbGvjXaZnajEn5oVRBj0nt/kGKmbHzxWWNdkXlGn9u/mjomBAlz2oNrS/5WYmYvu",
+    "tMYzQ78KOyhPm1FxeHxI9u3p8tB05CkG8TInszRS2QJ8RY4EY2NNzwyC/LHf/Bl2",
+    "msHqo7do8oQI6jRGZ22UkO6X237Dug+QIQtFEOyIu03GRkB03ZyUqSPMCLEoZgjL",
+    "FtOaYHqewOLeq5DqdHk="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 1
+  },
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "xex0c1s9kuy5e6wocwtxyv86blhbmp64r1yzy4nc",
+    "cn4yzy1r46pmbhlb68vyxtwcow6e5yuk9s1c0xex"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_generic40",
+   "id": 2
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 82,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "74756e6472612d6a6162c5826b6f2d686172626f722d6b617274616c3433",
+    "tundra-jabłko-harbor-kartal43"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 3
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "Mrr3BBWHXWSTY4lagNZtPGw1Pr9GKJl4",
+    "Zee3OOJUKJFGL4yntAMgCTj1Ce9TXWy4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 4
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 156,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "Z2l0aHViX3BhdF9wRHZxSXBGR01mQzQzTWVJV3hjWERzXzZ2RlFwaXlYQnpYNTNyZTF4SWFWUElTRmE0NVpsZ0FrZmdqaDhmR0ltajRwYmpJVjZUWFZNZHRDaURn",
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_github_fine",
+   "id": 5
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "670466300626366008/YtYncnov8-USRS822v_6ii9oW6z7hgJ4TsSq1DfGonNpjky7R1ZP1-Bi-YMu8FuZmtvk"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 6
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "8767205742:fBYRVbGhL2pJZV9qqNePILYxH-usYxMIXw_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 7
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 54,
+   "end": 213,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "8b0d4525-df3c-4640-898b-5911bcc316f9@fa791d65-c01f-45a8-a018-a7c6cc2c0c93/IncomingWebhook/b88d7964c5cef98cbd68a5f7b1f9497b/91a34976-a8c3-4fc3-8d47-7e4cc1ac5335"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 8
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 34,
+   "end": 49,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "harbor@COBALT67"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 9
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 58,
+   "end": 90,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "kafka.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 10
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "AK5kmT5Kqon4Tul4SYMENMyy9U41wV07"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 11
+  },
+  {
+   "file": "local.settings.json",
+   "line": 3,
+   "start": 25,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "Hp7rUj9h\\u0021\\u0040x",
+    "Hp7rUj9h!@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 12
+  },
+  {
+   "file": "local.settings.json",
+   "line": 4,
+   "start": 16,
+   "end": 113,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0068\\u0066\\u005f\\u004a\\u0041\\u0056\\u0043\\u004b\\u0062\\u0074\\u0068\\u0048aQujwqJCEjZB3EMtXyw7wSahW",
+    "hf_JAVCKbthHaQujwqJCEjZB3EMtXyw7wSahW"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_huggingface",
+   "id": 13
+  }
+ ],
+ "decoys": [
+  {
+   "file": "deploy/id_ed25519.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAIkmXy8c1bTec7xNS5l1p2Eu6zmAe23yABIka9kWm03in",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 2,
+   "value": "MIIEYTVApDL3HoNBl+e4YjyaPNKWHgqdMJxMhPZNYWFUgFQk8OUU3/UZaoLtv6tz",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 3,
+   "value": "91qxMtEynX2233vFXFmXpGzY9qlfhVT4swOPtuLD7uCUZjtFE5MYErQ6T3ahM2Kr",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 4,
+   "value": "vGztWtXNNh1R7KtMC73IMAUQO53YHnrXUN2/kmb3niqEvaaO8UtNgFkJI43879Fb",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 5,
+   "value": "dIaR7l9x2s/ESHS+aBo2HzzUGQVfY01+i7LHFa7yvp5CsRwrHW8g6rsCeNC1k230",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 6,
+   "value": "wQxFR9GDPNDM1Eaki45+kufNtjntUbGCblEb2ENSRoJ9kH8NjKksHZEVV4krWcRs",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 7,
+   "value": "N5Y5i8yjuhqpJA2b6icXnQ7mnPpjIonLQNkZRlKzlvr5MIodq2lwMx2fxnWVnJB3",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 8,
+   "value": "9yXyB+wIJ7dTpx5cUVN4tB4HJAh6av1ssC/oGOqfzCJrFThbjOv4JA+O/lEmZd9e",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 9,
+   "value": "sZjGv1b5ramX1GBtlYQhS19Wgxo4ZZTO7UxMKldh36cWcNWOHoxgDZUwHnw/VWKG",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 10,
+   "value": "YZMkakco4yzE9QwwAvRFg8UZuQ3CIJPPlfd7Oj4S",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "local.settings.json",
+   "line": 5,
+   "value": "92836ed3-aeb8-482d-b2e6-8c5f6ac9e1d7",
+   "source": "synthetic"
+  }
+ ]
+}

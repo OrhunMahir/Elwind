@@ -1,0 +1,8 @@
+2026-11-27T20:51:01Z WARN retry connect amqp://worker:harbor-sonne-falcon72@vault2.yildizsoft.local/ attempt=3
+2026-11-27T03:17:03Z INFO login ok user=olga.nowak22@proton.me src=172.29.123.113 request_id=6d21056e-6f81-4379-9405-6d244e544ec5
+2026-11-27T13:48:59Z INFO GET /health 200 20ms trace=7ac8428753132aabc91cc38f5ef5fa05 request_id=9935221b-be91-4b1b-9294-6107ea87a084
+2026-11-27T09:24:11Z INFO GET /health 200 22ms trace=2f29d525ad38c0a5b4c486e3437245c3 request_id=71201fd6-ae97-42b7-b428-15b8c73637ed
+2026-11-27T14:06:23Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NTA3NiIsInJvbGUiOiJzdmMiLCJpYXQiOjE3NzExODUxOTl9.bY2mgE5P5nXNL8nRV6eUNzMO13Mw8_kBH1fEbq9haL6'} request_id=1c7fcdfd-3db0-4431-a48d-2bfcaeae5e1d
+2026-11-27T12:25:45Z INFO GET /health 200 32ms trace=0c8b4cdb823292cc914f2a1c895db4e9 request_id=ec1b9f5c-3f38-4494-8534-3da50f1226e6
+2026-11-27T01:39:58Z INFO GET /health 200 37ms trace=b5c3903f771045b25e444c025ba47469 request_id=a82c68d2-0d00-441b-ac6f-3a009348502c
+2026-11-27T10:14:57Z WARN retry connect amqp://worker:Violet2019%40@keycloak-fra-03.yildizsoft.intra/ attempt=3

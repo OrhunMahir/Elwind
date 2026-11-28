@@ -1,0 +1,8 @@
+### list invoices
+GET https://jenkins.data.svc.cluster.local/v2/invoices
+X-Api-Key: dp.st.prd.KuY21GGdT9026DtxqAF6jZFQ13gG9uSOOoXpY9x8OrN
+
+### refresh
+POST https://jenkins.data.svc.cluster.local/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0Njk1OSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3NzEzNTg0MTl9.TlVoOnNrIDLlvHxgo_a7d2GGXNAUyTn5kHANn4i7U7d
+Accept: application/json

@@ -1,0 +1,461 @@
+{
+ "repo": "416afd7c",
+ "secrets": [
+  {
+   "file": "compose.prod.yaml",
+   "line": 5,
+   "start": 26,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Thistle2001%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 1
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 9,
+   "start": 28,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Jabłko2003*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 2
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Mosaic1997+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 3
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "pg.payments.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 4
+  },
+  {
+   "file": "helm/templates/db-secret.yaml",
+   "line": 8,
+   "start": 12,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "VmlvbGV0MjAwOCY=",
+    "Violet2008&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 5
+  },
+  {
+   "file": "helm/templates/db-secret.yaml",
+   "line": 11,
+   "start": 18,
+   "end": 44,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "glpat-UqM86cQDDXQWshhomc4P"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_gitlab",
+   "id": 6
+  },
+  {
+   "file": ".env.production",
+   "line": 3,
+   "start": 8,
+   "end": 37,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "es-ams-07.saffronbay.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 7
+  },
+  {
+   "file": ".env.production",
+   "line": 4,
+   "start": 12,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "falcon-güneş-canyon-maple67"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 8
+  },
+  {
+   "file": ".env.production",
+   "line": 5,
+   "start": 11,
+   "end": 25,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.23.105.102"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 9
+  },
+  {
+   "file": ".env.production",
+   "line": 6,
+   "start": 17,
+   "end": 73,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "sk-proj-wIWT1-Um6J2LFqof_7qO-PUfheFeBLVICQt5Rf-74zIJcUpM"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_openai",
+   "id": 10
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 3,
+   "start": 20,
+   "end": 113,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_github_fine",
+   "id": 11
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 5,
+   "start": 48,
+   "end": 68,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "orchid-wald-sakura28"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 12
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 2,
+   "start": 18,
+   "end": 54,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "key-8d41ba8ad8447c3d5acc9a0e26b797cc"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_mailgun",
+   "id": 13
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 5,
+   "start": 31,
+   "end": 56,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "%3Fgg2Np7ET_3N%2ATsX-p%25",
+    "?gg2Np7ET_3N*TsX-p%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 14
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 5,
+   "start": 57,
+   "end": 68,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.19.70.9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 15
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 6,
+   "start": 20,
+   "end": 58,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_shopify",
+   "id": 16
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 3,
+   "start": 49,
+   "end": 72,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "meadow-glacier-orchid51"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 17
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 4,
+   "start": 40,
+   "end": 54,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "109.115.55.135"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 18
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 5,
+   "start": 25,
+   "end": 54,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "minio.stg.saffronbay-int.tech"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 19
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 9,
+   "start": 12,
+   "end": 20,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Can Sato"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 20
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 9,
+   "start": 22,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "can.sato@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 21
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 9,
+   "start": 42,
+   "end": 57,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+34 653 410 406"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 22
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 47,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "Maple2020\\u0040\\u0040x",
+    "Maple2020@@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 23
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 113,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0068\\u0066\\u005f\\u0061\\u0078\\u0075\\u0072\\u0076\\u0049\\u004c\\u006a\\u005aaskRcrAIF9MOaeVhiugR1vE2I",
+    "hf_axurvILjZaskRcrAIF9MOaeVhiugR1vE2I"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_huggingface",
+   "id": 24
+  }
+ ],
+ "decoys": [
+  {
+   "file": "compose.prod.yaml",
+   "line": 3,
+   "value": "43323df4a813ade53d32533c89bb82af16807979230f028f84190920b7a123ca",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "helm/templates/db-secret.yaml",
+   "line": 5,
+   "value": "71f003b6-f303-44f3-8549-a918b4726260",
+   "source": "synthetic"
+  },
+  {
+   "file": "helm/templates/db-secret.yaml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 7,
+   "value": "821681fa-3540-4d17-b79b-9d4dae4361b3",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 8,
+   "value": "3deca0a4da2e177dcb6c946fda694fabc168d156",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 9,
+   "value": "REDACTED",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 10,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 6,
+   "value": "162.159.200.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 7,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 8,
+   "value": "www.saffronbay.tech",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/runbook.md",
+   "line": 10,
+   "value": "security@saffronbay.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "e8c815cf-3d82-4bd0-a1e8-2fa210b8daca",
+   "source": "synthetic"
+  }
+ ]
+}

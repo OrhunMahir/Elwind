@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "Ym90LWtyYW5pY2h3ZXJrOmdocF9GNlR5Ukt0dGlsamtiQTQweXFDZlBmQVdMa1Yzc0xrTjlGMGY="
+    },
+    "hr-stg-04.kranichwerk.corp": {
+      "auth": "YWRtaW46UXVhcnR6MjAwOT8="
+    }
+  },
+  "credsStore": "desktop"
+}

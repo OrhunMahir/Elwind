@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>yildizsoft-releases</id>
+      <username>ci-publisher</username>
+      <password>Cobalt1997#</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://payroll-prod-08.yildizsoft.internal/repository/maven-public/</url></mirror></mirrors>
+</settings>

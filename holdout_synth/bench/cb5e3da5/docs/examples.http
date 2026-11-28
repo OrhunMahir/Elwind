@@ -1,0 +1,8 @@
+### list invoices
+GET https://kafka-stg.d0b0764bee95.eu-central-1.rds.amazonaws.com/v2/invoices
+X-Api-Key: xoxb-11099409644-5742666799023-tuwN9beKk4XzGjEtxIbfEtZS
+
+### refresh
+POST https://kafka-stg.d0b0764bee95.eu-central-1.rds.amazonaws.com/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzU0Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzgyNDM1NzU4fQ.BSO0RtW602K1AK9N3llMvOj9bXBS28sWXzsxQgYNzJE
+Accept: application/json

@@ -1,0 +1,6 @@
+{
+  "name": "bergfeld",
+  "version": "9.20.34",
+  "configYaml": "database:\n  host: 172.29.228.145\n  password: Falcon2006%\nexporter:\n  api_key: hf_8aoQoUFqPX0DUxKQxWukfMFQhweiMMsZZZ\n",
+  "replicas": 5
+}

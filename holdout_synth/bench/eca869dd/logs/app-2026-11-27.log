@@ -1,0 +1,10 @@
+2026-11-27T10:36:30Z INFO GET /health 200 5ms trace=6f007219ec5b0a9ea411f22483d8e9e3 request_id=77e52443-e94a-49bd-8711-31ba6708b10d
+2026-11-27T00:57:05Z WARN retry connect amqp://worker:Jab%C5%82ko2005%24@etl-ams-03.silvermoss.intra/ attempt=3
+2026-11-27T12:42:43Z INFO GET /health 200 78ms trace=1aeb8c81988892a50fc3f46bd11fbbed request_id=7b663da4-1012-4ef3-ba2a-28feac74da56
+2026-11-27T19:03:01Z WARN retry connect amqp://worker:olXUjH%3F%5EGu%5EQ-WeRs%25@etl.uat.silvermoss-int.de/ attempt=3
+2026-11-27T05:29:37Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NzUwIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzI0NTkyMDY2fQ.u8LQlpbggdOi9bgT2PB1ggX-1ZgkYX3g204ImnXGxz5'} request_id=b78a6426-2f25-488a-9516-f39764fab93a
+2026-11-27T19:52:46Z INFO GET /health 200 23ms trace=9002cb4be83dabd7c7ffe235f76c5638 request_id=91a5eefb-429d-4648-a8ea-272efd236284
+2026-11-27T02:38:14Z INFO login ok user=mehmet.mensah16@web.de src=192.168.103.172 request_id=a1e4eb80-6ef4-4f8a-affc-3e3363716953
+2026-11-27T14:15:53Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MjU5OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzMyMDQ5ODg3fQ.N6I26J2DqQEU9P--9x5Ghg-J_iD4V6XCIGYThZYKBO7'} request_id=c50d8095-d591-4792-bdb3-4d67c65c14bf
+2026-11-27T01:48:09Z INFO login ok user=ines.rossi77@icloud.com src=10.181.222.150 request_id=4dacf00b-750a-4db4-9fcd-dd21f8d09134
+2026-11-27T07:25:15Z INFO login ok user=can.okafor@outlook.com src=10.226.58.57 request_id=044fdc46-def5-4b03-98ac-42bbfd1236ed

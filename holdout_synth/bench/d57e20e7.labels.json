@@ -1,0 +1,432 @@
+{
+ "repo": "d57e20e7",
+ "secrets": [
+  {
+   "file": "cmd/worker/main.go",
+   "line": 5,
+   "start": 33,
+   "end": 42,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "U2i7Cd%21",
+    "U2i7Cd!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 1
+  },
+  {
+   "file": "cmd/worker/main.go",
+   "line": 5,
+   "start": 43,
+   "end": 56,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.57.135.101"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 2
+  },
+  {
+   "file": "cmd/worker/main.go",
+   "line": 6,
+   "start": 20,
+   "end": 56,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "key-a40cbd8c3714f66a5232b4cb71778c27"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_mailgun",
+   "id": 3
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 3,
+   "start": 19,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "I@nhbTN*ZHnI@stZa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 4
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 4,
+   "start": 11,
+   "end": 36,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "sftp.stg.lumenvale-int.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 5
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 12,
+   "end": 32,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "o7L%sz2*w*9=9SOmGrt7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 6
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 56,
+   "end": 69,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.19.66.131"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 7
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "eb64b0e23cca8315fc1c60bf6d9232b2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_datadog",
+   "id": 8
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 60,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Quartz2002^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 9
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 54,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "31.157.206.237"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 10
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 52,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "ledger-stg-07.lumenvale.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 11
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 22,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Yui Petrov"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 12
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 24,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "yui.petrov@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 13
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 46,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+34 628 676 842"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 14
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 2,
+   "start": 40,
+   "end": 67,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "mysql-dev-05.lumenvale.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jdbc_host",
+   "id": 15
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 4,
+   "start": 27,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zephyr2019#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "spring_pw",
+   "id": 16
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 5,
+   "start": 28,
+   "end": 92,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "ears6PHekUJo/84lo7zttiLlb6SB/MjMijr4vVB3XFfH4HKBfU6QVIF/5AKuFnQL"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jwt_secret_b64",
+   "id": 17
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 8,
+   "start": 12,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "UmRRTEpqSD0=",
+    "RdQLJjH="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 18
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 11,
+   "start": 18,
+   "end": 111,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_github_fine",
+   "id": 19
+  }
+ ],
+ "decoys": [
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 7,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "9.9.9.9",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.lumenvale.de",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@lumenvale.eu",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/application-prod.properties",
+   "line": 7,
+   "value": "${MAIL_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 5,
+   "value": "9d0bf340-63b5-4a34-b7c2-ca73f57d5587",
+   "source": "synthetic"
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-1RIVeMVNol0g/KHGtz9JOlIGYkUMsEiSqGVbbvdmXTp8Zay5v8Q72HaqVDiv4mFP7P/CvzgXqo+EzsRK1go8yw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-+x3cfpai1/H5qjeTwAYWGgmgV0tzf2KmfaHvki7RGuB4cqPPY5u5o9M10Euv0uVWMN+5E15BVGLh6kRJ4IUoOA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-fz9AQuDwqjHncRp6++zj5mc9m/qEszU6CmSOMvuKWeo9lGhx8qld3M0XIj6rwDnB6zVDb3emSqgSaez2eldnEA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-8hJjixw/SvTRvKf7B05S3wzH/yG7o+G8fBfws+lMZOfqk6k8DXl+D9Vs0ACDdVt4Gyv3XtXUvRH5YDQ1D5iNHw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "a92a2c4fbcbc",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "fbc50ec",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "a3366abbb69cefb1cb48d6151c10d11bb268600c",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "94e45331-66f2-4192-9874-9a085bbdf751",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "192.168.0.0/16",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "cdn.jsdelivr.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "93923c293944eda5d5b02b8100171dd95348863fb59426eab9ea5abf1538867b",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/vault_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  }
+ ]
+}

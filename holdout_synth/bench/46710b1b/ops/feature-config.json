@@ -1,0 +1,6 @@
+{
+  "name": "petrafin",
+  "version": "9.0.36",
+  "configYaml": "database:\n  host: 10.162.38.7\n  password: Ffu4EsAG#\nexporter:\n  api_key: hvs.vg4vy9zcuIBS65SnDgjDsYj-6dvDg_6MSitVs5jEF23f1RSrYUbj23MVYr_vc2kSmoryIhS6MFHQb8AdlG3XcRk9nE\n",
+  "replicas": 4
+}

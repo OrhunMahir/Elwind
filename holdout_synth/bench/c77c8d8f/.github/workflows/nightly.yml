@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f88bdde1831a29f456e2210c6bf2b28fcfb37f1c
+      - name: fetch config
+        run: cfgtool pull --auth dp.st.prd.VlbrahL7XdjFBfaUZDdOFij7duQku6EOtjsFtLJ2Szy --project lumenvale
+      - run: ssh -o StrictHostKeyChecking=no deploy@100.117.110.179 'systemctl restart app'

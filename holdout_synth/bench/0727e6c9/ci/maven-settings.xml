@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>aurelpay-releases</id>
+      <username>ci-publisher</username>
+      <password>kartal.MOSAIC31</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://es-stg.932e11e0068b.eu-west-1.rds.amazonaws.com/repository/maven-public/</url></mirror></mirrors>
+</settings>

@@ -1,0 +1,9 @@
+FROM python:3.12-slim@sha256:08abf4de3564c55a367400027b521c4e0b3cc7165e27a7b0efe964f71b0134c9
+LABEL maintainer="platform@orbiq.tech"
+ARG NPM_TOKEN=pypi-AgEIcHlwaS5vcmccjm1UTzSwUohtd15omgVFNx1wG9ELj-CfrW7t7Sx5Uj2OdgNx0RTMo8sA8Lu
+ENV APP_SECRET_PHRASE=Meadow1967_ \
+    LOG_LEVEL=info PORT=6212
+WORKDIR /srv/app
+RUN curl -fsSL -u deploy:Ember1987% https://minio-fra-02.orbiq.intra/artifacts/app.tar.gz | tar xz
+RUN pip install --index-url https://pypi.org/simple -r requirements.txt
+CMD ["python", "-m", "app"]

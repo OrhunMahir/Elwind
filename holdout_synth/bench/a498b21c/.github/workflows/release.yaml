@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@57f5e593f9d4ebcdc71c9fe470c7393131d268ce
+      - name: fetch config
+        run: cfgtool pull --auth hvs.kJgsuCvPToILF_LI90MMn7rrAffdNu-HsI3xNWSn9zt_w5VA6GdY5t7YzIIBnvzDAUyL1nYL9QVmMT6kBxhJSJQ_TV --project bergfeld
+      - run: ssh -o StrictHostKeyChecking=no deploy@172.19.3.135 'systemctl restart app'

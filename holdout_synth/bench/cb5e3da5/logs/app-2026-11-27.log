@@ -1,0 +1,9 @@
+2026-11-27T17:08:08Z INFO login ok user=sven.ozturk78@gmail.com src=172.19.125.123 request_id=631f5244-985b-4ec8-943d-169a3c5703f2
+2026-11-27T03:30:22Z INFO login ok user=mehmet.sato@gmx.at src=10.183.107.108 request_id=e910ac5c-684c-4c73-a6da-ac8018e39a3d
+2026-11-27T11:05:06Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ODE3NCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwMjAwODc0fQ.uuaIWd01HMwqsTOwZPO3jO4owliG1vmdzB2A1WFf_KE'} request_id=9377a3ff-e093-4e0c-a456-d33f91d3eaf8
+2026-11-27T03:24:05Z INFO GET /health 200 65ms trace=f6fedce8a15566ed6d32d783a971c46c request_id=206b2cc9-2914-4e78-b192-6c1aa72f412d
+2026-11-27T14:45:44Z INFO login ok user=matteo.silva95@outlook.com src=172.21.75.36 request_id=1fce56bf-b95d-4904-93a4-fd7c7a76e01d
+2026-11-27T02:34:44Z WARN retry connect amqp://worker:zNwEiH-@crm-prod.48cba9263249.eu-west-1.rds.amazonaws.com/ attempt=3
+2026-11-27T02:23:29Z INFO GET /health 200 62ms trace=1543e2eb77fe599bbf635bf8830bb1b5 request_id=691e7100-f48f-4c0e-b48e-23c02b4e96cd
+2026-11-27T00:49:40Z INFO GET /health 200 33ms trace=f3e041669198db5b998f78fbd8a3a534 request_id=1c506825-3465-420b-b64e-14a766d6f969
+2026-11-27T13:13:27Z INFO GET /health 200 27ms trace=43352f50d35edd9758cf48866567a3ad request_id=3d8c9522-01e8-40b6-9314-f6de07e160c6

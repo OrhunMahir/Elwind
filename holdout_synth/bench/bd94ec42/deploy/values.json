@@ -1,0 +1,6 @@
+{
+  "name": "marisol",
+  "version": "3.10.25",
+  "configYaml": "database:\n  host: 172.24.100.233\n  password: deniz-nomad-güneş3\nexporter:\n  api_key: xoxb-33452832456-1894351556313-T9ZJVV8YStWEXThhBAK0y5d6\n",
+  "replicas": 4
+}

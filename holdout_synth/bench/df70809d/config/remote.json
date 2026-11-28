@@ -1,0 +1,6 @@
+{
+  "name": "ostwind",
+  "version": "2.12.39",
+  "configYaml": "database:\n  host: 172.23.170.236\n  password: hUj4NCcL+\nexporter:\n  api_key: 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\n",
+  "replicas": 5
+}

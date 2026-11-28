@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@55741834712254c41e746f9fc8f2ff3226d793f4
+      - name: fetch config
+        run: cfgtool pull --auth dp.st.prd.WCNOsA4hVODKJdS4SWRQDlF7mdIt893XLqjWJ8IUw7i --project saffronbay
+      - run: ssh -o StrictHostKeyChecking=no deploy@192.168.174.168 'systemctl restart app'

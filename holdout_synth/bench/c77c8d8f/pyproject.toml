@@ -1,0 +1,7 @@
+[tool.app]
+name = "lumenvale"
+version = "7.25.0"
+[database]
+url = "mysql://app:ar9Rn67ogvWI@86^@mysql-fra.e95fe415f009.eu-west-1.rds.amazonaws.com:3306/lumenvale"
+[integrations]
+geo_service_secret = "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"

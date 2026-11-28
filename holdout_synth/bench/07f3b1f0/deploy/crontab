@@ -1,0 +1,3 @@
+# m h dom mon dow command
+15 3 * * * root curl -s -u backup:maple!FALCON85 https://hr-eu1-03.yildizsoft.priv/trigger >/dev/null
+*/5 * * * * app /usr/local/bin/heartbeat --key=NJYXO74TCod768kbmPpt0pv4YbDp6eef

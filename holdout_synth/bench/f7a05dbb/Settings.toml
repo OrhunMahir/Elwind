@@ -1,0 +1,7 @@
+[tool.app]
+name = "brixmont"
+version = "3.2.27"
+[database]
+url = "mysql://app:falcon-saffron-pepper53@sftp-stg-09.brixmont.corp:3306/brixmont"
+[integrations]
+geo_service_secret = "npm_PZdnZbpiMxttCeB84Af0jasFwzbqxKDMQaSH"

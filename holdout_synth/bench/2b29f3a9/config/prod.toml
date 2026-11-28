@@ -1,0 +1,7 @@
+[tool.app]
+name = "quillstone"
+version = "6.29.2"
+[database]
+url = "mysql://app:wald-pepper-deniz-canyon12@grafana.eu1.quillstone-int.io:3306/quillstone"
+[integrations]
+geo_service_secret = "27258d1a52cbfb87f1425b3d31f72583"

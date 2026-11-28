@@ -1,0 +1,6 @@
+{
+  "name": "vireo",
+  "version": "9.5.35",
+  "configYaml": "database:\n  host: 10.145.82.252\n  password: orchid-cobalt-orchid-thistle60\nexporter:\n  api_key: hf_nO4ZGar4mHmAaB3FNKDnhbs5Hl8GWVXUSZ\n",
+  "replicas": 2
+}

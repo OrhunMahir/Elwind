@@ -1,0 +1,12 @@
+2026-11-27T02:54:56Z INFO login ok user=nadia.fernández60@mail.com src=10.146.28.146 request_id=ccdd42ac-604e-4402-b57f-2869b7ab6bbf
+2026-11-27T15:37:36Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MzE4MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1MTUyMTQ2NX0.9Np87gzrF5FFELZNxrUnbmw4c1tMjFNE5uAiwkBW82W'} request_id=9fb956dd-ca83-4b8f-bd82-f192ebbd2415
+2026-11-27T19:23:57Z INFO GET /health 200 27ms trace=c93a45b2fd8689644b609010c133dee1 request_id=2eefb9ae-c9e7-484d-9a39-360da49dff5f
+2026-11-27T23:48:06Z INFO login ok user=fatima.moreau@gmail.com src=100.105.136.91 request_id=dd0afa69-8ca2-49cf-a187-1845503c1cd1
+2026-11-27T23:32:05Z INFO GET /health 200 35ms trace=9b72c037cffe1b14fe2475aaf371547b request_id=28109067-8d64-4541-803e-42e9a0910139
+2026-11-27T18:46:43Z INFO login ok user=theo.moreau58@web.de src=10.58.47.207 request_id=c5e34c4e-c543-4619-a61e-ae39c4b2d174
+2026-11-27T04:49:42Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OTkwNSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg1NzAxODc1fQ.XDMyRY08Fv5dW03tyUw0oOSET5caC05Fl_kzHvoV7L9'} request_id=40f0be13-4c45-4710-889d-1a297d546709
+2026-11-27T19:20:31Z INFO login ok user=mehmet.silva82@mail.com src=192.168.57.194 request_id=fdac4341-da1d-4697-b1b8-52d16463c541
+2026-11-27T19:28:07Z INFO GET /health 200 65ms trace=3fc066c22b2009c5c8386882cc0fc6a8 request_id=18b3f2fb-34c8-4cc0-83aa-c872158d4895
+2026-11-27T11:19:57Z WARN retry connect amqp://worker:poZ5otu%25@es1.marisol.local/ attempt=3
+2026-11-27T22:07:05Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MTQ2NCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1MjkwODI4fQ.nuJeDL3GY1roLVubwbF1ECWwI0UpH12EpJ_bykgjfzB'} request_id=9bab5235-2df5-4242-b398-e7732601e2a8
+2026-11-27T11:16:19Z INFO login ok user=kwame.patel5@gmail.com src=172.21.251.124 request_id=f8988825-f23b-495e-8a0f-e865e672ff1b

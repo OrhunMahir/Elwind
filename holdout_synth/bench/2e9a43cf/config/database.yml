@@ -1,0 +1,5 @@
+production:
+  adapter: postgresql
+  host: nexus.payments.svc.cluster.local
+  password: "ember*NOMAD19"
+  # fallback: <%= ENV['DATABASE_PASSWORD'] %>

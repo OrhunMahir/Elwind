@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"harbor-ams-04.ostwind.priv":{"auth":"Y2ktYm90OlNvbm5lMTk4OF8="}}}'
+  IMAGE_TAG: "8.1.37"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'mosaic-maple-falcon-falcon25' < schema.sql

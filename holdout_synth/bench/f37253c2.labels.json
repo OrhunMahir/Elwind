@@ -1,0 +1,756 @@
+{
+ "repo": "f37253c2",
+ "secrets": [
+  {
+   "file": "appsettings.Production.json",
+   "line": 9,
+   "start": 83,
+   "end": 171,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "ZagjWdAcH2a+FoWCXqVzDImMJKt16RM/mzVboL7mYhnsdQAdxRMprg8AvFA3BzjiB7+MJNsWFblkqbCFSqSKTg=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 1
+  },
+  {
+   "file": "wp-config.php",
+   "line": 3,
+   "start": 23,
+   "end": 43,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "maple-lantern-wald35"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 2
+  },
+  {
+   "file": "wp-config.php",
+   "line": 4,
+   "start": 19,
+   "end": 44,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "es.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 3
+  },
+  {
+   "file": "wp-config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "g#DGm#^2z]FNs;+.pk=M6Sa#X2,%Og.m=iM}os6mAs4DPbbXCDRpa3IOSIdbh@~~"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 4
+  },
+  {
+   "file": "wp-config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "@2!%yr+26Xa?9{vlT,o~thL[|:kiawr}VBH*fC_{cPXj{4dU,eqE[!s,{!R@jQ8h"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 5
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 5,
+   "start": 26,
+   "end": 41,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.107.161"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 6
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 6,
+   "start": 46,
+   "end": 70,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczpOOVpSN2pMOS0=",
+    "metrics:N9ZR7jL9-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 7
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 2,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Yui Bianchi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 8
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 2,
+   "start": 17,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "yui.bianchi47@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 9
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 2,
+   "start": 41,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+44 7594 406768"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 10
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 2,
+   "start": 57,
+   "end": 81,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ES1039408908730991133070"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 11
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 3,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Haruto Costa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 12
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 3,
+   "start": 18,
+   "end": 37,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "haruto.costa@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 13
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 3,
+   "start": 38,
+   "end": 54,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-3793-8324"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 14
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 3,
+   "start": 55,
+   "end": 83,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL81553918185020459733025201"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 15
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 4,
+   "start": 5,
+   "end": 18,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Nadia Lefèvre"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 16
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 4,
+   "start": 19,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "nadia.lefevre5@icloud.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 17
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 4,
+   "start": 45,
+   "end": 60,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+48 784-318-772"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 18
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 4,
+   "start": 61,
+   "end": 87,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR886160135865921868660563"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 19
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 5,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Chloé Mensah"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 20
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 5,
+   "start": 18,
+   "end": 43,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "chloe.mensah7@outlook.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 21
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 5,
+   "start": 44,
+   "end": 59,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(069) 2042 5752"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 22
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 5,
+   "start": 60,
+   "end": 87,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR3181557021096377588971850"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 23
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 6,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Nadia Demir"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 24
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 6,
+   "start": 17,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "nadia.demir3@yahoo.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 25
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 6,
+   "start": 40,
+   "end": 55,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(061) 7544 5373"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 26
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 6,
+   "start": 56,
+   "end": 82,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR628800286878192697363352"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 27
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 7,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Olga Rahman"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 28
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 7,
+   "start": 17,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "olga.rahman@icloud.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 29
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 7,
+   "start": 40,
+   "end": 55,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 625 328 463"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 30
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 7,
+   "start": 56,
+   "end": 82,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR978692587374673949489528"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 31
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 8,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Nadia Rossi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 32
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 8,
+   "start": 17,
+   "end": 35,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "nadia.rossi@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 33
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 8,
+   "start": 36,
+   "end": 52,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-2450-5882"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 34
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 8,
+   "start": 53,
+   "end": 81,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL84969059408750434795331933"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 35
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 9,
+   "start": 5,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Ayşe Silva"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 36
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 9,
+   "start": 16,
+   "end": 33,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ayse.silva@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 37
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 9,
+   "start": 34,
+   "end": 49,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+44 7868 852406"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 38
+  },
+  {
+   "file": "data/employees.tsv",
+   "line": 9,
+   "start": 50,
+   "end": 78,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL18175394997214572359855832"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 39
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 3,
+   "start": 20,
+   "end": 59,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "AIzarSBlDz0vXiJ3HMdwq_zzQNXD5vmFBPs_Rpl"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_google",
+   "id": 40
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 5,
+   "start": 48,
+   "end": 77,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "canyon-thistle-maple-tundra53"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 41
+  },
+  {
+   "file": "src/main.ts",
+   "line": 2,
+   "start": 18,
+   "end": 73,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "xoxb-76483378298-9456555350619-MyipvssNBlYbYQbZtDFJW5HA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_slack_bot",
+   "id": 42
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TW9EA4FWD/B1D8T19TJ59/aPUEiE8AeP83kNc0KYe4NsZV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 43
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 12,
+   "start": 33,
+   "end": 127,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "hvs.YN0w_FR1aYVa5OwL7SFw7W2yOh4bAqyWglX6E6zrBB79VkUepOJHmUaZbKT-zTIgjfLdoGn5sgbLS5fqKubT_oIxZU"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_vault",
+   "id": 44
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 13,
+   "start": 52,
+   "end": 66,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.77.254"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 45
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 8,
+   "start": 12,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "ZXN0cmVsbGEhSkFCxYFLTzg0",
+    "estrella!JABŁKO84"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 46
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 11,
+   "start": 18,
+   "end": 73,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "xoxb-87924332463-3557696448995-8upYmVlHGqeDV5ca4NibPF8T"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_slack_bot",
+   "id": 47
+  }
+ ],
+ "decoys": [
+  {
+   "file": "appsettings.Production.json",
+   "line": 12,
+   "value": "684eb659-780d-4c96-80d5-ec512b3a8398",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 8,
+   "value": "162.159.200.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 10,
+   "value": "f828a27c6dccc61e606cd2c9a748cd728477e0ee",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 5,
+   "value": "041bf86b-ad7d-4ec5-a637-ea4460ba5d21",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  }
+ ]
+}

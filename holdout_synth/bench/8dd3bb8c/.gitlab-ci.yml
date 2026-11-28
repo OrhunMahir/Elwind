@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"es.fra.lumenvale-int.io":{"auth":"Y2ktYm90OlNvbm5lMjAwNCU="}}}'
+  IMAGE_TAG: "8.25.17"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'lantern-wald-sonne-harbor7' < schema.sql

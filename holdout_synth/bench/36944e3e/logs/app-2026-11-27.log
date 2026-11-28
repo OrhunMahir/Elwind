@@ -1,0 +1,12 @@
+2026-11-27T21:01:44Z INFO GET /health 200 73ms trace=3ba9b0b9b4ed4d6ac34a32f722dfaa33 request_id=6ac40cb6-0528-46e8-a305-961842571955
+2026-11-27T14:07:48Z WARN retry connect amqp://worker:P%25%2AHc8qsw5SCKPIXm@mysql-dev-03.yildizsoft.internal/ attempt=3
+2026-11-27T00:15:17Z INFO login ok user=olga.moreau98@gmail.com src=10.82.16.244 request_id=de4a1060-ff60-4de6-8f7c-f8a0e40a1d68
+2026-11-27T06:02:58Z INFO login ok user=bruno.rossi18@proton.me src=192.168.90.54 request_id=0de72a28-f784-46c7-8885-061972e76405
+2026-11-27T02:07:10Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MDc5NyIsInJvbGUiOiJzdmMiLCJpYXQiOjE3ODE2NTU0ODh9.LqHbtlmgO6eX5DX8e8eVWCgPPrWcBjj0X-TEtH5m5nc'} request_id=43b49602-e7a0-4be3-af24-acc3c5006404
+2026-11-27T07:09:56Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ODQzNCIsInJvbGUiOiJzdmMiLCJpYXQiOjE3OTk5MzY0MDB9.UcDo4WCQWw2begqvO7pEjLeW42eaXH4JQdXTepblZoA'} request_id=25096c68-1270-464b-a946-3d22e175fc13
+2026-11-27T16:53:38Z INFO GET /health 200 51ms trace=d6639cccb4c8e651bb3ebacd2f0b80ca request_id=625c9b9d-3d42-4e3a-8ab6-6ed4da82751d
+2026-11-27T19:02:39Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NTE0MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5MzUxODQ4MH0.H23mApBjJ6nd2n2fuojriOs61PUjKkv2dNDYWJ4j8vQ'} request_id=330a6cb7-88ef-4e93-85a7-b4578f77bfab
+2026-11-27T17:41:36Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNjU4NSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MzQ5NjE2Njl9.542N1gbadDwO0ClTmVvJ6kCxN94beGzJnKKiCN9Z8p6'} request_id=30ef7862-f34b-43ef-bace-e52cc5a58a57
+2026-11-27T11:45:29Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NzE0Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUwMjAyMDY5fQ.z5P_csnv_jLRVpzxgh2MTKPoqV3FYGYXviT1YlAIEfv'} request_id=3d471885-8ca5-4625-9edc-e2585f5c5fd4
+2026-11-27T13:41:39Z INFO GET /health 200 61ms trace=c06fff671acea5a2ad88a81fc043833c request_id=9ad138e8-72cc-4b41-a39d-138c76c36155
+2026-11-27T06:42:25Z INFO GET /health 200 39ms trace=382802c0da885b897dc68ae445a60ae2 request_id=16f0afe1-18b6-468d-a299-5dbf3b8cde7f

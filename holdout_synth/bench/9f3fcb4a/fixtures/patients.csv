@@ -1,0 +1,9 @@
+id;name;email;phone;iban;plan
+1000;Sven Lindqvist;sven.lindqvist@outlook.com;+81 90-7426-4977;ES5748743375524038046715;team
+1001;Dmitri García;dmitri.garcia@outlook.com;(051) 5878 1613;ES8991512968017000242634;basic
+1002;Théo Kowalski;theo.kowalski53@yahoo.com;+48 670-389-375;ES3387270145618139055237;team
+1003;Inês Nowak;ines.nowak@proton.me;(037) 1408 2559;IT2267078397016527391795334;pro
+1004;Elif Bianchi;elif.bianchi@icloud.com;+48 626-651-147;TR133245569277551220953978;team
+1005;Lucía Novak;lucia.novak4@gmail.com;+44 7620 440658;ES7516732122905208134797;basic
+1006;Piotr Silva;piotr.silva91@web.de;+44 7715 244115;IT6893357675542154795191993;pro
+1007;Omar Sharma;omar.sharma69@yahoo.com;+81 90-7503-3345;ES7491938546138720770584;team

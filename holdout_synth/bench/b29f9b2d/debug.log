@@ -1,0 +1,12 @@
+2026-11-27T12:59:24Z INFO GET /health 200 46ms trace=49dcf233f9beeaf1be039d568fb2195c request_id=812a9531-cc2d-48b2-9ecc-15851be4bbb0
+2026-11-27T09:03:03Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODA5NCIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MDM3NjMzOTJ9.MUEWG3lhtf0aazlEQwIGsol3lnZHtOVjlo6bmeqchGA'} request_id=06ebba9b-5fac-4f6e-9c62-76fcfc1d3834
+2026-11-27T18:47:35Z INFO GET /health 200 71ms trace=a9b8da1a5cec3c11c380e6c26712300e request_id=9a515b3d-44dd-4451-b362-0bf652a7fe1a
+2026-11-27T08:39:34Z INFO login ok user=can.el_amrani@mail.com src=10.112.82.30 request_id=76e95da1-dbd0-45f7-b644-3d4aea8dc516
+2026-11-27T11:11:47Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4Mzk1Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc4MTA3NDAzfQ.p3TmVYyyTijejRiQDyExPVV505lnxLoOPHf8WQBlr2J'} request_id=384e0974-8515-49b4-abfe-56e83ae17b4b
+2026-11-27T23:27:19Z INFO GET /health 200 20ms trace=09ffd87dc8007725e8489a7d35c7e144 request_id=17fa71d3-faba-4227-ad25-1f34a8107723
+2026-11-27T12:40:42Z INFO GET /health 200 12ms trace=364dd53a06623959fc5f9a4b8d9c831c request_id=eeb69e78-76f2-4800-9d71-2aadd6823d67
+2026-11-27T22:26:42Z INFO GET /health 200 71ms trace=e20ff313e5af6159f60ce3258c3dd351 request_id=5cc8acc4-c5fb-4a00-94f3-3d413a8d347b
+2026-11-27T07:21:20Z INFO GET /health 200 9ms trace=c6fe40933ee2c07406bbc2b4288b0959 request_id=0ff1c00f-59b9-4b4f-903f-ba0ac7adcb06
+2026-11-27T07:48:46Z WARN retry connect amqp://worker:quartz-zvezda-saffron-canyon95@nexus-prod-08.kranichwerk.priv/ attempt=3
+2026-11-27T23:51:01Z INFO GET /health 200 20ms trace=c596bd2ef9c4aded2ad65387f6b41a76 request_id=422305e6-cfc3-438f-aab5-635d2c720ebc
+2026-11-27T02:08:03Z INFO login ok user=javier.ozturk@outlook.com src=100.104.50.2 request_id=416b984a-5035-426f-94b2-2dcea61e86a9

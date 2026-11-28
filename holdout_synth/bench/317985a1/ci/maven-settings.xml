@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>marisol-releases</id>
+      <username>ci-publisher</username>
+      <password>YGuK724D@</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://ldap.default.svc.cluster.local/repository/maven-public/</url></mirror></mirrors>
+</settings>

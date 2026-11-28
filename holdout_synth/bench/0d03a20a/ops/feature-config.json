@@ -1,0 +1,6 @@
+{
+  "name": "ostwind",
+  "version": "0.15.25",
+  "configYaml": "database:\n  host: 192.168.30.6\n  password: Rocket1967+\nexporter:\n  api_key: sk-proj-X8QSrFW_0MAEtrpGBEHdSwqG7rpb_pJiuBTapsPsCGtvYxSj\n",
+  "replicas": 2
+}

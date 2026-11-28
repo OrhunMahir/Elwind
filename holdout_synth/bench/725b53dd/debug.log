@@ -1,0 +1,8 @@
+2026-11-27T19:43:47Z WARN retry connect amqp://worker:Monta%C3%B1a1991.@sftp-eu1.49d2cc75cbc4.eu-west-1.rds.amazonaws.com/ attempt=3
+2026-11-27T09:31:25Z INFO GET /health 200 63ms trace=767d684d9903e806732b14043dfb58da request_id=18de93ee-aa95-4506-8389-9f692f3b6498
+2026-11-27T00:15:18Z INFO login ok user=lucia.rossi@outlook.com src=100.67.7.238 request_id=6b697eeb-acb3-45ad-846f-01ba65c612a2
+2026-11-27T03:04:37Z INFO GET /health 200 62ms trace=c10151ca9253a5c388ecb25ca4797f73 request_id=797098e7-1c03-4039-af74-fdf403a461ab
+2026-11-27T22:48:55Z WARN retry connect amqp://worker:7%3DIJyOgpL0ywI@keycloak.platform.svc.cluster.local/ attempt=3
+2026-11-27T02:10:04Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5NDM0NiIsInJvbGUiOiJzdmMiLCJpYXQiOjE3NjgzNTAwMTh9.S9u5fFXdSGAX_wAGzJKJrHN0ATvc8OgD6Qtvl9LnVSt'} request_id=feecb2ba-f3e3-4c22-baa3-1a890532e240
+2026-11-27T06:24:59Z INFO login ok user=sven.petrov@yandex.ru src=10.117.4.74 request_id=9189a85c-f31b-4964-8662-108e8811d0c8
+2026-11-27T15:49:31Z INFO login ok user=dmitri.lindqvist68@outlook.com src=172.24.69.202 request_id=fcb902ba-8e8a-4ba2-a2c9-8b6802ff09ed

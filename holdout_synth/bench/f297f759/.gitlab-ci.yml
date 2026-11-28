@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"kafka.default.svc.cluster.local":{"auth":"Y2ktYm90OnNha3VyYS1jYW55b24tZmFsY29uMjg="}}}'
+  IMAGE_TAG: "8.12.29"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'thistle*COBALT23' < schema.sql

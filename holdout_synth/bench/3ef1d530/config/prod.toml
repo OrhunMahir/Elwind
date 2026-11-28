@@ -1,0 +1,7 @@
+[tool.app]
+name = "lumenvale"
+version = "2.15.20"
+[database]
+url = "mysql://app:cP!m%QgvF-H7@ldap-eu1-02.lumenvale.intra:3306/lumenvale"
+[integrations]
+geo_service_secret = "A6iXXVEtEzpWZkwDMrDvbHXe0aJOZ0Ad"

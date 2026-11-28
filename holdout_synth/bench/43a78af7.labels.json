@@ -1,0 +1,522 @@
+{
+ "repo": "43a78af7",
+ "secrets": [
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk_live_JTjYaQahQ6qCSHXEhMxxeARL"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 1
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "v0KANru%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 2
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 55,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "rabbit1.lumenvale.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 3
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 67,
+   "end": 91,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OkhhcmJvcjIwMjIj",
+    "ci-bot:Harbor2022#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 4
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 56,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "mysql1.lumenvale.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 5
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "OMBwGekym="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 6
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 2,
+   "start": 40,
+   "end": 71,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "redis-ams-08.lumenvale.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jdbc_host",
+   "id": 7
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 4,
+   "start": 27,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Canyon1974*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "spring_pw",
+   "id": 8
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 5,
+   "start": 28,
+   "end": 92,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "oiGwbRz5lJFGxO5mgTe2ZJej+bIgH9aybZiQjUV5C1KdtyEj6ZMrLH/Jw15LhmkA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jwt_secret_b64",
+   "id": 9
+  },
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 66,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "IEYcB4nkIXLifTHeG5bOp65cPaE08-9V0hwSPfuHffzjezbk-jorp-ks",
+    "sk-proj-kbzejzffHufPSwh0V9-80EaPc56pOb5GeHTfiLXIkn4BcYEI"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_openai",
+   "id": 10
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 40,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "6d764b4d3234616e5f",
+    "mvKM24an_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 11
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "xWdHNjLXjGJfvDyeSiuZHjdelLSTNu2D",
+    "kJqUAwYKwTWsiQlrFvhMUwqryYFGAh2Q"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 12
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 160,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "c2stYW50LWFwaTAzLV90aVgzc3BOSEhHQmRXRTFNRXJHSVgxWkpFT0lPUE1LVmFFaG9DcDc4WlNkdmwzMFdmeTVZbUpzU2NjSXpkM0Fhb2diajNaNks2VnpmWldlQUE=",
+    "sk-ant-api03-_tiX3spNHHGBdWE1MErGIX1ZJEOIOPMKVaEhoCp78ZSdvl30Wfy5YmJsSccIzd3Aaogbj3Z6K6VzfZWeAA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_anthropic_like",
+   "id": 13
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 3,
+   "start": 19,
+   "end": 32,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "ember_SONNE92"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 14
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 4,
+   "start": 11,
+   "end": 35,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "crm.eu1.lumenvale-int.eu"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 15
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 5,
+   "start": 12,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "montaña-estrella-meadow6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 16
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 5,
+   "start": 60,
+   "end": 73,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.18.203.45"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 17
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "6a25038e6d7d8977641aa01763e9f86e"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_datadog",
+   "id": 18
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 2,
+   "start": 12,
+   "end": 260,
+   "category": "API",
+   "mutation": "synth:charcodes",
+   "forms": [
+    "115, 107, 45, 112, 114, 111, 106, 45, 69, 98, 83, 110, 116, 104, 75, 117, 56, 77, 104, 73, 83, 121, 65, 70, 75, 66, 107, 112, 111, 117, 73, 100, 51, 54, 82, 49, 107, 76, 103, 55, 114, 77, 71, 121, 79, 106, 115, 90, 76, 75, 122, 65, 100, 102, 56, 76",
+    "sk-proj-EbSnthKu8MhISyAFKBkpouId36R1kLg7rMGyOjsZLKzAdf8L"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_charcode_array_openai",
+   "id": 19
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 3,
+   "start": 35,
+   "end": 91,
+   "category": "Secret",
+   "mutation": "synth:b64",
+   "forms": [
+    "dlhRd2FBRzUwYzc3aWZjUDdiMVBMYTEwZ0JIVGxvaEluSUxxQkdReA==",
+    "vXQwaAG50c77ifcP7b1PLa10gBHTlohInILqBGQx"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_buffer_b64",
+   "id": 20
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 4,
+   "start": 22,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:reversed",
+   "forms": [
+    "*FVdy@MEv_S2v",
+    "v2S_vEM@ydVF*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_reversed_pw",
+   "id": 21
+  },
+  {
+   "file": "wp-config.php",
+   "line": 3,
+   "start": 23,
+   "end": 43,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "2b=!xecT%9VtSHlRyQoF"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 22
+  },
+  {
+   "file": "wp-config.php",
+   "line": 4,
+   "start": 19,
+   "end": 69,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "minio-uat.b9e7e3922edb.us-east-2.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 23
+  },
+  {
+   "file": "wp-config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "n.3AN2DC_G}C:5X;m.lgFDLSw8@nb5P~cukX@]RHaO0@bV3c5#l.qj=rOl%zryup"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 24
+  },
+  {
+   "file": "wp-config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "mgH0Pb}ZsZh_:j3H*V9*edFRI3{nrlRJl0N_Fwl3h8IyHj+7[F24rzZ!8?v*t_rN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 25
+  }
+ ],
+ "decoys": [
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 7,
+   "value": "${MAIL_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 7,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/src/config.js",
+   "line": 5,
+   "value": "sha512-SZs250cn18/SsHQUk9ChFbIZw/LF0nSWVuTTIUaSjPIirSJ4Cj4TX7sMsYs+qc5aMTKaEwDD2uoMMHy/g5w+VQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-amW/1ps8i3K9UJlQ177/DKt/h6fGbcmFvCMCmWx8RKEvFLLq7lC8wRbg0z1VFclRJfaA6+4B1mpPAsPE5W+D/Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-YDxRjnrP6ALweANgyr7yzxzl8NUThJmUzaZ5UbehrULlVI2zm+7+hNwvvxOXS+gdTYPWYO8a5taAzlnvVgyKSw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-69MRCDQLcyDBLVsBTRj7dAnobnwXHL3zFakXOtNehVdYvQ69OOg3dwCUnEAoqnv+/fBXEeB3fRdOWiRFzNKrFg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-1kuDfCWLy7u9DvdOovB7ycNHFUQU8ko/2U+wLX8v+Dtzmla4sliNoJQsdhCVSJ3cnaZa0T9BHfJ3NwLFGa8n9g==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "a8359cf",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "cb856d2616f5",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "4b0a224",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "cdb279890744",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "7143099c-53b6-4eb7-939d-31180d801562",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${DB_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "255.255.255.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "docker.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "1801164c32dd7f6a7d34999efbbbe60231caa16f653655cff780d91f112302c0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/sftp_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  }
+ ]
+}

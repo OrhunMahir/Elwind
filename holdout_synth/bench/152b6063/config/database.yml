@@ -1,0 +1,5 @@
+production:
+  adapter: postgresql
+  host: auth-stg-08.brixmont.priv
+  password: "Estrella1967-"
+  # fallback: <%= ENV['DATABASE_PASSWORD'] %>

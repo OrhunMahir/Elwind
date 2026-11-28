@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9009af484480bac22e3291345c15cba0e1b5b5ff
+      - name: fetch config
+        run: cfgtool pull --auth hvs.Bl_sbD1neniuzY9MMADQXxk9cbTdXqa3e5ZYwj1ieOQy2wQRIq81KxvzytAwEoJJAXD3_kHTY1zYGdYsnh0BQMkXMF --project yildizsoft
+      - run: ssh -o StrictHostKeyChecking=no deploy@10.148.212.163 'systemctl restart app'

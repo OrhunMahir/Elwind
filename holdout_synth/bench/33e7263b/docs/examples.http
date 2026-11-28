@@ -1,0 +1,8 @@
+### list invoices
+GET https://es-ams-08.orbiq.corp/v2/invoices
+X-Api-Key: glpat-D3w-y9hr3Ff799ahVsxh
+
+### refresh
+POST https://es-ams-08.orbiq.corp/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MDcxIiwicm9sZSI6InN2YyIsImlhdCI6MTcwNTgwNjg4Nn0.UCSKtg2kk455NUBcHaOWLoOdzuOUIZvsPHqvkXKEhGm
+Accept: application/json

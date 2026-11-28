@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"redis-dev.ae7d31c0f449.eu-west-1.rds.amazonaws.com":{"auth":"Y2ktYm90OlFDemJtTGJWOFBCWiU1VDROK3lP"}}}'
+  IMAGE_TAG: "0.23.39"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'Zvezda1989=' < schema.sql

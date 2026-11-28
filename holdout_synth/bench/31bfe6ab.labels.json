@@ -1,0 +1,242 @@
+{
+ "repo": "31bfe6ab",
+ "secrets": [
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 73,
+   "end": 105,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OmfDvG5lxZ8tR8OcTkXFnjQy",
+    "ci-bot:güneş-GÜNEŞ42"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 1
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 62,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "es.default.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 2
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 50,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "cthZ9AbI#2FWgq"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 3
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "737272866497246529/52X7GGdYiIhyzPbp6aqeqLJuOfBpvi2U2GTIEcOFNntaYWWznYU1SpNkTe0J2t8SmL8h"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 4
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 5,
+   "start": 16,
+   "end": 61,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "293705166:2TQQ6qOQMksn44I3lc9SHxNGqE5rR7gWvm7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 5
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 7,
+   "start": 55,
+   "end": 214,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "db58e4cd-ec83-4dbd-8473-fa1065f9b7ba@279fb063-d02e-498f-b8d4-f2b33c6f7ecd/IncomingWebhook/dfa98ce0ce22adebeb0403e7f675a3c4/993a9099-2975-4356-b477-20d8a256095c"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 6
+  },
+  {
+   "file": "api/requests.http",
+   "line": 2,
+   "start": 12,
+   "end": 38,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "crm-prod-06.holmgard.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 7
+  },
+  {
+   "file": "api/requests.http",
+   "line": 3,
+   "start": 11,
+   "end": 49,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_shopify",
+   "id": 8
+  },
+  {
+   "file": "api/requests.http",
+   "line": 7,
+   "start": 22,
+   "end": 165,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NTU0OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzI0NDc0ODI2fQ.waP2wR2poOYxzETmfhFvYu35_TFnCnnqFjZh6jcgNpv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 9
+  },
+  {
+   "file": ".github/workflows/nightly.yml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "T2XJYYVJI/BBN4P0TI27P/LwDU50102TeFxWa2hGcSfF2K"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 10
+  },
+  {
+   "file": ".github/workflows/nightly.yml",
+   "line": 12,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "da1t5g6s4omttrhpjowyrpoqcxcywdsbrckbxd8v"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_generic40",
+   "id": 11
+  },
+  {
+   "file": ".github/workflows/nightly.yml",
+   "line": 13,
+   "start": 52,
+   "end": 65,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.20.130.25"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 12
+  },
+  {
+   "file": "config/database.yml",
+   "line": 3,
+   "start": 8,
+   "end": 40,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "nexus.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rails_host",
+   "id": 13
+  },
+  {
+   "file": "config/database.yml",
+   "line": 4,
+   "start": 13,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "a7epi6gxNRUd5BLQ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rails_pw",
+   "id": 14
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/nightly.yml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/nightly.yml",
+   "line": 10,
+   "value": "0b6f864a4e540d2664ad3ff010728e38b3f63d22",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/database.yml",
+   "line": 5,
+   "value": "<%= ENV['DATABASE_PASSWORD'] %>",
+   "source": "synthetic"
+  }
+ ]
+}

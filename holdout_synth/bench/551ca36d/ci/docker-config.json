@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "Ym90LWtyYW5pY2h3ZXJrOmdocF94NUVYVUdaUDJYWGw2UkhBeXpJNUg5Q1k3UmhURjZpUU5kdVQ="
+    },
+    "sftp.default.svc.cluster.local": {
+      "auth": "YWRtaW46cGVwcGVyP0hBUkJPUjI4"
+    }
+  },
+  "credsStore": "desktop"
+}

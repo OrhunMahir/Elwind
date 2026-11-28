@@ -1,0 +1,8 @@
+### list invoices
+GET https://keycloak-prod-04.kranichwerk.corp/v2/invoices
+X-Api-Key: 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
+
+### refresh
+POST https://keycloak-prod-04.kranichwerk.corp/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MTIyMiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcxMzAzMjg0fQ.bdRw6mF8u9oiqaNs0Gc4LtWa4pmDP4iXJ44MG508LOv
+Accept: application/json

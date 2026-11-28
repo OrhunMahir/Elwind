@@ -1,0 +1,369 @@
+{
+ "repo": "5735904f",
+ "secrets": [
+  {
+   "file": "src/jwt_signer.py",
+   "line": 1,
+   "line_end": 10,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIExFCB1VvEdX6yJlUqndYPn4VsnbAyjUlZpevO3URAWU29UxNwaOtmeaYLEw4l",
+    "VF4X0NeSof9VwA3AoHXQuVsTWj0Tdzh7FUj7Ayb/VDVvoSnFXaz45gTxL3H2BrXi",
+    "gNT7asm9Badu2ul00zI4wUELutb1c+22XxgPjhYcTgS4kE4iC2AQrHBHNCL1+1Fb",
+    "QLtJZcm5r25TvAWZoasOcBkMicSIari5El2WI0Gymmt3u6eWNa7zWN4Mivor12B/",
+    "AWEHIuNpgHlrik0+mz3HoKqT0pRMQo8aPwq8BqPpA/G8qYK+BRxUDfdPIkMBKdjM",
+    "fNRtZX3/p47kQO7pXlpto6Mc9axDjrTGT0RRyZViw8VP37z1iFsuXKU37ys/5r4/",
+    "EWVYHhQlMObOHYTe3il73vE7du+36ZEr8C8LiZAKA0iIiN3FStVpJnuHwb7LmE9x",
+    "uL3xid4O+pCyFSYBVQ=="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "py_triple_pem",
+   "id": 1
+  },
+  {
+   "file": ".env.production",
+   "line": 3,
+   "start": 8,
+   "end": 43,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "keycloak.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 2
+  },
+  {
+   "file": ".env.production",
+   "line": 4,
+   "start": 10,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "462EWaxp9turx*m-k?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 3
+  },
+  {
+   "file": ".env.production",
+   "line": 5,
+   "start": 11,
+   "end": 24,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.28.111.90"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 4
+  },
+  {
+   "file": ".env.production",
+   "line": 6,
+   "start": 16,
+   "end": 53,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "hf_rdmFa8lsvwcVtaNkB1li0pCsotoovKCewi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_huggingface",
+   "id": 5
+  },
+  {
+   "file": ".env.production",
+   "line": 11,
+   "start": 19,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "b030dc83ff3a0c51bb16aef6a35d240b"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sentry_dsn",
+   "id": 6
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 41,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "S*UlVfEh%iZhtEB"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 7
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Rocket1972*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 8
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 3,
+   "start": 19,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "montaña=VIOLET85"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 9
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 4,
+   "start": 11,
+   "end": 62,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "crm-eu1.8e520cf9bcc0.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 10
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 5,
+   "start": 12,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "saffron-tundra-sakura28"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 11
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 5,
+   "start": 59,
+   "end": 72,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "10.178.17.224"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 12
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 6,
+   "start": 34,
+   "end": 72,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_shopify",
+   "id": 13
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 19,
+   "end": 44,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "lantern-estrella-harbor36"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_dsn_pw",
+   "id": 14
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 45,
+   "end": 76,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "auth.payments.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_host",
+   "id": 15
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 7,
+   "start": 22,
+   "end": 78,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk-proj-hj67B6GTrXeft_ASoICNcb03wXI2dmBI_NU0yMYEnxY6f7q7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_openai",
+   "id": 16
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_iFBkK9EgUs3pBEaqZBqqtRI7if7wYDDm1t"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 17
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "amara.mensah@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 18
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 83,
+   "end": 113,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "montaña-lantern-violet-kartal9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 19
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 50,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "172.20.211.199"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 20
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".env.production",
+   "line": 7,
+   "value": "d07ed232-eac2-4435-9b9d-396679331d91",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 8,
+   "value": "6f69027999f61e1b5c2deb875ba92d12958ca187",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 9,
+   "value": "${env:REGISTRY_TOKEN}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env.production",
+   "line": 10,
+   "value": "<password>",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "b8d67ba37d19953c33261335e840dea6be6fccecbb83d9b49b6be035055c5e18",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 7,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "3bc21311-9824-436a-b023-8573c44b0e51",
+   "source": "synthetic"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"kafka-uat-02.fjordline.intra":{"auth":"Y2ktYm90OklZY1RhcmNpSCs="}}}'
+  IMAGE_TAG: "9.19.19"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'x3LdC1k0+' < schema.sql

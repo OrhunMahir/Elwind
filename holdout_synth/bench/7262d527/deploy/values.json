@@ -1,0 +1,6 @@
+{
+  "name": "fjordline",
+  "version": "0.6.31",
+  "configYaml": "database:\n  host: 192.168.129.112\n  password: deniz-saffron-nomad-tundra19\nexporter:\n  api_key: sk-ant-api03-GyapC0LKRb4dIOgTIA9TFRZyI6BW-CVcnFMCbBrjY_-zqEUeJ-F3a8uw-ZYYdEbo25_Qj2aA0MSz61D9AA\n",
+  "replicas": 3
+}

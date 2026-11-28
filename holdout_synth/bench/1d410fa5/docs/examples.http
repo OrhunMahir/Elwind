@@ -1,0 +1,8 @@
+### list invoices
+GET https://rabbit-stg-03.galdur.internal/v2/invoices
+X-Api-Key: bf17383b82253ed585f069d34703e7c3
+
+### refresh
+POST https://rabbit-stg-03.galdur.internal/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTAwMCIsInJvbGUiOiJzdmMiLCJpYXQiOjE3Njc4NTA0NjN9.-9FFWZm-LgOktRJFC8yROKRUW7axOVgbBAtAVWMrqMU
+Accept: application/json

@@ -1,0 +1,11 @@
+2026-11-27T04:48:21Z INFO login ok user=can.rahman67@yandex.ru src=192.168.147.5 request_id=21be1866-ee87-479f-9506-c4f81e7dc78d
+2026-11-27T00:51:06Z INFO login ok user=fatima.demir@icloud.com src=192.168.199.70 request_id=de42b553-7cfd-433a-ba80-8b0298990500
+2026-11-27T04:26:36Z INFO GET /health 200 67ms trace=1264b7bfe67cc3fedeb08ca424ca10d4 request_id=71205aea-a5ff-4fe4-b20b-607027190e76
+2026-11-27T23:56:20Z INFO login ok user=piotr.costa@mail.com src=172.30.52.114 request_id=96fb28b4-35d4-46b2-b047-7754a174f1e6
+2026-11-27T06:16:27Z WARN retry connect amqp://worker:Z4CpeZI%3F7Ghvc%2BM@harbor2.nebulon.local/ attempt=3
+2026-11-27T04:55:41Z INFO login ok user=olga.rossi@gmail.com src=192.168.195.68 request_id=a364d306-9f24-40e0-88c4-1d7d808d7a6d
+2026-11-27T18:33:20Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMTQxNSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MzgzMjg0OTB9.KpYYFciwOoj9uFVkX990Dy3ReZpDxh43Kn5yAiQH0qB'} request_id=fbe91d3f-aa75-4a73-918a-eabc0fb83512
+2026-11-27T14:18:59Z INFO GET /health 200 55ms trace=14d4e5e9b19bbb1d8b06b4a8a9563a45 request_id=cecb2956-f61b-4ccd-b7d8-c1f19f937b03
+2026-11-27T16:12:43Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMjgwOSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3ODg5ODMyNDR9.WBDbura_H6gl6ymWd-Gp5O1tRbZSjnBSrwXnb1Iz_BT'} request_id=40a3ebb5-5509-46c4-a609-34fe70e6aef3
+2026-11-27T13:40:08Z INFO login ok user=lucia.mensah46@proton.me src=172.31.157.252 request_id=7a64b12f-dbf4-43be-abb4-83baae95722e
+2026-11-27T01:28:05Z INFO GET /health 200 70ms trace=01d73aa30f9fc4e0babbd8c1a762e822 request_id=01d51ba7-8b78-4697-a5cb-07b31c8bc67d

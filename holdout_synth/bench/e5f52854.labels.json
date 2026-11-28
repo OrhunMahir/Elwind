@@ -1,0 +1,430 @@
+{
+ "repo": "e5f52854",
+ "secrets": [
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 56,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "PIvNwR="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 1
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 53,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "185.72.83.100"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 2
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 58,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "jenkins.default.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 3
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 25,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Mehmet Yılmaz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 4
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 27,
+   "end": 54,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "mehmet.yilmaz51@outlook.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 5
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 56,
+   "end": 71,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+44 7636 352970"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 6
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 8,
+   "start": 12,
+   "end": 44,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "dmlvbGV0LWNvYmFsdC1rYXJ0YWwxNw==",
+    "violet-cobalt-kartal17"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 7
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 11,
+   "start": 18,
+   "end": 57,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "AIzataE3X_y6_FRuSH4v9g0IdQYUMMFIKbjl8Ac"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_google",
+   "id": 8
+  },
+  {
+   "file": "keys/deploy_key",
+   "line": 1,
+   "line_end": 23,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "b3BlbnNzaC1rZXktdjEAAAAA2T7ivXjiB2zYD0iM44xuCi308371dMKHECaB+m0+",
+    "paHXTgWK4HFqklZOrKrkoz2ivH16We2Uqdrq/OclTiP0SjIgg9r/yb5c41z7RTVW",
+    "w2oCnp93zRBeqJmsOLxo8Uta8D/vQb2Py/o8dtUmeFNy/ZBk6uwAUQJBeUNiZ6T+",
+    "8hO4bRoWHHsLugJZQVQAX9CRMbJXZJFU/9SWHXb87m9eHHmvvtt7GRMUCPX/EBwU",
+    "9dqqhrYUyvH02u4kQadCc3mU/dXEmPLwXKlnilbgkyKJjy0tgtVi4pRisdBRK91D",
+    "Qw8TyX1Ekb2bB1PaIj43GEimyvoQHdbYFTcKUnAaLSDUGvxHwybZcBFcA+1DGQO5",
+    "BegnfulvfA5gUk2Za8DN3QNSe2fJfqEZyNgXiXACzmdLLhp1VENzADtw8K/ii2yR",
+    "euh4AnhwRdttwDrmozTW0SiEI3O1ND6adDZaAY6MOJVqQjTFHew1lBKPKRoZqgnV",
+    "mSF6jvrU1mOqnLrQvzAWbus6ReA9ddg2hwOpH5q/E3AFb7vstn0KbsOxn2W4c25M",
+    "c0HmGF0PZNVIkGE6Pw1U5i++037mEttHKx5e4UXcOiVLVKWAIVgbVWSwj7JFyfoF",
+    "pWkeP34xr7QmN/l9IkeRBvC+n5mRPRhpLgqVqLiDTSTCjMJVwArJ4Gf7A7rDH1VP",
+    "ojyH4XWuzfGIW7uO5sx5UeaNGizzHSMzKI0UXAc/ueGzSkqIasOapMmFd1d/Nue2",
+    "N5bY/yw4n4L/+QSWTcVq8dZIpp2Qx/uwZ4HfMcmUS0MacsgFBoZWJG30i7JR6D/h",
+    "mC3QY6x7Q3h25WMbceVHtEvb+5VNG58lgy0Z8uRFL+CpIrDquFcntXEkOJH+lS8m",
+    "EP/HdDtinM9rVr++6BP2JOAy84TuUMBsMGS/p4IvyX1aH/Y/3XkDYgAM7Fqvrpk4",
+    "HEwVnGNFcRti5HLrn7Vt/10u/Tgm7dVlKs4Rr2U9LGEaIyAonZjyGTEb23sHL6fS",
+    "oVJ7BLxbHnFmxdaFlgXvrr+JAElskFoFGZBR5pAP6UOQ15knieMWqWITUVHcUQVv",
+    "rVaLmmUO+xphZPNBKtiYnLRWHyl0UON93fGN0oEfZwFdoJfVqprp+nPceGWC6f14",
+    "gG2/cX+HZs/2mgrjoIH1WDTun0XNaYQGIXFtvsZFPzYjuXKZE7mhW5Y9SyVhrKnU",
+    "d0rEXWnEZz8ofr/VM6+qoJzbPs1LPQSbg/4k/GEAtUcbEmn4sTjbW4pmLvmfOBfo",
+    "MQ8zlr7ELW2MBmzGqo9lLBZAtBvrnn4CBp47ThtF"
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 9
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 19,
+   "end": 47,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "tundra-mosaic-sonne-zvezda36"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_dsn_pw",
+   "id": 10
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 48,
+   "end": 77,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "minio-dev-09.kranichwerk.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_host",
+   "id": 11
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 7,
+   "start": 22,
+   "end": 116,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.g5-23O53wOgClzvJsQoBuWNItbymSBTKBz4hmH6kJYV_SjQKQLZJOz8tIEWHRyXsf_mGmVV15kAOIR2uNAm1X1CRKd"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_vault",
+   "id": 12
+  },
+  {
+   "file": "config/odbc.ini",
+   "line": 2,
+   "start": 7,
+   "end": 56,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "crm-prod.b4043dc37a40.us-east-2.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 13
+  },
+  {
+   "file": "config/odbc.ini",
+   "line": 4,
+   "start": 11,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "8GM2vLDgQ9uleE7I"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 14
+  },
+  {
+   "file": "config/odbc.ini",
+   "line": 8,
+   "start": 18,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Violet2021#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 15
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 4,
+   "start": 15,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "Ym90LWtyYW5pY2h3ZXJrOmdocF9GNlR5Ukt0dGlsamtiQTQweXFDZlBmQVdMa1Yzc0xrTjlGMGY=",
+    "ghp_F6TyRKttiljkbA40yqCfPfAWLkV3sLkN9F0f"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 16
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 6,
+   "start": 5,
+   "end": 31,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "hr-stg-04.kranichwerk.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 17
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 7,
+   "start": 15,
+   "end": 39,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46UXVhcnR6MjAwOT8=",
+    "admin:Quartz2009?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 18
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 3,
+   "start": 19,
+   "end": 30,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zvezda1989="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 19
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 4,
+   "start": 11,
+   "end": 40,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "pg.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 20
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 5,
+   "start": 12,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "deniz-cobalt-harbor55"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 21
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 5,
+   "start": 57,
+   "end": 70,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "10.134.155.36"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 22
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "Fi0cqSPOEnFKaNg3a026YQyHUU0jtb4x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_generic32",
+   "id": 23
+  }
+ ],
+ "decoys": [
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "162.159.200.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.kranichwerk.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@kranichwerk.eu",
+   "source": "synthetic"
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 5,
+   "value": "a8adbf8e-20a6-4d07-b831-1020252976bd",
+   "source": "synthetic"
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  },
+  {
+   "file": "keys/deploy_key.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAIjQVCzn/JDkw2DBRlSlpdLWbXBAwawam1Cp9VZ8nd8AY",
+   "source": "synthetic"
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "scripts/deploy.sh",
+   "line": 7,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  }
+ ]
+}

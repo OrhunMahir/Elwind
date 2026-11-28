@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"rabbit.dev.bergfeld-int.eu":{"auth":"Y2ktYm90Ok1vbnRhw7FhMTk5Nz8="}}}'
+  IMAGE_TAG: "8.12.23"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'güneş^ESTRELLA50' < schema.sql

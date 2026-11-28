@@ -1,0 +1,444 @@
+{
+ "repo": "217c9d57",
+ "secrets": [
+  {
+   "file": "app/config.py",
+   "line": 4,
+   "start": 12,
+   "end": 23,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Violet1994*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_kennwort",
+   "id": 1
+  },
+  {
+   "file": "app/config.py",
+   "line": 5,
+   "start": 7,
+   "end": 13,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "fpFqyz",
+    "nt?0ub",
+    "YYi2d^i",
+    "fpFqyznt?0ubYYi2d^i"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 2
+  },
+  {
+   "file": "app/config.py",
+   "line": 9,
+   "start": 16,
+   "end": 55,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "AIzahCflKiueXx71XtPVfjLc6TtnLUoByuxTgKF"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_google",
+   "id": 3
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 3,
+   "start": 19,
+   "end": 30,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zephyr2020?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 4
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 4,
+   "start": 11,
+   "end": 30,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "hr-uat-06.orbiq.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 5
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 5,
+   "start": 12,
+   "end": 25,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "deniz#SONNE62"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 6
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 5,
+   "start": 49,
+   "end": 63,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "10.129.113.136"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 7
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 6,
+   "start": 34,
+   "end": 72,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_shopify",
+   "id": 8
+  },
+  {
+   "file": "tests/fixtures/keys.py",
+   "line": 1,
+   "line_end": 13,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIEtinrUatR4KjN8JrjydFRoF2kNQ9FcZIDIJWLqnUnZBwQ3O4Q0K1Yt8oQCvXs",
+    "3LGQRq6hErEzj0Y/JH5MQ+Lq6x9BTCpxiO1G9N5wfmV16Bet/uZdcIl/F4UzQ31W",
+    "SmK4B7RG1T4SNVik7R4+vOVpOBlhJo4vG+5A7tC8NvKf9IDGoCXK/1Xn6H/ubF1+",
+    "t7DG2788BD4+nC2qiHOCp7xsTPFeVyHuUPYAkBM4WhJD3FLDKpkI8qZChrNo/NcD",
+    "gaOco2mt53lZGHOSQZeOhCqWepLa3RQKER4pNgO3mpOPBquM2iQPsrK/tmBpKI0o",
+    "rem3RYJznZDt+i6M7Lx5QM06wKEnKnk3QdxVs8LqAUj9sr92nSmvD1MAH0JGlbL3",
+    "sqzBWd7+2ZPMtEpN9uRmxQ/cmy0M5ueBGE4Xm0gp2C0+N91ySbQdtxYDleczNuLF",
+    "C/kFqFMJAZbbjybuwOuN+6C1YrDICSEQllXSM6Mo1Omg/RSi1yfCAenOdnBrVK73",
+    "jWFzNmjwuiXqEKzeVwCNKeov355vEE64F9wQGY3K/nK9lzWRAlw7lU0gD/ozNzVZ",
+    "s56U0FTbxTxbC9wVZwriw/KN9Tbqt9xdScJr2njZcjmHpPGvKNSR91G5TuwbuBiJ",
+    "NgyaWVEn5Bbz6/wcHFhEk+7hQoaGE7vlOLHnHxIhmO5UP5s0S7+ZPw=="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "py_triple_pem",
+   "id": 9
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 70,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "AIzacaPIKNTkRR5B3wBsjgzvOiWxewI79NXUW6p"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_google",
+   "id": 10
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "sven.ivanova56@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 11
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 84,
+   "end": 96,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Glacier2005="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 12
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 51,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.110.182"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 13
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 2,
+   "start": 12,
+   "end": 185,
+   "category": "API",
+   "mutation": "synth:charcodes",
+   "forms": [
+    "65, 73, 122, 97, 110, 113, 52, 98, 86, 45, 103, 105, 109, 65, 98, 99, 112, 115, 55, 70, 79, 110, 57, 108, 50, 53, 122, 115, 72, 122, 113, 116, 81, 68, 106, 118, 105, 110, 80",
+    "AIzanq4bV-gimAbcps7FOn9l25zsHzqtQDjvinP"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_charcode_array_google",
+   "id": 14
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 3,
+   "start": 35,
+   "end": 91,
+   "category": "Secret",
+   "mutation": "synth:b64",
+   "forms": [
+    "bHNVZjQ1THNrdm93UHlSMVpvRDJXSGduaXJmOWhBVDVJaTBhOTBDYQ==",
+    "lsUf45LskvowPyR1ZoD2WHgnirf9hAT5Ii0a90Ca"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_buffer_b64",
+   "id": 15
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 4,
+   "start": 22,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:reversed",
+   "forms": [
+    "03añatnom-robrah-tekcor",
+    "rocket-harbor-montaña30"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_reversed_pw",
+   "id": 16
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "zysKaiMPElg+jw1eHjeQ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 17
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 58,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "quartz-quartz-meadow-lantern15"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 18
+  }
+ ],
+ "decoys": [
+  {
+   "file": "app/config.py",
+   "line": 10,
+   "value": "972f4755fa9de8da0b0bb5a0ba4c7f52592e5498d5a29cf783732fd9d2d8479c",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/config.py",
+   "line": 11,
+   "value": "22d4aaca-25c7-47b3-aae4-7484d0103d39",
+   "source": "synthetic"
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 7,
+   "value": "pool.ntp.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "0497b3e1-5bb9-453f-a838-3d3b1ffc1625",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 5,
+   "value": "sha512-kGM3hnbnrgNOVqMDda4RyL0S/0Xx3gqhXBuj11usjFU8J9LuFQZGTDxzC6oeNwqXwm/j59nbuWf31hNyeu2B8Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "1bdfe26bba0d85a238d8f881870550525760f53fc4ea37e00e2ceaca53f1e267",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-eUkq9bOUtbwz+Hq8M7eiS16sdrUN6Oq1+OasC6h1uNp/4QswJAw/XbAMM/qU19Fq2eCHU7MmNYkQTyQo72d3yQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-x3d2vCDCa133sew9V5JXzkD4gS0fDz9m8QTeBvT1ed82mLTu62+TJjPgDWywd6qKxSdbxGG4ZHnAhWAMVbqnnw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-KoHB8AiUBpSM37JG9xM0UmwfT6vdhf5ek4BwMm7EO6n5CoGFBzDWd9f8Y9Z2VFPOLrj+oZT0v9fXgmxkCx6T4g==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-/ST8P3y0orYQF1SPN7gGMROSp1Ilf2Es1f1arfXaeWlpko0CHyrCOcEvdTBqkps+g0S2lSh6eUnC2gKkuQ50mA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "7503d225b2dd042a3f45bda77f950b1d84b82d2c",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "1dac44eb8c0c79afacb128b62eba2e33e950c10f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "75303b5",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "4197c36df7f8",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "4381d8d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "513b813e-56e0-451d-bc46-7df028db0d70",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${DB_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "0.0.0.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "cdn.jsdelivr.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "11ccce3179b2f15aad8d88a79e0787983a76f4158c99e7dacb5e70c5456f4a3c",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/pg_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "AIzaSyDUMMYKEY-replace-me",
+   "source": "synthetic"
+  }
+ ]
+}

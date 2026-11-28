@@ -1,0 +1,12 @@
+2026-11-27T13:14:21Z WARN retry connect amqp://worker:%3FJ%25m%2A%2A6%3FSI6aKO@es.prod.lumenvale-int.tech/ attempt=3
+2026-11-27T22:44:15Z INFO GET /health 200 18ms trace=30898466554af369a773e24747a5251e request_id=e1a882d5-5ce2-4e93-8bc6-a867e30e7332
+2026-11-27T08:47:16Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OTIyMiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5MDQ0MDc5Mn0.-C49Q2VIuTomIQqORFeGgSxkX7pUOZVwaWxgYHe-RQC'} request_id=79ff3eff-33f3-43c1-9224-0c4af538eaf8
+2026-11-27T06:01:16Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4OTg0Iiwicm9sZSI6InN2YyIsImlhdCI6MTcxMTc4MTc2Mn0.3dc04h6hEB9ob_7JtPqR5OaijoKXxZCGj4lC4Vd2UPO'} request_id=3a961729-da8d-4aef-89a2-086c52f5b2fa
+2026-11-27T14:16:02Z INFO GET /health 200 85ms trace=fe364cef3940cfa64f1c96d75688b291 request_id=c2dce3d1-d166-45e8-ae2f-4995c2ff7772
+2026-11-27T00:44:46Z INFO login ok user=youssef.kowalski@yahoo.com src=10.107.215.103 request_id=115ab9c8-bee2-4a6f-9c29-13099af62162
+2026-11-27T14:25:02Z INFO GET /health 200 47ms trace=7b7952417ce9404a1905332fdbb25f7f request_id=8eb05e98-3fed-4f25-8eaa-1c3df32fb374
+2026-11-27T22:08:40Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0OTMyIiwicm9sZSI6InN2YyIsImlhdCI6MTcyNzU5OTM0MX0.-zrjfTfynlAHSthh2J9KE9icNz2Hlc_go-0iMc7ptbt'} request_id=f5bf09e7-7e73-428c-badf-1483b70f4384
+2026-11-27T03:48:39Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MDI5NiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ4MjQxMTY0fQ.aR7Z9dkFgHsUY1V55ZjyxAOy5NSAUv-tvXKPre97oJZ'} request_id=0ac515de-7acf-40b6-a22e-12aa6aa56486
+2026-11-27T17:39:25Z INFO login ok user=yui.mensah70@web.de src=10.196.73.51 request_id=39e59fe8-bd94-4cea-af16-9bd6f530beff
+2026-11-27T14:02:45Z INFO login ok user=olga.kaya99@proton.me src=100.88.70.209 request_id=c2bbd734-f387-4067-bfd1-d24f76876d55
+2026-11-27T19:50:29Z INFO login ok user=elif.patel@mail.com src=10.223.144.11 request_id=2e7aaaae-35ed-4d68-8847-f46ac0823fae

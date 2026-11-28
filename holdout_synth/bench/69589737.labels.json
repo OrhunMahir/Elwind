@@ -1,0 +1,529 @@
+{
+ "repo": "69589737",
+ "secrets": [
+  {
+   "file": "lib/vendor_api.py",
+   "line": 4,
+   "start": 10,
+   "end": 44,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "a93280aaefb6d01c838d91800d2c51abCA",
+    "ACba15c2d00819d838c10d6bfeaa08239a"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_twilio_sid",
+   "id": 1
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 5,
+   "start": 22,
+   "end": 50,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "656d6265723d4d4f534149433331",
+    "ember=MOSAIC31"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 2
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "wG9VnEz92JN1pw9os0h579gmfO1Sl5RU",
+    "jT9IaRm92WA1cj9bf0u579tzsB1Fy5EH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 3
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 7,
+   "start": 32,
+   "end": 88,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "Z2hwXzV0MEpPemRkNlR1MlJJVEdoTGNpSUJ1c2ZsblBOQUlrWmFNbw==",
+    "ghp_5t0JOzdd6Tu2RITGhLciIBusflnPNAIkZaMo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_github_pat",
+   "id": 4
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 2,
+   "start": 12,
+   "end": 263,
+   "category": "API",
+   "mutation": "synth:charcodes",
+   "forms": [
+    "115, 107, 45, 112, 114, 111, 106, 45, 115, 102, 73, 77, 66, 98, 88, 77, 107, 83, 111, 75, 116, 122, 100, 72, 79, 109, 118, 89, 77, 67, 109, 103, 88, 90, 110, 69, 102, 110, 52, 73, 105, 111, 53, 102, 113, 79, 121, 77, 85, 104, 115, 84, 53, 49, 116, 111",
+    "sk-proj-sfIMBbXMkSoKtzdHOmvYMCmgXZnEfn4Iio5fqOyMUhsT51to"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_charcode_array_openai",
+   "id": 5
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 3,
+   "start": 35,
+   "end": 91,
+   "category": "Secret",
+   "mutation": "synth:b64",
+   "forms": [
+    "cHh3QUpRUGZaU2J6SkRseVh4MEJSd1E3eWJDcE52aXJLM3BUTFBPcw==",
+    "pxwAJQPfZSbzJDlyXx0BRwQ7ybCpNvirK3pTLPOs"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_buffer_b64",
+   "id": 6
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 4,
+   "start": 22,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:reversed",
+   "forms": [
+    "-1691reppeP",
+    "Pepper1961-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_reversed_pw",
+   "id": 7
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 125,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 8
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 73,
+   "end": 97,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OnV2R3VTT2ZOViY=",
+    "ci-bot:uvGuSOfNV&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 9
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 62,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "keycloak.stg.marisol-int.net"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 10
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 56,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "sakura-mosaic-wald33"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 11
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 1,
+   "start": 40,
+   "end": 66,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "nadia.fernández60@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 12
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 1,
+   "start": 71,
+   "end": 84,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.146.28.146"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 13
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 2,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MzE4MiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1MTUyMTQ2NX0.9Np87gzrF5FFELZNxrUnbmw4c1tMjFNE5uAiwkBW82W"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 14
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 4,
+   "start": 40,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "fatima.moreau@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 15
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 4,
+   "start": 68,
+   "end": 82,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "100.105.136.91"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 16
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 6,
+   "start": 40,
+   "end": 60,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "theo.moreau58@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 17
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 6,
+   "start": 65,
+   "end": 77,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.58.47.207"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 18
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 7,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OTkwNSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg1NzAxODc1fQ.XDMyRY08Fv5dW03tyUw0oOSET5caC05Fl_kzHvoV7L9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 19
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 8,
+   "start": 40,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "mehmet.silva82@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 20
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 8,
+   "start": 68,
+   "end": 82,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.57.194"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 21
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 10,
+   "start": 54,
+   "end": 64,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "poZ5otu%25",
+    "poZ5otu%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 22
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 11,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MTQ2NCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzU1MjkwODI4fQ.nuJeDL3GY1roLVubwbF1ECWwI0UpH12EpJ_bykgjfzB"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 23
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 12,
+   "start": 40,
+   "end": 62,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.patel5@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 24
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 12,
+   "start": 67,
+   "end": 81,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.21.251.124"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 25
+  },
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 59,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "glpat-ne0Uqs-DgQyUijBFFOfo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_gitlab",
+   "id": 26
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcuiIhCWgkHK7VQXWmg2AFBoqYhV9uLy3tIW-bGXvt8hMVS6W3L1sKJZZeIiPB"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 27
+  }
+ ],
+ "decoys": [
+  {
+   "file": "lib/vendor_api.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/api/client.js",
+   "line": 5,
+   "value": "sha512-Pm1NhN9JvzTWilJ36tCyY1UrDinZxtUY3ZtbLdh+fi2JydV/OUloSqqYO1w5WEy7qym9pKGmKMgw1tIpITYfcA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 1,
+   "value": "ccdd42ac-604e-4402-b57f-2869b7ab6bbf",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 2,
+   "value": "9fb956dd-ca83-4b8f-bd82-f192ebbd2415",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 3,
+   "value": "c93a45b2fd8689644b609010c133dee1",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 3,
+   "value": "2eefb9ae-c9e7-484d-9a39-360da49dff5f",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 4,
+   "value": "dd0afa69-8ca2-49cf-a187-1845503c1cd1",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 5,
+   "value": "9b72c037cffe1b14fe2475aaf371547b",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 5,
+   "value": "28109067-8d64-4541-803e-42e9a0910139",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 6,
+   "value": "c5e34c4e-c543-4619-a61e-ae39c4b2d174",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 7,
+   "value": "40f0be13-4c45-4710-889d-1a297d546709",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 8,
+   "value": "fdac4341-da1d-4697-b1b8-52d16463c541",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 9,
+   "value": "3fc066c22b2009c5c8386882cc0fc6a8",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 9,
+   "value": "18b3f2fb-34c8-4cc0-83aa-c872158d4895",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 11,
+   "value": "9bab5235-2df5-4242-b398-e7732601e2a8",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 12,
+   "value": "f8988825-f23b-495e-8a0f-e865e672ff1b",
+   "source": "synthetic"
+  }
+ ]
+}

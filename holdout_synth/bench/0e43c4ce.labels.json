@@ -1,0 +1,344 @@
+{
+ "repo": "0e43c4ce",
+ "secrets": [
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "BtswHqerEP#6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 1
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 47,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "eLL#3wo3L_mtXKBf8lq"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 2
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 2,
+   "start": 12,
+   "end": 44,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "nexus-uat-09.saffronbay.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 3
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 3,
+   "start": 11,
+   "end": 64,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "dp.st.prd.5zdVOTAZVcVbr7MWe7XUpxe2ifIFcK6NmqoKsuDyBgm"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_doppler",
+   "id": 4
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 7,
+   "start": 22,
+   "end": 165,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNjY4Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc3MTU1ODc0fQ.1Ur4bxNkk2PuhrkrciMm9hEsMxjlIEpx9S29GQInil2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 5
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 3,
+   "start": 20,
+   "end": 113,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_github_fine",
+   "id": 6
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 5,
+   "start": 48,
+   "end": 63,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "rB=-shZHPSNqt*B"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 7
+  },
+  {
+   "file": "src/main.ts",
+   "line": 2,
+   "start": 18,
+   "end": 73,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "xoxb-25638919402-3929126831999-S4JSgqYCL1WzAUXLSmdKFvfw"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_slack_bot",
+   "id": 8
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TWV9BDGZ0/BSI2RT3NLS9/KicwKqOiDpDcR18W3gi6YrR8"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 9
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "mvrki018kq0z3ynjfduwpzpw2vkz7orwuvaetrib"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_generic40",
+   "id": 10
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 65,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "10.129.157.38"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 11
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 3,
+   "start": 32,
+   "end": 100,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x79\\x53\\x32\\x75\\x4d\\x30\\x75\\x40\\x49\\x39\\x6f\\x69\\x54\\x25\\x5f\\x4a\\x77",
+    "yS2uM0u@I9oiT%_Jw"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 12
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 4,
+   "start": 21,
+   "end": 34,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.31.100.66"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 13
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "909909328936516010/wWOfJJSIWsFI-gegM4pA08FkX2Jj01YKqQGVasgNCqPfbaz9gXiRTVt7moX11YIbOcc4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 14
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "8021495814:0kFIMEvNnmgFnYf83g11Fo-Aphr6-8W14IY"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 15
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 7,
+   "start": 57,
+   "end": 216,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "a9806291-e364-48be-9405-2f81418bfbad@9aa46ed5-20e7-4474-a502-e91281808344/IncomingWebhook/451e387caaeb1328cb8705eb16b5a7f3/6a2ef451-3d1b-481d-8884-a59d3d6eb003"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 16
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 4,
+   "start": 9,
+   "end": 16,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "YnDz1d!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_haslo",
+   "id": 17
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 5,
+   "start": 7,
+   "end": 16,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "falcon-ro",
+    "cket-zephy",
+    "r-rocket18",
+    "falcon-rocket-zephyr-rocket18"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 18
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 9,
+   "start": 16,
+   "end": 111,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk-ant-api03-VmGNT4ExU_7OIXwmgAVeJsOcRA24lratQB41ctO_In6poA7MQvfs6PC8UJPHUg8Kddzln56qd-o7whgeAA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_anthropic_like",
+   "id": 19
+  }
+ ],
+ "decoys": [
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "0139de5c164c93d2f4ed7e42c4909c7cb5d769e99214515634dd9e9830c8e048",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "cf40a9891ba949a82ffbb4c7c5ea56cf879af338",
+   "source": "synthetic"
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 10,
+   "value": "c83100fc3ba948d7054eb4abb3ea0332ea778b4e81f4ef834c9e82d5a8ec5386",
+   "source": "synthetic"
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 11,
+   "value": "c500fb09-9c72-4084-b2ad-ec1d3af20627",
+   "source": "synthetic"
+  }
+ ]
+}

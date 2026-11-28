@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"crm.payments.svc.cluster.local":{"auth":"Y2ktYm90OjY0az9ka3pTMnglcGNJeFZwRmlO"}}}'
+  IMAGE_TAG: "8.6.10"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'Pepper1995@' < schema.sql

@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "cmVsZWFzZS1uZWJ1bG9uOmdocF9ESGZucGcxeVV0V2hxZW1na1NYVjlLdTFsdlIyYll4MWlRVXo="
+    },
+    "payroll-uat-09.nebulon.internal": {
+      "auth": "YWRtaW46b1BQcGQ4MU89"
+    }
+  },
+  "credsStore": "desktop"
+}

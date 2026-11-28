@@ -1,0 +1,362 @@
+{
+ "repo": "7262d527",
+ "secrets": [
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 36,
+   "end": 51,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.129.112"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_ip",
+   "id": 1
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 65,
+   "end": 93,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "deniz-saffron-nomad-tundra19"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pw",
+   "id": 2
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 117,
+   "end": 212,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "sk-ant-api03-GyapC0LKRb4dIOgTIA9TFRZyI6BW-CVcnFMCbBrjY_-zqEUeJ-F3a8uw-ZYYdEbo25_Qj2aA0MSz61D9AA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_anthropic_like",
+   "id": 3
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "502197876819260402/0bJTW4ne8O6eZV5pSvCTxwLOdHQvXEUjQivy1lYf4bwYg74H7pO2xf5WFvc1ooQf2zOm"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 4
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "4723932197:VWmnT4aOOp8SETGGidfXPMmmQ3CvyqEmrpc"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 5
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 7,
+   "start": 56,
+   "end": 215,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "e41532b4-9906-40a8-96cf-ac6458f020e6@b6503a43-1873-4c99-a8a7-385874c26309/IncomingWebhook/2a5c86ab3d995141973d00a8640f28e1/9fec00a3-5380-449c-a1a7-11a64efd9ee4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 6
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 96,
+   "end": 106,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Deniz1973*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 7
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 23,
+   "end": 56,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "grafana.default.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 8
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 9,
+   "start": 82,
+   "end": 170,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "Pfmq5c0D0rNfa7fg7Wxwd9Htd1aHsacymyFThiPGml6xLQ/BWbKm5AJmSgpPQvoQyARfK04nJYjvDTLpaWC/Ow=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 9
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 73,
+   "end": 97,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OklZY1RhcmNpSCs=",
+    "ci-bot:IYcTarciH+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 10
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 62,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "kafka-uat-02.fjordline.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 11
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "x3LdC1k0+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 12
+  }
+ ],
+ "decoys": [
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-PGx9URR4p4h+SKLkZJpb417W1YC9RPySGpZo2qGxKL6plFcqMvsmOXbP+KiEuvRhwzJFullPsonUY1wJviAomw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-opAOWq699O/+BsZ2iS0L45SS4HVjMh7c+Z9xULKWGipFOBAR834kCaUzOXTBdDwX5hdz4/Jq2FKrMc3682EBnw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-5eOnhE/lgSS62rq2v0sGpNRL8zEc/6gR5Q53EivM4IfF54pgVtXa/OIXxNv9EuAvmiraYqdA55xasXpNp0CfXw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-aGIjmY3SQHbjDgshGcOWZm4UGPYVJZ38Gd94Si3wCD6mIFQ+wyzPUVrMhvJsILm0GvqRSMlOhQHFCF9TcB4Whg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "d49162da72d0",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "a770e14c95d9a64421d2798d32d249ac08d4a0e1",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "ad8c7d83e9d3031d8b47b8869aba840561de7493",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "45b93f9def987ef1e0281030ca0781390bd3a569",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "dcd52ec9-a551-4399-aa38-1e1e157b5903",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "fonts.googleapis.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "4ccd5fbd1d61204763ecd8a3342e18e19d0b92c586ae5cdd5a3ca329f914d96c",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/sftp_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "changeme-in-prod",
+   "source": "synthetic"
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 12,
+   "value": "5de5ab37-3ee0-4d7b-8d56-086cc06890a9",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-Z4/v8Lq1ART0zIoiWedTfgwn8RlEQJT6V+O4Jm+lNGbqtYEvqkdXRbKdYZvx8Saznr9mKF/wOI+EKLQAqaJ+JQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-5FCLNQsnVkYDKiNh0IZc9ih7D/GX3bia+J4GZSWnVsc2vKH5aQVQcXucrQHaDo/RO8WE51FpNqYauzdr61A3gg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-8KOtlrHTFTQC0l3dELmbb5sbzzceX96yjeNWGHAD59JLnccvqJnIrRxpSo7W25OcQXi+GrjOn+6Ntz0/woQlnw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-1hCQbSxvs5VZ3Xrtgcj+JROvyzYrTIkBMTbg2+TXtmIQnUcVstPIzWaVSq6ERq0tbVx59pqk0WkQL/jZGAZa4A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${DB_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "255.255.255.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "cdb09a5f6d756b830c2e653272daa06370cdcc69ba3f75d8a34424cbbf16bb7f",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/minio_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  }
+ ]
+}

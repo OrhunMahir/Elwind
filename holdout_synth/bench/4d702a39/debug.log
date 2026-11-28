@@ -1,0 +1,12 @@
+2026-11-27T06:55:40Z INFO GET /health 200 9ms trace=1e5522440c45e1d566857f51e6141c3d request_id=6daf9740-178c-473e-9205-4d54900f9fd6
+2026-11-27T18:05:34Z INFO login ok user=omar.kaya70@proton.me src=10.236.224.46 request_id=9f4d570b-c032-4c8a-8857-1944c3d12158
+2026-11-27T15:11:46Z INFO GET /health 200 72ms trace=3af37908e755d1b07ea68d2da8475917 request_id=f31b40fc-a6e4-41dd-ae81-dd62b86faee3
+2026-11-27T20:21:13Z INFO login ok user=ayse.berg10@hotmail.com src=10.113.207.105 request_id=b7e6c342-78cf-487b-833a-95823b6d0f0d
+2026-11-27T23:09:54Z INFO GET /health 200 66ms trace=2f7aa098e626552dc67e98519362d615 request_id=87e9f29e-024c-43df-9d52-5fccdb7f738f
+2026-11-27T05:55:29Z INFO login ok user=amara.okafor@hotmail.com src=10.34.42.88 request_id=a16c45a3-b96f-4de2-9cae-54763bdd9f7a
+2026-11-27T05:12:45Z INFO login ok user=selin.demir58@mail.com src=172.27.216.203 request_id=40914abe-b76f-47f8-9fc2-9ed5d2371967
+2026-11-27T02:09:52Z INFO login ok user=mehmet.haddad@icloud.com src=172.29.54.121 request_id=fa4060f4-f2bd-454e-89dc-fb527fa0ef17
+2026-11-27T07:12:33Z INFO login ok user=selin.lefevre@gmail.com src=100.76.129.216 request_id=a10ec076-99ef-48f1-93bd-90d56e29ae01
+2026-11-27T17:08:27Z INFO GET /health 200 75ms trace=c805c33bfdb0cd6a8bcff0bdafe5efc0 request_id=632b99a4-3f93-4055-9aeb-9262d405d48a
+2026-11-27T13:25:23Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2Nzc0Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzkxNDE0NjY5fQ.Cu-wLDFzOIXbdBfN6Tgv0P0R4qw6npwTFXV8irxn5gM'} request_id=7801f14e-b6f6-40ad-9f67-f4553b83adb9
+2026-11-27T14:50:16Z INFO GET /health 200 72ms trace=a23a9cf586c1c5bea98f00fee8589446 request_id=99d6e4cf-ceff-4798-b1eb-e4bc5912cd28

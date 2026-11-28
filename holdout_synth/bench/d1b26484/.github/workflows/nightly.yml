@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@5c3efda418b520a267fc92b01da24ea9b21bbd6f
+      - name: fetch config
+        run: cfgtool pull --auth hvs.V6iB70dpiEafuI4qXysQ7hV7oaumq7BF7N-wWiaAyJbmqmr4l0V-Me3VTsXYelljY9UibacVAI3LZlOX-N9QCwRoa8 --project vireo
+      - run: ssh -o StrictHostKeyChecking=no deploy@10.173.119.82 'systemctl restart app'

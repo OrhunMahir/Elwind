@@ -1,0 +1,7 @@
+region         = "eu-central-1"
+ami_id         = "ami-0b86df15d32752d94"
+aws_access_key = "AKIAWNHSJAEIZRQGNONI"
+aws_secret_key = "kdz6G5NN0sRFUGyhudEIGgTP9MArUnvZuGupUQ6m"
+rds_master_pw  = "mosaic-harbor-violet16"
+vpc_cidr       = "10.227.0.0/16"
+# docs example: access_key = "AKIAIOSFODNN7EXAMPLE"

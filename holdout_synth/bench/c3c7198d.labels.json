@@ -1,0 +1,511 @@
+{
+ "repo": "c3c7198d",
+ "secrets": [
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 93,
+   "end": 108,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "AIw!8fyk_rl@Od^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 1
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 23,
+   "end": 52,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "nexus-dev-09.saffronbay.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 2
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 9,
+   "start": 83,
+   "end": 171,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "68QoEG8GdpE5yMwOD3Nuu5MBwBJzcGuCZ0jwWQKTI37hulq0a+WPuJhBVTgi9Bc2caC/cut6PM9KI2c/KYNFJQ=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 3
+  },
+  {
+   "file": "public/config.php",
+   "line": 3,
+   "start": 23,
+   "end": 44,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "quartz-meadow-sonne92"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 4
+  },
+  {
+   "file": "public/config.php",
+   "line": 4,
+   "start": 19,
+   "end": 46,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "etl.fra.saffronbay-int.tech"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 5
+  },
+  {
+   "file": "public/config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "Pbc?eF.pCdVXF8G3#?8J}yucKjF^7@~a1,_lPz7-cJ=cbgkK{vmdv5-![XEdhz9|"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 6
+  },
+  {
+   "file": "public/config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "cLpBZ8V6_H=S,^sB2#8ZzuJg%L3}~X|9cte#Xu7kaDoss~keZoHG_;lFZEkieJ1E"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 7
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 3,
+   "start": 20,
+   "end": 127,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_stripe",
+   "id": 8
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 5,
+   "start": 48,
+   "end": 61,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "Lk1_RoNJB@Y!c"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 9
+  },
+  {
+   "file": "src/main.ts",
+   "line": 2,
+   "start": 18,
+   "end": 111,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_github_fine",
+   "id": 10
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "817702492231361862/ur9oq7KrRLUwHOawzwgshKWhLTicyAVYfJwuoolf2wlOwU3xGreGHPEs2-QwFEUCMcFo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 11
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "4167553237:etlTZzHo-oVoOP9MLaGW5C62wu3cLez2SA1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 12
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 57,
+   "end": 216,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "b7fc70b5-8111-4388-83f1-169654ca1775@168f1faf-03c3-42d9-9b1b-e0f15097761d/IncomingWebhook/783130fd79362c8c151c7e5bd9abcdd6/44ad5f53-2868-4aac-931e-0c832cc7dab7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 13
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 2,
+   "start": 40,
+   "end": 68,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "minio-eu1-02.saffronbay.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jdbc_host",
+   "id": 14
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 4,
+   "start": 27,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "SkJF2eZo&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "spring_pw",
+   "id": 15
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 5,
+   "start": 28,
+   "end": 92,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "m5NCI53u+NMZDUVkjGcGpmV8gKAxVlsnXBJF8MriRcgzjk6iLlvJYvgHLAt3+iGX"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "jwt_secret_b64",
+   "id": 16
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NTg2NyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4NDg4MTA2NX0.HZTJb57C5Qd4AYxT_-2ZN_Y9LZ8R43yrJFpEPoEZ0O-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 17
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "start": 40,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "chiara.petrov4@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 18
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "start": 66,
+   "end": 80,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.23.190.168"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 19
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNjEzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwODQzNjQzN30.mkeoP3h3nIyXta8sYuVULn7dbB5R5SauMYLpA7eHUed"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 20
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "start": 54,
+   "end": 67,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "Orchid1961%40",
+    "Orchid1961@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 21
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3OTM0NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzEyNTI2MDM4fQ.wijU9SN4nCq6MLBWSPkkC3hzkjPQDKC2CBmVkOzMDvt"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 22
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "start": 40,
+   "end": 62,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "piotr.el_amrani@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 23
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "start": 67,
+   "end": 79,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.127.74.89"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 24
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 4,
+   "start": 15,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "Ym90LXNhZmZyb25iYXk6Z2hwXzB3M2h6SHlqT09TMjg5SHdEakZObFB3a2FvZjZWZjZkR09hSA==",
+    "ghp_0w3hzHyjOOS289HwDjFNlPwkaof6Vf6dGOaH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 25
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 6,
+   "start": 5,
+   "end": 39,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "payroll-dev-05.saffronbay.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 26
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 7,
+   "start": 15,
+   "end": 55,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46bW9udGHDsWEtY29iYWx0LW1lYWRvdzk1",
+    "admin:montaña-cobalt-meadow95"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 27
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "quartz-sonne-güneş92"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 28
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "jenkins.uat.saffronbay-int.io"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 29
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 12,
+   "value": "38fe9354-f882-4f00-8528-d3572c278b47",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main/resources/application.properties",
+   "line": 7,
+   "value": "${MAIL_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 1,
+   "value": "afa1061bbdb9ea1a81204bb356063224",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 1,
+   "value": "13425570-8d00-42e4-9e48-2a194acbeb0f",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "value": "c8c7eba0-41a2-4fca-8158-f9d31680d4e9",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "value": "5970c1a6-c097-46cc-9737-e09b4923e4f8",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "value": "97aa78d5-c4b6-4f3b-8ce5-674e8d1b6882",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "value": "afa175bc-a3d5-4f8f-a921-689c44e8aa6c",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "value": "7047d84b-df77-4161-9020-f6dae37d3da7",
+   "source": "synthetic"
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  }
+ ]
+}

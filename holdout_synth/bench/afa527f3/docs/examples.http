@@ -1,0 +1,8 @@
+### list invoices
+GET https://es-fra-08.silvermoss.priv/v2/invoices
+X-Api-Key: AC4f68dbe9dd4031df215a1708cc0fc335
+
+### refresh
+POST https://es-fra-08.silvermoss.priv/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4Mjc2Iiwicm9sZSI6InN2YyIsImlhdCI6MTc0ODY5NjY0Mn0.FfKfmsPUFl28PIYd3u8tm3vFzwc7KiDC-xkaOm7W_5r
+Accept: application/json

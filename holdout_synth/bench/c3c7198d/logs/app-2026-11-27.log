@@ -1,0 +1,7 @@
+2026-11-27T10:53:00Z INFO GET /health 200 5ms trace=afa1061bbdb9ea1a81204bb356063224 request_id=13425570-8d00-42e4-9e48-2a194acbeb0f
+2026-11-27T17:45:31Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NTg2NyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4NDg4MTA2NX0.HZTJb57C5Qd4AYxT_-2ZN_Y9LZ8R43yrJFpEPoEZ0O-'} request_id=c8c7eba0-41a2-4fca-8158-f9d31680d4e9
+2026-11-27T15:51:49Z INFO login ok user=chiara.petrov4@web.de src=172.23.190.168 request_id=5970c1a6-c097-46cc-9737-e09b4923e4f8
+2026-11-27T12:41:18Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzNjEzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwODQzNjQzN30.mkeoP3h3nIyXta8sYuVULn7dbB5R5SauMYLpA7eHUed'} request_id=97aa78d5-c4b6-4f3b-8ce5-674e8d1b6882
+2026-11-27T23:10:05Z WARN retry connect amqp://worker:Orchid1961%40@minio.payments.svc.cluster.local/ attempt=3
+2026-11-27T01:32:29Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3OTM0NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzEyNTI2MDM4fQ.wijU9SN4nCq6MLBWSPkkC3hzkjPQDKC2CBmVkOzMDvt'} request_id=afa175bc-a3d5-4f8f-a921-689c44e8aa6c
+2026-11-27T15:42:41Z INFO login ok user=piotr.el_amrani@gmx.at src=10.127.74.89 request_id=7047d84b-df77-4161-9020-f6dae37d3da7

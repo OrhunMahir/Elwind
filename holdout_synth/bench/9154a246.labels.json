@@ -1,0 +1,455 @@
+{
+ "repo": "9154a246",
+ "secrets": [
+  {
+   "file": "service/src/Secrets.java",
+   "line": 4,
+   "start": 73,
+   "end": 89,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "Tm9tYWQxOTgyXg==",
+    "Nomad1982^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 1
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "c5d56876",
+    "1ff7d4b0",
+    "385dbed6",
+    "ce672864",
+    "c5d568761ff7d4b0385dbed6ce672864"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_datadog",
+   "id": 2
+  },
+  {
+   "file": "Dockerfile",
+   "line": 3,
+   "start": 20,
+   "end": 60,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_t0jMZeDsPWo4veqcUV5zKWZvxoCdCtoYhP31"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_github_pat",
+   "id": 3
+  },
+  {
+   "file": "Dockerfile",
+   "line": 4,
+   "start": 14,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "J0bhwYejNcmhzf"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 4
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 26,
+   "end": 43,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "yKCBk2n2EGjIXioFb"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 5
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 52,
+   "end": 78,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "minio.prod.nebulon-int.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 6
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 126,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "sk-ant-api03-kJHuB2dcAnunpU2GysvdCHtDR79P36dH9eoZWMkF8V14Q5kZkufz5f62JybSmSIujzt3op9SIkslE4UBAA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_anthropic_like",
+   "id": 7
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "ines.silva38@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 8
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 29,
+   "start": 84,
+   "end": 95,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Kartal1994&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 9
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 51,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.120.172"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 10
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 3,
+   "start": 32,
+   "end": 72,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x53\\x6f\\x6e\\x6e\\x65\\x31\\x39\\x38\\x37\\x5f",
+    "Sonne1987_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 11
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 4,
+   "start": 21,
+   "end": 35,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.25.207.190"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 12
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 5,
+   "start": 26,
+   "end": 41,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "zvezda=ROCKET95"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 13
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 9,
+   "start": 28,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "pTAkARK+8D+%55VsX0Ou"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 14
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 66,
+   "end": 98,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OmJ2YXlvbVFCVWZvMUFLRHQ=",
+    "ci-bot:bvayomQBUfo1AKDt"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 15
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 55,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "ledger4.nebulon.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 16
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 64,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "pepper-jabłko-deniz-thistle1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 17
+  },
+  {
+   "file": "tests/fixtures/keys.py",
+   "line": 1,
+   "line_end": 17,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIEmJmMgdP/0DL3bHZi1WXxyDXqyfaLNUKDyNnvFa3g8+Hj8YPMnUA2IYrBQCT3",
+    "DSlwQaVtVo8nUeXaxOiRLw7YkeZFuUqCFAYHMrC/gEEAqINQjEFCggzD5TmZ+/XV",
+    "cB3sZDNNgt7HD/lUkg+TyHYB6f0s5JsjFFyTa+OD2/WNPhplpZ+pvMMegdl9jdjL",
+    "zEth3i5HYkZNlj7F1nIz6/xKLdZXjmu55QSzGyaCP3ccgX8dn0IFGtrgaIip/7GI",
+    "vWxsF2jkcU7eLUKcGdYvNIkKpvuV+h8br5DIj8yxmgK6Nr9AXrA7BMB5+EBoR+Oe",
+    "F8kbRjolQjTmCarlpSw1Dx+PfywFf82e6iw0hxxrLNJ7kYYi39TdSnJaG/GPzTDr",
+    "2Z0Kr7jLjf/5p1eSOOtLb87OgDO2MgVF8e0ni4zNYW+iYYE8rVUUw9rA9js4Yyoc",
+    "atAig9N42GvBOXzRelqXfYhbT1P4yLOCD7zZyIjA/1Ff0W7ADf2IRTUiuoJWFGr7",
+    "+Pf6NfCGHWLYyEIb/aJDVFpac5INMvNfy2RHvXqqf6fzdU2hi+ETDjGecSfIICMS",
+    "lD9CZRpcK8HcRyemiDk1RhIL8+SXJA1PLAT0Fdw6+3c8CEy2Y9pz3SsKXMSpuYdo",
+    "AAfsaS3K9K+xrRK0IHzzk/SEn8KPLlnpYKtOXJLXh0HNNwQqlBvdJMKPcO/YCFQG",
+    "or95UG82N521MzO+T5yPyLGVEY3DM/8FAGfGilbrdFGc697HEly19ImyUm7DeYL4",
+    "OhJeH2W8xg3ElEj9FrSq73hjVzYOZkb7N/WuUm+DNbpEz/5DxYhkmKjd6jcAD95Y",
+    "KGq7ujC6HHT0Loh/NpopEP+RuXnfvb6rmmbOwF3ecor4o21o5W6U2BwuShbtTDhT",
+    "3EX+KvMtEWcuE3IM2w109cgLa63sLpDHiLRoxGK20A=="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "py_triple_pem",
+   "id": 18
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 34,
+   "end": 47,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "wald.MOSAIC76"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 19
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 56,
+   "end": 87,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "redis.default.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 20
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "VtUcTeY7QFdTIlUeMmVrPnmM7ubsnspS"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 21
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "T58H9MB63/BCPVTYOSVQB/dGMbFjZUk74g3L7Y5Eov8pJS"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 22
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "4wh05hyjsl4u4a3lhfv5h1k8y19tgjxjopdfcpyg"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_generic40",
+   "id": 23
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 65,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.31.105.94"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 24
+  }
+ ],
+ "decoys": [
+  {
+   "file": "service/src/Secrets.java",
+   "line": 6,
+   "value": "3.24.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 1,
+   "value": "fda59d5439b02b605c0dd251c6cc01bba16406a2953dbf09bf7c287fdb3ba330",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 2,
+   "value": "platform@nebulon.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 8,
+   "value": "api.github.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 24,
+   "value": "85c1e3a2-a75e-4419-8b75-1a47e3c018d5",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 3,
+   "value": "cdd724154114cb8e2eb3bc8f40558b64891050c4b24bdfaa28b3a34b7718a2b0",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "016645f847aca60e2603c1d0540ed6524e040006",
+   "source": "synthetic"
+  }
+ ]
+}

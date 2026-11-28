@@ -1,0 +1,345 @@
+{
+ "repo": "da8fe7e8",
+ "secrets": [
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk_live_RhGjJqLMH5sej4MlFjuG9PMy"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 1
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 3,
+   "start": 32,
+   "end": 116,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x74\\x75\\x6e\\x64\\x72\\x61\\x2d\\x6d\\x61\\x70\\x6c\\x65\\x2d\\x76\\x69\\x6f\\x6c\\x65\\x74\\x38\\x38",
+    "tundra-maple-violet88"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 2
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 4,
+   "start": 21,
+   "end": 33,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.34.103.88"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 3
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 3,
+   "start": 20,
+   "end": 113,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_github_fine",
+   "id": 4
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 5,
+   "start": 48,
+   "end": 59,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "Mosaic1990?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 5
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 2,
+   "start": 18,
+   "end": 71,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "dp.st.prd.A4EZNNu6gUxjoV0bJ5cUXnbuRHQsQHSfnQDOHdnxcDV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_doppler",
+   "id": 6
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 4,
+   "start": 10,
+   "end": 65,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "1y4RsoTgkSARUrnkLAJxb6m5-4852817833679-59022547602-bxox",
+    "xoxb-20674522095-9763387182584-5m6bxJALknrURASkgTosR4y1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_slack_bot",
+   "id": 7
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 5,
+   "start": 22,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "4d6f6e7461c3b161323030395e",
+    "Montaña2009^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 8
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "auc1wHkBMIFtqORikDwQNg29VUSqpo74",
+    "nhp1jUxOZVSgdBEvxQjDAt29IHFdcb74"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 9
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 7,
+   "start": 32,
+   "end": 84,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "QUl6YVNqdjNDS2NIN19LNTg0R21rSGJtWlpfdmE5c2J5OTUycDRt",
+    "AIzaSjv3CKcH7_K584GmkHbmZZ_va9sby952p4m"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_google",
+   "id": 10
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 61,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "jabłko-sakura-sakura-violet77\\u0040x",
+    "jabłko-sakura-sakura-violet77@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 11
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 169,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0067\\u0069\\u0074\\u0068\\u0075\\u0062\\u005f\\u0070\\u0061\\u0074\\u005f\\u004c9pThEt8TeZKYMUYAa9ysA_SMtJbfNms2Mhp0IxrOYvP4l0Ch6rQ85E18dRSZPvpAomzzZCraz3NJeBnRg",
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_github_fine",
+   "id": 12
+  },
+  {
+   "file": "src/jwt_signer.py",
+   "line": 1,
+   "line_end": 12,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIElM8A2ukDtWQpHB0PTOCy4lhdRiP7SoCVd/LctT26LY5TMBgflhZe08eSLPWv",
+    "AkgD31NfYrDggaH1f1ts1HkgXwALyOhtbG8kxMSbiPxiZ/YAQAgZgoJu1mI3pgKF",
+    "hOLCNj8ZwVugKxxWIkZAkHtXxywfCp0gWb3DKoawEWWc9lfVKol10Xj9J7V89TA5",
+    "2mqrKHwyKxTiv7kvJbIdwr05zzJqxKy/qF+GULNzHxzj+NLbhXABXn6oRIVuTqwL",
+    "9DaCVFD9PzFQ3NN1of305Ko+i6UxH3xpTcd0o7oW9nbm7SLpSQEOT6wY5ZC8igX4",
+    "tlhMIcPZ9oqgXL6jgT7XCojYMJZNP0kegSiWDuWszvjevrTkhcXnVMJIOy4PPlQS",
+    "r/WIlr6AInhQrzS564BvveFro14sRoQNLy4qX1AOb8BKDGsyAr4JnXkFbst5v5Qh",
+    "YdxPlVDYs66ay1WU7b9GMrHexvSF29CJucPkFDpRT2XsCya0JZZ1se5wDcm5t9vx",
+    "4/DjqR3CZTWjF2EsDdtoHE/2uz/FJWsyW8pAAXOGsbmZZrgdrYLRyjzVsHZMN0Iv",
+    "vyhsdtnbYPFu8wIqSfEYTXYc0zg7DFmZlto="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "py_triple_pem",
+   "id": 13
+  }
+ ],
+ "decoys": [
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "03f740b7-a045-4641-98bd-7eb3a8232f5e",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-Ev2q3L7M89cb1q+TUgDqNbkKEirSzK71aSW6GjWE24M8dNkh7j/Ogf+jjWX79vZw617QG92dh6S6qQD7Bz+Afw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-epMfwy35jLGV9UPVJr9RSF/ab+/WodN08GBspbKEfmG5Hl9+d499UaRVexO4rbUAdVNKhFQedFyfXYkXRBAASQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-dIePbEjl8zcIZRI47eJbes9lH0b1bFvfHKx7GXe7UIhCpNVW5MjSbtJFoY2HO8GPlwUTaDEKc+z8Nsa3m8UNsA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-7WFiLKxdkacp6YPh8iVMrRTutpV8XrAC0UhcQbKJIlr23U33zxHNpY97Qz2x4UKDMbapDsfLu9zKkH18S9qKJQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "94d80e9",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "dcad8f3b4bd1",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "6643de9",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "fc70c90f9161",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "d1693a06b59908fdf1589e0c2c7961d060a9f349",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "5e0d10c0-cf7b-441e-a7a4-0c5481c07a28",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "0.0.0.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "sts.amazonaws.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "5542f2fdbef2147a9935933ce20ba2620579868f06a02b712bcecbec5f67af83",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/kafka_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  }
+ ]
+}

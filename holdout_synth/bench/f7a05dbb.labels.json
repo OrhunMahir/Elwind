@@ -1,0 +1,654 @@
+{
+ "repo": "f7a05dbb",
+ "secrets": [
+  {
+   "file": "lib/vendor_api.py",
+   "line": 4,
+   "start": 10,
+   "end": 47,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "XyzOoZRMjDzNcWZVb2gqISrKDfSGpkOUh4_fh",
+    "hf_4hUOkpGSfDKrSIqg2bVZWcNzDjMRZoOzyX"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_huggingface",
+   "id": 1
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 5,
+   "start": 22,
+   "end": 52,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "6d6561646f772d484152424f523337",
+    "meadow-HARBOR37"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 2
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "wRoMFaezzF8vCFtosbOnyNLyzXLslSun",
+    "jEbZSnrmmS8iPSgbfoBalAYlmKYfyFha"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 3
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 7,
+   "start": 32,
+   "end": 140,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "cHlwaS1BZ0VJY0hsd2FTNXZjbWNJcDhTTHVTbE9uZThWTXRYNjE0UlJrUHZEVVd3bEdSU0hqT3NKQml3aGY3QzBJRXM3RVpxQWwyQ3hmQnA=",
+    "pypi-AgEIcHlwaS5vcmcIp8SLuSlOne8VMtX614RRkPvDUWwlGRSHjOsJBiwhf7C0IEs7EZqAl2CxfBp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_pypi",
+   "id": 4
+  },
+  {
+   "file": "Settings.toml",
+   "line": 5,
+   "start": 19,
+   "end": 42,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "falcon-saffron-pepper53"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_dsn_pw",
+   "id": 5
+  },
+  {
+   "file": "Settings.toml",
+   "line": 5,
+   "start": 43,
+   "end": 68,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "sftp-stg-09.brixmont.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_host",
+   "id": 6
+  },
+  {
+   "file": "Settings.toml",
+   "line": 7,
+   "start": 22,
+   "end": 62,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_PZdnZbpiMxttCeB84Af0jasFwzbqxKDMQaSH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_npm",
+   "id": 7
+  },
+  {
+   "file": "config/app.env",
+   "line": 3,
+   "start": 8,
+   "end": 37,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "etl.default.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 8
+  },
+  {
+   "file": "config/app.env",
+   "line": 4,
+   "start": 12,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Montaña1979%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 9
+  },
+  {
+   "file": "config/app.env",
+   "line": 5,
+   "start": 11,
+   "end": 25,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.111.205.196"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 10
+  },
+  {
+   "file": "config/app.env",
+   "line": 6,
+   "start": 12,
+   "end": 52,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "cp22bja0etlpktnx37bqkqps09yikey8qt03t2di"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_generic40",
+   "id": 11
+  },
+  {
+   "file": "config/app.env",
+   "line": 11,
+   "start": 19,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "90227003aae5fddcb403276d68cc2513"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sentry_dsn",
+   "id": 12
+  },
+  {
+   "file": "native/auth.c",
+   "line": 3,
+   "start": 32,
+   "end": 120,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x73\\x6f\\x6e\\x6e\\x65\\x2d\\x74\\x68\\x69\\x73\\x74\\x6c\\x65\\x2d\\x63\\x61\\x6e\\x79\\x6f\\x6e\\x37\\x37",
+    "sonne-thistle-canyon77"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 13
+  },
+  {
+   "file": "native/auth.c",
+   "line": 4,
+   "start": 21,
+   "end": 34,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "100.80.252.77"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 14
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 67,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "j0R*XFZQ5rG0HBYD-8"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 15
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 55,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "217.230.198.161"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 16
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 51,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "ldap-uat-04.brixmont.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 17
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 21,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Inês Kaya"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 18
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 23,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "ines.kaya@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 19
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 43,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+34 680 853 228"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 20
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 3,
+   "start": 11,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_L8cK6GI1jW73ZxQ0r8OJ9duP3p9lSk9HyqvM"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_github_pat",
+   "id": 21
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 4,
+   "start": 20,
+   "end": 34,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "harbor%NOMAD76"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 22
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 7,
+   "start": 21,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "6Ewjw7U_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 23
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 7,
+   "start": 38,
+   "end": 66,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "crm-uat-09.brixmont.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 24
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAYWHULT5LWFV3VF4Q"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 25
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "FEwdZ6+lY/AoyPqw2E1wYX8pc/LVhoQNtHr/YbHe"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 26
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 5,
+   "start": 18,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "tundra-cobalt-güneş48"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 27
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.133.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 28
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Tundra2025%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 29
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 64,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "kafka.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 30
+  }
+ ],
+ "decoys": [
+  {
+   "file": "lib/vendor_api.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 7,
+   "value": "cadec61d-855f-49c7-9f33-c4f2ab550b8b",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 8,
+   "value": "a18b7b31861559df04707566980d6526673e9e47",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 9,
+   "value": "process.env.STRIPE_KEY",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 10,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "208.67.222.222",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.brixmont.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@brixmont.de",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 1,
+   "value": "d56c912119e4512077ec5bc6b298bfea823f1b24c4a3016aa01292b5e1d7fc92",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 2,
+   "value": "platform@brixmont.tech",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker/api.Dockerfile",
+   "line": 8,
+   "value": "api.github.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 2,
+   "value": "ami-0411ceb47263bca15",
+   "source": "synthetic"
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-wUT5YjvnQuSWOyhNVzljm7kMpdEMwiJ4dXE5PUfO0Ai3R9wQxcJ60BnzGCp/W8fdrZKPwld01pRm9ERcHKVPSg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-WLtVXiPVJG8egGG+TH3VdmCB6gY3aR4rQCB98efvgCP+M2byT1w/QswcsgzjISB65yoCIMWmQy5NFEpQJLZ91A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-t3v6QaVsH/t3Rrk0hX6B4qizABB0zQrfhRir2mGLuyFTXSTTPWPG7Yh9vL5UemAdvw9bIBJXMm2htKTKP1OX2Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-hzTsij14xoIj878Pdps17UnilOGvQtApPGj1ZDZsUAuTmVz2ulkLIqpafo9YDhYlAJHB85O4vJQQeuCw2MuZ3A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "3d8b69e6a3bb0f40cff2771711e0f074229d3cd0",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "3fc40376e8fc",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "0ab7ac0d5db2",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "81c087f596d65ea78414283aceb7418ec8844535",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "12ddd78d6765",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "5a685bc3aea7",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 8,
+   "value": "9b888692-667c-4f5d-b82a-aeb4459cc113",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "$(cat /run/secrets/pg_pw)",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "cdn.jsdelivr.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "0f77cf615246806c173f40eb7f1a33c040790ff25189d6c14ea32d4a06bf6420",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/vault_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  }
+ ]
+}

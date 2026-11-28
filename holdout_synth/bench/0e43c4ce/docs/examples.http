@@ -1,0 +1,8 @@
+### list invoices
+GET https://nexus-uat-09.saffronbay.internal/v2/invoices
+X-Api-Key: dp.st.prd.5zdVOTAZVcVbr7MWe7XUpxe2ifIFcK6NmqoKsuDyBgm
+
+### refresh
+POST https://nexus-uat-09.saffronbay.internal/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyNjY4Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc3MTU1ODc0fQ.1Ur4bxNkk2PuhrkrciMm9hEsMxjlIEpx9S29GQInil2
+Accept: application/json

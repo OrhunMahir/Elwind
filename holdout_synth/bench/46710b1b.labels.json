@@ -1,0 +1,330 @@
+{
+ "repo": "46710b1b",
+ "secrets": [
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_8RBjNrRIp40L0mA3gM7IWt68wTxRXlwWjy"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 1
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "emre.dubois@yahoo.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 2
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 82,
+   "end": 98,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "glacier.CANYON89"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 3
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "10.104.56.148"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 4
+  },
+  {
+   "file": "setup.cfg",
+   "line": 2,
+   "start": 7,
+   "end": 34,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "nexus.prod.petrafin-int.net"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 5
+  },
+  {
+   "file": "setup.cfg",
+   "line": 4,
+   "start": 11,
+   "end": 25,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "violet%EMBER25"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 6
+  },
+  {
+   "file": "setup.cfg",
+   "line": 8,
+   "start": 18,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "2IorY8ZcM7sn+l#ze%xt"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 7
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 4,
+   "start": 73,
+   "end": 101,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "VlFzQitAKklsa0V1YjJNODVUKjE=",
+    "VQsB+@*IlkEub2M85T*1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 8
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "sk-proj-",
+    "I-MYQ_ox",
+    "sAsiqb5L",
+    "3m7pISx4",
+    "mlq3BtOc",
+    "KDnG--_P",
+    "XhPzNmi9",
+    "sk-proj-I-MYQ_oxsAsiqb5L3m7pISx4mlq3BtOcKDnG--_PXhPzNmi9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_openai",
+   "id": 9
+  },
+  {
+   "file": "ops/feature-config.json",
+   "line": 4,
+   "start": 36,
+   "end": 47,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "10.162.38.7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_ip",
+   "id": 10
+  },
+  {
+   "file": "ops/feature-config.json",
+   "line": 4,
+   "start": 61,
+   "end": 70,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Ffu4EsAG#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pw",
+   "id": 11
+  },
+  {
+   "file": "ops/feature-config.json",
+   "line": 4,
+   "start": 94,
+   "end": 188,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hvs.vg4vy9zcuIBS65SnDgjDsYj-6dvDg_6MSitVs5jEF23f1RSrYUbj23MVYr_vc2kSmoryIhS6MFHQb8AdlG3XcRk9nE"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_vault",
+   "id": 12
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 9,
+   "start": 81,
+   "end": 169,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "aFmBPUeDDvlN0Q2jDzPYpjfV3mO/Qq8eZqNVQDl4IJzK3Ey+WmoF3KsgDsXlZYGW1m4Icyew4m9cDuTiXay1lw=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 13
+  }
+ ],
+ "decoys": [
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "146a9581-6daa-4d85-979b-3c679233067e",
+   "source": "synthetic"
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 6,
+   "value": "8.11.26",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 12,
+   "value": "6b34621e-1af3-494a-a164-fd93ddc253a5",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-S3qocY8Z+rFXjP3LXx8/hsYerLppsq8GOFsqL+1juZ+Gh1zjb83ejVWgx24FqYe6wwNsQIJ+8B+VWut3f/+aqQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-sXxSJbuEhiT/MM68z2VreOr8aZFUHvqO1p7v80YLt0yqy8zZrZt25I2k6iw9/dUw//BlQCEjIOA3QzDO1Tpjvw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-PnOz9rypRaxTkEdMDamquUQo3YmbQku0w5WG3iDpg8TKfxl/VX/FxShYEfE52r2aCqqNmD/gC83sUwyaZcJ7vQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-OSozv8l0YZxrtbmvFHFhQbQRpw70hUTAV18lQF1euem0KlIZ/WOjDUAXn/nayNCiMt7aT18bQFSZKopGq9bpMw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "27b6f8f449f6",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "3fa6c03002a1",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "8a0f6ed8568e00fc817809fed022bf9407c80ed6",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "40537cea2be474cb8af3afb50b0352b8ba1cb83e",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "6daa451",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "eabb94dd-cc4c-4569-b22b-52628262edcc",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "169.254.169.254",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "quay.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "3a506804e5ab251450be0b067b59d98605898dab6edd9cec33714fc8327f892d",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/auth_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "your-api-key-here",
+   "source": "synthetic"
+  }
+ ]
+}

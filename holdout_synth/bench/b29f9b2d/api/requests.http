@@ -1,0 +1,8 @@
+### list invoices
+GET https://rabbit.default.svc.cluster.local/v2/invoices
+X-Api-Key: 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
+
+### refresh
+POST https://rabbit.default.svc.cluster.local/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNDA0OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ2MzY3NTg1fQ.g6kgrX3lLqY0vo6JBIoKAdlHbuimSHXv00Fs48aNmWp
+Accept: application/json

@@ -1,0 +1,289 @@
+{
+ "repo": "aca9f74c",
+ "secrets": [
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 5,
+   "start": 26,
+   "end": 39,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.19.57.100"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 1
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 6,
+   "start": 46,
+   "end": 78,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczppWGxlIz1yY0dVNGpzI25U",
+    "metrics:iXle#=rcGU4js#nT"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 2
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TP6LRW1J7/BXZ2NCBGOI3/29MrWPxFoMZMLdOY20XaaHsy"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 3
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 12,
+   "start": 33,
+   "end": 86,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "dp.st.prd.LKqpR0ZJqkqdff5bLJC3ctufLOuBmloUpMztPIE5Kb5"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_doppler",
+   "id": 4
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 13,
+   "start": 52,
+   "end": 64,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "10.59.149.31"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 5
+  },
+  {
+   "file": "config/app.env",
+   "line": 3,
+   "start": 8,
+   "end": 28,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "pg3.copperline.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 6
+  },
+  {
+   "file": "config/app.env",
+   "line": 4,
+   "start": 10,
+   "end": 26,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "rQsMNuWMAtyx*uMD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 7
+  },
+  {
+   "file": "config/app.env",
+   "line": 5,
+   "start": 11,
+   "end": 22,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.236.39.9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 8
+  },
+  {
+   "file": "config/app.env",
+   "line": 6,
+   "start": 12,
+   "end": 52,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "npm_XLGpmP9UdWudBRcRedmsK5qKdSf7glwyqT83"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_npm",
+   "id": 9
+  },
+  {
+   "file": "config/app.env",
+   "line": 11,
+   "start": 19,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "62befd4715895ca1e2c7ef08867402c6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sentry_dsn",
+   "id": 10
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 56,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "dIVdata\\u0021eLTLMJsq1I3\\u0040x",
+    "dIVdata!eLTLMJsq1I3@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 11
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 116,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0035\\u0071\\u006d\\u006a\\u0073\\u0066\\u0068\\u0072\\u0061\\u0079\\u0063\\u0074m5fsfwj1qt33kazfccofh6qfy6p5",
+    "5qmjsfhrayctm5fsfwj1qt33kazfccofh6qfy6p5"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_generic40",
+   "id": 12
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 95,
+   "end": 106,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Sakura2015."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 13
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 23,
+   "end": 54,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "sftp-stg-03.copperline.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 14
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 9,
+   "start": 83,
+   "end": 171,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "4QeVScbMM7DW00uFEjeKBoe+/JolvjRM1ef9/h4h+qHyqedmo/bWyoSei8P8aVzjZLROCVJ1VSCcgog1OVM6Hw=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 15
+  }
+ ],
+ "decoys": [
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 8,
+   "value": "1.1.1.1",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 10,
+   "value": "8574631061d7bdbb084ec4a61be448cd56d4f965",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 7,
+   "value": "91f78558-cc29-46b5-b6ad-c04c0307d84c",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 8,
+   "value": "c79ebfa56f1027ec737d98d99237808ab56bc39e",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 9,
+   "value": "$(cat /run/secrets/pg_pw)",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 10,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "671224f0-6671-4d5d-bfc1-e57a522c0d1d",
+   "source": "synthetic"
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 12,
+   "value": "342ec5af-426a-43c4-99be-73b61c0cc990",
+   "source": "synthetic"
+  }
+ ]
+}

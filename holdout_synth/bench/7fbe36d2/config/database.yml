@@ -1,0 +1,5 @@
+production:
+  adapter: postgresql
+  host: ldap-prod-09.lumenvale.priv
+  password: "TW6k96vJE!"
+  # fallback: <%= ENV['DATABASE_PASSWORD'] %>

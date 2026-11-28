@@ -1,0 +1,5 @@
+production:
+  adapter: postgresql
+  host: auth.data.svc.cluster.local
+  password: "EYo0E8si!"
+  # fallback: <%= ENV['DATABASE_PASSWORD'] %>

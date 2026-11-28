@@ -1,0 +1,6 @@
+{
+  "name": "fjordline",
+  "version": "8.29.10",
+  "configYaml": "database:\n  host: 192.168.230.17\n  password: KRLYuL*\nexporter:\n  api_key: key-1a76d9137083a873e7721fd9d32b513c\n",
+  "replicas": 4
+}

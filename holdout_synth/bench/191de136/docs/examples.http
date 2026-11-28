@@ -1,0 +1,8 @@
+### list invoices
+GET https://pg-fra-09.silvermoss.corp/v2/invoices
+X-Api-Key: lanffNzwVmifFrwgSO3E1Nt3nBvgRiDf
+
+### refresh
+POST https://pg-fra-09.silvermoss.corp/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ODk2MSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3NjA3MDAyOTR9.WQ1SHkhzF0brv-uX_HZrn7iCHRM0pmVWj5H5grS3bTi
+Accept: application/json

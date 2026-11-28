@@ -1,0 +1,6 @@
+2026-11-27T01:36:14Z INFO login ok user=can.petrov@gmail.com src=10.48.217.73 request_id=9ec203f0-0277-42ad-964b-01200427908a
+2026-11-27T05:36:38Z INFO login ok user=youssef.patel7@web.de src=192.168.225.36 request_id=6c827efc-fc92-4f04-94fc-22096b0f09c6
+2026-11-27T08:53:46Z INFO GET /health 200 71ms trace=af8cf7846f5a2f34e711cd4f11389935 request_id=273d9380-33ae-480e-88dc-3a592f9d962b
+2026-11-27T02:14:24Z INFO GET /health 200 32ms trace=6c2945746aa22c76e62d64d13f46ab38 request_id=1f8f1af4-41f9-4444-b152-59d3e8b3cfa7
+2026-11-27T16:25:24Z INFO login ok user=lucia.lefevre49@gmx.at src=100.108.90.183 request_id=75c77e8e-359b-41fe-ac66-c6be0af68377
+2026-11-27T15:24:11Z INFO GET /health 200 87ms trace=6d227b472e1a6d467f84a51537c1e915 request_id=bd2e79a1-a2b9-4905-824c-22a6a5b45fa1

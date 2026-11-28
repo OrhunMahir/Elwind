@@ -1,0 +1,696 @@
+{
+ "repo": "f6cf272c",
+ "secrets": [
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 5,
+   "start": 26,
+   "end": 39,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.231.49.252"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 1
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 6,
+   "start": 46,
+   "end": 86,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczplbWJlci1nbGFjaWVyLXR1bmRyYTI0",
+    "metrics:ember-glacier-tundra24"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 2
+  },
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_3xWsvmvXZiDFtRWaqSh4L2gSwy9xU2AkYaf4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_github_pat",
+   "id": 3
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcQN-9q0EWqkjWzu5W0ldjQ1n2IMrYF33SQ9Oh-2_kQBYL0oitys_NvL4Eibo7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 4
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 1,
+   "start": 34,
+   "end": 54,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "lQ^v*fq1^!rwbW*5kypW"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_create_user",
+   "id": 5
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 2,
+   "start": 39,
+   "end": 47,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "oHQMyF7."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_identified_by",
+   "id": 6
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 4,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Selin Tanaka"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 7
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 20,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "selin.tanaka62@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 8
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 45,
+   "end": 60,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 697 556 763"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 9
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 64,
+   "end": 88,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ES6826686360800493983177"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 10
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 4,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Youssef Patel"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 11
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 21,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "youssef.patel@hotmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 12
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 50,
+   "end": 66,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-1495-5421"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 13
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 70,
+   "end": 98,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL80944088101583433811053595"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 14
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 4,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Ayşe Öztürk"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 15
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 19,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ayse.ozturk26@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 16
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 43,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 658 911 254"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 17
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 62,
+   "end": 86,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ES4647211348052036432462"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 18
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 4,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Bruno Yılmaz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 19
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 20,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "bruno.yilmaz@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 20
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 46,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 631 753 497"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 21
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 65,
+   "end": 92,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT6718637995604261820532226"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 22
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 4,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Mehmet Şahin"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 23
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 20,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "mehmet.sahin69@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 24
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 45,
+   "end": 60,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 618 923 217"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 25
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 64,
+   "end": 82,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "NL1928485537094614"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 26
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 70,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "AIzarcHQXu2zHw03BUM4HsCaKhxAm5bKds5QKOg"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_google",
+   "id": 27
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "arjun.okafor@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 28
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 84,
+   "end": 98,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "BHEVMYv#xNab-4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 29
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 51,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.230.234"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 30
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 8,
+   "start": 12,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "SXhMeVRhPw==",
+    "IxLyTa?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 31
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 11,
+   "start": 18,
+   "end": 58,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_7Bf7bHvgFInmTUVnb8F1yIO3x2FwdjbRVLmV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_github_pat",
+   "id": 32
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 95,
+   "end": 119,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OkVtYmVyMjAxNS4=",
+    "ci-bot:Ember2015."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 33
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 84,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "es-stg.f0ff209f1090.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 34
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Güneş1981&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 35
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 4,
+   "start": 73,
+   "end": 93,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "ZFRMQl85eE52JWlNdXc=",
+    "dTLB_9xNv%iMuw"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 36
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "sk_live_",
+    "4SbO4wDf",
+    "xkIUwZlm",
+    "vcGjyKqV",
+    "sk_live_4SbO4wDfxkIUwZlmvcGjyKqV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_stripe",
+   "id": 37
+  }
+ ],
+ "decoys": [
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 8,
+   "value": "8.8.8.8",
+   "source": "synthetic"
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 24,
+   "value": "7c0fae74-08dc-49ab-83d4-aa43e0be6566",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 5,
+   "value": "8fde9283-45c4-47a5-a9a1-4e9d0d706035",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 6,
+   "value": "1.29.4",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-akKWNnq0U5mPrWXDeIUcCzJr+xhvARz+Ji0lO7Uenk2C3kKETU9UZV7FPYrj6wZFkF9+plWAh2UFoysXmh+ozg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-fk/zw/c4crdFNQ0vrce/ywFbc2/rKDDiKaipylHLGO861idiCVIRU4xsIZP/+JI5c/7cO9Nu/F4nTDcAjqE+mQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-blT1wLBWDNgH6vD6OIwHdXKLzfR2gHYNJncaZp6K1/T8fLJjbZ/IfCNIINavQDR7dov/JBny+g6khBy8vX409g==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-fOSu6XroZRjr12kBGtNR57GuOcsgkrLSr1ftOw7R61BXOC4ahIUE6bElFyPUrbhfAYc+sJthtdP/yhXgNOH5LA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "7bf5175",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "27425dc1b4b0",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "3d34fe5",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "1b8b8586-9651-4186-8e63-3acec9be83fb",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "%(SMTP_PASS)s",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "10.0.0.0/8",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "f125e968048e3b0708be7a3f250edf51160c04e6230df0482ee2e4de1f51538e",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/sftp_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "your-api-key-here",
+   "source": "synthetic"
+  }
+ ]
+}

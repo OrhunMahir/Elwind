@@ -1,0 +1,290 @@
+{
+ "repo": "798f5cfb",
+ "secrets": [
+  {
+   "file": "cmd/worker/main.go",
+   "line": 5,
+   "start": 31,
+   "end": 43,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "43WzdcCso%40",
+    "43WzdcCso@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 1
+  },
+  {
+   "file": "cmd/worker/main.go",
+   "line": 5,
+   "start": 44,
+   "end": 58,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.32.169"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 2
+  },
+  {
+   "file": "cmd/worker/main.go",
+   "line": 6,
+   "start": 20,
+   "end": 115,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "sk-ant-api03--r8yshgfFEbzs7PKkMWEz9MxvH7E0UrDwvZG9mDL3pwKfpKVRwmrK9o60r6d9wGRD5W_7lwZ3KN5LE35AA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_anthropic_like",
+   "id": 3
+  },
+  {
+   "file": "src/orbiq/settings.py",
+   "line": 4,
+   "start": 10,
+   "end": 21,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Pepper1980."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_zugang",
+   "id": 4
+  },
+  {
+   "file": "src/orbiq/settings.py",
+   "line": 5,
+   "start": 7,
+   "end": 11,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "Glac",
+    "ier2",
+    "010_",
+    "Glacier2010_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 5
+  },
+  {
+   "file": "src/orbiq/settings.py",
+   "line": 9,
+   "start": 16,
+   "end": 56,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_VMhEEjl2CQ5EbrftO701lmP1hRQRDibxW8PO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_npm",
+   "id": 6
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 5,
+   "start": 26,
+   "end": 53,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "wald-violet-zvezda-sakura12"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 7
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 9,
+   "start": 28,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zvezda1993*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 8
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 34,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Falcon1972-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 9
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 54,
+   "end": 86,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "nexus.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 10
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "5MGmPqlNMFqfX4NMW3EHcawpKF3jSe6K"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 11
+  },
+  {
+   "file": "config/app.env",
+   "line": 3,
+   "start": 8,
+   "end": 37,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "harbor.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 12
+  },
+  {
+   "file": "config/app.env",
+   "line": 4,
+   "start": 10,
+   "end": 26,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "cobalt?GLACIER42"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 13
+  },
+  {
+   "file": "config/app.env",
+   "line": 5,
+   "start": 11,
+   "end": 24,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.24.189.162"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 14
+  },
+  {
+   "file": "config/app.env",
+   "line": 6,
+   "start": 12,
+   "end": 119,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_stripe",
+   "id": 15
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/orbiq/settings.py",
+   "line": 10,
+   "value": "f88f6728298d1deb6d211c9773034e919fde15abeb052c98bff930c58afa18a6",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/orbiq/settings.py",
+   "line": 11,
+   "value": "6dace3ca-de0a-4d3d-9480-2cdc5588c827",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 3,
+   "value": "5bc42211860b205d024e54c7b3141e5ff6d1dda5d827eda8c9c93b8d75d223de",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 7,
+   "value": "a0853002-1911-41e9-ba2d-cb6af65ccb04",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 8,
+   "value": "15352de57bbf3f998dadb73a490aeca45c950d46",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 9,
+   "value": "os.environ['API_KEY']",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 10,
+   "value": "changeme-in-prod",
+   "source": "synthetic"
+  }
+ ]
+}

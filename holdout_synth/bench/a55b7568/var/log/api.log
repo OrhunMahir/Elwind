@@ -1,0 +1,6 @@
+2026-11-27T00:00:22Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NzIxOCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzM5MDk0MzczfQ.PmMPRPWPPDBvFbYYr8X4yYMTGXHtuKmN5mXXgK4EnkW'} request_id=4bfab892-90fe-4b40-833b-ccde1b450dbe
+2026-11-27T14:57:09Z WARN retry connect amqp://worker:2zkd75E%2B@auth.ams.copperline-int.tech/ attempt=3
+2026-11-27T16:20:23Z WARN retry connect amqp://worker:saffron%5ETHISTLE93@keycloak.prod.copperline-int.io/ attempt=3
+2026-11-27T12:08:29Z INFO GET /health 200 76ms trace=eb53ae91a45e357939059e18ab738457 request_id=36cd7be1-26f7-466f-b66e-cd54b9cb8933
+2026-11-27T22:16:15Z INFO GET /health 200 23ms trace=b9db8087fb549eaadd9f279ae364a417 request_id=ba3a659e-102e-47d1-ac42-a101c444a19c
+2026-11-27T11:48:46Z INFO GET /health 200 5ms trace=b4ce864dcbb1eca5c03ef8b1daef90b0 request_id=083f0cf6-faf5-423f-a517-cbb8c8e3e577

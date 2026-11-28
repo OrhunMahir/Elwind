@@ -1,0 +1,10 @@
+2026-11-27T03:25:50Z INFO GET /health 200 85ms trace=65415c18c0a6ea0e456f7dbcb7bf0906 request_id=2e1d65e6-a0b8-4796-9878-c8b3b1b2bfc6
+2026-11-27T23:41:34Z INFO login ok user=dmitri.berg26@gmx.at src=100.115.184.17 request_id=c84d92c5-5cd1-4cf8-82c4-a2f9f60c084d
+2026-11-27T12:02:17Z INFO login ok user=arjun.bianchi@hotmail.com src=192.168.161.47 request_id=afa7d385-1710-423c-a423-05f83d6abcef
+2026-11-27T20:46:17Z WARN retry connect amqp://worker:sakura-sakura-cobalt-rocket73@es.ams.orbiq-int.io/ attempt=3
+2026-11-27T06:17:59Z INFO GET /health 200 87ms trace=a2078f6e66060d7fd3a41e0104c213d9 request_id=47423a00-a6dc-4c86-a385-aa995eab3f0a
+2026-11-27T15:20:32Z INFO GET /health 200 52ms trace=2d4e989305e9824818a1ecb4e8c354b9 request_id=20bef736-42ad-49c4-acda-85aa611ed808
+2026-11-27T19:46:17Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MTEyIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3Mzk1NTgwMzF9.6TNOi0rlXolbpqf2w3GuZS09ow7kpqbl-_IhLAPChtI'} request_id=b2999b0f-3030-4711-877f-48dd801fd603
+2026-11-27T04:06:29Z INFO GET /health 200 37ms trace=e87fb3ec46d415a3cebf8279642887e3 request_id=8dafd701-520c-463d-b99b-1df944d3d79f
+2026-11-27T10:46:00Z INFO GET /health 200 86ms trace=983cbc23f33269f66b5d5bb2837ef517 request_id=20af3d11-ba98-40c3-ba32-49b57690a14e
+2026-11-27T14:35:51Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5MjY2NiIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MTczNzg3OTR9.N3MsP9GQH_sm-MEm2T-sx2mZ51VH0OaMWE6CoHCGjk1'} request_id=f0b4fdbb-49a8-45d6-bee8-efe4cbf5c207

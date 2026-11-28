@@ -1,0 +1,300 @@
+{
+ "repo": "33e7263b",
+ "secrets": [
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 78,
+   "end": 101,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "rocket-thistle-falcon47"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 1
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 8,
+   "start": 23,
+   "end": 42,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "es-ams-01.orbiq.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 2
+  },
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 9,
+   "start": 78,
+   "end": 166,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "40/dKNmWXKhGlZqMk4gK0NweM0GGfMADJHLE8k+sGPYKsLxOCidZK8zxT+IGlVfgry0E8VVsL2OSP/o3c9EX7Q=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 3
+  },
+  {
+   "file": "deploy/id_ed25519",
+   "line": 1,
+   "line_end": 31,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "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",
+    "jEKaNKDrLLSqTs/aUMc2v1mUMSHj31jbng=="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 4
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 42,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "heYNNu!TCP5ZZ2Qq"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 5
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "IMTFBR0sr_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 6
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 43,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "es-prod-07.orbiq.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 7
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.DIa13IjoZOCpghWrmbIPD0I-6KvySOaM06LPWS5Of9pldOzOFKq3RCYR3LIH_6sLkUqjsJJkJPikMIakmDVffer5Zt"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 8
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "Q+hLy+B89xOexhpSjHmdYZ4jSU0QGZ4qr2ligfSCH7s="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 9
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 2,
+   "start": 12,
+   "end": 32,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "es-ams-08.orbiq.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 10
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 3,
+   "start": 11,
+   "end": 37,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "glpat-D3w-y9hr3Ff799ahVsxh"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_gitlab",
+   "id": 11
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 7,
+   "start": 22,
+   "end": 162,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MDcxIiwicm9sZSI6InN2YyIsImlhdCI6MTcwNTgwNjg4Nn0.UCSKtg2kk455NUBcHaOWLoOdzuOUIZvsPHqvkXKEhGm"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 12
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/Api/appsettings.json",
+   "line": 12,
+   "value": "2623c9d8-29d1-4ca9-8fa9-75ddef0d686b",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/id_ed25519.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAIa73bEQFTLji0GlrE9YLaOw84003TnPVnkOgPCzMeu9z",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 2,
+   "value": "MIIEPxoo6fTqgmqQ76aJMddX2bltwnc+WfX3EWWbWiEGdIHsikbfFw/UNSNaOd8P",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 3,
+   "value": "NFKBFW2KrOE06nYKraHYbGs6nShH8VtfhzRkKhEJT9zAMzx4Qapkk/6mwjee7zMP",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 4,
+   "value": "QmHwNj4+SlSN3bfYV9vNcIQ7eljUyT2L+idNWoZp5+FLN1dtJtuvLRLEwodgaWS2",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 5,
+   "value": "EW9R51Jv3LpKVZ0S6wm0iPT3N9fc+u+nlzm6cO8Hf1VDY6TqnuKFs7w0YsFdKHw4",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 6,
+   "value": "awGTjOdCpSQR8cLy6qdfMGr3YVrtbiOiARGbJZjiR/GllQuolSpPpqmK4k5OcTrv",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 7,
+   "value": "RqRgEKKJeuxkPcctmGZwBdw4hTBwnGANavx89pRwj14zAYKQLeJoaWfNNuS1GkSi",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 8,
+   "value": "64NWWrOZMzfyW5lnORMAH7J39DtQNeSdAVZ3oVS3+zn45XTkp6UFbIdc7djo5qsI",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 9,
+   "value": "Lz44qdZmwyGz/7ZRI0JXK8XiIhuPjgHmo4BjFRrLAQyc5skb+jjP+naaqEvU6lS+",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 10,
+   "value": "3DfjVIIvZnjY5pnktdg6lBK4afwg8d7RhTbXqnYeKIpfKkVlsA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "c99ebb494e15ffcb4c7cfc1ad9b3b6761df8ec87bfba46936697b3b02da5d2c5",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  }
+ ]
+}

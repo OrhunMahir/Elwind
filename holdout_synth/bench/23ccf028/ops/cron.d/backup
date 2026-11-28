@@ -1,0 +1,3 @@
+# m h dom mon dow command
+15 3 * * * root curl -s -u backup:orchid*MOSAIC94 https://mysql.dev.lumenvale-int.eu/trigger >/dev/null
+*/5 * * * * app /usr/local/bin/heartbeat --key=rtaBfPRQO3je3L3w0uJvOS8uuFnOBX1S

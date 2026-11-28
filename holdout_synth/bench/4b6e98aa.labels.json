@@ -1,0 +1,418 @@
+{
+ "repo": "4b6e98aa",
+ "secrets": [
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAL7LUVVSFUUTX4YQZ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 1
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "KkbV6VxmSH2/cOCROYNe6bKsJ1ZT2SrQtpH+ydFp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 2
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 5,
+   "start": 18,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "HpYl!HjCcXL^!al@Wj0m"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 3
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.233.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 4
+  },
+  {
+   "file": ".npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_Qp1ZcSNuinDEQYN5YblfHBLyi9NUXPUv2wTz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_npm",
+   "id": 5
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcObcmW9o2NyeURY1JMBAztwDvBpcXR7zCmDMCqDwl8RvyeU9l5gAA27AE7vf_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 6
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TN6OSRD82/BU5M86Q6GUS/bbvmoprOOEKI2N44uYGWPW8t"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 7
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 127,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "hvs.owQIf_b-szCJOOV3h3nd0eLzkWWQUMJJWoQYIib3ryACqONbtV7xwUjIIJsHkDumgE5IRg_qVbP9JlS2gJ6qmzzJ70"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_vault",
+   "id": 8
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 67,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.144.242"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 9
+  },
+  {
+   "file": "app/config.py",
+   "line": 4,
+   "start": 9,
+   "end": 19,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Sonne1980!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_sifre",
+   "id": 10
+  },
+  {
+   "file": "app/config.py",
+   "line": 5,
+   "start": 7,
+   "end": 11,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "9Zyx",
+    "P75W",
+    "@?qyg",
+    "9ZyxP75W@?qyg"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 11
+  },
+  {
+   "file": "app/config.py",
+   "line": 9,
+   "start": 16,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "AC7b08beff8a2c06fafa2c6f358c0af67b"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_twilio_sid",
+   "id": 12
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "10.121.165.99"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_ip",
+   "id": 13
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 63,
+   "end": 83,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "_%peH9sH5%%w%fHa!f@X"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pw",
+   "id": 14
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 107,
+   "end": 187,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmc1iMmQhjt9gXDzfobgs9ANlIK9NnbGaLv_ZwB8WTxMPya6arkB6koozna_-Di"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pypi",
+   "id": 15
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 45,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "nexus-fra-02.orbiq.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 16
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.j0jDIGiuQG8CVn5WbSBNrDiO0SWcNMZVcOT_Yw42y8nfYetkBoymUnDjwKgDlGTVuA2I0gNbJEah8kZxZAIHIhAD3t"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 17
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "584uxcaL/h6BHYjBZc8L+VtHjmUjJJ2HqBxGS/wqctQ="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 18
+  }
+ ],
+ "decoys": [
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 2,
+   "value": "ami-03aa4135a383f1955",
+   "source": "synthetic"
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "9ff3c804fc5369653ab8b2cfa0d735c4194bf875",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/config.py",
+   "line": 10,
+   "value": "26851de949fb851d40d6dae73d593ec1437996d4e4db4624053a389182b89f34",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/config.py",
+   "line": 11,
+   "value": "2328ebf1-5fdd-4804-8010-9c519cbd0fce",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-nelyI+95+P2Xr5RzHre035it1fhIyrmqU5XLxDuG2II1ny8e+DoN9SCuzI4PYlGcnPXLqFL+CGL9aLnuYO4TQQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-dAzJ54VICgFLmjbDL3nefk0mJ213SX2fcGc9SimVoGwvD0AFJBbGf0I9G0adH6pnqmFyUtUjtBaZVwQF/1XJLg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-Rq/lHnPvsCKdmHfKhsWkqXSxEXD1PL55qmcWJolHQq8XopeO/ILueqW1IKn0UYBCcfg12Cw8eJXxCN9k78o2tA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-h03KZtM5oNgm4qxQjLs41Sds4nJyywOpbd5Fm7uHQNlS4YDDnZHzN6W/1gPVP040cvtNKdBdYz0vzsoPGXT8gA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "fd16543c52cec37dd6deed472d2180de56b598f9",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "21deb33f9b06f50e177ca0e5d4014ed61e8ad7f1",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "b9ea3b9",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "ba737b0",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "4e3870036c9d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "8bd7d7f4-3e10-4d70-a3ac-f0ce38349963",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "255.255.255.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "login.microsoftonline.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "3f18fadba31d5a01bd552e514580454e872c9613fbf2dc20839c7e112f6b156e",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/pg_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+   "source": "synthetic"
+  }
+ ]
+}

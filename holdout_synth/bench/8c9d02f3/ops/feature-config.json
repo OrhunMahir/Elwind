@@ -1,0 +1,6 @@
+{
+  "name": "ostwind",
+  "version": "5.3.27",
+  "configYaml": "database:\n  host: 172.21.47.148\n  password: Nomad2016+\nexporter:\n  api_key: ghp_r9HKVBl8rTc9ntV08v2WAGxgad5HXyq5BoJ5\n",
+  "replicas": 1
+}

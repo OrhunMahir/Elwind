@@ -1,0 +1,8 @@
+### list invoices
+GET https://harbor-prod.4b145cdf8d5f.eu-central-1.rds.amazonaws.com/v2/invoices
+X-Api-Key: npm_bRXv6wrer9SZcZHgiJ7LQL63wBeZQ3sjzlA3
+
+### refresh
+POST https://harbor-prod.4b145cdf8d5f.eu-central-1.rds.amazonaws.com/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3MjcxMyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcyNDE1ODgxM30.yPHuFfrR6JD_q5b26uq7Wp5VJoWNQnhJvjJDEHKw7cS
+Accept: application/json

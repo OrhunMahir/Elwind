@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "Y2ktb3N0d2luZDpnaHBfelpsTnVrZGpLUHk0QVFTMk5TemFRYzhhN2ZHUjAzb3J0dElI"
+    },
+    "rabbit-ams-09.ostwind.lan": {
+      "auth": "YWRtaW46Q3kxSEFPPw=="
+    }
+  },
+  "credsStore": "desktop"
+}

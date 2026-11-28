@@ -1,0 +1,8 @@
+### list invoices
+GET https://pg-dev.7a9a849130b4.eu-central-1.rds.amazonaws.com/v2/invoices
+X-Api-Key: ACb07a713d78b7f3109d4eff1a57bf54d2
+
+### refresh
+POST https://pg-dev.7a9a849130b4.eu-central-1.rds.amazonaws.com/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MzEzNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcyMjY1MzgxM30.oztfMC_AqFXC-FJ7v6d6b8CuzmPa_mPPxzVVXWj_Guq
+Accept: application/json

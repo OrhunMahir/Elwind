@@ -1,0 +1,549 @@
+{
+ "repo": "cd03dfb6",
+ "secrets": [
+  {
+   "file": "src/nebulon/settings.py",
+   "line": 4,
+   "start": 9,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "lantern.NOMAD99"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_sifre",
+   "id": 1
+  },
+  {
+   "file": "src/nebulon/settings.py",
+   "line": 5,
+   "start": 7,
+   "end": 14,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "tundra-",
+    "nomad-v",
+    "iolet21",
+    "tundra-nomad-violet21"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 2
+  },
+  {
+   "file": "src/nebulon/settings.py",
+   "line": 9,
+   "start": 16,
+   "end": 69,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "dp.st.prd.srfSKRaMVJQq97ATj8zovx7aycsXBfAjV6Q6pK98zEd"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_doppler",
+   "id": 3
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk_live_4HPOlnLeWQDb9kd0oyaFqm5B"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 4
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 43,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "wald-meadow-rocket-kartal48"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 5
+  },
+  {
+   "file": ".m2/settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 52,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "kafka1.nebulon.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 6
+  },
+  {
+   "file": "my.cnf",
+   "line": 2,
+   "start": 7,
+   "end": 33,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "pg-eu1-05.nebulon.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 7
+  },
+  {
+   "file": "my.cnf",
+   "line": 4,
+   "start": 11,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "meadow-tundra-güneş-maple88"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 8
+  },
+  {
+   "file": "my.cnf",
+   "line": 8,
+   "start": 18,
+   "end": 30,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Glacier1984="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 9
+  },
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "i5YIu56IxeaKa6EICagZgo6jIVUd8GeLsQgQ_phg",
+    "ghp_QgQsLeG8dUVIj6ogZgaCIE6aKaexI65uIY5i"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_github_pat",
+   "id": 10
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 52,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "7a76657a64612e524f434b45543938",
+    "zvezda.ROCKET98"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 11
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "BqC6YrTn929AsgwOThz9059CyaGnfDQk",
+    "OdP6LeGa929NftjBGum9059PlnTasQDx"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 12
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 176,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "c2tfbGl2ZV9uRHNsdm43NnVRNzduU1B3a1Z3NW1Uek9sczhpVnlocHVvMFhXdG0zY2tueFkxVW5qRmhIMzNvdnlUVVBaUWV0Z3VPVXJJRWdLemlWcmNtWTIzV1Z0SjU0Mmpqc1FHbVlQQ1I=",
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_stripe",
+   "id": 13
+  },
+  {
+   "file": "Dockerfile",
+   "line": 3,
+   "start": 20,
+   "end": 100,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcunaRXGKOGoC1EggyBFhKK1Qs3hu7PF2sQudcd1Uz4cw7nqB8oX_OJZjg1q13"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_pypi",
+   "id": 14
+  },
+  {
+   "file": "Dockerfile",
+   "line": 4,
+   "start": 20,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "RGAV3dl^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 15
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 25,
+   "end": 41,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "91t-g_d6WOjBMH0O"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 16
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 50,
+   "end": 81,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "grafana-fra-06.nebulon.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 17
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 33,
+   "end": 56,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "cobalt-zephyr-glacier37"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 18
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 57,
+   "end": 70,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.215.156.69"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 19
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 6,
+   "start": 20,
+   "end": 60,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "ghp_Kl91RPeV67W96MmSGdxCxuJSQEbjtGrptvtP"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_github_pat",
+   "id": 20
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 1,
+   "start": 34,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Saffron2008="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_create_user",
+   "id": 21
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 2,
+   "start": 39,
+   "end": 55,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Yh%H!H%mFe_ONVkO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_identified_by",
+   "id": 22
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 4,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zofia Lefèvre"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 23
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 21,
+   "end": 43,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "zofia.lefevre@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 24
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 47,
+   "end": 62,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 662 836 566"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 25
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 66,
+   "end": 94,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL43061069940194688959708676"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 26
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 4,
+   "end": 14,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Ayşe Rossi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 27
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 18,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ayse.rossi30@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 28
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 44,
+   "end": 59,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+44 7571 850327"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 29
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 63,
+   "end": 90,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR6624528783564592226423491"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 30
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 8,
+   "start": 12,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "RGVuaXoxOTgyIQ==",
+    "Deniz1982!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 31
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 11,
+   "start": 18,
+   "end": 112,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.KI8rWXYJXql9nqd5M4LU2tOgrxWTvrjjSCAosGw1u962j74_pAKo2igwDpezJbHkokwpxmmUtAgD4fLouWZlp9eC2E"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_vault",
+   "id": 32
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/nebulon/settings.py",
+   "line": 10,
+   "value": "b3667fe03ded42db9182e33913021d9f37beda35791099d0971b51fd2a08f620",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/nebulon/settings.py",
+   "line": 11,
+   "value": "a510f379-c0e0-4ed8-9278-e2772221b2e6",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 1,
+   "value": "973e4ae0718547773fe2c73b3d77e2d5ea4a045ee55f8a1db00c4f311c7d7a59",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 2,
+   "value": "platform@nebulon.eu",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 8,
+   "value": "registry.npmjs.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 5,
+   "value": "b4fb3ef0-baa2-4d4c-aa5f-34e3c6dc0cdb",
+   "source": "synthetic"
+  },
+  {
+   "file": "k8s/secret.yaml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  }
+ ]
+}

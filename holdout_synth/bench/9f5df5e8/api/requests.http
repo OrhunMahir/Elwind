@@ -1,0 +1,8 @@
+### list invoices
+GET https://billing-uat-08.fjordline.corp/v2/invoices
+X-Api-Key: sk-proj-xDnB-h4V_N2qTGkVue1fdlmwsnmSQfcE1TydFsHsx9GvnGAg
+
+### refresh
+POST https://billing-uat-08.fjordline.corp/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NDc1OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzMzNDg4NTQzfQ.1JUqZaKp5gLWrK5woz3SN8gyRDHFJti33nVdUyTinWx
+Accept: application/json

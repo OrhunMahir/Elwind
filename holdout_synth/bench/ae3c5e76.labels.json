@@ -1,0 +1,579 @@
+{
+ "repo": "ae3c5e76",
+ "secrets": [
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_oRIoFmsEfvnMvxEup24mpXKVaZt68csRwd6F"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_github_pat",
+   "id": 1
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcidjCtyVhEf-ZhvI76VA-FE3QUum_d6pkuD0D8kBVTAmEEaH_BcYi34iHpfvo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 2
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 1,
+   "start": 34,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Orchid2016#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_create_user",
+   "id": 3
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 2,
+   "start": 39,
+   "end": 51,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Thistle1983&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_identified_by",
+   "id": 4
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 4,
+   "end": 19,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zofia Lindqvist"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 5
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 23,
+   "end": 50,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "zofia.lindqvist@hotmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 6
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 54,
+   "end": 70,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-1910-3723"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 7
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 74,
+   "end": 101,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT2380548648907202272575773"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 8
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 4,
+   "end": 18,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Youssef Yılmaz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 9
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 22,
+   "end": 45,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "youssef.yilmaz@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 10
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 49,
+   "end": 66,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 546 658 63 94"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 11
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 70,
+   "end": 98,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL38707176140955303246106827"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 12
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 4,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Priya Mensah"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 13
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 20,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "priya.mensah21@yahoo.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 14
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 48,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 634 897 951"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 15
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 67,
+   "end": 95,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL68619150636308621837501243"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 16
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 4,
+   "end": 18,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Dmitri Ivanova"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 17
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 22,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "dmitri.ivanova@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 18
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 50,
+   "end": 67,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 531 959 66 41"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 19
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 71,
+   "end": 89,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "NL6846194787010115"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 20
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 4,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Elif Moreau"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 21
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 19,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "elif.moreau@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 22
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 44,
+   "end": 59,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 616 207 562"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 23
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 8,
+   "start": 63,
+   "end": 91,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL67429380738357216481644967"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 24
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 4,
+   "start": 15,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "cmVsZWFzZS1uZWJ1bG9uOmdocF9ESGZucGcxeVV0V2hxZW1na1NYVjlLdTFsdlIyYll4MWlRVXo=",
+    "ghp_DHfnpg1yUtWhqemgkSXV9Ku1lvR2bYx1iQUz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 25
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 6,
+   "start": 5,
+   "end": 36,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "payroll-uat-09.nebulon.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 26
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 7,
+   "start": 15,
+   "end": 35,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46b1BQcGQ4MU89",
+    "admin:oPPpd81O="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 27
+  },
+  {
+   "file": "app/config.py",
+   "line": 4,
+   "start": 9,
+   "end": 19,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Nomad1971-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_haslo",
+   "id": 28
+  },
+  {
+   "file": "app/config.py",
+   "line": 5,
+   "start": 7,
+   "end": 10,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "ThU",
+    "DMe",
+    "zP+",
+    "ThUDMezP+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 29
+  },
+  {
+   "file": "app/config.py",
+   "line": 9,
+   "start": 16,
+   "end": 48,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "WRsMAoBxFkRUF2JbovMGOuNhcKRiO6kp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_generic32",
+   "id": 30
+  },
+  {
+   "file": ".env",
+   "line": 3,
+   "start": 8,
+   "end": 42,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "payroll.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 31
+  },
+  {
+   "file": ".env",
+   "line": 4,
+   "start": 9,
+   "end": 26,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "i*yWl2blAf9Lw*2o3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 32
+  },
+  {
+   "file": ".env",
+   "line": 5,
+   "start": 11,
+   "end": 25,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.215.225.146"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 33
+  },
+  {
+   "file": ".env",
+   "line": 6,
+   "start": 12,
+   "end": 44,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "2c436e5effc60d4d05e352cc698375c6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_datadog",
+   "id": 34
+  },
+  {
+   "file": ".env",
+   "line": 11,
+   "start": 19,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "e2e4c4933beed1cfc656377cc0276e82"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sentry_dsn",
+   "id": 35
+  }
+ ],
+ "decoys": [
+  {
+   "file": "ci/docker-config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/config.py",
+   "line": 10,
+   "value": "4bf0738aee2fb9f0388690fb165565b4db1b0b751fefb4736cd9ad1e3b62355b",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/config.py",
+   "line": 11,
+   "value": "91b52cf5-e8d3-49a5-8a11-90290f6f92c7",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 7,
+   "value": "005acf2d-1f6a-4252-ba12-dfda7e664b6f",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 8,
+   "value": "4c856d90f4a01a90576248b93f74f0ec067e8bc6",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 9,
+   "value": "process.env.STRIPE_KEY",
+   "source": "synthetic"
+  },
+  {
+   "file": ".env",
+   "line": 10,
+   "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+   "source": "synthetic"
+  }
+ ]
+}

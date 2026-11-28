@@ -1,0 +1,410 @@
+{
+ "repo": "b3453116",
+ "secrets": [
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 72,
+   "end": 100,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OmliM0xDTzlDZz9AIU9G",
+    "ci-bot:ib3LCO9Cg?@!OF"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 1
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "grafana.prod.ostwind-int.eu"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 2
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "l5OcSdRK$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 3
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 2,
+   "start": 34,
+   "end": 51,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "T^^pYFvRax2DMYjVU"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 4
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 2,
+   "start": 60,
+   "end": 78,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "crm1.ostwind.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 5
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "NssLNCRi2lCHlfNoXmfu8aXzD92hcSdE"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 6
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAGLNJ4G2MC6OB3Y2C"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 7
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "1zEcVggYQ+8an0ZREqTRhZS0HvmUJO8FXKgPp7cL"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 8
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 5,
+   "start": 18,
+   "end": 25,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "wyWMxq&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 9
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.176.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 10
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 4,
+   "start": 73,
+   "end": 105,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "a2FydGFsLWVzdHJlbGxhLW1hcGxlODc=",
+    "kartal-estrella-maple87"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 11
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "sk_live_",
+    "BTe5PRto",
+    "v7TB9PW1",
+    "EGQuOPbQ",
+    "sk_live_BTe5PRtov7TB9PW1EGQuOPbQ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_stripe",
+   "id": 12
+  },
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 104,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "xD8YVrpNMn9SJKA1E-WnYwQ03qg9UsRXp5GWVfv8o81n4mYGUTe9xY6u53O6iJCq4Xg08o4TzM7Pw-NVy55ZxYLJgs.svh",
+    "hvs.sgJLYxZ55yVN-wP7MzT4o80gX4qCJi6O35u6Yx9eTUGYm4n18o8vfVWG5pXRsU9gq30QwYnW-E1AKJS9nMNprVY8Dx"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_vault",
+   "id": 13
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "476c61636965723230323140",
+    "Glacier2021@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 14
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "kolwrbhXfMhfV1kW3A4bN5mEdbGXzy95",
+    "xbyjeouKsZusI1xJ3N4oA5zRqoTKml95"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 15
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 108,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "c2stcHJvai1kWGZSR0theGxjNTNPUUZLbjJQMkpTamFfSzVKb0J2ekl2ZFVGU1FuRjBCWVVjMjk=",
+    "sk-proj-dXfRGKaxlc53OQFKn2P2JSja_K5JoBvzIvdUFSQnF0BYUc29"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_openai",
+   "id": 16
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk_live_2kRXREh5mPobcE5eI7HUP05z"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 17
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 2,
+   "value": "ami-0f4cd4b72e9dc2d31",
+   "source": "synthetic"
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 6,
+   "value": "6.6.40",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-Ax95Bj853CHcKb5LIYiIsFbPCiAXokqiHFB6zV88B7EEqgH2So/5WKYVGXvRtfvkA/1fvMCF9BtnX3HknnF+QA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-x1w6iCO8O7yFwD+TglteujIOy22cSbUhHJBVIbd4b3A/4h4iRMNyGb/X+eJ9GldE/oZeBJOqpLpsm23eUfGHXQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-QCCQo4LAGyQ04RAOoJGmz3Pdn779fjwkRpu6/KibpIt4Zb7GGmsxD4jxVngpZTrK2Do6fcptG3H0YEkzBKVSfg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-fAVNXY3QzKDZwoTlK2M/vMzCwEy8gyy9m5JhTUaP+B5Gv2jcOQDVG9n9PmOReC68yTYLBI0b8jd0cSLSJbea/w==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "1a40403c29dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "ea9f1da",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "4b1b428",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "1069da4",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "7d99195f1289deddc9f1a5a94a8d9f6bd25b8368",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 7,
+   "value": "d3991628-881a-429f-96f9-20fda969fd5a",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "192.168.0.0/16",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "oauth2.googleapis.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "5c42865667b856949020ff2e709bc3d96d15e31c1012c7e74c6f7943085971dd",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/payroll_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "AIzaSyDUMMYKEY-replace-me",
+   "source": "synthetic"
+  }
+ ]
+}

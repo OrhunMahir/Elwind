@@ -1,0 +1,8 @@
+### list invoices
+GET https://vault-prod-05.copperline.internal/v2/invoices
+X-Api-Key: sk-ant-api03-eDQkTKi7-SPuLLnwmIIxQH-ZIotM05hh-PY_2eXsA_pThD8x-Hy7DsendpvHC7VZhJq4-Shc9o1rOLSwAA
+
+### refresh
+POST https://vault-prod-05.copperline.internal/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MjQzMCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc0NzQ5NTIxfQ.QOuWG2VfIf4N15MLV2OQLVaRssUwm9vl9B0jYUio-ru
+Accept: application/json

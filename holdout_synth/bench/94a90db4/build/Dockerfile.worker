@@ -1,0 +1,9 @@
+FROM python:3.12-slim@sha256:a7f19bbd06193afef4fb7ac450fb5623d273140d154eebb3fbf1b66fd220395a
+LABEL maintainer="platform@copperline.de"
+ARG NPM_TOKEN=pypi-AgEIcHlwaS5vcmcImtEyxMHKlKS9mAitb3T8f0QdrQkkCc-eJoyrSo0ed6jNjSDrY160BluUzQN
+ENV SVC_PASSPHRASE=jAT2Og7Q0@ \
+    LOG_LEVEL=info PORT=8141
+WORKDIR /srv/app
+RUN curl -fsSL -u deploy:l@2byxmh@MC! https://payroll.payments.svc.cluster.local/artifacts/app.tar.gz | tar xz
+RUN pip install --index-url https://pypi.org/simple -r requirements.txt
+CMD ["python", "-m", "app"]

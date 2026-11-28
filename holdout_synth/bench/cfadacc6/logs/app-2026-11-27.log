@@ -1,0 +1,11 @@
+2026-11-27T03:08:23Z INFO login ok user=kwame.berg@mail.com src=192.168.225.81 request_id=fa4243bf-f4a2-4eeb-8ca6-a318dcdc24dc
+2026-11-27T14:11:57Z INFO GET /health 200 11ms trace=e6aeb5a6d9e628007f0453062d1b9c37 request_id=e576adf6-8e49-4a3a-a8f1-0142ac872a2f
+2026-11-27T00:18:03Z INFO GET /health 200 50ms trace=dfb2b2b14b2f229ab7bb1bc19c150ed8 request_id=22f34058-662a-449e-84a0-a3dfe893e2c4
+2026-11-27T11:04:08Z INFO login ok user=matteo.yilmaz44@yahoo.com src=172.20.33.112 request_id=8ccf4daf-aa9d-4f3d-8c28-318fef21ed92
+2026-11-27T17:08:24Z INFO login ok user=olga.fernández43@outlook.com src=10.169.214.227 request_id=64ea9c4e-5ebd-4b24-a056-3e040a263f19
+2026-11-27T16:05:49Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NTE5NCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzIzOTQ4NzQ0fQ.1EG55lEcej-tzvfC1JrEOVc5x0wY8uJ0525bH-xx32i'} request_id=3c615761-b434-4240-aea8-1943ca2503ac
+2026-11-27T13:34:23Z INFO GET /health 200 70ms trace=37a519ecbf46ce1a72faca4e4a8c7e58 request_id=e9820415-cda3-4d6a-b742-bcba8ea60c15
+2026-11-27T13:14:25Z INFO GET /health 200 62ms trace=2023bd0ba9a38f4c689c015209813178 request_id=17e1c599-fe70-4e63-9308-b0290feab0c4
+2026-11-27T11:11:46Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODg3MiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzE1MDY3Nzk4fQ.5jmO30fHvx1xepO2qYbKEsCl-B3bM6LcL2SPhQ56aPe'} request_id=5092cf02-f735-42ce-bf61-f1149d78ce1d
+2026-11-27T03:09:57Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1NTM5Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUyODAwODA1fQ.M9hfbugsFvh5776RZsl7SJxtNdHHfuNDluk0PRiy6EJ'} request_id=7dac0d5f-1c99-4659-89dc-fc8da65b62dc
+2026-11-27T14:40:38Z INFO GET /health 200 8ms trace=20bcbfd65dd4fdef7203876da926f3d3 request_id=2d6c9757-6a75-4053-810e-74404761dc50

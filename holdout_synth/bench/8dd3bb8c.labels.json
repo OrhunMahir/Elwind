@@ -1,0 +1,540 @@
+{
+ "repo": "8dd3bb8c",
+ "secrets": [
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 68,
+   "end": 92,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OlNvbm5lMjAwNCU=",
+    "ci-bot:Sonne2004%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 1
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 57,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "es.fra.lumenvale-int.io"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 2
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 62,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "lantern-wald-sonne-harbor7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 3
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 70,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "AIzaOU8KoVPYRBpswdNaQIifce0h_5yAG84fYb3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_google",
+   "id": 4
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 47,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "bruno.lindqvist62@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 5
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 84,
+   "end": 96,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "AXDd+RUfj*N^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 6
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 51,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.201.154"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 7
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 60,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Cobalt1985@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 8
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 53,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "89.183.116.74"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 9
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 55,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "billing.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 10
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 21,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Emre Sato"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 11
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 23,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "emre.sato@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 12
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 41,
+   "end": 57,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+81 90-8260-1203"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 13
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 4,
+   "start": 73,
+   "end": 93,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y29iYWx0JkZBTENPTjYx",
+    "cobalt&FALCON61"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 14
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "pypi-AgE",
+    "IcHlwaS5",
+    "vcmcHDm2",
+    "Rmf_fdVL",
+    "iPGo0eXv",
+    "tElPTzs0",
+    "l9nIB2fu",
+    "Clew47LE",
+    "3NHSx80q",
+    "msF3Tmx6",
+    "pypi-AgEIcHlwaS5vcmcHDm2Rmf_fdVLiPGo0eXvtElPTzs0l9nIB2fuClew47LE3NHSx80qmsF3Tmx6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_pypi",
+   "id": 15
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "439857672184187680/utDtsPQN3Rz4l-KJP4B4uE2mWG8YtkT-iuLqVINw_lpGjkH1c0WywkBVnxKamMJU1Kfc"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 16
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "1033052038:4krvqTAJywaN-kjfuDR1JlnKBELm8uJm5Ay"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 17
+  },
+  {
+   "file": "alerting/receivers.yml",
+   "line": 7,
+   "start": 56,
+   "end": 215,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "3714329c-dcdd-48de-8707-23ea6a32184f@d61a736a-1d47-41c8-8a03-274a5200a504/IncomingWebhook/2b6314d63cda3062ec6ea9fe8cf8cd2b/f0b8d0c0-f0cb-41fe-867e-d42b603162ac"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 18
+  },
+  {
+   "file": "Dockerfile",
+   "line": 3,
+   "start": 11,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_O6xKp0quuE2H4GaA07W1qDYnVOMZ2bQNIQgk"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_github_pat",
+   "id": 19
+  },
+  {
+   "file": "Dockerfile",
+   "line": 4,
+   "start": 19,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "sakura#MAPLE98"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 20
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 25,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "1A3CoZO%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 21
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 42,
+   "end": 67,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "auth-stg-06.lumenvale.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 22
+  },
+  {
+   "file": "debug.log",
+   "line": 2,
+   "start": 54,
+   "end": 71,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "zvezda%24ZEPHYR89",
+    "zvezda$ZEPHYR89"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 23
+  },
+  {
+   "file": "debug.log",
+   "line": 3,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzQ2Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzI0Mjk4ODAzfQ.rgFzqkj_NrIKnDn367n1YVk1h5rfdRj0wrPe48y0xfd"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 24
+  },
+  {
+   "file": "debug.log",
+   "line": 4,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5Nzk5NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg3MjgwNzQ1fQ.-UeeNGVU9EAMllm8xPl-WWuAR7pgZl9IViY8r-NMTUJ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 25
+  },
+  {
+   "file": "debug.log",
+   "line": 6,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MzgxNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1OTYyODY0M30.njqj1wkxNvtjrnvqGCjfbG7vgEV5jfPdDVfmkxKpxdB"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 26
+  },
+  {
+   "file": "debug.log",
+   "line": 7,
+   "start": 54,
+   "end": 64,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "IcLW6D0%26",
+    "IcLW6D0&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 27
+  }
+ ],
+ "decoys": [
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "247e3987-2235-4949-b9cc-f11a68579b04",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "1.1.1.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.lumenvale.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@lumenvale.eu",
+   "source": "synthetic"
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 6,
+   "value": "6.10.8",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 1,
+   "value": "0feb2037a88df8f6d2f43bb6c6ef486f6d4cdad91d0ac3d59cb66b02e4c8ab89",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 2,
+   "value": "platform@lumenvale.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 8,
+   "value": "api.github.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 1,
+   "value": "f9e01e1d1ebb93898b488cf25c42bdc5",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 1,
+   "value": "79f8f2af-7720-495d-aeab-6176fa68cdbf",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 3,
+   "value": "b070202e-d667-4f11-b1c2-105df141ae02",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 4,
+   "value": "b03a281b-68b6-4469-ab49-546c8f0e3a1b",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 5,
+   "value": "14f1c2420ed468d7abb9213c948aeceb",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 5,
+   "value": "a3017004-020e-492b-8369-7cf1d45dfd0b",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 6,
+   "value": "076b8dee-8682-4763-a874-235475553e50",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 8,
+   "value": "12a4c8378dbb40c369244b1e83dada14",
+   "source": "synthetic"
+  },
+  {
+   "file": "debug.log",
+   "line": 8,
+   "value": "a7985619-f8d8-4872-9531-7bebb8771f82",
+   "source": "synthetic"
+  }
+ ]
+}

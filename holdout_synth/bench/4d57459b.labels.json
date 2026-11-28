@@ -1,0 +1,1079 @@
+{
+ "repo": "4d57459b",
+ "secrets": [
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "ghp_EVrUTTgpaoX56OtL36gPZGtO5DZIw7gdyK2i"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_github_pat",
+   "id": 1
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcw5i8hQ_mDfSo75qY0WCZlv3u8AluDYvEeKAb3h2rZsFz5eEdaGz2UwNcaHxB"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 2
+  },
+  {
+   "file": "wp-config.php",
+   "line": 3,
+   "start": 23,
+   "end": 51,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "maple-glacier-falcon-cobalt1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 3
+  },
+  {
+   "file": "wp-config.php",
+   "line": 4,
+   "start": 19,
+   "end": 47,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "sftp-prod-08.copperline.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 4
+  },
+  {
+   "file": "wp-config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "Sm8j5~%X:9^C~OVzXBvaY;GeTtJabU5@KS~TxJ]w}OS!:^aJo-Xu2ga;1p7Nh8^A"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 5
+  },
+  {
+   "file": "wp-config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "kV~orp:aXtM_OSB#X3*fx_kFzXFRs-Qr8zKd4IC7=v!yn-[a_!}UboFc1s6TMTp0"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 6
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 4,
+   "start": 73,
+   "end": 89,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "Tm9tYWQxOTc1QA==",
+    "Nomad1975@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 7
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "hf_22qww",
+    "ySWTCekR",
+    "doOh0Umi",
+    "FxmABTIS",
+    "wBHlP",
+    "hf_22qwwySWTCekRdoOh0UmiFxmABTISwBHlP"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_huggingface",
+   "id": 8
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 4,
+   "start": 15,
+   "end": 95,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "cmVsZWFzZS1jb3BwZXJsaW5lOmdocF9qUU9MSGtIMDJxMHVGcTJSUzA4NFhiT2lvRGFWWlZCUmhlOUQ=",
+    "ghp_jQOLHkH02q0uFq2RS084XbOioDaVZVBRhe9D"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 9
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 6,
+   "start": 5,
+   "end": 36,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap.payments.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 10
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 7,
+   "start": 15,
+   "end": 43,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46VW9KVEBiNzM3bGc9S2c=",
+    "admin:UoJT@b737lg=Kg"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 11
+  },
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 90,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "RTP8KzJM8hnaw65dlBtpY9oEiYxvfomXw-iPILwMgbIbggkDvAYk9hcUIALDcmcv5SawlHcIEgA-ipyp",
+    "pypi-AgEIcHlwaS5vcmcDLAIUch9kYAvDkggbIbgMwLIPi-wXmofvxYiEo9YptBld56wanh8MJzK8PTR"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_pypi",
+   "id": 12
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 52,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "4e68776f4a42746636455039443667",
+    "NhwoJBtf6EP9D6g"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 13
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "Fwi9Sh9GXbNKg0xIFvpXazpSjeOEwES8",
+    "Sjv9Fu9TKoAXt0kVSicKnmcFwrBRjRF8"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 14
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 76,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "c2tfbGl2ZV9oSmxoTXc5dmRmUkhqSEJYWXBpenFvYUw=",
+    "sk_live_hJlhMw9vdfRHjHBXYpizqoaL"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_stripe",
+   "id": 15
+  },
+  {
+   "file": ".ssh/ci_rsa",
+   "line": 1,
+   "line_end": 30,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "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"
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 16
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk_live_65bfVKdBRZppkOW14d2QU3kD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 17
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 2,
+   "start": 5,
+   "end": 18,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Haruto Okafor"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 18
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 2,
+   "start": 19,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "haruto.okafor@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 19
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 2,
+   "start": 43,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(045) 5794 9129"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 20
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 2,
+   "start": 59,
+   "end": 87,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL63428851743393192156078256"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 21
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 3,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Kwame Mensah"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 22
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 3,
+   "start": 18,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.mensah35@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 23
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 3,
+   "start": 43,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 679 505 228"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 24
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 3,
+   "start": 59,
+   "end": 86,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR6502799243486853467740963"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 25
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 4,
+   "start": 5,
+   "end": 19,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Haruto Bianchi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 26
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 4,
+   "start": 20,
+   "end": 45,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "haruto.bianchi@icloud.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 27
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 4,
+   "start": 46,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+44 7170 885931"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 28
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 4,
+   "start": 62,
+   "end": 89,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT8718874800297442194338806"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 29
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 5,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Javier Sato"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 30
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 5,
+   "start": 17,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "javier.sato@icloud.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 31
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 5,
+   "start": 40,
+   "end": 55,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 691 694 952"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 32
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 5,
+   "start": 56,
+   "end": 83,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT7820052016952347266595142"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 33
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 6,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Amara Patel"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 34
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 6,
+   "start": 17,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "amara.patel32@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 35
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 6,
+   "start": 41,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 550 519 50 63"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 36
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 6,
+   "start": 59,
+   "end": 83,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ES2020696709644371928072"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 37
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 7,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Bruno Costa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 38
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 7,
+   "start": 17,
+   "end": 38,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "bruno.costa@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 39
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 7,
+   "start": 39,
+   "end": 54,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 622 347 125"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 40
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 7,
+   "start": 55,
+   "end": 82,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR3229599322211779276071341"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 41
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 8,
+   "start": 5,
+   "end": 18,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Chiara Tanaka"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 42
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 8,
+   "start": 19,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "chiara.tanaka@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 43
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 8,
+   "start": 43,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 673 654 368"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 44
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 8,
+   "start": 59,
+   "end": 87,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL22252873149369283905927891"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 45
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 9,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Mehmet Silva"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 46
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 9,
+   "start": 18,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "mehmet.silva70@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 47
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 9,
+   "start": 42,
+   "end": 57,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 686 817 651"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 48
+  },
+  {
+   "file": "fixtures/patients.csv",
+   "line": 9,
+   "start": 58,
+   "end": 86,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL51654250124497110700008272"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 49
+  },
+  {
+   "file": "config/app.env",
+   "line": 3,
+   "start": 8,
+   "end": 63,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ledger-prod.0590653fc4e8.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 50
+  },
+  {
+   "file": "config/app.env",
+   "line": 4,
+   "start": 10,
+   "end": 31,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "falcon-zephyr-nomad34"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 51
+  },
+  {
+   "file": "config/app.env",
+   "line": 5,
+   "start": 11,
+   "end": 24,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.31.233.95"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 52
+  },
+  {
+   "file": "config/app.env",
+   "line": 6,
+   "start": 12,
+   "end": 52,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "ghp_032HxdurCxmSsgSijMWhl8p91tZbBnMwOLFM"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_github_pat",
+   "id": 53
+  },
+  {
+   "file": "config/app.env",
+   "line": 11,
+   "start": 19,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "845d0ce2c64461abd5846e50e95176b0"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sentry_dsn",
+   "id": 54
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 6,
+   "value": "9.24.3",
+   "source": "synthetic"
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": ".ssh/ci_rsa.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAIq6p2SgY/+BONzZlNOGEr3PlqnAAIaww8dhEV5KB/d70",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 2,
+   "value": "MIIEPjLytEIBM7h9a9JDBRJmH/99donCl6Zxj89EYqWw+6k1P2glaiYjGENRqrA7",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 3,
+   "value": "QfAUKt3+SRczCuncrj+E7F6MmxAntgdA9HGPIAYCRUxBIkFVYtRRhpRJPfVriYGO",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 4,
+   "value": "AZah9QhMuJE74JTsMbPZeFug1Cjy9gcLX2HsU6FFPMcgm5inhUKEQnh3YPiVvK11",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 5,
+   "value": "vjJbamXrd/UL4cH92Dn93VLDye1ihTPqcp4UXvCWSNIGy1FkEKZbV1obU7sK76fb",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 6,
+   "value": "nB53SBNh7/V6Flj6Yq6U18FIImQt0PmI05jpsjXPTe+vo3TuRzxUlT8HJh1j1kc5",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 7,
+   "value": "2GqIftgDfjH5HqS++csjQb8gLgvdGituX555NxxwwrBWeKD8Ehu8l2c3mVscTR5g",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 8,
+   "value": "gsO1POg2pBOU3AQjkX3J4euddBz2ECj0uSefkqEWnKlTdBSIq7KAHN7WW1Ms7TWh",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 9,
+   "value": "gmhW43EieFqT3XXJh6c1rUFFjm2aBSPlHgqd354++bhiT85c89mgK8mXC2bKpGyL",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 10,
+   "value": "NUV8l/bp8EFo/tLWOxgHUtjyUrZLaOLol/lvQfB06aaJkm15fClfy3kDu3ZWj5cN",
+   "source": "synthetic"
+  },
+  {
+   "file": "certs/server.crt",
+   "line": 11,
+   "value": "Dg04DiLm1fgVN+Ys",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 7,
+   "value": "bf73c219-14e7-4e32-80c9-a72f1791fdf0",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 8,
+   "value": "856fc6a05cfafce8a6ef03c08b9ffef6d12607b6",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 9,
+   "value": "<redacted>",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/app.env",
+   "line": 10,
+   "value": "xoxb-not-a-real-token",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-C8POT4hqkqAtzypkBgcdyuGrhgSxzQ44rbQPLFlOaIHLHfS6m16v7K07mB6hJhK28rAQIb0CJ2z8bXHviaHHRA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-R8U6aFJWBLrrkQVwuEXv4S/lqvSLp2JD/hXFuIhmH2VqXfkzWDZA4hiZbpQ7xm3O71PblW8+bHsv+vIcT6YfuA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-E8tWqLg8klJaDeECTsRD3rEqMYl7KOgPzTYXSLvlsTW2NqGNiVyfrGpMPWNoDGvE3kETU1XM3GvKKIX4fSKCxg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-Ib5G8d/v9nG1zKuqWHutoU7WTnZDM6Pg50SQys8X8B4ZlXhVWNPzxTyBqVP7JKRFLLRFPKAXBcDPh/gX0AWGlA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "555ff1fab8db60137aa778cf85ab16d3c7e27587",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "519919c2d86e",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "4f1cf0fc6585",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "3f1a6b881d33",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "6847ff64ff3a",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 7,
+   "value": "fd5dd4d",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 8,
+   "value": "5adce5da-3e3b-4c71-b619-96be6f9ee731",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "os.environ['API_KEY']",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "169.254.169.254",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "registry.npmjs.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "2004ed4e919d136422d838049b9ecf3bee2f2026c721b9d41d5215ae55722093",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/hr_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  }
+ ]
+}

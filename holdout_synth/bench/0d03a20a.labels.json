@@ -1,0 +1,674 @@
+{
+ "repo": "0d03a20a",
+ "secrets": [
+  {
+   "file": "ops/restore_db.sh",
+   "line": 3,
+   "start": 19,
+   "end": 38,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "-xD+EC?VdP8*UmOV0rq"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 1
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 4,
+   "start": 11,
+   "end": 35,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "redis.fra.ostwind-int.io"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 2
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 5,
+   "start": 12,
+   "end": 23,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Sakura1993@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 3
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 5,
+   "start": 47,
+   "end": 60,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.211.9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 4
+  },
+  {
+   "file": "ops/restore_db.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "qK4embX4wPfU9be1T5uSZ6IODk0xAUG7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_generic32",
+   "id": 5
+  },
+  {
+   "file": "ops/feature-config.json",
+   "line": 4,
+   "start": 36,
+   "end": 48,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.30.6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_ip",
+   "id": 6
+  },
+  {
+   "file": "ops/feature-config.json",
+   "line": 4,
+   "start": 62,
+   "end": 73,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Rocket1967+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pw",
+   "id": 7
+  },
+  {
+   "file": "ops/feature-config.json",
+   "line": 4,
+   "start": 97,
+   "end": 153,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "sk-proj-X8QSrFW_0MAEtrpGBEHdSwqG7rpb_pJiuBTapsPsCGtvYxSj"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_openai",
+   "id": 8
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 51,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "crm.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 9
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.gpLSiZc5G38CRGcegMfqNdJiHMlYnWr3rpw7ztZh3qbHNLkLnnRkxc_bSV_yfD2HvebOKqB_9LVUQ90Vcqz71uhVKo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 10
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "FB3GjQwLTjVoz+oqquW4Dbmd07kU/IGNl0w212A7O8Y="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 11
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 4,
+   "start": 15,
+   "end": 83,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktb3N0d2luZDpnaHBfelpsTnVrZGpLUHk0QVFTMk5TemFRYzhhN2ZHUjAzb3J0dElI",
+    "ghp_zZlNukdjKPy4AQS2NSzaQc8a7fGR03orttIH"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 12
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 6,
+   "start": 5,
+   "end": 30,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "rabbit-ams-09.ostwind.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 13
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 7,
+   "start": 15,
+   "end": 35,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46Q3kxSEFPPw==",
+    "admin:Cy1HAO?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 14
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 1,
+   "start": 54,
+   "end": 67,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "Sakura2008%3F",
+    "Sakura2008?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 15
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "start": 40,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.tanaka50@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 16
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "start": 66,
+   "end": 79,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.120.21.239"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 17
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 40,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "youssef.novak@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 18
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 68,
+   "end": 82,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.35.124"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 19
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "start": 40,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ines.berg72@outlook.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 20
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "start": 68,
+   "end": 81,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.21.62.174"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 21
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 9,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NDExNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcwMzE4OTI4Mn0.yE-xVucuMWiyekD0vpMbR_vkmzseAkC0oppZedFDVzn"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 22
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "start": 40,
+   "end": 64,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "fatima.sahin27@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 23
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "start": 69,
+   "end": 83,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.21.130.225"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 24
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 116,
+   "end": 136,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "T2qh_?oid+vArg5s#AYl"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 25
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 23,
+   "end": 78,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "payroll-ams.3eb3646424b8.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 26
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 9,
+   "start": 80,
+   "end": 168,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "zs11r1vKLLl/INBJIhcNV/7JhiyyC1qJb0iwRFLSWkn3TtVCzh3Rnip4efxk9CymrXa5Thd1lH+3Kn/vP6gxdw=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 27
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 19,
+   "end": 46,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "wald-jabłko-zephyr-kartal84"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_dsn_pw",
+   "id": 28
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 5,
+   "start": 47,
+   "end": 69,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "es-ams-03.ostwind.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_host",
+   "id": 29
+  },
+  {
+   "file": "config/prod.toml",
+   "line": 7,
+   "start": 22,
+   "end": 115,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_github_fine",
+   "id": 30
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 70,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "AIzaN2GqX1jjPwemdnN4NVBsfjMP3kHRGHXULwd"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_google",
+   "id": 31
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "theo.ozturk@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 32
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 82,
+   "end": 94,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Montaña1976*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 33
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "172.18.232.17"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 34
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 71,
+   "end": 95,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OlNvbm5lMTk4OF8=",
+    "ci-bot:Sonne1988_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 35
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 60,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "harbor-ams-04.ostwind.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 36
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 64,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "mosaic-maple-falcon-falcon25"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 37
+  }
+ ],
+ "decoys": [
+  {
+   "file": "ops/restore_db.sh",
+   "line": 7,
+   "value": "pool.ntp.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "value": "31487cf88ca026cbfcecd795be054086",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "value": "45277b16-8601-4dc8-abc6-f3d228c94c82",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "value": "b6566c32-a649-4c7c-b729-386ce32c6af3",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "value": "2334d88c9cea68a02a645bd3c69ef2d0",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "value": "e01cf4e3-23c8-4bab-b554-73d9710fe13d",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "value": "f6862f75babcf56c1d3643f736e64a76",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "value": "ab0bc08b-10ec-4025-9ddc-f4b1151d7b16",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "value": "d8886607-3058-4a04-a0a5-aa4bae41f07b",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "value": "b2ec926b-bdc6-447e-a7d9-ad3120f66af4",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 8,
+   "value": "a63daec6f67acd101bd1b8ded5b8fbc7",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 8,
+   "value": "ba620000-0aa1-485d-98bf-4f6cc379328d",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 9,
+   "value": "28a6d940-5177-4237-9372-98e607368caa",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "value": "7856f88d-1517-4df3-b5cf-6f41a9a23570",
+   "source": "synthetic"
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 12,
+   "value": "cf506318-32c2-4047-a517-998456485c6a",
+   "source": "synthetic"
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 24,
+   "value": "25e42e81-abfe-4352-b994-6bf267db57a7",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  }
+ ]
+}

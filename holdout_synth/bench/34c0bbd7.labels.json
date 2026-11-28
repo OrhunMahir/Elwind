@@ -1,0 +1,319 @@
+{
+ "repo": "34c0bbd7",
+ "secrets": [
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 7,
+   "start": 16,
+   "end": 32,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "9feU4hVL3nMdZns%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_pw",
+   "id": 1
+  },
+  {
+   "file": "ci/maven-settings.xml",
+   "line": 10,
+   "start": 32,
+   "end": 84,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "billing-eu1.b55c3ee59199.us-east-2.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "maven_host",
+   "id": 2
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "412968731066613796/UqcxOdVu_K-xecxQK7XVaOqJ2F1ETtZOFciAbD298y8727_eMME5mVRKxqZLqulJf2VW"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 3
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "3539817382:e-Ry3zcSLI4A-CcSohSvozfmaSVHs89j4vN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 4
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 55,
+   "end": 214,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "5d62ea93-e9d4-4eb0-b631-3dcc44834d30@49539851-1234-401f-974a-3b4a3f53901d/IncomingWebhook/9cdf6a959b955ab05f65fdf73e1d7cda/4c6842f7-967e-481a-be4e-0a3b57df546f"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 5
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 3,
+   "start": 14,
+   "end": 54,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_zjcGiq5jxHHGmr77bnXBg7ezt1N6GZq9TaAv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_npm",
+   "id": 6
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 4,
+   "start": 14,
+   "end": 26,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "kLUX+S%=waKg"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 7
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 7,
+   "start": 25,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "maple-kartal-tundra52"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 8
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 7,
+   "start": 55,
+   "end": 104,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "sftp-dev.1ece7e868bcd.eu-west-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 9
+  },
+  {
+   "file": "local.settings.json",
+   "line": 3,
+   "start": 25,
+   "end": 41,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "5VXlRYgB-\\u0040x",
+    "5VXlRYgB-@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 10
+  },
+  {
+   "file": "local.settings.json",
+   "line": 4,
+   "start": 16,
+   "end": 112,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u006b\\u0065\\u0079\\u002d\\u0039\\u0031\\u0036\\u0064\\u0030\\u0034\\u0063\\u00669d318e0d67b44eef13b540f2",
+    "key-916d04cf9d318e0d67b44eef13b540f2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_mailgun",
+   "id": 11
+  },
+  {
+   "file": "native/auth.c",
+   "line": 3,
+   "start": 32,
+   "end": 88,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x64\\x38\\x2b\\x73\\x72\\x4b\\x44\\x6f\\x75\\x38\\x57\\x5e\\x59\\x4e",
+    "d8+srKDou8W^YN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 12
+  },
+  {
+   "file": "native/auth.c",
+   "line": 4,
+   "start": 21,
+   "end": 34,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.12.154.224"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 13
+  }
+ ],
+ "decoys": [
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 1,
+   "value": "cc3398f69cc70beb2dd9eeff0acaa43450546d1eada0f60577da62d3f9e51dec",
+   "source": "synthetic"
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 2,
+   "value": "platform@aurelpay.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "build/Dockerfile.worker",
+   "line": 8,
+   "value": "pypi.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "local.settings.json",
+   "line": 5,
+   "value": "7e536ce0-319c-408c-8736-82bd00f56f3c",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-iG0Y/GVRRWxjKuvWwXOpbYtSZ7HvBrqMprnktSfcuVmA7gNgAwQ99G02beWoFDvczhGWxggCnwl+oo5tPhXhGg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-U6HkCHB+huyz8+sPYqHkiXE0q0/bNfKprOsufRGX+5ApoZxMV42YW8e4x4Z+tAdOY84sQ/XXutFr8LZN9H3rTQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-LUZ4TNQew+MX/0CYqsBa8T4Xm1SdSHBJGO4VVobc9+wQI7aCpwLtYYC+EgHKJagcCWBVGVDQ6kUGpXaoKyUenA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-eMWh8g4ht2CT+ioZrq8D9cuxxb9hJhzxFGLnwZyuDte5swLZT8rdPfRuhu+p+U9XIr+X8HMWfDLDjZfv8bxSBQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "bcb3df0",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "b7a7e7c",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "971855e",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "118c71fb-9dec-478b-9357-3963f7737b89",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "$(cat /run/secrets/pg_pw)",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "0.0.0.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "api.github.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "c0b29ed81427eaada30bd7eb9b5814e56fd81adf78b083e6e65dd01c959d1027",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/crm_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "<password>",
+   "source": "synthetic"
+  }
+ ]
+}

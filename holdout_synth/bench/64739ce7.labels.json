@@ -1,0 +1,599 @@
+{
+ "repo": "64739ce7",
+ "secrets": [
+  {
+   "file": "api/requests.http",
+   "line": 2,
+   "start": 12,
+   "end": 62,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "mysql-ams.e8dc83821d28.us-east-2.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 1
+  },
+  {
+   "file": "api/requests.http",
+   "line": 3,
+   "start": 11,
+   "end": 47,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "key-02243ba707b9ac2b1ff7a4afc7a617af"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_mailgun",
+   "id": 2
+  },
+  {
+   "file": "api/requests.http",
+   "line": 7,
+   "start": 22,
+   "end": 163,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3MDI3MCIsInJvbGUiOiJzdmMiLCJpYXQiOjE3MDY1NjQwMzh9.z6Z3DDQ6oVKUHwptJ5EZiXJ59PrSfpyiflCp5o1fqR_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 3
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 4,
+   "start": 10,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "NNA6wyWesduTZinWtYZACIPG9Iclj1GnHL0v_phg",
+    "ghp_v0LHnG1jlcI9GPICAZYtWniZTudseWyw6ANN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_github_pat",
+   "id": 4
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 5,
+   "start": 22,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "655856326f5a2b",
+    "eXV2oZ+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 5
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "pwnutU9PaNXjAWjfNwRLU4kBeGeanOCj",
+    "cjahgH9CnAKwNJwsAjEYH4xOrTrnaBPw"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 6
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 7,
+   "start": 32,
+   "end": 108,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "c2stcHJvai1JWkNzcWIxYm4wMlJiNThEb0dLR2EtVDk3NzgzNVlERXR5MllFOFRVRHRhakhUcnY=",
+    "sk-proj-IZCsqb1bn02Rb58DoGKGa-T977835YDEty2YE8TUDtajHTrv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_openai",
+   "id": 7
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_VUAwPLmC9NeqM8Rh9epSqEmDGFG4azVAFm"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 8
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 43,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "kwame.okafor94@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 9
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 82,
+   "end": 94,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Thistle1965+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 10
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "10.123.20.146"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 11
+  },
+  {
+   "file": "nginx.conf",
+   "line": 5,
+   "start": 26,
+   "end": 40,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.198.214.174"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 12
+  },
+  {
+   "file": "nginx.conf",
+   "line": 6,
+   "start": 46,
+   "end": 74,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczpRdWFydHoxOTk0JQ==",
+    "metrics:Quartz1994%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 13
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 1,
+   "start": 34,
+   "end": 43,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "bnJ7NDVl!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_create_user",
+   "id": 14
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 2,
+   "start": 39,
+   "end": 54,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "jabłko*QUARTZ23"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_identified_by",
+   "id": 15
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 4,
+   "start": 4,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Chiara Tanaka"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 16
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 4,
+   "start": 21,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "chiara.tanaka59@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 17
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 4,
+   "start": 50,
+   "end": 65,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(060) 4429 3718"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 18
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 4,
+   "start": 69,
+   "end": 93,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ES5618725148108434384556"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 19
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 5,
+   "start": 4,
+   "end": 14,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Olga Nowak"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 20
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 5,
+   "start": 18,
+   "end": 38,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "olga.nowak@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 21
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 5,
+   "start": 42,
+   "end": 57,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(075) 2349 9989"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 22
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 5,
+   "start": 61,
+   "end": 88,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT2879898182576483790165292"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 23
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 6,
+   "start": 4,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Chloé Costa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 24
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 6,
+   "start": 19,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "chloe.costa46@yahoo.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 25
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 6,
+   "start": 46,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+48 573-644-549"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 26
+  },
+  {
+   "file": "sql/seed_prod.sql",
+   "line": 6,
+   "start": 65,
+   "end": 89,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ES3835154483354457973821"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 27
+  },
+  {
+   "file": "local.settings.json",
+   "line": 3,
+   "start": 25,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "Falcon1981\\u0023\\u0040x",
+    "Falcon1981#@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 28
+  },
+  {
+   "file": "local.settings.json",
+   "line": 4,
+   "start": 16,
+   "end": 170,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0068\\u0076\\u0073\\u002e\\u0070\\u0069\\u0043\\u0042\\u004c\\u0032\\u005a\\u0042oObTkItc7YyJrr0x0cwDCTCZS70HrZVI_P-4bAUoOLqf02sveqmrL2MNsRx6kfmuc5vlcs2TjKrui1OXwd",
+    "hvs.piCBL2ZBoObTkItc7YyJrr0x0cwDCTCZS70HrZVI_P-4bAUoOLqf02sveqmrL2MNsRx6kfmuc5vlcs2TjKrui1OXwd"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_vault",
+   "id": 29
+  }
+ ],
+ "decoys": [
+  {
+   "file": "integrations/payments.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "nb/Untitled1.ipynb",
+   "line": 24,
+   "value": "a90e4df7-084d-4c09-bf72-4ce65290226b",
+   "source": "synthetic"
+  },
+  {
+   "file": "nginx.conf",
+   "line": 8,
+   "value": "1.1.1.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-eMMG5/eD/O20rYOWW0GiGpjKQ/PmEUf1D5SeUNGMGSdDiVaM2Zhf/w7IGjf9GnH1qfNarSLQbhgCp3+29cNyjg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-EkRmnLMBBtmPphXFvYnP76FVbNxJQtpKfUwFBhv85jxanvMlcGbiwdwCO9zGANCEiKQpQpkokaY0+jZoNiSQKg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-t6ak6c50z3G+XFpptEg03+Rb+Z+Hwo0SEfo+LA3dMfdJkNY5IeJB20vnkgqaxvXLt/yU3Z7fa9rXrQDgmMnb4Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-d4bX52MZIl5WR2gjGjc0zOzn0XDLQkvcsf5L09s9z79W5obQoT3IALfypyClUsA6ccjb30o9CN3pYBVZl/nPXg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "46db115c3546",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "31f73b30b900",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "ef1470663629",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "1cc973007948",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 6,
+   "value": "f8a7d737-0ae7-410d-ab22-7b0ccf2d115a",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "os.environ['API_KEY']",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "192.168.0.0/16",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "cdn.jsdelivr.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "b78ecdb83b1716f8b03f3f363242f08ced52690dff4bd735a0cd19e785ca9579",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/payroll_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "<YOUR_TOKEN>",
+   "source": "synthetic"
+  },
+  {
+   "file": "local.settings.json",
+   "line": 5,
+   "value": "29298a07-ae41-4c4b-a877-68f1b54bf536",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "09b94243ce31",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "ed2eba175c878e917b0dcdf2f5dff10eceb5edb8",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "05c18b7210e5",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "bf5335f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "80152fd2-5064-4bbc-afd4-c2e2cef47191",
+   "source": "synthetic"
+  }
+ ]
+}

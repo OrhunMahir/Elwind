@@ -1,0 +1,541 @@
+{
+ "repo": "5fc94daa",
+ "secrets": [
+  {
+   "file": "lib/vendor_api.py",
+   "line": 4,
+   "start": 10,
+   "end": 48,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "bd1e7389083f59823dad21147406726c_taphs",
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_shopify",
+   "id": 1
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 5,
+   "start": 22,
+   "end": 74,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "6e6f6d61642d676c61636965722d77616c642d64656e697a3237",
+    "nomad-glacier-wald-deniz27"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 2
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "7W38vzfCEHDfvY5VBd77TyREpkKDeJm2",
+    "7J38imsPRUQsiL5IOq77GlERcxXQrWz2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 3
+  },
+  {
+   "file": "lib/vendor_api.py",
+   "line": 7,
+   "start": 32,
+   "end": 76,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "NjYxNWZkYmY2MGMyODRhMjZlZGFhNzE3M2RhMjg1YWM=",
+    "6615fdbf60c284a26edaa7173da285ac"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_datadog",
+   "id": 4
+  },
+  {
+   "file": "my.cnf",
+   "line": 2,
+   "start": 7,
+   "end": 33,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap-uat-04.quillstone.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 5
+  },
+  {
+   "file": "my.cnf",
+   "line": 4,
+   "start": 11,
+   "end": 32,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "estrella-canyon-wald4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 6
+  },
+  {
+   "file": "my.cnf",
+   "line": 8,
+   "start": 18,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "9Y6Rhw4z_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 7
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 5,
+   "start": 20,
+   "end": 34,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.26.117.125"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_server_ip",
+   "id": 8
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 10,
+   "start": 21,
+   "end": 1629,
+   "category": "PEM Private Key",
+   "mutation": "synth:b64",
+   "forms": [
+    "LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFQzc4OFBFSEVTMDhOMjVIUWpwUnlQMXhBOVF2UTBGT3YzQUdNY0toZUJFZ1R4NEREV2R3RVM5bGZmMnhzCk5BRVphanBKb1FUMGdyK0EwN3FidTNUQ3N4dys5blpLT0VVR3pCdCt1VkdPRmVkL1JIbTI3SVBSWXdkeVZsTG4KTDkwbWNQbWRQZ2s3UXZhQSs1VnJqQS81TjJVNmMwbnVHQUthTU9rM3dJQmVZUFRxcU1pMjFYckdnaWN1MW1IWApRUjViUlpXS1NPbEJUMTRqMlZtL1kzM21SRHJkLzYrbm1tN0tPb09hazhSV3MyU1ZmSVRYZlFGM2pSNUo0dnBUCkdCQXBkcnVyak5hV1JnNFJyeThLOGlqSHoxc082bit2ZWNJZjhqR1l2ZzVmZm05ZXpLMkE0NVdQTVZOR2lxUFYKYU9FREJpbnlDUGVFY3RwVlNLY24yMTY5VVYzS0lkN092ajBaRzRQS0Qwc2h1TEtCRkpjZXJYVWI3TjNRQ3dndgpOV3ZrVmhNcGhCUGpJUjJ4VW1aYVBibmkrTGV6Zi8xMVNrcXYyaEVWam5oZDIrWUhDQWd3MmtnWHhmNEVGbVJnCkdXL0huTThnRXIyMUFkYU82cUdOa3JkeXdMbnNwd2NON0pRSEhIN0lMaTFlWmV3WmlIdElKM3BDUVdpTXFUZVYKbFNmemgwM1ZWci9GNlVLeHF4OEdxVEVValhZWUgxZnhHVWI2ZHZCandlancrM2h2Y0Z5MzAzL250RjI1UTdWMQpoejBTS1JlR2o3RXozMzlYZFV4VlhZVjJMSm9YdTdEYXByaVhSdnQ5a3RJRXkxWTNFcG5HN054aGFmTkJlZVNjClVZVTJ1ZmplRzhGN292Z3lHODV6YWp2Mm1QSzlZRW1XeTA3ZVEzQ0hCVXRTYmxRYkRjTnlyYWNIUHJJOFV2VXUKdTNpUjlFV2RUSDJJQ3dNbXJ6S21TNzZoeXdFMG8veFBtNDZBempoakNRQVdEVWh2aVkxTDhCQXpteHlzZXZBOApObjZnN3VTd01USW1RTGxRdHBobHA4RjAvM05tZ1lONXlVN20vVEx1YjVmOEFsbzIxR2hYMitYUGNWWnlHWWNUCnlDbDlLRHI2OTluMDVmTlh0bjlWamNHSDBtYkphc1pQT24xVDJlcmYySnJIZUxoSHhLZnM3WTloU1Y4ZVhtNWwKVGc0UmQxZ0RuR2dGd0xjbDhUVlB3QlEyNnFkRjlhMnVPTjFMdjNNQVZpVnFBYWE3SmQ0Q2s2VWIwRHJBbkh5RApwd3Q5elQybnFwUnBNL3ZaM3MreVlpVkQ5RXlpSmtVbElLcW0rVU0vT0piTXFIZU5xNlRlWVhaVUg0ekhDaUZ4CnVWUVlSVnlBOFhWQXhick0wUHJPQVpWMjRvOHhxaFdKM1ZzeUJMK1Q5MXRmN3Z0UEl3MHZIeW1GMTlTNVU1QnMKUDVQMVUzZkprTThNNGVQbE1uWXpodnVJdDBFSW4zYXpKTVU9Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_client_key",
+   "id": 9
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 11,
+   "start": 11,
+   "end": 43,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "2uudraqs4ztxexkjkncoacst747g3zsa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_token",
+   "id": 10
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_NPgC1NpANihLd4rNjCefFuj6Tqlio98DT0"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 11
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "emre.ozturk@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 12
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 29,
+   "start": 82,
+   "end": 101,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "M@VjrebljI!Lx%TkG@b"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 13
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 49,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "172.26.75.213"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 14
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 4,
+   "start": 15,
+   "end": 95,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "cmVsZWFzZS1xdWlsbHN0b25lOmdocF9tYndQSDFNamVtQUFNOG53dEkxODdOb2xXN2VlSXdQM2JoRkM=",
+    "ghp_mbwPH1MjemAAM8nwtI187NolW7eeIwP3bhFC"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 15
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 6,
+   "start": 5,
+   "end": 30,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "es.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 16
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 7,
+   "start": 15,
+   "end": 47,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46X0Q0aVZCamxOZVFCN3plSUo2",
+    "admin:_D4iVBjlNeQB7zeIJ6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 17
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 36,
+   "end": 50,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.74.107"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_ip",
+   "id": 18
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 64,
+   "end": 84,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "n^@y79rCJDWvJvI?cs^6"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pw",
+   "id": 19
+  },
+  {
+   "file": "deploy/values.json",
+   "line": 4,
+   "start": 108,
+   "end": 188,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcDgRiMH0pONJF2IMKzjHtPKCGjiQADfgYx7UUEtIukTzYqiTWp299Ojp4MZOQ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "yaml_in_json_pypi",
+   "id": 20
+  },
+  {
+   "file": "config/database.yml",
+   "line": 3,
+   "start": 8,
+   "end": 35,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "sftp-stg-02.quillstone.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rails_host",
+   "id": 21
+  },
+  {
+   "file": "config/database.yml",
+   "line": 4,
+   "start": 13,
+   "end": 23,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "jwDzMWU1t_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rails_pw",
+   "id": 22
+  },
+  {
+   "file": "public/config.php",
+   "line": 3,
+   "start": 23,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Estrella2007%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_pw",
+   "id": 23
+  },
+  {
+   "file": "public/config.php",
+   "line": 4,
+   "start": 19,
+   "end": 46,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "vault.dev.quillstone-int.io"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "php_host",
+   "id": 24
+  },
+  {
+   "file": "public/config.php",
+   "line": 5,
+   "start": 20,
+   "end": 84,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "gBi,LHCUh@6icqrnS.sB?8:ww~KZT^gWR@v0ete*Ez5YD+qTB7CyPEqb_hMHSykx"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 25
+  },
+  {
+   "file": "public/config.php",
+   "line": 6,
+   "start": 22,
+   "end": 86,
+   "category": "Secret",
+   "mutation": "synth:plain",
+   "forms": [
+    "kRq,HpY1BM==vP!%aJq8aOBK00s9f;{heZ*+MA;ih8R8TQ.Buul+oy,#oMCnj6FC"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "wp_salt",
+   "id": 26
+  }
+ ],
+ "decoys": [
+  {
+   "file": "lib/vendor_api.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 4,
+   "value": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVvR1ZKTVVKemlBY1Z6aEQySm5ZL2VaRU9HRlpnTzQvY2t3T01OUzBKdlNzMHJNejd1OXVyQzhrWVFaTUMKR3oxVk9OUHpjRHMwbU9HYUFPcHplRktTcGNxYzVxb2lCa0phTmNHQTNwRVdHb0JnQkVSUHU5d3ltbXFvaHlLNgpVQlA4YzBYRTlBUk1aOTBvQ2QxZ1VHdjNibzBQeHZOd05KTkM5OXVIVWoybDV5Skdxd3lJLzZuQlZ3alNpaWExCktXbkN5eGRIRHhMYWVTd2lYeWV2TmdLWGxCQ1cxaWY3WnQxMXNiSmhxcEFMU3p3L2QzUWZpQ2t2U3dDNGZ5TG4KU09UNmdEM3hlZUJ2ZEZuNkg3TCt1NmNuZVZYMTFqcmhyVkVqODVWckVHbWVkWXl0TWxOWDJuWTA4ZklCTnd3YQovRU13a0Rnd2cyQ2JJSithOVJPSlFBRjdGMFdyY3NiUXJ6RlRpOFdlZlR4Z2xJZGRyWExiUXo3L01nd2MvbmZuClBQWGZtZnVTd09CTFF0OGlJaHZDOERyM2oyTkFTZmo1dUZyS3hJYU8waGthclRaV1dNVWl4RzNROGVCa094aG0Kc1ZKRGVFbFozRHlYT1JROE1FZG1OODRnWXhyN2cvUEVFYThvL3NnNXdVaXJ2SWVBZnRadGg0RTVUNUw2cGN5eQpqRGM2SG82SzY2UzVLZHhMSHVMMlI0THU1SU05WUdqMnRPSU5BK3hhckFzS3RJcDJadmszV20zVDQwYkJxMUVWCldVRmc3S21sS08rVmpLeU9sc21tdElFRVU1bHdQNURMa3F6RVJoWmdBNDl4ZmVIbjdwaWZxbG5idUt6YzNTajIKNzVkWGtWdWoxMDRPRjYyeGJwYWg5MG9zbGEyTjc2SXEKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+   "source": "synthetic"
+  },
+  {
+   "file": "analysis/churn.ipynb",
+   "line": 24,
+   "value": "1ef6e167-8259-467f-b1bf-0fb9c35a1d5a",
+   "source": "synthetic"
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/database.yml",
+   "line": 5,
+   "value": "<%= ENV['DATABASE_PASSWORD'] %>",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-2UJ9uAKKW1f+qwnZTFT78cYfvkYcTcn4pC4YkegVw/u0It6bqoAScDP48VXiA0Vh85b3El72psbMVh6udc871w==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-dNd33JzlKt14wuqVSbfUgUv6hA8vH3KrLAtyu6oUcbwNMwUbAzNUxHanBRnq14iyaEbnk2yy3lzjBDo1ud05dQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-Gjw6nFk/9zgk8UdGrtiYJaLmxA6C1+xqK0CC9iT4fvcZLWkUm7jCFJFWRqjlUhrjl78Q1SZv8icYQ7ueMMtXCg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-BElwAZgddGY5x0AnkldG9uo/Wn92DydJaHDeVWDqTALVQlROb/8oLf4+zTCsVzOyECkSP1o9eksiKmXxId5QmQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "f7e8cc498bcd21906d0f1695a1a37c35a74e4550",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "ea57eb0d4350",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "8a5079e",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "f1e7df6",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "0bb709c089ce",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "4f4df2e26ba7",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 8,
+   "value": "1a9fdfd3-10e1-47ea-b2a8-0f11b258b368",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "192.168.0.0/16",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "quay.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "9d528d4e6f314ee96024457d184e6c11a239fe5bce99ab9713dc725708b0a73f",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/es_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "<password>",
+   "source": "synthetic"
+  }
+ ]
+}

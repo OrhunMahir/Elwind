@@ -1,0 +1,7 @@
+[tool.app]
+name = "tannenhof"
+version = "1.27.21"
+[database]
+url = "mysql://app:meFB1ZE9t!@etl-prod.72ca47e367b0.eu-central-1.rds.amazonaws.com:3306/tannenhof"
+[integrations]
+geo_service_secret = "sk_live_XcLpaa8hofMvvCJSQAkhLbj5"

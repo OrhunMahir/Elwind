@@ -1,0 +1,7 @@
+region         = "eu-central-1"
+ami_id         = "ami-0fe445fe3040f2913"
+aws_access_key = "AKIAODLWJ76GGRU7JAOV"
+aws_secret_key = "rueGCF4Nt79d7Sz3L/BEU7RiJzx2Bci20uL1ah9x"
+rds_master_pw  = "Zvezda1968$"
+vpc_cidr       = "10.160.0.0/16"
+# docs example: access_key = "AKIAIOSFODNN7EXAMPLE"

@@ -1,0 +1,10 @@
+2026-11-27T03:05:10Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MzI0Iiwicm9sZSI6InVzZXIiLCJpYXQiOjE3MzQ2OTAzOTh9.iXTsbBAiwJyVjHpXWApFQzu0sW3rssYR4rBuT4pTjSr'} request_id=0d8c298c-bd9a-4dfc-920a-2ad457c756c5
+2026-11-27T21:21:57Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyODk2Iiwicm9sZSI6InN2YyIsImlhdCI6MTc0OTcxMTA1M30.aqj09CHox6fy60fVsg7u8jlld9ROGCwxT4A7aiU43cz'} request_id=6c623dce-721c-4f49-8750-2d336ce658e2
+2026-11-27T23:14:47Z INFO GET /health 200 66ms trace=80f39b75da72731b06dbda6337a6dda8 request_id=6739ad31-a545-41dc-9802-3bdb70948db7
+2026-11-27T11:22:08Z WARN retry connect amqp://worker:Falcon1971%2B@minio.platform.svc.cluster.local/ attempt=3
+2026-11-27T12:52:57Z INFO GET /health 200 53ms trace=2a6fc8693844e2e6217c1e1715b2d3ec request_id=95bae5f4-7819-4c7d-8a58-6f91ddf9eb1b
+2026-11-27T12:41:54Z INFO login ok user=kwame.nowak14@gmx.at src=10.47.213.91 request_id=bc72f891-400c-4476-b112-57076edbbc8c
+2026-11-27T04:22:57Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NTY5MSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTczNTYwNzE4OH0.WxR1SPZJvNMHKioK9edfJ_XEySrZs7JDWg9261-vnKe'} request_id=4b5871ba-d5ba-40f9-8ff3-ae237d613f77
+2026-11-27T16:49:13Z INFO GET /health 200 81ms trace=fde9d180472c197a302f683fb3105734 request_id=74999e59-dd0b-45ca-9905-f2d66540765f
+2026-11-27T05:08:18Z INFO GET /health 200 28ms trace=a70e1438a9645ff73b35e15791dac138 request_id=fed2257d-6a4e-4052-ba54-093a6be88e5e
+2026-11-27T08:12:46Z INFO GET /health 200 79ms trace=2a5d762011aab2a3de2b3f3c0e67d41d request_id=424aa2b7-070e-4f13-a4ce-f4bc13664d78

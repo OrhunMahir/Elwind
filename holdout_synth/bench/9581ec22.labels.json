@@ -1,0 +1,431 @@
+{
+ "repo": "9581ec22",
+ "secrets": [
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 5,
+   "start": 26,
+   "end": 40,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.21.183.246"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 1
+  },
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 6,
+   "start": 46,
+   "end": 74,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczpLYXJ0YWwyMDEwIQ==",
+    "metrics:Kartal2010!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 2
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 52,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "payroll.fra.copperline-int.tech"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 3
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.GknsAtF1u3ZFA3rg6xyIYsELVriXoqY2W6_y0EGvCANAXYYUkIn83TxkgMPipzFhrxUhopslofF4PUIPTC-yrvTUrl"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 4
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "0+3NBUOi4gldN5r6ZfnmS73+KuHvmwgijhPE4AJkQhw="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 5
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 4,
+   "start": 10,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "falcon-orchid-kartal-harbor53"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_zugang",
+   "id": 6
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 5,
+   "start": 7,
+   "end": 10,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "Nom",
+    "ad1",
+    "991@",
+    "Nomad1991@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 7
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 9,
+   "start": 16,
+   "end": 54,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_shopify",
+   "id": 8
+  },
+  {
+   "file": "setup.cfg",
+   "line": 2,
+   "start": 7,
+   "end": 33,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap-eu1-05.copperline.lan"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 9
+  },
+  {
+   "file": "setup.cfg",
+   "line": 4,
+   "start": 11,
+   "end": 32,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "deniz-orchid-pepper57"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 10
+  },
+  {
+   "file": "setup.cfg",
+   "line": 8,
+   "start": 18,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "sonne=THISTLE52"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 11
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 2,
+   "start": 12,
+   "end": 45,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "vault-prod-05.copperline.internal"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 12
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 3,
+   "start": 11,
+   "end": 106,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk-ant-api03-eDQkTKi7-SPuLLnwmIIxQH-ZIotM05hh-PY_2eXsA_pThD8x-Hy7DsendpvHC7VZhJq4-Shc9o1rOLSwAA"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_anthropic_like",
+   "id": 13
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 7,
+   "start": 22,
+   "end": 165,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MjQzMCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzc0NzQ5NTIxfQ.QOuWG2VfIf4N15MLV2OQLVaRssUwm9vl9B0jYUio-ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 14
+  },
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 59,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "glpat-rKljE-Ndlx5taoRD29n1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_gitlab",
+   "id": 15
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmc-2j2a_0XGRKFhh4eCcFJ6zYxHCphB-S27RLEElkCzoKwN5dMKy2oPLHuYOm5"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 16
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAGGCEE2BNG4MX2AT5"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 17
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "FvLbKjHXpehAN+h88s3+2vlYj+wDkkkbDtSeg2Sy"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 18
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 5,
+   "start": 18,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "mLMRRmZK#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 19
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.212.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 20
+  }
+ ],
+ "decoys": [
+  {
+   "file": "deploy/nginx/site.conf",
+   "line": 8,
+   "value": "140.82.121.4",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 10,
+   "value": "f521b225a283c4c15dfb9db5635123259d6950b1b8a4519588390abcf56aaf93",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 11,
+   "value": "448e4a85-61b4-45d8-ac25-2434bc3f6b63",
+   "source": "synthetic"
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 2,
+   "value": "ami-02b636f53c5b0341f",
+   "source": "synthetic"
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-LfzyqKOWNCssIqbcGsX3n0IMdEhIs+IAaN6wSwRXUEABDTZVabqzRsHxFBcPr5safHExaoe0sKVoIQyiTV0+CQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-mVa4WHk+Z6Am1CUH3uRTPu+bPGvt+6nzGB63fHTv2i3wMe9+/QIFO8Bz3q3wYNuzOOAwygSSRZ4Ee6HKQl6rXQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-PzpgW6XsZ20ieJ5GIYZ225LgwUe4LZ/MbzPjRG/hvCrInBhJ2aankVjkxpxL6md+cXef2y+h+YAZrIRJi40pkQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-tXHRoIfClSPNbPPqURcPKB6hxJy5kKuulh/OkyQ7e760rALGMofvD80CToBOuyhacEHt2uVBM/K8L7TMvgypaA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "3bf6db225121b9c24b890db43049bdf173bb2bc4",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "3c046ec",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "fdce6e3e9734",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "c8199e0a-c485-4448-b007-36e5193d7ca7",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "10.0.0.0/8",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "7f9317e21f10f73622b8eabf813eca6959ca378e26e4fd9bb0ec18328fa25e3b",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/minio_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+   "source": "synthetic"
+  }
+ ]
+}

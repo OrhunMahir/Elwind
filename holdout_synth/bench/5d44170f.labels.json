@@ -1,0 +1,934 @@
+{
+ "repo": "5d44170f",
+ "secrets": [
+  {
+   "file": "integrations/payments.py",
+   "line": 4,
+   "start": 10,
+   "end": 36,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "lspJNl-8Nwzml4jn7mXT-taplg",
+    "glpat-TXm7nj4lmzwN8-lNJpsl"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_gitlab",
+   "id": 1
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 5,
+   "start": 22,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "476c61636965723139383523",
+    "Glacier1985#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 2
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "n0uLpOUL11YCoQG2kpdMkHhFtORfjycH",
+    "a0hYcBHY11LPbDT2xcqZxUuSgBEswlpU"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 3
+  },
+  {
+   "file": "integrations/payments.py",
+   "line": 7,
+   "start": 32,
+   "end": 80,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "a2V5LWI3MTU3ODdmYzZlYWZmOGI2ZmZmYmM5OTM0NjZmODFl",
+    "key-b715787fc6eaff8b6fffbc993466f81e"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_mailgun",
+   "id": 4
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 35,
+   "end": 47,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "Sonne1997%40",
+    "Sonne1997@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 5
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 5,
+   "start": 48,
+   "end": 62,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.23.131.207"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 6
+  },
+  {
+   "file": "pkg/store/pg.go",
+   "line": 6,
+   "start": 20,
+   "end": 75,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "xoxb-94126299672-9283265320605-pxOAOlrss1OUKJ3rYebIdvSK"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_slack_bot",
+   "id": 7
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 2,
+   "start": 7,
+   "end": 59,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "billing-fra.39101d2fd6b3.us-east-2.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 8
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 4,
+   "start": 11,
+   "end": 20,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "nP34KwEh#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 9
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 8,
+   "start": 18,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Rocket1983@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 10
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 5,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Can Okafor"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 11
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 16,
+   "end": 38,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "can.okafor32@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 12
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 39,
+   "end": 55,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-8696-1941"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 13
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 56,
+   "end": 83,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR5822274676159412535617790"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 14
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 5,
+   "end": 14,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Ayşe Kaya"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 15
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 15,
+   "end": 34,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ayse.kaya@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 16
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 35,
+   "end": 50,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(073) 3656 3547"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 17
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 51,
+   "end": 78,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR3388777659637277971117117"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 18
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Ingrid Kaya"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 19
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 17,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ingrid.kaya22@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 20
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 40,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-6081-6094"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 21
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 57,
+   "end": 75,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "NL3523481319472108"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 22
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Ingrid Nowak"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 23
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 18,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "ingrid.nowak@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 24
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 41,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "(075) 5796 8206"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 25
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 57,
+   "end": 84,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT2700336747325321193074347"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 26
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 6,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Lucía Dubois"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 27
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 6,
+   "start": 18,
+   "end": 39,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "lucia.dubois86@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 28
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 6,
+   "start": 40,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-4205-9741"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 29
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 6,
+   "start": 57,
+   "end": 84,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR3090890837541613181773094"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 30
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 7,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Chloé Okafor"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 31
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 7,
+   "start": 18,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "chloe.okafor@outlook.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 32
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 7,
+   "start": 43,
+   "end": 58,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+48 663-685-312"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 33
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 7,
+   "start": 59,
+   "end": 86,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT4875825126024826005553271"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 34
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 8,
+   "start": 5,
+   "end": 20,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Mehmet Kowalski"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 35
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 8,
+   "start": 21,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "mehmet.kowalski@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 36
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 8,
+   "start": 47,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-7032-3700"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 37
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 8,
+   "start": 64,
+   "end": 91,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR5615989541334406392815372"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 38
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 9,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Kwame Costa"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 39
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 9,
+   "start": 17,
+   "end": 40,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.costa13@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 40
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 9,
+   "start": 41,
+   "end": 57,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-9603-3180"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 41
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 9,
+   "start": 58,
+   "end": 76,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "NL2973209520086496"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 42
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 3,
+   "start": 8,
+   "end": 38,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap.default.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_host",
+   "id": 43
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 4,
+   "start": 10,
+   "end": 25,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "pBIZiesH_Us3OSc"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_pw",
+   "id": 44
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 5,
+   "start": 11,
+   "end": 23,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.26.13.53"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "env_ip",
+   "id": 45
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 6,
+   "start": 15,
+   "end": 55,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "npm_ygXHxtiZClq2h138YzbrVfneKINTCYMWxKA1"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "api_npm",
+   "id": 46
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 11,
+   "start": 19,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "1796039e1fad8c96aea2d5d3ee6e75af"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sentry_dsn",
+   "id": 47
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_Ux6DcyzztVsASSYfFdM2YXckb0p3cuLtpr"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 48
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 45,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "fatima.okafor97@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 49
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 81,
+   "end": 92,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Orchid1974@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 50
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 48,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "172.29.40.46"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 51
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 3,
+   "start": 32,
+   "end": 68,
+   "category": "Password",
+   "mutation": "synth:hexesc",
+   "forms": [
+    "\\x36\\x54\\x34\\x4b\\x4c\\x47\\x6a\\x46\\x2e",
+    "6T4KLGjF."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_hex_escape",
+   "id": 52
+  },
+  {
+   "file": "firmware/src/creds.h",
+   "line": 4,
+   "start": 21,
+   "end": 32,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.14.74.26"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "c_broker_ip",
+   "id": 53
+  }
+ ],
+ "decoys": [
+  {
+   "file": "integrations/payments.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 7,
+   "value": "243abcc4-2ebb-4ef3-a22f-0979847b1e21",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 8,
+   "value": "6406539ea9cf7b172bd49844fd59365c1ce9ffd6",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 9,
+   "value": "${env:REGISTRY_TOKEN}",
+   "source": "synthetic"
+  },
+  {
+   "file": "deploy/.env.staging",
+   "line": 10,
+   "value": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+   "source": "synthetic"
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "04442611-090e-4173-b04f-eb55542b082a",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-yfoGnf+NyIEYXo2/35NbfG1w4yRO3Y3LqSTNHtdC6CCUk/STFtQ5NqZZUR2hifCFMj4uDg5vtvM1xYSNGPjd2w==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-gtSfiyMfXXvr7XjGYhUk9/gazelNyjPC0fIu6L1Jz/37KLYKZlCrYuttMMK3Vm40hW5T7G0VKq5HH9rXt2Nd4A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-y5gpYTzJb1cyhhAFqH/JyQRIe6e4Xa97fGSaUW/+rghJqmzefReTN+GxlCciltDGAegjPNTXwVLjc97tK4Dgug==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-RrB/NA+6JsBkFaDiRdhVupFcUZyz63xuYUdOskfR5ZDQTI8w5ZUzTrahwaF8UNeZ+7Wwd3ZBH9/H5QFjuoScoQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "2f1cbe4",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "667a3ee60b16",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "76c662674184",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "4f295fdc-ca22-4ed4-b15d-2ed1e6a99f84",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "os.environ['API_KEY']",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "192.168.0.0/16",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "cdn.jsdelivr.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "884a53b3923e23642d6a8ea433da32c75e27ecb950a8008b2d0226c2fb3a7e32",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/redis_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "<YOUR_TOKEN>",
+   "source": "synthetic"
+  }
+ ]
+}

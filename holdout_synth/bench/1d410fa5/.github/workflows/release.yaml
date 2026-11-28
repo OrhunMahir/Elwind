@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@1cd46db0af2a2a4065872e39cc8142c2ede8b0ac
+      - name: fetch config
+        run: cfgtool pull --auth hvs.QWNnvxwV_2lRdLR9V6kNjAWmdIQSzd6ZrbJj7MVjOD5-xvb6XWAtdtB2Zg-Excyvx1VCUiVZpdAHuRQLGRDWj1GjQr --project galdur
+      - run: ssh -o StrictHostKeyChecking=no deploy@100.107.196.230 'systemctl restart app'

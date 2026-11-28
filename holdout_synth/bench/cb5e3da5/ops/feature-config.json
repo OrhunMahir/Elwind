@@ -1,0 +1,6 @@
+{
+  "name": "ostwind",
+  "version": "5.16.18",
+  "configYaml": "database:\n  host: 10.140.202.187\n  password: glacier-pepper-wald57\nexporter:\n  api_key: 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\n",
+  "replicas": 5
+}

@@ -1,0 +1,434 @@
+{
+ "repo": "572dcc52",
+ "secrets": [
+  {
+   "file": "frontend/.npmrc",
+   "line": 2,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_ZyKftC1yKMWp5GTZl32Vw0rFaFGTKgzNceCi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "npmrc_npm",
+   "id": 1
+  },
+  {
+   "file": ".pypirc",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcFt9blSVmjwRxe61pup1RfjGvKKZZvKYprnQGj2KymERDmT4UY2UzbaRhLwWD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "pypirc_token",
+   "id": 2
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "770983414151900428/KvVvKaQ9j_F86ZcLFmhyJpEyQbJx7pPvnKnB3z5CLtqeZYJ2V6Zy8VLOkT64LSJGg9UU"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 3
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 61,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "530498964:3jSm6eJJA6zglNte9Y0I-6e0doHbA_5a8B7"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 4
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 56,
+   "end": 215,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "22e220e9-8b87-4b33-a995-f0e18d5270f3@81b3518f-0ed5-4da1-bf30-dd93d5564e15/IncomingWebhook/9b756e632ed6d7d65e74dcd8b1317e01/d69aa683-25bb-47dc-9948-3bdb823115c4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 5
+  },
+  {
+   "file": "my.cnf",
+   "line": 2,
+   "start": 7,
+   "end": 39,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "minio.payments.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 6
+  },
+  {
+   "file": "my.cnf",
+   "line": 4,
+   "start": 11,
+   "end": 43,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "montaña-jabłko-mosaic-estrella88"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 7
+  },
+  {
+   "file": "my.cnf",
+   "line": 8,
+   "start": 18,
+   "end": 33,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "kartal^JABŁKO35"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 8
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 4,
+   "start": 73,
+   "end": 85,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "MTlRQkZaPw==",
+    "19QBFZ?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 9
+  },
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "hvs.uCDN",
+    "fhZ9Hkty",
+    "br7R77SY",
+    "IG_Rg2wj",
+    "NA8MrOoy",
+    "0jLcJIiT",
+    "g70II39A",
+    "yOF4ZgzN",
+    "MWxqBTKQ",
+    "V7GsZiKX",
+    "UncvPX2s",
+    "50ucVu",
+    "hvs.uCDNfhZ9Hktybr7R77SYIG_Rg2wjNA8MrOoy0jLcJIiTg70II39AyOF4ZgzNMWxqBTKQV7GsZiKXUncvPX2s50ucVu"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_vault",
+   "id": 10
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAT3GA4K5DKEBQOG3M"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 11
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "5lTOJGHi3t35gYGJNb+ty4vG0hhsJi2gbeyj7kjD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 12
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 5,
+   "start": 18,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Jabłko2016%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 13
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.188.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 14
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 2,
+   "start": 12,
+   "end": 40,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "redis-prod-01.fjordline.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 15
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 3,
+   "start": 11,
+   "end": 91,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "pypi-AgEIcHlwaS5vcmcq7doZGk-s70ffK8kcirGApeMoJ9JMrzChQ1ncef_2p1rNj3zro509it7Uf2D"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_pypi",
+   "id": 16
+  },
+  {
+   "file": "docs/examples.http",
+   "line": 7,
+   "start": 22,
+   "end": 166,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OTkyNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTcxODM4ODQ2NH0.1H3Egu0XKyAXpud3xDgMn3y2owEZ326giLzrZAr-2Vx"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 17
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 5,
+   "start": 20,
+   "end": 34,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "192.168.143.51"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_server_ip",
+   "id": 18
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 10,
+   "start": 21,
+   "end": 1185,
+   "category": "PEM Private Key",
+   "mutation": "synth:b64",
+   "forms": [
+    "LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcmIrZit4L3ZiTTJtNDZUN3FLL2dPWG5TM0cyVHU0NW9yaGFOKy9TS3Y3ejZSZG1sWW1QUUxPbGZkOXpzCnRMeVJrbEh6Q1FRdEx1OXpqK3VHdS9zOVhiY1lobkszUitoQmtwZ0xZcVhNQlJ5ckJvcmlZcFI0QndxS3lVMW8KRlNZZkU2bFlGQUYyK3FMMHhyTEc1RStsSWgwRmVLRWJ6SUU5ejhidGdIVGlvcllMVXIzc0RSZ2RPTVBka3hSSgpzSmF5b2ZsWlkzSmVGNndnOUlCTU5nWEFrVHU2a2NkalRQbEFncHV2blRvNjU0Y2dwbTBvN1VLQkNlSmdpaVF0ClFmVGVtS3BwLzlkMEZ5bjQ1eEVZdFA5NzlqVHhYWUFUZmJtSzZTVnNaN05RN0RyMmJMNmpwZnlHVEJnNEI3Vk8KZDRxT3BjQ3R3c2VCSjI5aGR3NDdaYjM3TmdyTSs4b1BRSUxlYWg0bVhacDVGSkNLbFUrNllJTFdqcUxXUUJwcwo0WGVjRzZzUTlER1djNjA5RDVwRzBSaTBHRG5DYjVxNXZUWmJMT0xabFQ0dUQ2YlYwdHBoNGgrVUpDVDJWVlpHClNXZG53MkFNSkF4WSt6OHc2bnB0a2UrbnJpeGUzTVJKUWxyZ0RhemtPL3VtTlZ1MW0rQkIzRmJFcnBwUWExbncKT252Q1llNEJpc2crYkh6Rk5FQ0lyVEpqRnJKdTYva0Rpb3hGTVlMa29XcE1POTdRYjlPdlpHaGphNXBFTE9XcApTTVZlVGtrb1c0eEFIWjEzSWNPVytSRWhzL2UreG84L29EODBpdDQ2bUwwMWdUVVlLRmxmKzY2bnkyYlgrQ2R3Ck5oTitYditzcWpkYnFFdmxkTUtxcXVPRUlmRHgwV1Bma0pwMWNkMXArZmZoakpwNnBBM05WS0U3ZDlQQlNoSUUKd09aUWltK2JKWUJNNXgwLzNhemwrdTRlbzJzdktkQTZsS2dSQVcyNFdzYSthbnhtMTM1aElVVUFIeWs5Q1VlRgp6YXpsNU1wbVMvU1ZKOFlqNTl6Rk9EcTVTUT09Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_client_key",
+   "id": 19
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 11,
+   "start": 11,
+   "end": 43,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "z2qash54gsfhjw2ap9ftr7m7be1c6383"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_token",
+   "id": 20
+  }
+ ],
+ "decoys": [
+  {
+   "file": "src/main/java/com/app/Config.java",
+   "line": 6,
+   "value": "1.30.2",
+   "source": "synthetic"
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 2,
+   "value": "ami-043f7c3c7da490b5c",
+   "source": "synthetic"
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": ".kube/config.yaml",
+   "line": 4,
+   "value": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVoZVNwVktBemRKcS9jTlY1SG0vQmt4SDd4L2V3dXBlRWh2aE5KSitvWGdEQ1JYMVBrazYyRmYxaDFtY1EKMkNQY2wwMk9sd3NkUDN6R1NQbGNXMzB2U0dqYnpSK1VxSkxTUk9laklnSGJDVWpIOUtqYU5ldEp1eTRWM2NzSQpxTU9YZjE0S1RzQ1dHTlpFYjhSbG1na3ZadGdld1ZSd3d6Vy9YTis2bzYyanpJYm9oQnptR005QWpDaGNldEJsCnc1MUNGWnJjc0I1MTFvNGhpWCtwV1AweU1wbkNRN3pyZWF6b1NtWTRGR0lyaHBBZUpscTR6SWlIRDFYNGlFTHYKcGdkN1loMmc5aFByRDdGRFFWcjdaWmkyQXE0d0RPM0JsRGpNUzkxQ252ZUdVTUJ5WFdYMThjT1hROGRPSmlubgplbWJPM0FnVndIN0NPd0JyZHZ5UzhzYXNDUGJ2c0hISjYyREhmSDAvWnpqVmdNN1czb1BNVUFoaGtmb2lWRklCClV0aHlzTkNGU1ptbllFdWdrMTFuUXRqTFJ6WXFCVEJnaXp3cDFyNFJrejZSS0JVYjZ3MkJSYkpSZXF6SFpjQjQKSU43RjZhTU5SV2xnanU5UXR6SFgvU0gwSGkyODgrZnRYOHBXQXh5a0djMEtHU2VTTGJQeGNRSTAwNmlaaEt5SwplWXIrcC96N1VZZXF2NnRTdXNseUd5NnY2cE9MamRTbmxwSHBJT010U0hHRlh3VC9kb29SbGJ2UURFcGVCUW5sCm9UdFVjTE5KeUZKczFIaWE4am9yYVI0RGdEQ3NQaEc0TiszK2g3T3dlV2syN0VHOEp0cmpsOU5lYmRmekY4MnEKcm5uSkxDST0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-P7zu/N004rBjw2BAyrFbrzVmb/1rC9yqe3+GoixGzGzKt+a4bq+QdaqpWSIpFuCysb0N5s/qj8R3K59GTtQMsg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-mCQ5ki8GiYUAsky280D+l5FSS1iQfXLiWIDZ8c4jCdHs2TaOB8iFb61UWIsEBnQ7Qxlilc9KIWx/lwqSVruR0A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-/obryND067FXRdXk0OvJLR0ONKPZkGY+MgWlU2lLytguQs5+mGTCyigJVC2tTVnD9Ez6vyX8qGOosM0spiID9A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-8ngrpGEVMLsjcC1vzqfIyxLCeh9JDUeFtKBIbWHr+3aX2Qa+i61Kn1B5Q7ZZufFRmNMmWf+k0R4NLmaJeyazMg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "b12fb7a5f0bd513b4841d940ff1e1d0d4e157da5",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "58e0430",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "51aecb94b7ce",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "3199d9f8-abc0-46f9-b2f3-49aeb2045b0f",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${DB_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "10.0.0.0/8",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "registry.npmjs.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "46783ba180aa9ddc4b6bbf1dee0bdaa3ddbecd537c85ed9b781bd2739673fde8",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/vault_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "AIzaSyDUMMYKEY-replace-me",
+   "source": "synthetic"
+  }
+ ]
+}

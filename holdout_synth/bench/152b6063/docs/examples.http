@@ -1,0 +1,8 @@
+### list invoices
+GET https://rabbit.fra.brixmont-int.tech/v2/invoices
+X-Api-Key: AIza7Hzu1cU51ItivmG20ad8-o50GoY7wuLHt7-
+
+### refresh
+POST https://rabbit.fra.brixmont-int.tech/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NTUzMiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MzkwMzYxfQ.hSWrVy2PYg0zmnTHIL2YR5A4TCtgFRlDKRppOJorU2D
+Accept: application/json

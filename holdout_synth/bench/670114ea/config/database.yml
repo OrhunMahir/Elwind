@@ -1,0 +1,5 @@
+production:
+  adapter: postgresql
+  host: ldap.uat.bergfeld-int.de
+  password: "wald%QUARTZ72"
+  # fallback: <%= ENV['DATABASE_PASSWORD'] %>

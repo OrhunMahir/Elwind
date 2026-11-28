@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@8574631061d7bdbb084ec4a61be448cd56d4f965
+      - name: fetch config
+        run: cfgtool pull --auth dp.st.prd.LKqpR0ZJqkqdff5bLJC3ctufLOuBmloUpMztPIE5Kb5 --project copperline
+      - run: ssh -o StrictHostKeyChecking=no deploy@10.59.149.31 'systemctl restart app'

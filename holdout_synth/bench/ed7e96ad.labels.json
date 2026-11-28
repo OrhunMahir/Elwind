@@ -1,0 +1,549 @@
+{
+ "repo": "ed7e96ad",
+ "secrets": [
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 40,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "violet?SONNE12"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 1
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "A9fYsHq@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 2
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 5,
+   "start": 34,
+   "end": 62,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "canyon-violet-ember-rocket75"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_pw",
+   "id": 3
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 5,
+   "start": 63,
+   "end": 75,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.154.246.4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_dsn_ip",
+   "id": 4
+  },
+  {
+   "file": "internal/db/conn.go",
+   "line": 6,
+   "start": 20,
+   "end": 75,
+   "category": "API",
+   "mutation": "synth:rename",
+   "forms": [
+    "xoxb-77927902568-1601776624393-I476GhuxzLF1bH5GTiRfncRN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "go_slack_bot",
+   "id": 5
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "Wald1965\\u002b\\u0040x",
+    "Wald1965+@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 6
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 112,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u006b\\u0065\\u0079\\u002d\\u0031\\u0061\\u0035\\u0036\\u0032\\u0063\\u0030\\u0036cd690660a98e7ea6b9ef97fe",
+    "key-1a562c06cd690660a98e7ea6b9ef97fe"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_mailgun",
+   "id": 7
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 89,
+   "end": 106,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "zephyr!ESTRELLA18"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_pw",
+   "id": 8
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 8,
+   "start": 23,
+   "end": 53,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "billing.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "connstr_host",
+   "id": 9
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 9,
+   "start": 78,
+   "end": 166,
+   "category": "Key",
+   "mutation": "synth:nested",
+   "forms": [
+    "XcYxN9kFVIUJHStejzi7/fa4SNj8rJJ8c971ceWCHDGS1TmRKt0boo/C2DMRudp0sud9ZGjE1hrqPgqiivqvMw=="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "azure_account_key",
+   "id": 10
+  },
+  {
+   "file": "keys/deploy_key",
+   "line": 1,
+   "line_end": 29,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "b3BlbnNzaC1rZXktdjEAAAAAhIw3kvYOWgC7kTOon8Vc1STFHaQuguxpoQSdZVO9",
+    "s0iomqV4L6dpONEoo/3bB3bl9zHpG0fa+xYT3iWTEHuIOKYx2XHbC2f0PX9ww4FO",
+    "648JkDl9Fv60JW63X6/4rYxTDTAxzRApTzTlyTR8mih1Wbn+sOL/YgHEPqjM1S/7",
+    "G9QhtDLctY6PPF8ueaCLvHXn8F8jt1tJLz/6jtAnMYeFq7xPsv6eEhQ8wKgBRBYk",
+    "zYG3CiuJMkEgkB+jIhnRMJt+VNDPgTvTwWWTW9xEQAx1YtAOCVLngs4tOp+fc0wo",
+    "5BgbmHgDjVTHJlgKMASoPaCx/EfVHjnLen5Ayld1/iPCME6XvqyEjQAPO+EttyVP",
+    "fOFcNftdzFThqOqf0gv7zX1PXbxwvmNOaxBGaj81mQ7R94oaQv7o1sO64Z/fwYvz",
+    "65VA0YbnS/hpZPZ340RucQwG9eeWZFlRtNX4f+BkwUn8K/C9qu1aGEuoB/cnrhjA",
+    "WHnz6ZPcKAVFVpk9Rnw3yuDDQ61zAAEVBpU4yCqZis+2S9krKhDp2PpXQjeLBOV0",
+    "TuN/3gZbqX6shZUI+q7ySUIP5EtcVEMhNbZYpOgKd4czHgYkz0W7ErpfmCp2pn3p",
+    "mNeC39wuD830vmDsFDhgYydnlNCOIB1WJuL9yUMXeAR/s9qfqGA/Q1cdbI+2ukV3",
+    "CLQhQKGBnDtkNudcX0wqYZcjL7lySKgMWGCUSlTyk4yM3woy4CZ2HE3ZHh70Mes6",
+    "lcglGG72c4aVBNCvTjiciCP8MfrzKI6KRPgUtEri2K9QQK/l1PB8blEH4ZzVtDta",
+    "iY4zr7xrFqE6VVPq8nfDI9H9v+x6Sm7TYF0tIupwrK1X3iIgv0XIQPE+9FDLaJcp",
+    "sJqFNNBs85LUXO1kLJpJevs1zmo8WVAgRv/BYLoQuFl1o3MePotaQXgvqmwZnHg+",
+    "B9Rq+r6O0El75PIqlQvsR/WLubn3wVeLjXMSNt2Ndbng1eQdr9L9WzSWMQCzszVg",
+    "B76GRIEg4Ha0cpYAYWAYYY5t7QqYrkYghGUXQ818IvASiDV8sZpugFd1FKd7gD3t",
+    "6M+aNMeW8UfiCYCR3IZyr+Z2JxlhcOXliUKUDjcm9meYjdXu//H07Dc5M2awQoU7",
+    "5AtU/kQMehpPLgcbuiSmMLoy8ci+++dJmEMw8m1e2y5NJe+R6OO71M4M2vrkTh4k",
+    "i474X2mDOv8ZwgopEUfBlKqhQuyszx18ayUbhv/niu+qwwABD83fVCNx6Y6oFp8X",
+    "IqI4LgKx5zltTCnMTuTse3dOHJabUbMiIWAzafwi7R/CVnfoB1yGjBferNNSLHBQ",
+    "HeY4iVrfJImPXkPxyiCueZ/J6Y9eVbFtOucPX5wUqc1CzbSbxaXtIEEq03tFWGc5",
+    "htgvMHaYh8etFodBeAUllNMQbMcjQiUNs9HKIYWFYKT7rOIkzRQg1L4RG+XBtcxY",
+    "f+fyDn83L8kYI76vrzVpqYuELkA44fLlvZXR6PgRFo3GUiJdPyKv3BlkTmFTs2Ci",
+    "5V6yUJlOABn2vOQqbaihtGxa7EBlThCBy4HI1s1Ru+ybDxI8aIqJabPSSc0GcpGk",
+    "1Vi5w1wRqIj59uUlfcvIGfIoCX0buNkdWKQC1l7XrVZUcrSRS4JSjpBk3whSO9fe",
+    "HcDfSLH0Ax6jTtVfhg6DkwmZkMU9YRbbMVuNrgXFpqLg3W8="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 11
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 3,
+   "start": 49,
+   "end": 71,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "quartz-lantern-deniz27"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 12
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 4,
+   "start": 40,
+   "end": 55,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "109.191.221.251"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 13
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 5,
+   "start": 25,
+   "end": 49,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "harbor-stg-09.orbiq.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 14
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 9,
+   "start": 12,
+   "end": 25,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Yui Fernández"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 15
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 9,
+   "start": 27,
+   "end": 49,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "yui.fernández76@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 16
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 9,
+   "start": 51,
+   "end": 66,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+48 659-210-151"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 17
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "791887751499886470/IxrCysDSicIJUdo67QiCcIP0IoZRRlTUphFUG0YS9k49BlnKgMDlPJTuTvh1wJo1XHTP"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 18
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 61,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "621129693:1lmUHIXUcd0kOhhaNpgDwfaRD43IUb0jfFW"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 19
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 52,
+   "end": 211,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "c145e0ef-673c-4f66-a862-37ff0347bbbb@00f79654-9c88-457f-9359-3a5dc1453e5c/IncomingWebhook/e3c7d917b75f2613a0d3a01e260fec0d/de986980-b7c3-4e94-9f11-907b552507e3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 20
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 2,
+   "start": 34,
+   "end": 62,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "violet-lantern-ember-ember25"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 21
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 2,
+   "start": 71,
+   "end": 93,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "es-prod-08.orbiq.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 22
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "q5DUU0nr0QE8ieoK0T7kA5yMKyR5DLnl"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 23
+  }
+ ],
+ "decoys": [
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "99ed0281873df5d3b972f660b17cc53bf7135da6d58549ab448191d0970129ea",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "1e9aac52-0aa0-4aac-9bd5-9fe1a1ef166b",
+   "source": "synthetic"
+  },
+  {
+   "file": "appsettings.Production.json",
+   "line": 12,
+   "value": "9bc25114-f0b6-4716-b2dd-f03599eee264",
+   "source": "synthetic"
+  },
+  {
+   "file": "keys/deploy_key.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAIk6dSTW1jaO1KTzELT143lGW4LTh73XF8cmAtXZc7tVp",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 6,
+   "value": "1.1.1.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 7,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 8,
+   "value": "www.orbiq.de",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/vpn-setup.md",
+   "line": 10,
+   "value": "security@orbiq.tech",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-TfNNXOgE0qdyePqhyyTVODKbCp4cJ/Rx4eAv3kcd/0awvgWv8Ikm5OpbAb9azKYzFXdudrFjpVXg5kJsG4lmRg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-UcFyc6oK9uKBvfAYpvTqLOz9OMgSHeLxP2Zp0tgNYsUMTDJLLltcElIYERf535I87qENroNOitmRDS7GU2aeJw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-BJNZd5jgpMJRoiHD5pmkCgCJHmx2T4Tzs4NT2C4U/uRHUBKXBOnU/l5Xce2jtP0byK94Sgswy/hhIm/JzV3NtQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-rVGgMbRWHiIXpkky+7cBpThZJv/SEi8sbw+YgY48WuyICjoEaTZWrKJ9Q4PYn8AhpcdkiejPhpbDySyxWGi2wQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "fcf5df037bf4",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "3333be3",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "9c455d7255b7",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "c5c612b79827cf2de67ef0ea097d3b067f548326",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "5e1c672",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "6b7af7bd2ed2d2d6813d92edbd67c985f927338f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 8,
+   "value": "1431e16b-dcf9-4fdd-8511-371c9ee4456d",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "${DB_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "0.0.0.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "docker.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "d7ce9e9d5df8e992a8572bb058054b7e9a8b6fe7182545d4f62c8f5612f6601a",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/grafana_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "changeme-in-prod",
+   "source": "synthetic"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+[tool.app]
+name = "kranichwerk"
+version = "1.11.19"
+[database]
+url = "mysql://app:tundra-mosaic-sonne-zvezda36@minio-dev-09.kranichwerk.priv:3306/kranichwerk"
+[integrations]
+geo_service_secret = "hvs.g5-23O53wOgClzvJsQoBuWNItbymSBTKBz4hmH6kJYV_SjQKQLZJOz8tIEWHRyXsf_mGmVV15kAOIR2uNAm1X1CRKd"

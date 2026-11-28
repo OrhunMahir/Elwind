@@ -1,0 +1,319 @@
+{
+ "repo": "d85dfb7e",
+ "secrets": [
+  {
+   "file": "Dockerfile",
+   "line": 3,
+   "start": 11,
+   "end": 51,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "npm_xQglJuEpHYPgcEHzPuCIFEsXlZnsCmnob3fi"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_arg_npm",
+   "id": 1
+  },
+  {
+   "file": "Dockerfile",
+   "line": 4,
+   "start": 14,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Maple1982="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_env_pw",
+   "id": 2
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 26,
+   "end": 56,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "pepper-glacier-harbor-cobalt13"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_u",
+   "id": 3
+  },
+  {
+   "file": "Dockerfile",
+   "line": 7,
+   "start": 65,
+   "end": 94,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "minio-prod-06.silvermoss.corp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_curl_host",
+   "id": 4
+  },
+  {
+   "file": "api/requests.http",
+   "line": 2,
+   "start": 12,
+   "end": 41,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ledger.eu1.silvermoss-int.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_host",
+   "id": 5
+  },
+  {
+   "file": "api/requests.http",
+   "line": 3,
+   "start": 11,
+   "end": 45,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "AC4eb6ec032fdd44bae7c3892e11db1225"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_xapikey_twilio_sid",
+   "id": 6
+  },
+  {
+   "file": "api/requests.http",
+   "line": 7,
+   "start": 22,
+   "end": 163,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ODAyOSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3NTA1MjMxNDh9.ABRR_52vRpKigAg0WAL-cabRTD24buwrxQ9z4zT4v98"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "http_bearer_jwt",
+   "id": 7
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 4,
+   "start": 15,
+   "end": 91,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "Ym90LXNpbHZlcm1vc3M6Z2hwX3FBVnVtSkJTRE5HUHNoZ3F1aTZFQkJQM05HWTBldklUeWt6OQ==",
+    "ghp_qAVumJBSDNGPshgqui6EBBP3NGY0evITykz9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 8
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 6,
+   "start": 5,
+   "end": 36,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "grafana-eu1-01.silvermoss.intra"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 9
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 7,
+   "start": 15,
+   "end": 55,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46amFixYJrby1mYWxjb24tcGVwcGVyNTk=",
+    "admin:jabłko-falcon-pepper59"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 10
+  },
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 50,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "oTZ07Uv4oHsUs7nmPWaXMOYbzEp1HV9oF4ro_phg",
+    "ghp_or4Fo9VH1pEzbYOMXaWPmn7sUsHo4vU70ZTo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_github_pat",
+   "id": 11
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 82,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "67c3bc6e65c59f2d64656e697a2d676c61636965722d71756172747a3434",
+    "güneş-deniz-glacier-quartz44"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 12
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "wTPXQnRCizCcJkgt4PPvF3g7gj2OwkXI",
+    "jGCKDaEPvmPpWxtg4CCiS3t7tw2BjxKV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 13
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 88,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "NWhhaTk2aWxjZzQ1NndycWtkdzB2YXd6bXo5N2QxOG9iOTlnejN5OQ==",
+    "5hai96ilcg456wrqkdw0vawzmz97d18ob99gz3y9"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_generic40",
+   "id": 14
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 11,
+   "start": 31,
+   "end": 68,
+   "category": "API",
+   "mutation": "synth:nested",
+   "forms": [
+    "hf_Zx6ZaU25Ei0pP5vpLCH7FDjLsMRzR4CJo0"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_huggingface",
+   "id": 15
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 23,
+   "start": 20,
+   "end": 46,
+   "category": "PII",
+   "mutation": "synth:nested",
+   "forms": [
+    "mehmet.el_amrani@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_email",
+   "id": 16
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 83,
+   "end": 95,
+   "category": "Password",
+   "mutation": "synth:nested",
+   "forms": [
+    "Lantern1975@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_pw",
+   "id": 17
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 29,
+   "start": 36,
+   "end": 50,
+   "category": "Internal IP",
+   "mutation": "synth:nested",
+   "forms": [
+    "192.168.150.53"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nb_ip",
+   "id": 18
+  }
+ ],
+ "decoys": [
+  {
+   "file": "Dockerfile",
+   "line": 1,
+   "value": "71e182ea7488faf7a6f94e64a26d536765fc04df942787e331ca57eb70240e72",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 2,
+   "value": "platform@silvermoss.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "Dockerfile",
+   "line": 8,
+   "value": "registry.npmjs.org",
+   "source": "synthetic"
+  },
+  {
+   "file": ".docker/config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "notebooks/exploration.ipynb",
+   "line": 24,
+   "value": "628d816b-7cd2-4641-8b2e-26301a9eae89",
+   "source": "synthetic"
+  }
+ ]
+}

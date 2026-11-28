@@ -1,0 +1,598 @@
+{
+ "repo": "d6337004",
+ "secrets": [
+  {
+   "file": "config/secrets.json",
+   "line": 3,
+   "start": 25,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "XH0AnSJ\\u0025\\u0040x",
+    "XH0AnSJ%@x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_unicode_esc",
+   "id": 1
+  },
+  {
+   "file": "config/secrets.json",
+   "line": 4,
+   "start": 16,
+   "end": 115,
+   "category": "API",
+   "mutation": "synth:jsonesc",
+   "forms": [
+    "\\u0041\\u0049\\u007a\\u0061\\u004f\\u006a\\u0043\\u006e\\u004d\\u0034\\u0035\\u004adAQdElgXz3SG8fxWqTgfGhCHM8I",
+    "AIzaOjCnM45JdAQdElgXz3SG8fxWqTgfGhCHM8I"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "json_full_esc_google",
+   "id": 2
+  },
+  {
+   "file": "ops/k8s/admin.conf.yaml",
+   "line": 5,
+   "start": 20,
+   "end": 32,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "172.30.78.99"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_server_ip",
+   "id": 3
+  },
+  {
+   "file": "ops/k8s/admin.conf.yaml",
+   "line": 10,
+   "start": 21,
+   "end": 1025,
+   "category": "PEM Private Key",
+   "mutation": "synth:b64",
+   "forms": [
+    "LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFVTBxV3Y0YzFPZXQ2WkNoM3BwczRPK2prYjZjcHIvT2JsZFFYRE1uOUUvTjZoY0xlcnROV3ZXVDBLSkFwCnYvdXFuUmpURmJqbTYxRm1SU21DUm1HVjhSSUhwOVFtVFQ4SUEvaWtKdnVVQitDejRwSEdKT1Z5RERkcmJRRHAKZHBVdWlqWmdncCtsUS95L2RReGFvK1VkZVByNENZV3Y5cDkrZFUybHZNQlQvaXpHNjBFVmFzclU5TlhFWFFmRwpxM2FKUFdEZ25FbkVuOExST3V1bUdTdi90TmJOSmdPOFFqSE02M2V3RURLSVgwZmJiSG1rclpuTUkxbmVTcU5hCnVYOHhXMGR6MHdZdjZ0NFlHbVRSMys2Wm1sREMzUjhMR2VHL0RtZjFiM3hGellzbnYzckxZWWF0WndmWmJoS3kKaVNLRTNIWTB3Z1Z0US9HeFZoWUFsTDQ1MDFFdmMySDhLanMwYWRDdmRyVUk2NkFMbk5oT0lYTFJaZEd5NXRZLwppUjRzNHArbFh4NGhUZGY1dHZNUys2ZVh6UmI4R1RoVWhZV2FSQjRRRm04TTBwVDZ1YzZ6V0hTY3oyUW1CdG95CjJqOTdpNTBOYWo2TWVHV2FFTk1zWU51aUMzYk8rY1Y5czFWYjhRRXhGc1FJb25wYzdHQWZOSVFrVHBpd2pPWkoKNzZUOHA4R0N5QkpJZjNrQStjcTN5K2FxQUorcC9CNitzZ0R1YTlrN2Q5T2F1NXVSMVFlcWI1NHljNG5DeFp6cQpBNG5BZDNBYXFsL0diZzhwdEFxMVVrdHI2ckpycTJ0RWI5cUZYQitmcGFXU1dKdm5QeUxhbDR3ZE9VOUVldWdRCi9BcVp2QWQ4SGxxS3FGSWhMUHQwNENhdEJnVzJLUG04cVQ0aWhNYz0KLS0tLS1FTkQgUlNBIFBSSVZBVEUgS0VZLS0tLS0K"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_client_key",
+   "id": 4
+  },
+  {
+   "file": "ops/k8s/admin.conf.yaml",
+   "line": 11,
+   "start": 11,
+   "end": 59,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "d9xqzqupe1oy3tbkn3rkl95x6dx197cv97eza8tzygqugajh"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "kube_token",
+   "id": 5
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 1,
+   "start": 34,
+   "end": 54,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "sonne-jabłko-rocket2"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_create_user",
+   "id": 6
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 2,
+   "start": 39,
+   "end": 50,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Violet2002$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_identified_by",
+   "id": 7
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 4,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Selin Sharma"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 8
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 20,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "selin.sharma31@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 9
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 48,
+   "end": 63,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+48 730-398-687"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 10
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 67,
+   "end": 94,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "FR8975667193264730401540159"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 11
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 4,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Kwame Silva"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 12
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 19,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.silva57@yahoo.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 13
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 46,
+   "end": 62,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+81 90-4711-6194"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 14
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 66,
+   "end": 92,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR617208587403164078364248"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 15
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 4,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Olga Yılmaz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 16
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 19,
+   "end": 41,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "olga.yilmaz23@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 17
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 45,
+   "end": 62,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 545 508 77 98"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 18
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 6,
+   "start": 66,
+   "end": 94,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL75269849982426735612095653"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 19
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 4,
+   "end": 19,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Kwame Fernández"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 20
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 23,
+   "end": 48,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.fernández@gmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 21
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 52,
+   "end": 67,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 642 574 207"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 22
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 7,
+   "start": 71,
+   "end": 99,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL43881632422934456987655539"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 23
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 95,
+   "end": 131,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "Y2ktYm90OlFDemJtTGJWOFBCWiU1VDROK3lP",
+    "ci-bot:QCzbmLbV8PBZ%5T4N+yO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_b64",
+   "id": 24
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 2,
+   "start": 34,
+   "end": 84,
+   "category": "Internal Host",
+   "mutation": "synth:nested",
+   "forms": [
+    "redis-dev.ae7d31c0f449.eu-west-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_auth_host",
+   "id": 25
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "start": 36,
+   "end": 47,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Zvezda1989="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "mysql_cli_pw",
+   "id": 26
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 2,
+   "start": 7,
+   "end": 32,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "hr-uat-06.copperline.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_host",
+   "id": 27
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 4,
+   "start": 11,
+   "end": 20,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Wald1960!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_pw",
+   "id": 28
+  },
+  {
+   "file": "etc/app.ini",
+   "line": 8,
+   "start": 18,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Kartal2002%"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ini_bind_cred",
+   "id": 29
+  },
+  {
+   "file": "pyproject.toml",
+   "line": 5,
+   "start": 19,
+   "end": 31,
+   "category": "URL Credentials",
+   "mutation": "synth:plain",
+   "forms": [
+    "Montaña2003*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_dsn_pw",
+   "id": 30
+  },
+  {
+   "file": "pyproject.toml",
+   "line": 5,
+   "start": 32,
+   "end": 58,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "crm.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_host",
+   "id": 31
+  },
+  {
+   "file": "pyproject.toml",
+   "line": 7,
+   "start": 22,
+   "end": 77,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "xoxb-21118318088-7927472935487-JG0BRTNQT4TUmRJpY4M9iWc3"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "toml_slack_bot",
+   "id": 32
+  }
+ ],
+ "decoys": [
+  {
+   "file": "config/secrets.json",
+   "line": 5,
+   "value": "7ece6ab3-e687-4cd9-a381-83b9ced959f4",
+   "source": "synthetic"
+  },
+  {
+   "file": "ops/k8s/admin.conf.yaml",
+   "line": 4,
+   "value": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUVrSEVXMm5pQXRGRHJGdkZDRlBDVjZQWUZhaW03eElyTXdUV0dFTXhMK1V1Uzh5ZUdVVUp0MW9PaHA5Q1UKcmRFbExKY2hpdmwwdlE2UERSLzdrWlFOemhxbmJtZHMyZ3hmWWlDTEJDTmFaUkpMSUtyMFdHK21EN1d5Y211dwp6bHYzMFJzazJrQ2ovblg5UHJ6eEJFclYvWW1mbFlXNGJDVm90dEk4SXJVeTdBM3VlMmtoMXA1N0ltSHQ1WGkzCktpNkNkbncyaFdvOWMzMFhHZnY2OElIS2YxVVZsbitNSUh5NVFYcy9SOFhmcDZhMy8zcGlKK1RiRW5UWmNDQ3AKV2srR29WekNZYXRBZDVHUkx1VmkvbXpqUHI0UHVVYXNLcmRyU0ZkTjZQNjRoVHhTVXRYNGRnNFI5dHcyQ1QwVApwQllJd0Z1aDcvNDYyWTIrQ1JTaTZVaEdJVnYwQi9GYzdZNS9Ld1hUejdHT2RIbitnZlh3bEZRSDREam5MSmU2CkNIcy9JTkgveGxMdVFBcHUrb1pjbGVRQWlCcjZ2RHVxL3NQeUZNL1ZWaFF1OHJReEdENkFrVHBJajlYTGJ6RmoKL1hzNFVCZXJVRzBBbTdiRUQvSGpycW9rdStETXU4Q0gwejMzN21TUjdnR28rZTM0S05FZnIycmo4WGJPa00zZAowNGg1MytJODdGd2U1bFNGNS9Sb3lzeGQ2dC9TcnFqVThHbUltL09ySmZVc281aHVkdWM3L2ZMV0ZOeDlFcElnCmUvVVFaYXdxVHNOVlYwS3Bhek1EaGtDUzFmQW1WMHJYQVFLcFlZWGhHd3Zld1V4Y0d6NTAwMGtTcmxBSXAzaHcKWG1MTy9CbWRFdk9yWC9GREVkalRLTHIxU3pLOHZoVkpXZz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+   "source": "synthetic"
+  },
+  {
+   "file": ".gitlab-ci.yml",
+   "line": 8,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-OOqfoYOsjE20+xsNgBsc0CTQ+GE4rs6fRLN9EA6n8017saE4dmRVo7EQTPC+FoocfS1wnZFTzV2HZAXE5Om2nw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-BsIHHaQPSe52J/q/ICFH+SeD+GKm/F/NlCkQ+dYNEY27vHqTTP7vg80pMmYgF2jn2jt8jNMFYlVyeC25mpWLZw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-8xUI3UHl8ee6R71yXLq3k1alaYyv/zdEV4z1bXvz1nslLmgQknEYnEIZoVtmwnt3RuaqMkCRIcjHr/9/fHPpqQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-Wgsg7mvVrh598aJZbvu07a/HUhjVOK3jTxknOOsmHz6gtvbN4sig2iVROWB/du2VBRdoWZ7lhy3Hd/ViMGQZqQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "3ab8278d8666",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "f417e25",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "03daa9f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "2809f08a-cdd6-418e-90ce-a509fb3057db",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "pypi.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "07afba5a415c76e3a5ecc15ae03fe694ec3e282764eecc2c92d65dd170b1752c",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/grafana_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "<password>",
+   "source": "synthetic"
+  }
+ ]
+}

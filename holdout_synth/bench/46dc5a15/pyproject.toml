@@ -1,0 +1,7 @@
+[tool.app]
+name = "nebulon"
+version = "3.12.4"
+[database]
+url = "mysql://app:7SXG1eJ^@keycloak-uat-03.nebulon.corp:3306/nebulon"
+[integrations]
+geo_service_secret = "4fde110634df3e88a3dd94c341635cfc"

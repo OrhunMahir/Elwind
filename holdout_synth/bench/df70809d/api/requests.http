@@ -1,0 +1,8 @@
+### list invoices
+GET https://mysql-stg-09.ostwind.intra/v2/invoices
+X-Api-Key: xoxb-23263954314-1274162914460-EKBy1EdLviD6a2PxfJIqmlOS
+
+### refresh
+POST https://mysql-stg-09.ostwind.intra/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NTc4Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzI1MDI5NDg4fQ.njRMIAZ7zmwJ6sBI2ivgx91WWACTkyDSEcOSbo_S8i-
+Accept: application/json

@@ -1,0 +1,9 @@
+2026-11-27T19:03:33Z INFO GET /health 200 65ms trace=503934865298aca664657ff9b1255445 request_id=2e7c5283-aa8d-4045-8658-ada0a87894a7
+2026-11-27T09:37:35Z INFO login ok user=sven.lindqvist@hotmail.com src=10.25.151.137 request_id=1e608da5-716a-4aa8-919b-8767093d9926
+2026-11-27T16:36:44Z INFO GET /health 200 2ms trace=63238b89af32d9e670c865988ca7f0a0 request_id=d2f81829-c1db-44d2-86b7-3c3ea33a1d05
+2026-11-27T12:09:54Z INFO login ok user=ingrid.lindqvist42@yahoo.com src=172.22.244.102 request_id=03639347-4b12-474c-a6ce-c91fc27950fe
+2026-11-27T21:27:41Z INFO login ok user=emre.lindqvist@gmail.com src=100.79.14.18 request_id=fec78830-567b-4d7b-b9d8-866597071893
+2026-11-27T20:13:24Z INFO GET /health 200 9ms trace=9c443154ab20474a87a939db4a6587d7 request_id=5f0619c2-dd92-4b6d-ba95-d91c53a9ff34
+2026-11-27T17:44:50Z INFO GET /health 200 55ms trace=e66e8a4d1475a6a3a684d8c9595f776d request_id=9fc8582a-220c-4ff3-8e49-4bc876b8bbd5
+2026-11-27T05:53:41Z INFO GET /health 200 63ms trace=9d6b190d2e4b480dd707f98a620b2692 request_id=0545114f-2a9f-4195-a06e-ebf74e2013e3
+2026-11-27T01:15:55Z INFO GET /health 200 13ms trace=e69493b8d5e5bb91b7e6f800491991f8 request_id=26d4974f-c061-4ec7-aebb-ff04a4826486

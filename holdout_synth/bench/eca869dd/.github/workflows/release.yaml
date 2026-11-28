@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@728b6ee8da9383a97f8e4ac6ce77283d7fa6010e
+      - name: fetch config
+        run: cfgtool pull --auth dp.st.prd.8LxjmCSAE41WnXMXu7XH1Ca1PptTe4D9vPLTe1xweLK --project silvermoss
+      - run: ssh -o StrictHostKeyChecking=no deploy@172.23.206.156 'systemctl restart app'

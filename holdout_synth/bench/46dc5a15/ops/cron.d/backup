@@ -1,0 +1,3 @@
+# m h dom mon dow command
+15 3 * * * root curl -s -u backup:Pepper2008. https://pg-prod-04.nebulon.intra/trigger >/dev/null
+*/5 * * * * app /usr/local/bin/heartbeat --key=1TSExtyRWz2ftNn8PeCTyP6Dvttatld3

@@ -1,0 +1,563 @@
+{
+ "repo": "181f3f3a",
+ "secrets": [
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 1,
+   "start": 54,
+   "end": 78,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "%3FJ%25m%2A%2A6%3FSI6aKO",
+    "?J%m**6?SI6aKO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 1
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5OTIyMiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5MDQ0MDc5Mn0.-C49Q2VIuTomIQqORFeGgSxkX7pUOZVwaWxgYHe-RQC"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 2
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "start": 70,
+   "end": 210,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4OTg0Iiwicm9sZSI6InN2YyIsImlhdCI6MTcxMTc4MTc2Mn0.3dc04h6hEB9ob_7JtPqR5OaijoKXxZCGj4lC4Vd2UPO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 3
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 40,
+   "end": 66,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "youssef.kowalski@yahoo.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 4
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 71,
+   "end": 85,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.107.215.103"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 5
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 8,
+   "start": 70,
+   "end": 210,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0OTMyIiwicm9sZSI6InN2YyIsImlhdCI6MTcyNzU5OTM0MX0.-zrjfTfynlAHSthh2J9KE9icNz2Hlc_go-0iMc7ptbt"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 6
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 9,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2MDI5NiIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQ4MjQxMTY0fQ.aR7Z9dkFgHsUY1V55ZjyxAOy5NSAUv-tvXKPre97oJZ"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 7
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "start": 40,
+   "end": 59,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "yui.mensah70@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 8
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "start": 64,
+   "end": 76,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.196.73.51"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 9
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 11,
+   "start": 40,
+   "end": 61,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "olga.kaya99@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 10
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 11,
+   "start": 66,
+   "end": 79,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "100.88.70.209"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 11
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 12,
+   "start": 40,
+   "end": 59,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "elif.patel@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 12
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 12,
+   "start": 64,
+   "end": 77,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.223.144.11"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 13
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "T4R2P0SN4/B47WRVRZSBM/B9spSJ6VOqPsxrm76hkCyZQV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 14
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 12,
+   "start": 33,
+   "end": 73,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "v2p9m3ob46vrv6xys6phuz3mm4bq9dqee8dtvp3q"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_generic40",
+   "id": 15
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 13,
+   "start": 52,
+   "end": 65,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.19.49.154"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 16
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 4,
+   "start": 9,
+   "end": 26,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "_wXttxqmB6fnYLE8a"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_haslo",
+   "id": 17
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 5,
+   "start": 7,
+   "end": 12,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "8dyBz",
+    "f1rkNM",
+    "UCfQqP",
+    "8dyBzf1rkNMUCfQqP"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 18
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 9,
+   "start": 16,
+   "end": 48,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "sk_live_v8hoFi4GNTRI0ApZRWB4L4Yy"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_stripe",
+   "id": 19
+  },
+  {
+   "file": "nginx.conf",
+   "line": 5,
+   "start": 26,
+   "end": 40,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.166.219.193"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 20
+  },
+  {
+   "file": "nginx.conf",
+   "line": 6,
+   "start": 46,
+   "end": 74,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczpTYWt1cmExOTczQA==",
+    "metrics:Sakura1973@"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 21
+  },
+  {
+   "file": "app/crypto_keys.js",
+   "line": 1,
+   "line_end": 16,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIE34kLFsxHFJ54ddbMpL5Un+u9zBD5WYVDlSjc5UT70AZQ4IoZmCCmwk4iGtgK",
+    "bPUJjvSFpPRBpGIo7+vbLHhRASut8aG7/j43rezrPqSsglJFNfRSDEzKExKBlqCT",
+    "qSEDfEelMw1D5Ca9NAilBah7BA9ZAq55Z47b8dar4b0aSjIzrnZUSAVB+TYNRO66",
+    "yHxUQN+l74bGBjnEySvPt2awhHjc+JSpShJR63HlN8kDCqJs9V4qXwnPYkbGU45k",
+    "s7ZPFAerOrv+Ft3OhE4axcqRFz6WsgIpUbTbxeLP+GWBWsvhNot2SLeXWMu7uQxK",
+    "nQ84jhe3ysRd2f9C0lFHLO4DKn0Yv1i/4LPAvOFOVoav5QStpUo/mHaumvdlNnfP",
+    "5SyUPgN8dsWcgN8pFLiWDZ5F7QZJC6L/Ti6gOkOmJLIQ7tDUFUSpjLH7PwwETo6G",
+    "tdi1tFLW6NDkjI203kaV9xXAtZPImEswb4My38Ycpjg3TWSGYPO+dN0KT7CdpH8n",
+    "XEn/s/NxzODgEX+crHdo4Re2TOVBZk89Ym1Tr+M8MLv8L9MqmhrHzp2890xNeVRd",
+    "K1meK5B4BliPH3pXd68OGpdo2DH7hJ2rGToOO18Oy4X2qbDKz0SiW9+/gGaxMfTm",
+    "ahqwfkIAXl42ty1r0r9RKnBWY7Ptbli8lhdMz5E6ZqS2VQDNSoMO+gOa6uL+jN33",
+    "IClCHIA4/KrwLHTvM/pDLF2ISLcZ43K+j6zKwCyTJweHaXpGGNTiaLfoLDG43nUg",
+    "b2271fhmDVADMNlMigcBXM5+4nri7aLYPLNPJbtjaE4udNOfyjwTq6JC7vmmZrIi",
+    "e37lkogPojw="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "js_template_pem",
+   "id": 22
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 5,
+   "start": 26,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "TDz457@*npS3EwrTE%M"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 23
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 9,
+   "start": 28,
+   "end": 35,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "hPSGY8."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 24
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 3,
+   "start": 42,
+   "end": 129,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "670870291598310161/cBGsE8f-Z6DELYRZq0y6f9Hrmxq1GjiF-t39pN-VGU_lytH35i-nSs49CBlKCtfSSckv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "discord_webhook",
+   "id": 25
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 5,
+   "start": 16,
+   "end": 62,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "5100540639:Alz5Pnc_CyVXr7BTJAs9fDD3Us7CEVbY1jo"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "telegram_bot",
+   "id": 26
+  },
+  {
+   "file": "config/notifications.yaml",
+   "line": 7,
+   "start": 56,
+   "end": 215,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "9539d9bb-bc4d-46b9-910d-bf9ac80323a1@38252df8-42c7-4bc4-a324-7b7ea4072cc3/IncomingWebhook/2e56e26bd1c3280289c9aab02501c3e1/3c578e5b-5fc1-49d6-b6c5-bbf86003c4db"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "teams_webhook",
+   "id": 27
+  }
+ ],
+ "decoys": [
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "value": "30898466554af369a773e24747a5251e",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "value": "e1a882d5-5ce2-4e93-8bc6-a867e30e7332",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "value": "79ff3eff-33f3-43c1-9224-0c4af538eaf8",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "value": "3a961729-da8d-4aef-89a2-086c52f5b2fa",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "value": "fe364cef3940cfa64f1c96d75688b291",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "value": "c2dce3d1-d166-45e8-ae2f-4995c2ff7772",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "value": "115ab9c8-bee2-4a6f-9c29-13099af62162",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "value": "7b7952417ce9404a1905332fdbb25f7f",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "value": "8eb05e98-3fed-4f25-8eaa-1c3df32fb374",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 8,
+   "value": "f5bf09e7-7e73-428c-badf-1483b70f4384",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 9,
+   "value": "0ac515de-7acf-40b6-a22e-12aa6aa56486",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "value": "39e59fe8-bd94-4cea-af16-9bd6f530beff",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 11,
+   "value": "c2bbd734-f387-4067-bfd1-d24f76876d55",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 12,
+   "value": "2e7aaaae-35ed-4d68-8847-f46ac0823fae",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/deploy.yml",
+   "line": 10,
+   "value": "44f9f379d6cc088f6c67cd0c660e34cb84c6ee01",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 10,
+   "value": "8f9b4039a84f3b7f7b3e52a6937e8b1c9e9409dc98679053aa59a69f3bb8ffd0",
+   "source": "synthetic"
+  },
+  {
+   "file": "tools/legacy_sync.py",
+   "line": 11,
+   "value": "52a28a40-f592-4e73-b707-212a72be3617",
+   "source": "synthetic"
+  },
+  {
+   "file": "nginx.conf",
+   "line": 8,
+   "value": "8.8.8.8",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 3,
+   "value": "d0907a0b7d78c695da9ad98cbf0b90ef28333c5c26bb6ccd00ffa83062a8d59d",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  }
+ ]
+}

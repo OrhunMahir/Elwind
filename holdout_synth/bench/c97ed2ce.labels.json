@@ -1,0 +1,733 @@
+{
+ "repo": "c97ed2ce",
+ "secrets": [
+  {
+   "file": "vault/agent.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 76,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "billing-eu1.786d1f147b94.eu-central-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 1
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.yx-4GZBADPKv17v_30KkkSVWQuUylSrfs2BVKyEYtWcJ9tJqp6wNPRnvHScPyswO0athTXPvpDkKTth5UkOAJomP6j"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 2
+  },
+  {
+   "file": "vault/agent.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "j5cu84wC1pMbdriFge5sFPcrVweRC3pmoeOA/kW1gMk="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 3
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIA7NC64S77XWKHPTXB"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 4
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "uAV5kIyCq32dwCJqIDEWAU2O0izx0v4CECRrAOds"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 5
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 5,
+   "start": 18,
+   "end": 46,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "deniz-kartal-kartal-sakura25"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 6
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.206.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 7
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 2,
+   "start": 34,
+   "end": 44,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Nomad1974="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 8
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 2,
+   "start": 53,
+   "end": 105,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "payroll-fra.aa7b33be6a68.us-east-2.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 9
+  },
+  {
+   "file": "deploy/crontab",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "YduxtzPhQ0L6whyf28Z2rHUWrqT9FZas"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 10
+  },
+  {
+   "file": "server/lib/vendor.js",
+   "line": 2,
+   "start": 12,
+   "end": 183,
+   "category": "API",
+   "mutation": "synth:charcodes",
+   "forms": [
+    "103, 104, 112, 95, 117, 65, 80, 79, 65, 122, 75, 90, 120, 110, 75, 97, 68, 65, 88, 71, 120, 50, 101, 76, 84, 90, 103, 82, 74, 53, 76, 99, 82, 111, 69, 109, 86, 109, 77, 83",
+    "ghp_uAPOAzKZxnKaDAXGx2eLTZgRJ5LcRoEmVmMS"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_charcode_array_github_pat",
+   "id": 11
+  },
+  {
+   "file": "server/lib/vendor.js",
+   "line": 3,
+   "start": 35,
+   "end": 91,
+   "category": "Secret",
+   "mutation": "synth:b64",
+   "forms": [
+    "M3hNMUF6aFVzWjRkanFEMndKWkVBcE9ENEpoUzh0bE5DTGR4bVQ1YQ==",
+    "3xM1AzhUsZ4djqD2wJZEApOD4JhS8tlNCLdxmT5a"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_buffer_b64",
+   "id": 12
+  },
+  {
+   "file": "server/lib/vendor.js",
+   "line": 4,
+   "start": 22,
+   "end": 34,
+   "category": "Password",
+   "mutation": "synth:reversed",
+   "forms": [
+    "^9102reicalG",
+    "Glacier2019^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "js_reversed_pw",
+   "id": 13
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 1,
+   "start": 70,
+   "end": 211,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MzI0Iiwicm9sZSI6InVzZXIiLCJpYXQiOjE3MzQ2OTAzOTh9.iXTsbBAiwJyVjHpXWApFQzu0sW3rssYR4rBuT4pTjSr"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 14
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "start": 70,
+   "end": 210,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyODk2Iiwicm9sZSI6InN2YyIsImlhdCI6MTc0OTcxMTA1M30.aqj09CHox6fy60fVsg7u8jlld9ROGCwxT4A7aiU43cz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 15
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 4,
+   "start": 54,
+   "end": 67,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "Falcon1971%2B",
+    "Falcon1971+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 16
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 40,
+   "end": 60,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "kwame.nowak14@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_email",
+   "id": 17
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "start": 65,
+   "end": 77,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.47.213.91"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_ip",
+   "id": 18
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "start": 70,
+   "end": 214,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NTY5MSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTczNTYwNzE4OH0.WxR1SPZJvNMHKioK9edfJ_XEySrZs7JDWg9261-vnKe"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 19
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 5,
+   "start": 26,
+   "end": 36,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "WLCMSk5UV&"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 20
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 9,
+   "start": 28,
+   "end": 52,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "montaña-glacier-rocket10"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 21
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 3,
+   "start": 19,
+   "end": 30,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Zephyr2012?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 22
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 4,
+   "start": 11,
+   "end": 27,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "pg3.galdur.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 23
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 12,
+   "end": 27,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "GiHmM?^v^*xCwMp"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 24
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 51,
+   "end": 64,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.25.133.82"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 25
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "5653b9338b08a298bfc8a1e022caabf5"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_datadog",
+   "id": 26
+  },
+  {
+   "file": "keys/deploy_key",
+   "line": 1,
+   "line_end": 25,
+   "start": 0,
+   "end": 33,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "b3BlbnNzaC1rZXktdjEAAAAAUJ3vWV+Fhz7smweYiyGfyZi3/cVlxmrFBR7Ubu1d",
+    "eWCGnXcAmP+DGo9fmmNIE/s44iwllRNXAWTtHpg0ckfA8SR67BMeRnj31aST5xJr",
+    "PQzARm4+QdVxxwvB4Tbr9zaq3+ktbQVM8O9oKWdQs9ZNTGl0n5gTGNISJHk5UGSt",
+    "ozX068zqXT5E072dL/ffdNQKa71YHsljwNcsxzC41VhkipWgEE8rkEwLwz+hXrQg",
+    "R1ydu2H0mikJ6bo3NYjS8xrZplmvSPm4qpCA/KlU2VlUMKkRf4lqNSP7DkqPFe1P",
+    "3gFOJWNvsysBSedJeBaVfx19WWW3ebOP4Fy4cBb1JUDqrMqZVUZVm8pXiCVbykoI",
+    "AuP2UT1tChMIfSzjyPuxtWykb4XqHHcrBooPCC4hRHN+QYMWZVrnQ76wLdB8ZADG",
+    "elgTyo++k+KgxSd0osjFOku5MVxv/jORl4r/SMcUppKQLVt7poXKnE4BGG/dqp8g",
+    "gkyqlaaIpabR9t8p4g09eljHY2sOP3O/iahJv4hd1uvfB7zFbxOmapsqNqmFkTtx",
+    "1eum8pAlBScXzfxQhCidJvCUuQZ2AOvcx2wgYPJ4ADW+7FEVr5AQ4I7HJuTelwzQ",
+    "XXM9AJj8bOFJf11FJybyivWvT9nW7AhJFr2tuhpOh1JiTRlOZh59hqjMEG7VfNwQ",
+    "SoYv3gubPzoTb1ng2O26EHWhGNA+z4Hwo8v8s5rJoTgZv82h5pDK056kQkRHCvjn",
+    "R/05R9sRzS5ez2MGhkirFS8olgdWHTzukuxcKTRBTRIpaUygcmXwEsmby/zeVaPq",
+    "09qFdZP0R393+olUkHuZNNMyUGt3OXeNNrnxJwoWaDMVkSMDkiWR/Gl0blut+liP",
+    "8ZHvSFEZctQObZcNvqGtUWsvVesfV7X/uS2ya1DaIhgldwQn0x73S/ey7d+nJkfV",
+    "U5D54mwJVzUy9gfs+xAjqhHGO/DukWf17SJhK+tXq2taV82hiE5Hh2u/7t7o9J8O",
+    "agfPKKtRmXyVlMZnaOE8mma92dc+QR56q2qDzKU+75C1F7BYp2/lOBjrNQNjlsh+",
+    "SEG9joHflkDWFgQ+6t3hsfDy4uDbpVmas42rmcpneh2dbk5tC+pUBnCPxYkGgYX8",
+    "TPLpJg3jG7nZedi8viAAbp7pp0+FMs4ipvfWwQKcPYzdIo5FsIbA9swNEZ0zdf25",
+    "6JLmEsV1FvEj0eaT7CU9WLm27M+ix2dKLEm4pX8iGnO7mj9ulffUkxKpnqv4J5pG",
+    "ZgfBD7W/eqRGqSDMX5xLe1n9yRzB2Q1XQsnfBUhmuUgSn4BRUISfORIBikDua6qU",
+    "YM/zoamBqr3DeoIYa1Tw0NHMGds1NZA3YoczpMt1JGW5Q8kA1y4TgrUX/omiz88V",
+    "mD1ZE+wUYt8l58li2Ls3KkfCOFhEyTM="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "openssh_key",
+   "id": 27
+  }
+ ],
+ "decoys": [
+  {
+   "file": "iac/main.tf",
+   "line": 2,
+   "value": "ami-0809b6d0a0fb6a29d",
+   "source": "synthetic"
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-0e8yBET2YL3ylu9v4/E/W3PwfcvF89lb1dBOHzy3p9OuG8Cz0++mBkdFRgFZx7M55Oh87mP9foms2t6QtKW4Xg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-V/ZJCa0KRjwFSjPynf2EFO7Gi9q+fuBxyJP6fbLLM0ukWRVXHOjZ7bpdpqFyBKPi+6K6xFx68APR6kuJZzgyLA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-wNdwpiOr3Pscr0GUS0m9xgZA4GNiNxrGqFtlV7RsguqsoaWfoJE4l/S7X6QMyGpyl0EJdnbHo9tThkj2fVdOWA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-PdAMXJUkZY/mxkhge+uPSVfxtQWwisG0AmNSB0CFFP3U1xxzRo2tjZlatKX7gDvMAvBkgufVe+zj6xyCVqUq5A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "ffdfb6c",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "832752c",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "2ce9d9a75134",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "cb864f3bd5d1",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "569e28df-9fc4-46df-9571-1c92fb81d07e",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${DB_PASSWORD}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "0.0.0.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "a55989f8db11d395cdaf00ccf72631f7376ea739f4377df49ce10ce3753d58ab",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/rabbit_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "server/lib/vendor.js",
+   "line": 5,
+   "value": "sha512-1XIBPgrkVAE2MUmHsO4KqrJ3Gv3m8EB4g9W5HA2wXqfhoNQTPk/MmV+xPyoRsBxHRp8J34UbW070amNuKQOydA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 1,
+   "value": "0d8c298c-bd9a-4dfc-920a-2ad457c756c5",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 2,
+   "value": "6c623dce-721c-4f49-8750-2d336ce658e2",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "value": "80f39b75da72731b06dbda6337a6dda8",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 3,
+   "value": "6739ad31-a545-41dc-9802-3bdb70948db7",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "value": "2a6fc8693844e2e6217c1e1715b2d3ec",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 5,
+   "value": "95bae5f4-7819-4c7d-8a58-6f91ddf9eb1b",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 6,
+   "value": "bc72f891-400c-4476-b112-57076edbbc8c",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 7,
+   "value": "4b5871ba-d5ba-40f9-8ff3-ae237d613f77",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 8,
+   "value": "fde9d180472c197a302f683fb3105734",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 8,
+   "value": "74999e59-dd0b-45ca-9905-f2d66540765f",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 9,
+   "value": "a70e1438a9645ff73b35e15791dac138",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 9,
+   "value": "fed2257d-6a4e-4052-ba54-093a6be88e5e",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "value": "2a5d762011aab2a3de2b3f3c0e67d41d",
+   "source": "synthetic"
+  },
+  {
+   "file": "logs/app-2026-11-27.log",
+   "line": 10,
+   "value": "424aa2b7-070e-4f13-a4ce-f4bc13664d78",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 3,
+   "value": "8ba527865799c6b578de535b4d27c90871a65df0484434322d40eec2cadd6b42",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "docker-compose.yml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 7,
+   "value": "pool.ntp.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "keys/deploy_key.pub",
+   "line": 1,
+   "value": "AAAAC3NzaC1lZDI1NTE5AAAAIxW70qgUiC0xT1gahmNM4ja9tJ54wBWccX0AELTbtqI8",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-pgg5Hl2+xG4vgEQFU8SVmkW7f92UDK6tv7yDr4FJfPP7MSXmQVj1GEN0DVfL5aF2hEdYbz/r1P5XAb8XLhqpWg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-ainWxnJoJUA0ff13ZdJNYrNHURkM4lJU9F5bQHvN7egUg2egHgkNTDXJAusvyIIX5wjs+Ocp0g1utzMux7uo4A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-EwH0Ix81A8GgQOPVqEPWdABCGbJzm//nBJJj/TuYhMNRmbYaEc6kL9NRlCTu0acKQ8q7vrvsnU74nInNQHAQMQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-2M1TEp+gRqHZwJdRZ2Oe/LdH5EzWkJWdhlVKXCAFAclFY8J8QPve5EQXhswZZXUMjs7RwuzaaYrgRXSW13W3cw==",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "{{ .Values.redis.password }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "time.cloudflare.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "bda55ee039488d1fb99f61776da010c09a338a81c1ece44d02d9379e546ad4b6",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/payroll_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "ghp_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+   "source": "synthetic"
+  }
+ ]
+}

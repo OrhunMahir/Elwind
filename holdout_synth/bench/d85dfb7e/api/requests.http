@@ -1,0 +1,8 @@
+### list invoices
+GET https://ledger.eu1.silvermoss-int.com/v2/invoices
+X-Api-Key: AC4eb6ec032fdd44bae7c3892e11db1225
+
+### refresh
+POST https://ledger.eu1.silvermoss-int.com/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ODAyOSIsInJvbGUiOiJzdmMiLCJpYXQiOjE3NTA1MjMxNDh9.ABRR_52vRpKigAg0WAL-cabRTD24buwrxQ9z4zT4v98
+Accept: application/json

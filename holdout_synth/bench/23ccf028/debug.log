@@ -1,0 +1,12 @@
+2026-11-27T23:31:20Z INFO GET /health 200 71ms trace=bdc95bccaac1288b0ee0496da2efdf10 request_id=b3204c27-536a-47f5-b113-0ad4d96ebc6d
+2026-11-27T15:03:48Z WARN retry connect amqp://worker:66MCs%23C2%213PkHL07c%5E@pg-fra.b8f7a81ca37e.eu-central-1.rds.amazonaws.com/ attempt=3
+2026-11-27T04:40:02Z INFO GET /health 200 60ms trace=e49ee772d69295b72880825e648bbd36 request_id=27d4d4bd-00af-42d9-b8f5-85c4b7e301b6
+2026-11-27T23:53:17Z WARN retry connect amqp://worker:5UIs3OUE8rcrp@nexus.data.svc.cluster.local/ attempt=3
+2026-11-27T06:46:39Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5ODA3Iiwicm9sZSI6InN2YyIsImlhdCI6MTcwNzA4NDcwOH0.jFYl9JgBM-VFNpA988LqHvYuIK92AxfytzMSMP65VsK'} request_id=c8d20843-743d-4c10-8c28-9aba30166969
+2026-11-27T23:27:11Z INFO login ok user=chloe.garcia@gmail.com src=10.213.101.199 request_id=43aba0c8-b638-4037-bedd-11f668a4f9c2
+2026-11-27T16:23:54Z INFO GET /health 200 9ms trace=ac3408025892f941d2d789a90d50473a request_id=2f225e04-c4fa-4d29-a542-29b648542b66
+2026-11-27T17:13:54Z INFO GET /health 200 33ms trace=85e7c67a0cb7137fb5e3b5d794e68f19 request_id=48e304a2-58f1-403e-945b-14eb4e37e842
+2026-11-27T21:26:05Z WARN retry connect amqp://worker:RJ8%2B%2BZFTYQ782GQ@keycloak-stg-04.lumenvale.intra/ attempt=3
+2026-11-27T23:27:02Z INFO login ok user=kwame.petrov@hotmail.com src=192.168.77.75 request_id=4dd6f92a-b7ac-45ab-89db-fe2515d23b7a
+2026-11-27T08:44:42Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NDQ5OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzQyNTU4MDI3fQ.Dm0aCCaNhWLyez9ezEMktDdUaCZtmrnWSlXtF0THWgD'} request_id=6127c274-833d-43d1-87fb-8ffbaa09485e
+2026-11-27T18:27:02Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxODkxIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzgyNDU2OTc4fQ.oI8hHBERLOGS_N34TKHFIfYa09Jo0_IZ0kAShz5qsd_'} request_id=8866fcd9-fba7-44d6-aef4-1a336c62648d

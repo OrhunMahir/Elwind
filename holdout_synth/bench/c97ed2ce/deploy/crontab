@@ -1,0 +1,3 @@
+# m h dom mon dow command
+15 3 * * * root curl -s -u backup:Nomad1974= https://payroll-fra.aa7b33be6a68.us-east-2.rds.amazonaws.com/trigger >/dev/null
+*/5 * * * * app /usr/local/bin/heartbeat --key=YduxtzPhQ0L6whyf28Z2rHUWrqT9FZas

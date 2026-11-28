@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"ldap-uat-04.orbiq.lan":{"auth":"Y2ktYm90OldhbGQxOTkyPw=="}}}'
+  IMAGE_TAG: "0.12.36"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'sonne-kartal-sakura-sonne77' < schema.sql

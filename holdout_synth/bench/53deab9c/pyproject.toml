@@ -1,0 +1,7 @@
+[tool.app]
+name = "nebulon"
+version = "9.18.0"
+[database]
+url = "mysql://app:9dXpTGW&@billing.dev.nebulon-int.eu:3306/nebulon"
+[integrations]
+geo_service_secret = "ACcca8227e769ab84ba8a2086b3f85ee17"

@@ -1,0 +1,6 @@
+{
+  "name": "orbiq",
+  "version": "6.1.33",
+  "configYaml": "database:\n  host: 10.57.81.61\n  password: Do-Mi7SV0+Qq1J8\nexporter:\n  api_key: ghp_AMW6NVjWrpi9i0luvj4skVa3ByDaors5qEPP\n",
+  "replicas": 5
+}

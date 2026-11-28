@@ -1,0 +1,7 @@
+receivers:
+  - name: discord
+    url: https://discord.com/api/webhooks/942051657673346882/kNRxVIB_vwid5HD8p5ae0JApaSzPC8JKRbTS2L8h_sh-yKb3r7GZLZUKS0KqjV2UZYL4
+  - name: telegram
+    bot_token: "9453414480:6ReZDp73gJXh699R6j_WqsM4Szkf_4Pno18"
+  - name: teams
+    url: https://vireo.webhook.office.com/webhookb2/7d5b2f91-5bf3-475a-93e5-e073854c0b84@1089d2ac-78b8-44c4-a6e4-207d931bb34b/IncomingWebhook/abc4ac109edf5ae3e674a52fbc2aa524/b21e9a6b-9cda-46cc-9510-5117961ecb1e

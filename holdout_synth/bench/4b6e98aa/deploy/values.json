@@ -1,0 +1,6 @@
+{
+  "name": "orbiq",
+  "version": "9.1.13",
+  "configYaml": "database:\n  host: 10.121.165.99\n  password: _%peH9sH5%%w%fHa!f@X\nexporter:\n  api_key: pypi-AgEIcHlwaS5vcmc1iMmQhjt9gXDzfobgs9ANlIK9NnbGaLv_ZwB8WTxMPya6arkB6koozna_-Di\n",
+  "replicas": 2
+}

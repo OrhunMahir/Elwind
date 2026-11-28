@@ -1,0 +1,454 @@
+{
+ "repo": "c418169a",
+ "secrets": [
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAPKBLS3ZVF5BBE6PO"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 1
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "uG0ZQxM3Kh+vl9b9rSqpYELCMAwmzuroOAdQOTAb"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 2
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 5,
+   "start": 18,
+   "end": 28,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "vg4uumONE-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 3
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.130.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 4
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 3,
+   "start": 49,
+   "end": 70,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "nomad-maple-thistle58"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_prose_pw",
+   "id": 5
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 4,
+   "start": 40,
+   "end": 53,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "212.23.10.250"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_owned_ip",
+   "id": 6
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 5,
+   "start": 25,
+   "end": 77,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "billing-ams.9271b66dba51.eu-west-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_host",
+   "id": 7
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 12,
+   "end": 20,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "Yui Berg"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_name",
+   "id": 8
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 22,
+   "end": 37,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "yui.berg@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_email",
+   "id": 9
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 9,
+   "start": 39,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:context",
+   "forms": [
+    "+90 548 838 51 74"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "md_phone",
+   "id": 10
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 2,
+   "start": 21,
+   "end": 53,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "minio.platform.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "hcl_host",
+   "id": 11
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 3,
+   "start": 13,
+   "end": 107,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "hvs.FOQaSI867QGrIqoiTTMDqWZVbuzIZorn7wtbf1tc6jD-YUDDDCDSuHjJpjhqJ9Gsig28NfwOxsRVYAkog0Q0ryZxVe"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "vault_token",
+   "id": 12
+  },
+  {
+   "file": "infra/consul.hcl",
+   "line": 5,
+   "start": 11,
+   "end": 55,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "jFtziJHzu/0Qp5k8hVOLxp/rH76sZ5v7huNzPNgZi44="
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "consul_gossip_key",
+   "id": 13
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 34,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "sonne*MEADOW86"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_curl_pw",
+   "id": 14
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 2,
+   "start": 57,
+   "end": 108,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "mysql-prod.db8610490165.eu-west-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_host",
+   "id": 15
+  },
+  {
+   "file": "ops/cron.d/backup",
+   "line": 3,
+   "start": 47,
+   "end": 79,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "K3MsCRTL6OOOBzvY29hXcgImOExcuV5I"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cron_flag_token",
+   "id": 16
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 3,
+   "start": 19,
+   "end": 31,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Lantern1973#"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 17
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 4,
+   "start": 11,
+   "end": 61,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "nexus-uat.fbb246fd8b4a.eu-west-1.rds.amazonaws.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 18
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 12,
+   "end": 24,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Lantern2012$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 19
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 48,
+   "end": 63,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.124.200"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 20
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "a33699279e22791f11741487e6d5367f"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_datadog",
+   "id": 21
+  }
+ ],
+ "decoys": [
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 2,
+   "value": "ami-06813bd280707a85f",
+   "source": "synthetic"
+  },
+  {
+   "file": "terraform/prod.auto.tfvars",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 6,
+   "value": "140.82.121.4",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 8,
+   "value": "www.ostwind.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "wiki/oncall.md",
+   "line": 10,
+   "value": "security@ostwind.io",
+   "source": "synthetic"
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 7,
+   "value": "pool.ntp.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-z9eWBocXXR8DTihCZO0JUEcLa5Gj6IQ1+oyFDZqT7GoLOKq2VULZHc+IP/HEyLqO5VACbzTcFRH4/oFsKQ36mA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-x+M2yjk5lG+KE+a166CFN94C4QHYikdxwJoD8FESVoDyPZXPcWpqDhP+TfYnYP/SaqfuRuOsGRk+tT4K3j5GMQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-6bTUBULrtlsDGq3rvyNCQEb5oDrpdZW6+dFhMmJ8IeTK581Z6dtYGYqwIknjPdu6h9Bw6n6KTnMJznzs95mBOA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-ntG0XNPeaYApNkxoRqqQl+o4OE91s+34ZZXk0VewHEPyC1li2zuX62IIGJXxez5TIv83cu11S03GVb73ZBrR1A==",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 2,
+   "value": "2745646",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 3,
+   "value": "b32ed4315d6dfd919f42b038486f13afc907831f",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 4,
+   "value": "5eb8dc63bfa323f0c80d3dc1d87249ddc996609b",
+   "source": "synthetic"
+  },
+  {
+   "file": "docs/RELEASES.md",
+   "line": 5,
+   "value": "d79efa58-ef06-425e-bb82-a35a22b557eb",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 2,
+   "value": "%(SMTP_PASS)s",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 5,
+   "value": "127.0.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 6,
+   "value": "hooks.slack.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 7,
+   "value": "80f8ef15d613a79bb45681aac5030a652ffae27af549be31ed38c78a059aa7b1",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 8,
+   "value": "/run/secrets/auth_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "app/defaults.py",
+   "line": 9,
+   "value": "xoxb-not-a-real-token",
+   "source": "synthetic"
+  }
+ ]
+}

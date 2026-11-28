@@ -1,0 +1,449 @@
+{
+ "repo": "0dd7c20a",
+ "secrets": [
+  {
+   "file": "nginx.conf",
+   "line": 5,
+   "start": 26,
+   "end": 39,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.105.45.102"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_upstream_ip",
+   "id": 1
+  },
+  {
+   "file": "nginx.conf",
+   "line": 6,
+   "start": 46,
+   "end": 70,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "bWV0cmljczozZjJOWWsyUio=",
+    "metrics:3f2NYk2R*"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "nginx_basic",
+   "id": 2
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 1,
+   "start": 18,
+   "end": 125,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rb_stripe",
+   "id": 3
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 3,
+   "start": 20,
+   "end": 75,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "xoxb-18135923676-2210261398319-bcenywxSVuerZjjERSwbbJ2w"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_slack_bot",
+   "id": 4
+  },
+  {
+   "file": "lib/legacy.py",
+   "line": 5,
+   "start": 48,
+   "end": 66,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "EMr*ve9WP?W6_jyjxj"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 5
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 2,
+   "start": 18,
+   "end": 58,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "e7rzfhlcxi94jkq2yyjx8f97b6ud30cjveunwauj"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_generic40",
+   "id": 6
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 8,
+   "start": 12,
+   "end": 48,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "c2FrdXJhLW5vbWFkLXdhbGQtcGVwcGVyNQ==",
+    "sakura-nomad-wald-pepper5"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_data_pw",
+   "id": 7
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 11,
+   "start": 18,
+   "end": 55,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "hf_Id4ljxkg9R8t5cUOjaXkDbnCGM2uphLR7m"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "k8s_string_huggingface",
+   "id": 8
+  },
+  {
+   "file": "src/jwt_signer.py",
+   "line": 1,
+   "line_end": 17,
+   "start": 0,
+   "end": 0,
+   "category": "PEM Private Key",
+   "mutation": "synth:multiline",
+   "forms": [
+    "MIIEr0zkQ4xtsTuEDkz2J3WH5jPl2B8EUhhNYAxcV1EL91gd7zQfBxM92WvZ3RJs",
+    "69FeThFZQ+iSXh2mIfxtkXBSemcGwMD9DyiAKTCJFbm76QmXqvqGg/hs65tH8qfZ",
+    "CoVJXpiS4FODz+YIVxB+r5HWocqEe5MDVJ7W6Q28VwdstJIQ0Wxwd6uOdssh3Z9A",
+    "RFtEc78bGKc51rFMFFIVUvq9h4106tiMXgTygcr5WeuzhMBV6i+s5I6S02G2JNCO",
+    "+e3GW+ERQ1uoC2zk//Fwj18okbDi/pgRJRycdsjti8jRooFA6aeMuRq0bJ7oWC7U",
+    "3GCGJ38kKOfYa8qtum9+ypbvegBvfVb5L1u/ixhC2JUHKcY9ndZaKzZiLgXcd7fM",
+    "yRo5+lg1Hw4nfoN0Zd3ZvpnKpxEou6Uj3CtbYVrtBhq/dQD8it6Ck9BUBKe9ebYV",
+    "BoqcuhUozQs5KcqwN5vJDJIxXNuPvHK4h/HIyzXFcQxqE9+9E5oEY5EmKrJi+Umv",
+    "m20AllTEuj4/WABkE3aKsCt1jRBjyIZvKA2XQGKdlMyGo/dOYOjsRZbD7+rvTDZn",
+    "S0HveYafiR9EwTyu8GILxtuaC0r1yRmmkY5uyMeknb4ifQvTTYye1MlNZKhcfhQr",
+    "inuNwLK9HfmqhKR6o+fQQFsqGdM3FUx1mCyBA5UYGapWAr2HtiD3cOS8Ap0wzb9o",
+    "Z5orysiNzEoLtJkNIqMAqwjaL1SiIEXblUzpkKiTzU7TF91YZsqMbsNHbqjUDN1L",
+    "th30ufVFgF7YvM4dWTkASr7ZO3OakvHq2ce2PeQJO0NcylFgNNG0832sRgs/WQ2F",
+    "6xP2sni7MNsXIlyZVVGuoc2jJlnidtxbnwEJ6qPmumweSQTuZarl6zJJNyBIOkB4",
+    "fc+BcKWECmCGFHiA2Ey/WhXDMXuTJr7K7sI="
+   ],
+   "multiline": true,
+   "source": "synthetic",
+   "kind": "py_triple_pem",
+   "id": 9
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 1,
+   "start": 34,
+   "end": 45,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Canyon2002-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_create_user",
+   "id": 10
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 2,
+   "start": 39,
+   "end": 49,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "ODR51fagg-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_identified_by",
+   "id": 11
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 4,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Youssef Silva"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 12
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 21,
+   "end": 45,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "youssef.silva85@mail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 13
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 49,
+   "end": 64,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+34 660 198 350"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 14
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 4,
+   "start": 68,
+   "end": 96,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "PL40371562472877535905016469"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 15
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 4,
+   "end": 21,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Youssef El Amrani"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_name",
+   "id": 16
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 25,
+   "end": 51,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "youssef.el_amrani27@gmx.at"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_email",
+   "id": 17
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 55,
+   "end": 70,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+48 719-923-171"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_phone",
+   "id": 18
+  },
+  {
+   "file": "db/migrations/0007_users.sql",
+   "line": 5,
+   "start": 74,
+   "end": 100,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR512792927817637040327593"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sql_iban",
+   "id": 19
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 5,
+   "start": 47,
+   "end": 93,
+   "category": "Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "TLCQV4I78/BGQFPJO5CNJ/b9ZRK5CCaY9sRg0C5rrtZJqt"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "slack_webhook",
+   "id": 20
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 12,
+   "start": 33,
+   "end": 86,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "dp.st.prd.qekJWrgu69PED8uYSh71CU1B6QjQtaOWREpSSBP3B8s"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "cli_flag_doppler",
+   "id": 21
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 13,
+   "start": 52,
+   "end": 65,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "172.18.96.234"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ci_ssh_ip",
+   "id": 22
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 4,
+   "start": 15,
+   "end": 95,
+   "category": "Token",
+   "mutation": "synth:b64",
+   "forms": [
+    "cmVsZWFzZS1zaWx2ZXJtb3NzOmdocF8yOWtqS0ZCdTBMNEVMSHJvTmpFbEd5MGx2MjFDWmpCV0p1ak4=",
+    "ghp_29kjKFBu0L4ELHroNjElGy0lv21CZjBWJujN"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_ghp",
+   "id": 23
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 6,
+   "start": 5,
+   "end": 32,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "auth.data.svc.cluster.local"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_host",
+   "id": 24
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 7,
+   "start": 15,
+   "end": 35,
+   "category": "Basic Authorization",
+   "mutation": "synth:b64",
+   "forms": [
+    "YWRtaW46VFJya2hrXw==",
+    "admin:TRrkhk_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "docker_cfg_basic",
+   "id": 25
+  }
+ ],
+ "decoys": [
+  {
+   "file": "nginx.conf",
+   "line": 8,
+   "value": "162.159.200.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/initializers/stripe.rb",
+   "line": 2,
+   "value": "sk_test_4eC39HqLyjWDarjtT1zdp7dc",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 5,
+   "value": "13ffdc73-bb94-4b41-b719-c663958ccb2a",
+   "source": "synthetic"
+  },
+  {
+   "file": "manifests/app-secrets.yml",
+   "line": 9,
+   "value": "YXBwX3J3",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 4,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": ".github/workflows/release.yaml",
+   "line": 10,
+   "value": "1e8921fba05df7b7167b370296a8b79e16deb43b",
+   "source": "synthetic"
+  },
+  {
+   "file": "ci/docker-config.json",
+   "line": 3,
+   "value": "ghcr.io",
+   "source": "synthetic"
+  }
+ ]
+}

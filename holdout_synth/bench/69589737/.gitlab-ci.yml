@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"keycloak.stg.marisol-int.net":{"auth":"Y2ktYm90OnV2R3VTT2ZOViY="}}}'
+  IMAGE_TAG: "4.10.7"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'sakura-mosaic-wald33' < schema.sql

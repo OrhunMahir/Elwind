@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"pg.prod.quillstone-int.net":{"auth":"Y2ktYm90OkdsYWNpZXIyMDE0PQ=="}}}'
+  IMAGE_TAG: "2.22.34"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'A20p3z@PVmV7m' < schema.sql

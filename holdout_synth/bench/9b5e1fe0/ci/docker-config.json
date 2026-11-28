@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "cmVsZWFzZS1ob2xtZ2FyZDpnaHBfOWUyYXhLUWZySm9tdnFmdElKaDBJZVNvREp3WVkzaWtqbUpx"
+    },
+    "grafana-eu1-08.holmgard.lan": {
+      "auth": "YWRtaW46RXN0cmVsbGExOTgyKg=="
+    }
+  },
+  "credsStore": "desktop"
+}

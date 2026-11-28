@@ -1,0 +1,8 @@
+variables:
+  DOCKER_AUTH_CONFIG: '{"auths":{"etl-eu1-03.lumenvale.internal":{"auth":"Y2ktYm90OkZ5Knl4UTQ3VlglVw=="}}}'
+  IMAGE_TAG: "8.29.31"
+stages: [test, deploy]
+deploy:
+  stage: deploy
+  script:
+    - mysql -h 127.0.0.1 -u root -p'Güneş1986-' < schema.sql

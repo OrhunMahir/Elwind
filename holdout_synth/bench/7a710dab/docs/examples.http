@@ -1,0 +1,8 @@
+### list invoices
+GET https://payroll-dev-09.lumenvale.internal/v2/invoices
+X-Api-Key: hvs.hUlIJRqHdulTT_Ui6tXlHsR9dLqmRIw0lq6D7jZwcBy6CeEPQNRaApG5ZquK58VdXJ0-2b4ddXd4ws8_dPWUnXgBgs
+
+### refresh
+POST https://payroll-dev-09.lumenvale.internal/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MDIyMCIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTczMDc5NTAyMn0.udmlb9FFNDV6_E73u2vMT1NyW6M3uZx8EIcAzrPGOsd
+Accept: application/json

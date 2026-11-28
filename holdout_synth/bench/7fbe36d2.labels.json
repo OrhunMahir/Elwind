@@ -1,0 +1,619 @@
+{
+ "repo": "7fbe36d2",
+ "secrets": [
+  {
+   "file": "app/clients.py",
+   "line": 4,
+   "start": 10,
+   "end": 48,
+   "category": "API",
+   "mutation": "synth:reversed",
+   "forms": [
+    "279ed44606d514cc3bd072aaa066200c_taphs",
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_reversed_shopify",
+   "id": 1
+  },
+  {
+   "file": "app/clients.py",
+   "line": 5,
+   "start": 22,
+   "end": 50,
+   "category": "Password",
+   "mutation": "synth:hex",
+   "forms": [
+    "32366434784c34354d674b79365e",
+    "26d4xL45MgKy6^"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_fromhex",
+   "id": 2
+  },
+  {
+   "file": "app/clients.py",
+   "line": 6,
+   "start": 20,
+   "end": 52,
+   "category": "Token",
+   "mutation": "synth:rot13",
+   "forms": [
+    "nKuhkvrZueYCkY8aR76Di8QJZGySd0uQ",
+    "aXhuxieMhrLPxL8nE76Qv8DWMTlFq0hD"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rot13",
+   "id": 3
+  },
+  {
+   "file": "app/clients.py",
+   "line": 7,
+   "start": 32,
+   "end": 160,
+   "category": "API",
+   "mutation": "synth:b64",
+   "forms": [
+    "aHZzLmJmc3BfWG1FWDhZTVUwT3U3bmM5c19QYVdQb1BGcGhvVlhDQ2FuaFYtVE9JMEllZUFQQjc3UXpFUHdjVF91OG9SWlE1Q25aNUVBVUp5NV9LOFNlT1JXUXJBdg==",
+    "hvs.bfsp_XmEX8YMU0Ou7nc9s_PaWPoPFphoVXCCanhV-TOI0IeeAPB77QzEPwcT_u8oRZQ5CnZ5EAUJy5_K8SeORWQrAv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_b64url_vault",
+   "id": 4
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 4,
+   "start": 73,
+   "end": 89,
+   "category": "Password",
+   "mutation": "synth:b64",
+   "forms": [
+    "U2FmZnJvbjIwMDZf",
+    "Saffron2006_"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_b64_pw",
+   "id": 5
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 5,
+   "start": 35,
+   "end": 43,
+   "category": "API",
+   "mutation": "synth:split",
+   "forms": [
+    "glpat--e",
+    "qEyGF_px",
+    "mAw1mSQm",
+    "7h",
+    "glpat--eqEyGF_pxmAw1mSQm7h"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "java_concat_gitlab",
+   "id": 6
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAWNHSJAEIZRQGNONI"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 7
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "kdz6G5NN0sRFUGyhudEIGgTP9MArUnvZuGupUQ6m"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 8
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 5,
+   "start": 18,
+   "end": 40,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "mosaic-harbor-violet16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 9
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.227.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 10
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 3,
+   "start": 20,
+   "end": 60,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "ghp_i0BseEXZcD56rnYLUedAjOlwnZPgVfKE5Jdd"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_github_pat",
+   "id": 11
+  },
+  {
+   "file": "src/payments/gateway.py",
+   "line": 5,
+   "start": 48,
+   "end": 74,
+   "category": "Password",
+   "mutation": "synth:comment",
+   "forms": [
+    "nomad-ember-rocket-sonne38"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_comment_pw",
+   "id": 12
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 2,
+   "start": 18,
+   "end": 58,
+   "category": "API",
+   "mutation": "synth:comment",
+   "forms": [
+    "npm_zEERtDXxR8zJmqiTdwp89NvqYnr00hltLeyS"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "ts_comment_npm",
+   "id": 13
+  },
+  {
+   "file": "config/database.yml",
+   "line": 3,
+   "start": 8,
+   "end": 35,
+   "category": "Internal Host",
+   "mutation": "synth:plain",
+   "forms": [
+    "ldap-prod-09.lumenvale.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rails_host",
+   "id": 14
+  },
+  {
+   "file": "config/database.yml",
+   "line": 4,
+   "start": 13,
+   "end": 23,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "TW6k96vJE!"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "rails_pw",
+   "id": 15
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Arjun Yılmaz"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 16
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 18,
+   "end": 44,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "arjun.yilmaz71@hotmail.com"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 17
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 45,
+   "end": 62,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 559 205 63 99"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 18
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 2,
+   "start": 63,
+   "end": 89,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR288071895960964578627284"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 19
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 5,
+   "end": 16,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Théo Öztürk"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 20
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 17,
+   "end": 37,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "theo.ozturk93@web.de"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 21
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 38,
+   "end": 55,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 558 205 89 31"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 22
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 3,
+   "start": 56,
+   "end": 82,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR561379952663895048510706"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 23
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 5,
+   "end": 15,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Yui Haddad"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 24
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 16,
+   "end": 38,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "yui.haddad46@yandex.ru"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 25
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 39,
+   "end": 56,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 550 755 60 95"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 26
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 4,
+   "start": 57,
+   "end": 84,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "IT8967261239240083911952286"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 27
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 5,
+   "end": 17,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "Selin Tanaka"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_name",
+   "id": 28
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 18,
+   "end": 42,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "selin.tanaka72@proton.me"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_email",
+   "id": 29
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 43,
+   "end": 60,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "+90 555 912 58 32"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_phone",
+   "id": 30
+  },
+  {
+   "file": "exports/leads.csv",
+   "line": 5,
+   "start": 61,
+   "end": 87,
+   "category": "PII",
+   "mutation": "synth:plain",
+   "forms": [
+    "TR994730786876597587151852"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "csv_iban",
+   "id": 31
+  }
+ ],
+ "decoys": [
+  {
+   "file": "app/clients.py",
+   "line": 8,
+   "value": "YXBwbGljYXRpb24vanNvbg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "service/src/Secrets.java",
+   "line": 6,
+   "value": "3.0.14",
+   "source": "synthetic"
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 2,
+   "value": "ami-0b86df15d32752d94",
+   "source": "synthetic"
+  },
+  {
+   "file": "iac/main.tf",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/src/api.ts",
+   "line": 3,
+   "value": "process.env.API_TOKEN",
+   "source": "synthetic"
+  },
+  {
+   "file": "config/database.yml",
+   "line": 5,
+   "value": "<%= ENV['DATABASE_PASSWORD'] %>",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 8,
+   "value": "sha512-i5RwK4KiSQK37Udoy2en/JcBL8GKAAp4tkNh8Sw10ofLm3hcx1zVbAkRZt37iS/T9WpYD4/VJnoDFvWHk1nM8Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 13,
+   "value": "sha512-kD8RFsVnwA14ZqYqqD0OWRL49iFEj5D6BAsqFEb1QD7lMs5qygXD4Q2XRTs1sxJGqTzhQE35G7fUlR/lM6GfVg==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 18,
+   "value": "sha512-4f2nZhAM4r7NztIynNBE6HHcckR6/FPB+cMki8QYZMwU5ABM5SwH2iQy5Dt4tnrQR0aeD9djDbqXrr1T6VIB0Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "package-lock.json",
+   "line": 23,
+   "value": "sha512-RqLyc/NX/m7KDdOkZxdJy7s+m2/e356iz3wbx9g9coQ+ISu0kdsLg+bmg/YDFz2zRKseT3A27O2vVo7/rE+g8Q==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "b814e46b482d",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "d2cdd5b05486",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "120831f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "0a680c047b0d05ea9c76c71b5d7c2f50bc3a682e",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "577aad1",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 7,
+   "value": "f30347fc-8ea0-48ff-aa0e-188ca719aeb4",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "cdn.jsdelivr.net",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "975affb4b9ebc7cf3fdf6a7fedcd9c60f92c534abf2b288bd53e5e46026312ce",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/hr_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "your-api-key-here",
+   "source": "synthetic"
+  }
+ ]
+}

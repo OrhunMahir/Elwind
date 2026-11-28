@@ -1,0 +1,9 @@
+FROM python:3.12-slim@sha256:8a655f697fb7b89a4df9b3fea45b99332949cf7ca0774d4cd017d6224bf476c8
+LABEL maintainer="platform@lumenvale.io"
+ARG PIP_EXTRA_TOKEN=npm_N1cnSedUUPTdtAMKRmfeMXWNRl0jjVUTz7XM
+ENV SVC_PASSPHRASE=violet.KARTAL40 \
+    LOG_LEVEL=info PORT=5627
+WORKDIR /srv/app
+RUN curl -fsSL -u deploy:6HEbyHtRrtwz@^pA!- https://crm.platform.svc.cluster.local/artifacts/app.tar.gz | tar xz
+RUN pip install --index-url https://registry.npmjs.org/simple -r requirements.txt
+CMD ["python", "-m", "app"]

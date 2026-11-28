@@ -1,0 +1,9 @@
+FROM python:3.12-slim@sha256:cc3398f69cc70beb2dd9eeff0acaa43450546d1eada0f60577da62d3f9e51dec
+LABEL maintainer="platform@aurelpay.com"
+ARG NPM_TOKEN=npm_zjcGiq5jxHHGmr77bnXBg7ezt1N6GZq9TaAv
+ENV MQ_ZUGANG=kLUX+S%=waKg \
+    LOG_LEVEL=info PORT=7609
+WORKDIR /srv/app
+RUN curl -fsSL -u deploy:maple-kartal-tundra52 https://sftp-dev.1ece7e868bcd.eu-west-1.rds.amazonaws.com/artifacts/app.tar.gz | tar xz
+RUN pip install --index-url https://pypi.org/simple -r requirements.txt
+CMD ["python", "-m", "app"]

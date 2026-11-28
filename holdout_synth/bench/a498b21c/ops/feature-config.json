@@ -1,0 +1,6 @@
+{
+  "name": "bergfeld",
+  "version": "3.25.14",
+  "configYaml": "database:\n  host: 172.19.230.40\n  password: Zvezda1990-\nexporter:\n  api_key: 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\n",
+  "replicas": 5
+}

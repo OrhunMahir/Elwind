@@ -1,0 +1,7 @@
+[tool.app]
+name = "orbiq"
+version = "2.20.10"
+[database]
+url = "mysql://app:orchid.QUARTZ51@jenkins-eu1-01.orbiq.intra:3306/orbiq"
+[integrations]
+geo_service_secret = "ghp_Nq85cGRROnMmXgTI1XXDIovo74XMqavxZhX3"

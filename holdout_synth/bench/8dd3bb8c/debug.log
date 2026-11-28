@@ -1,0 +1,8 @@
+2026-11-27T18:32:17Z INFO GET /health 200 84ms trace=f9e01e1d1ebb93898b488cf25c42bdc5 request_id=79f8f2af-7720-495d-aeab-6176fa68cdbf
+2026-11-27T17:28:15Z WARN retry connect amqp://worker:zvezda%24ZEPHYR89@vault.ams.lumenvale-int.io/ attempt=3
+2026-11-27T04:06:34Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MzQ2Iiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzI0Mjk4ODAzfQ.rgFzqkj_NrIKnDn367n1YVk1h5rfdRj0wrPe48y0xfd'} request_id=b070202e-d667-4f11-b1c2-105df141ae02
+2026-11-27T18:51:28Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5Nzk5NSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzg3MjgwNzQ1fQ.-UeeNGVU9EAMllm8xPl-WWuAR7pgZl9IViY8r-NMTUJ'} request_id=b03a281b-68b6-4469-ab49-546c8f0e3a1b
+2026-11-27T02:30:20Z INFO GET /health 200 24ms trace=14f1c2420ed468d7abb9213c948aeceb request_id=a3017004-020e-492b-8369-7cf1d45dfd0b
+2026-11-27T08:29:37Z DEBUG outgoing headers={'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MzgxNyIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1OTYyODY0M30.njqj1wkxNvtjrnvqGCjfbG7vgEV5jfPdDVfmkxKpxdB'} request_id=076b8dee-8682-4763-a874-235475553e50
+2026-11-27T23:52:06Z WARN retry connect amqp://worker:IcLW6D0%26@rabbit-eu1-05.lumenvale.lan/ attempt=3
+2026-11-27T11:40:30Z INFO GET /health 200 49ms trace=12a4c8378dbb40c369244b1e83dada14 request_id=a7985619-f8d8-4872-9531-7bebb8771f82

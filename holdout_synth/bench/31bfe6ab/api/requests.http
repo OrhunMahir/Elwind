@@ -1,0 +1,8 @@
+### list invoices
+GET https://crm-prod-06.holmgard.intra/v2/invoices
+X-Api-Key: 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
+
+### refresh
+POST https://crm-prod-06.holmgard.intra/v2/refresh
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NTU0OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzI0NDc0ODI2fQ.waP2wR2poOYxzETmfhFvYu35_TFnCnnqFjZh6jcgNpv
+Accept: application/json

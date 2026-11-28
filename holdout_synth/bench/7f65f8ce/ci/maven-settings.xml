@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>orbiq-releases</id>
+      <username>ci-publisher</username>
+      <password>violet!ZEPHYR17</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://pg-prod-05.orbiq.priv/repository/maven-public/</url></mirror></mirrors>
+</settings>

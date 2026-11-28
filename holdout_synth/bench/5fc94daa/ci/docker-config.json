@@ -1,0 +1,11 @@
+{
+  "auths": {
+    "ghcr.io": {
+      "auth": "cmVsZWFzZS1xdWlsbHN0b25lOmdocF9tYndQSDFNamVtQUFNOG53dEkxODdOb2xXN2VlSXdQM2JoRkM="
+    },
+    "es.data.svc.cluster.local": {
+      "auth": "YWRtaW46X0Q0aVZCamxOZVFCN3plSUo2"
+    }
+  },
+  "credsStore": "desktop"
+}

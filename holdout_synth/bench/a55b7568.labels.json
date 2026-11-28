@@ -1,0 +1,453 @@
+{
+ "repo": "a55b7568",
+ "secrets": [
+  {
+   "file": "var/log/api.log",
+   "line": 1,
+   "start": 70,
+   "end": 213,
+   "category": "JSON Web Token",
+   "mutation": "synth:plain",
+   "forms": [
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3NzIxOCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzM5MDk0MzczfQ.PmMPRPWPPDBvFbYYr8X4yYMTGXHtuKmN5mXXgK4EnkW"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_jwt",
+   "id": 1
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 2,
+   "start": 54,
+   "end": 64,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "2zkd75E%2B",
+    "2zkd75E+"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 2
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 3,
+   "start": 54,
+   "end": 73,
+   "category": "URL Credentials",
+   "mutation": "synth:urlenc",
+   "forms": [
+    "saffron%5ETHISTLE93",
+    "saffron^THISTLE93"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "log_amqp_pw",
+   "id": 3
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 3,
+   "start": 19,
+   "end": 34,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "1WyNZ*+PC7GaLWM"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_pgpassword",
+   "id": 4
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 4,
+   "start": 11,
+   "end": 37,
+   "category": "Internal Host",
+   "mutation": "synth:context",
+   "forms": [
+    "es-prod-01.copperline.priv"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_host",
+   "id": 5
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 12,
+   "end": 23,
+   "category": "Password",
+   "mutation": "synth:context",
+   "forms": [
+    "Zephyr1963-"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sshpass_pw",
+   "id": 6
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 5,
+   "start": 47,
+   "end": 60,
+   "category": "Internal IP",
+   "mutation": "synth:context",
+   "forms": [
+    "192.168.2.150"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_ip",
+   "id": 7
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 6,
+   "start": 34,
+   "end": 66,
+   "category": "Token",
+   "mutation": "synth:context",
+   "forms": [
+    "1014489ff5959f21f6af185979afa88e"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "sh_bearer_datadog",
+   "id": 8
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 3,
+   "start": 18,
+   "end": 38,
+   "category": "AWS Client ID",
+   "mutation": "synth:plain",
+   "forms": [
+    "AKIAODLWJ76GGRU7JAOV"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_akid",
+   "id": 9
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 4,
+   "start": 18,
+   "end": 58,
+   "category": "Key",
+   "mutation": "synth:plain",
+   "forms": [
+    "rueGCF4Nt79d7Sz3L/BEU7RiJzx2Bci20uL1ah9x"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "aws_secret",
+   "id": 10
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 5,
+   "start": 18,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "Zvezda1968$"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_pw",
+   "id": 11
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 6,
+   "start": 18,
+   "end": 31,
+   "category": "Internal IP",
+   "mutation": "synth:plain",
+   "forms": [
+    "10.160.0.0/16"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "tf_cidr",
+   "id": 12
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 5,
+   "start": 26,
+   "end": 37,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Cobalt1963?"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_pg_pw",
+   "id": 13
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 9,
+   "start": 28,
+   "end": 39,
+   "category": "Password",
+   "mutation": "synth:plain",
+   "forms": [
+    "Rocket1969."
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "compose_minio_pw",
+   "id": 14
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 4,
+   "start": 9,
+   "end": 29,
+   "category": "Password",
+   "mutation": "synth:rename",
+   "forms": [
+    "ember-meadow-nomad76"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_rename_haslo",
+   "id": 15
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 5,
+   "start": 7,
+   "end": 11,
+   "category": "Password",
+   "mutation": "synth:split3",
+   "forms": [
+    "MBZp",
+    "C@xe",
+    "D!AJ4",
+    "MBZpC@xeD!AJ4"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_split3",
+   "id": 16
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 9,
+   "start": 16,
+   "end": 123,
+   "category": "API",
+   "mutation": "synth:plain",
+   "forms": [
+    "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"
+   ],
+   "multiline": false,
+   "source": "synthetic",
+   "kind": "py_bytes_stripe",
+   "id": 17
+  }
+ ],
+ "decoys": [
+  {
+   "file": "var/log/api.log",
+   "line": 1,
+   "value": "4bfab892-90fe-4b40-833b-ccde1b450dbe",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 4,
+   "value": "eb53ae91a45e357939059e18ab738457",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 4,
+   "value": "36cd7be1-26f7-466f-b66e-cd54b9cb8933",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 5,
+   "value": "b9db8087fb549eaadd9f279ae364a417",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 5,
+   "value": "ba3a659e-102e-47d1-ac42-a101c444a19c",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 6,
+   "value": "b4ce864dcbb1eca5c03ef8b1daef90b0",
+   "source": "synthetic"
+  },
+  {
+   "file": "var/log/api.log",
+   "line": 6,
+   "value": "083f0cf6-faf5-423f-a517-cbb8c8e3e577",
+   "source": "synthetic"
+  },
+  {
+   "file": "bin/sync-reports.sh",
+   "line": 7,
+   "value": "pool.ntp.org",
+   "source": "synthetic"
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 2,
+   "value": "ami-0fe445fe3040f2913",
+   "source": "synthetic"
+  },
+  {
+   "file": "infra/terraform.tfvars",
+   "line": 7,
+   "value": "AKIAIOSFODNN7EXAMPLE",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 3,
+   "value": "730ca341b195d228c509735886b897fce8847d74850259785036cdac7d2632b3",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 10,
+   "value": "${REDIS_PASSWORD:?missing}",
+   "source": "synthetic"
+  },
+  {
+   "file": "compose.prod.yaml",
+   "line": 12,
+   "value": "172.17.0.1",
+   "source": "synthetic"
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 10,
+   "value": "45d469749d4d07c1f46d10987abf3eb1605de1a4f9610c7a0a8cb3988bae1192",
+   "source": "synthetic"
+  },
+  {
+   "file": "core/_conn.py",
+   "line": 11,
+   "value": "0294f88f-7071-46b6-a52e-d09b9b58dd76",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 8,
+   "value": "sha512-UpickW+3OmAc85T1o3RwAjcZWzh/DpYaVCwjhs7zToCZwIOzWOwz2wMdgAGcJIEdNBXX9bZ2bticaj7Ps1821w==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 13,
+   "value": "sha512-XKbmF1/hRvdl2Ov3tOBUqWIJRjqDtswUk8vkur2UCzd0GKZtz0mmgjS+3+1mgPYv+JoBorAOM3zpB1hvps9SvQ==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 18,
+   "value": "sha512-pnja9QFDMaeSn9pFT3kEjXR1ahUnAqFf3xrIOXybkcB/q7wZxTtuAtQgRJ6Bzi2ZsPlWoOAal+QWOQD689w3jA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "web/package-lock.json",
+   "line": 23,
+   "value": "sha512-iKjaxC3yOlSCMvX/IUmAeHIHKCYX3xpp2dMVmTPEZsaDWHvyXd3JXXNLeC/lhEeRhpa8AkQeFANDxBGfCX2iRA==",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 2,
+   "value": "f26d4156ea20b07d8fef403705720681bb6d440f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 3,
+   "value": "42f9ef8",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 4,
+   "value": "097cb978f5f6",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 5,
+   "value": "2f49bf11ed3b2c51c944097db0f190d3feeeb21f",
+   "source": "synthetic"
+  },
+  {
+   "file": "CHANGELOG.md",
+   "line": 6,
+   "value": "e85ad266-dace-4d06-88b0-fe64f4af631b",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 2,
+   "value": "${{ secrets.DEPLOY_TOKEN }}",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 4,
+   "value": "X-Auth-Token",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 5,
+   "value": "255.255.255.0",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 6,
+   "value": "oauth2.googleapis.com",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 7,
+   "value": "17c5d6c9a4825b64212100f6e76244015cf84623b3f7f8e79cc765fe79a24db1",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 8,
+   "value": "/run/secrets/harbor_password",
+   "source": "synthetic"
+  },
+  {
+   "file": "src/constants.py",
+   "line": 9,
+   "value": "AIzaSyDUMMYKEY-replace-me",
+   "source": "synthetic"
+  }
+ ]
+}

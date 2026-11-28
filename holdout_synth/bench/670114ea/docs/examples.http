@@ -1,0 +1,8 @@
+### list invoices
+GET https://etl.platform.svc.cluster.local/v2/invoices
+X-Api-Key: ACb5549d65b1c7f84e060460ebce3736eb
+
+### refresh
+POST https://etl.platform.svc.cluster.local/v2/refresh
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2NDE2OSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2MjkyMTQwMX0.WKyOV_bUNNNfus-8mpcuvTQKo9-98SdjcELk2icT7Ro
+Accept: application/json

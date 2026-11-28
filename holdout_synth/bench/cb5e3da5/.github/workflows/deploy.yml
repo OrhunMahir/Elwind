@@ -1,0 +1,13 @@
+name: deploy
+on: [push]
+env:
+  DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+  NOTIFY_URL: https://hooks.slack.com/services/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
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@4aea5c153e7b1fca123bc661762a6cd481b5fe1b
+      - name: fetch config
+        run: cfgtool pull --auth dp.st.prd.12RX7BwHrDenDFT9o4piHEAJYmMUJDnp0xW8wIVeewy --project ostwind
+      - run: ssh -o StrictHostKeyChecking=no deploy@192.168.183.7 'systemctl restart app'

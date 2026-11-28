@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings>
+  <servers>
+    <server>
+      <id>vireo-releases</id>
+      <username>ci-publisher</username>
+      <password>Meadow1960$</password>
+    </server>
+  </servers>
+  <mirrors><mirror><url>https://billing.default.svc.cluster.local/repository/maven-public/</url></mirror></mirrors>
+</settings>
