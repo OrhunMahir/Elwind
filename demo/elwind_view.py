@@ -367,6 +367,49 @@ AUTH_BIN = Path.home() / ".elwind" / "bin" / "elwind-auth"
 CLIP_SRC = Path(__file__).with_name("touchid") / "elwind_clip.swift"
 CLIP_BIN = Path.home() / ".elwind" / "bin" / "elwind-clip"
 SAFE_NAME = re.compile(r"(?!\.\.?$)[\w.-]{1,80}")  # a file at the project root, never a path
+LEDGER = ROOT / "mellum_usage.tsv"  # the team's Mellum2 ledger: one row per measured run, cumulative tokens
+DEMO_USAGE = Path.home() / ".elwind" / "demo_tokens.jsonl"  # live runs of this page: one line per run, tokens only
+BUDGET_TOTAL = 2_000_000
+
+
+def ledger_used() -> int | None:
+    """cumulative tokens of the last ledger row; None if the ledger cannot be read (then the page shows nothing)"""
+    try:
+        rows = [r.split("\t") for r in LEDGER.read_text().splitlines() if r.strip()]
+        col = rows[0].index("cumulative_tokens")
+        vals = [int(r[col]) for r in rows[1:] if len(r) > col and r[col].strip().isdigit()]
+        return vals[-1] if vals else None
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def demo_used() -> int:
+    try:
+        return sum(int(json.loads(x).get("tokens", 0)) for x in DEMO_USAGE.read_text().splitlines() if x.strip())
+    except (OSError, ValueError):
+        return 0
+
+
+def log_demo_tokens(n: int) -> None:
+    if n <= 0:
+        return
+    try:
+        DEMO_USAGE.parent.mkdir(parents=True, exist_ok=True)
+        with DEMO_USAGE.open("a") as f:
+            f.write(json.dumps({"t": time.strftime("%m-%d %H:%M"), "tokens": n}) + "\n")
+    except OSError:
+        pass
+
+
+def budget() -> dict | None:
+    used = ledger_used()
+    if used is None:
+        return None
+    demo = demo_used()
+    return {"used": used + demo, "total": BUDGET_TOTAL, "left": max(0, BUDGET_TOTAL - used - demo),
+            "source": f"mellum_usage.tsv (last row) + {demo:,} tokens of live demo runs on this laptop"}
+
+
 MAX_CODE = 200_000  # editor size the page may send for one run
 REVEALED: dict = {}  # placeholder -> time of the last confirmed reveal; copy is allowed only inside that window
 CLEAR_AFTER = 30
@@ -476,6 +519,17 @@ def serve(demo: Demo, port: int, open_browser: bool):
                                            ).encode(), "application/json")
             elif self.path == "/api/original":
                 self._send(200, json.dumps({"path": demo.edit, "text": demo.original()}).encode(), "application/json")
+            elif self.path == "/api/scores":
+                try:
+                    sc = json.loads(SCORES.read_text())
+                except (OSError, ValueError):
+                    return self._send(*pitch_panel.get_route("/api/scores"))
+                b = budget()
+                if b:
+                    sc["mellum_budget"] = b
+                else:
+                    sc.pop("mellum_budget", None)  # no ledger: no number rather than a stale one
+                self._send(200, json.dumps(sc).encode(), "application/json")
             elif self.path == "/api/proof":
                 out = act["d"].proof()
                 if out is None:
@@ -549,6 +603,8 @@ def serve(demo: Demo, port: int, open_browser: bool):
                                              and code is not None):
                     return self._send(400, b'{"error": "file name: letters, digits, . _ - only"}', "application/json")
                 out = target.run((body.get("task") or target.task).strip(), code, name or None)
+                if out.get("live") or (not target.fake and out.get("llm_tokens")):  # real Mellum2 tokens only
+                    log_demo_tokens(int(out.get("mellum_tokens") or 0) + int(out.get("llm_tokens") or 0))
                 out["ghost"] = target is ghost and not demo.fake
                 with seq_lock:
                     if seq == act["seq"]:

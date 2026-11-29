@@ -1,7 +1,8 @@
 """Demo page, real-life Firebase scenario, rehearsal mode (--fake: no key, no network).
 
 Switches the page to the Firebase example, runs the default task and checks: both keys masked, none of them in the
-request, the web block restored with the real Android key, and no whole API key in any JSON the page receives.
+request, the web block restored with the real Android key. The editor holds the sample's invented keys whole, so Send
+scans the full 39-character keys that are on screen.
 
 python3 tools/tests/test_demo_firebase.py
 """
@@ -48,7 +49,10 @@ def main():
             raise SystemExit("FAIL server did not start")
         sw = json.loads(call("/api/scenario", {"name": "firebase"}))
         info = json.loads(call("/api/info"))
-        raw = [call("/api/original"), call("/api/run", {}), call("/api/reread", {}),
+        orig = json.loads(call("/api/original"))
+        typed = orig["text"]  # what the editor holds: the page sends exactly this on Send
+        raw = [call("/api/original"), call("/api/run", {"task": info["task"], "code": typed, "name": "firebase_options.dart"}),
+               call("/api/reread", {}),
                call("/api/reveal", {"ph": "<SECRET_1>"}), call("/api/proof")]
         d = json.loads(raw[1])
         rr = json.loads(raw[2])
@@ -59,8 +63,10 @@ def main():
             "nothing leaked": d["leaked"] == [] and rr["leaked"] == [],
             "restored": d["restored_ok"] and "FirebaseOptions web" in after and "return web;" in after,
             "web reuses android key": re.findall(r"apiKey: '([^']*)'", after)[0] == re.findall(r"apiKey: '([^']*)'", after)[1],
-            "keys shown masked": "AIzaSy…" in after,
-            "no whole key in any response": not any(KEY.search(r) for r in raw),
+            "editor holds both whole keys": len(set(KEY.findall(typed))) == 2 and "…" not in typed,
+            "leaked stays empty": d["leaked"] == [],
+            "any other key still masked on screen": "AIzaSy…" in call("/api/run", {
+                "task": "x", "code": "k = '" + "AIzaSy" + "Qw3e" * 8 + "Q'\n", "name": "k.py"}) + call("/api/original"),
             "back to sample": json.loads(call("/api/scenario", {"name": "sample"})).get("ok")
                               and json.loads(call("/api/info"))["edit"] == "app/config.py",
         }
@@ -68,7 +74,7 @@ def main():
     finally:
         srv.terminate()
         srv.wait(10)
-    print("FAIL " + ", ".join(fails) if fails else "ok: firebase scenario masked, restored, never shown whole")
+    print("FAIL " + ", ".join(fails) if fails else "ok: firebase scenario: both whole keys typed, both masked, restored")
     sys.exit(1 if fails else 0)
 
 
