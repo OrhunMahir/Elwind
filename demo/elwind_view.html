@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elwind</title>
-<!-- One page, two tabs: Live demo (7 steps) and Proof. IDE look (docs/pitch-panel-redesign/README.md, section 5).
+<!-- One page, two tabs: Live demo (7 steps) and Proof, plus a closing card (key 3, or Next after Re-read). IDE look (docs/pitch-panel-redesign/README.md, section 5).
      Nothing is loaded from the network: system font stacks only. Every number comes from the run or from
      demo/pitch_scores.json. -->
 <style>
@@ -223,6 +223,12 @@
   @media (max-height: 780px) { .headline { min-height: 84px; padding: 8px 24px; } .hl h1 { font-size: 27px; } .hl p { font-size: 15px; }
     .counter b { font-size: 34px; } .tw.agent { height: 30%; min-height: 170px; } .tw.who { height: 36%; min-height: 180px; }
     .code { font-size: 15.5px; } .score b { font-size: 60px; } .sec { padding: 12px 22px; } }
+  /* closing card: one sentence on an empty screen (key 3, or Next after Re-read); any key or click closes it */
+  .finale { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--editor); cursor: pointer; }
+  .finale[hidden] { display: none; }
+  .finale h1 { margin: 0; padding: 0 6vw; text-align: center; font: 600 clamp(40px, 7vw, 112px)/1.1 var(--ui); letter-spacing: -.02em; color: var(--text); animation: fin 1.2s var(--ease) both; }
+  .finale h1 b { color: var(--ph); font-weight: 600; }
+  @keyframes fin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   @media (max-width: 900px) { .aside { display: none; } .steps span { padding: 2px 8px 0; } .headline { flex-wrap: wrap; } }
 </style>
 </head>
@@ -309,6 +315,7 @@
 
   <div class="status" id="status"></div>
 </div>
+<div class="finale" id="finale" hidden role="dialog" aria-label="closing"><h1>But <b>Elwind</b> remembers.</h1></div>
 <script>
 const DEFAULT_TASK = __DEFAULT_TASK__;
 let lastTask = DEFAULT_TASK;  // Restart and an error keep what the presenter typed
@@ -445,6 +452,7 @@ function btn() {
   else if (busy) b.textContent = "Skip ▶▶";
   else if (step === 0) b.textContent = "Start ▶";
   else if (acts[step] && data && !acted && !(step === 5 && !restoreOk())) b.textContent = acts[step];
+  else if (step === STEPS - 1 && acted && !finaleSeen) b.textContent = "End ■";
   else if (step === STEPS - 1) b.textContent = "Restart ↺";
   else b.textContent = "Next →";
   $("back").disabled = busy || step === 0;
@@ -912,10 +920,19 @@ function next() {
     act().catch(e => { $("err").textContent = "Error: " + e.message; }).finally(() => { busy = false; hurry = false; btn(); });
     return;
   }
-  if (step === STEPS - 1) { step = 0; data = null; acted = false; RR = null; modeChip(); show(); return; }
+  if (step === STEPS - 1 && acted && !finaleSeen) { finale(true); return; }
+  if (step === STEPS - 1) { finaleSeen = false; step = 0; data = null; acted = false; RR = null; modeChip(); show(); return; }
   if (step === 0) { lastTask = ($("task") || {}).value || DEFAULT_TASK; pending = run(lastTask); data = null; RR = null; }
   if (step < STEPS - 1) { step++; acted = false; show(); }
 }
+// closing card: shown once after Re-read by Next, or any time with key 3
+let finaleSeen = false;
+function finale(on) {
+  $("finale").hidden = !on;
+  if (on) { finaleSeen = true; const h = $("finale").firstElementChild; h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; }
+  btn();
+}
+$("finale").onclick = () => finale(false);
 function back() { if (busy) return; if (step > 0) { step--; acted = false; show(); } }
 $("next").onclick = next; $("back").onclick = back;
 
@@ -1101,6 +1118,7 @@ $("prun").onclick = () => { PASTED = null; PTAB = "model"; proofRender(); };
 
 // ============================================================ keys
 document.addEventListener("keydown", e => {
+  if (!$("finale").hidden) { if (!(e.metaKey || e.ctrlKey || e.altKey)) { e.preventDefault(); finale(false); } return; }
   const tag = e.target.tagName;
   if (tag === "TEXTAREA" || (tag === "INPUT" && e.target.id !== "task")) {
     if (e.target.id === "psrc" || e.target.id === "pfile") {
@@ -1113,6 +1131,7 @@ document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "1") { e.preventDefault(); setTab("live"); return; }
   if (e.key === "2") { e.preventDefault(); setTab("proof"); return; }
+  if (e.key === "3") { e.preventDefault(); finale(true); return; }
   if (TAB === "live") {
     if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
     if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); back(); }
