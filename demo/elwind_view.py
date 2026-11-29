@@ -4,7 +4,8 @@
     python3 demo/elwind_view.py --fake          # rehearsal: a local stand-in LLM, no key, no tokens
     python3 demo/elwind_view.py --project DIR --edit path/in/project
 
-Live demo: seven steps, from the task to the re-read, in an IDE layout (editor, vault, agent). The counter is
+Live demo: seven steps, from the task to the re-read, in an IDE layout (editor, vault, agent), then a closing card
+("But Elwind remembers.", key 3 or Next after the re-read). The counter is
 measured, not claimed: every real value from the mapping is searched in the request text that left the machine.
 The real project is never modified; the agent works on a temporary copy.
 Proof: who decided each value of the last run, and the measured scores (backend in demo/pitch_panel.py). The Proof
