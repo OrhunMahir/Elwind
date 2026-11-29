@@ -72,6 +72,9 @@ def decide(files: dict, cands: dict, use_router: bool, use_mellum: bool, t0: flo
             elif r == "mask" or (r is None and c.score >= rules.MASK):
                 keep.append((c.start, c.end))
                 masked.append((rel, c))
+    # a rule-dropped candidate whose exact span another candidate masks anyway needs no question
+    have = {rel: set(sp) for rel, sp in spans.items()}
+    gray = [(rel, c) for rel, c in gray if c.score >= rules.MASK or (c.start, c.end) not in have[rel]]
     verdicts = {}
     if use_mellum and gray:
         import mellum
