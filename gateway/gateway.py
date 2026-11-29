@@ -189,11 +189,29 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=Fal
     map_path.write_text(json.dumps(mapping, indent=1, ensure_ascii=True), encoding="utf-8")
 
 
+def read_restore(p: Path) -> tuple[str, str | None]:
+    """(text, encoding) for restore. sanitize wrote a decoded UTF-16 file back as UTF-16 with its BOM, but masking
+    can change the share of printable characters (a long value becomes a short placeholder), so read_any's text
+    test may now say bytes and the UTF-16 placeholders would stay. Here a BOM file is read as UTF-16 whenever it
+    decodes strictly, encodes back to the same bytes and holds a placeholder in that reading; anything else
+    (a binary file starting with FF FE that sanitize kept as bytes) is read exactly as sanitize read it."""
+    b = p.read_bytes()
+    enc = BOMS.get(b[:2]) if UTF16 else None
+    if enc and len(b) % 2 == 0:
+        try:
+            t = b[2:].decode(enc)
+        except UnicodeDecodeError:
+            t = None
+        if t is not None and t.encode(enc) == b[2:] and PLACEHOLDER.search(t):
+            return t, enc
+    return read_any(p)
+
+
 def restore(src: Path, dst: Path, map_path: Path):
     mapping = json.loads(map_path.read_text(encoding="utf-8"))
     for p in sorted(src.rglob("*")):
         if p.is_file():
-            t, enc = read_any(p)
+            t, enc = read_restore(p)
             text = PLACEHOLDER.sub(lambda m: mapping.get(m.group(0), m.group(0)), t)
             write(dst / p.relative_to(src), text, enc)
 

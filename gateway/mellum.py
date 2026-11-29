@@ -151,15 +151,23 @@ def ask(content: str, budget: Budget) -> str | None:
 
 
 def read_body(resp, deadline: float) -> bytes:
-    """the socket timeout bounds each read, not the whole answer: a body that trickles in is cut at the deadline"""
+    """a body that trickles in is cut at the deadline: each blocking read may wait only for the time left, not
+    for the whole socket timeout of the request (up to 180 s), so a stalled body cannot push past the budget"""
+    sock = getattr(getattr(getattr(resp, "fp", None), "raw", None), "_sock", None)
     buf = bytearray()
     while True:
+        left = deadline - time.monotonic()
+        if left <= 0:
+            raise TimeoutError("answer still arriving at the time budget")
+        if sock is not None:
+            try:
+                sock.settimeout(max(0.05, left))
+            except OSError:
+                pass
         chunk = resp.read1(65536) if hasattr(resp, "read1") else resp.read(65536)
         if not chunk:
             return bytes(buf)
         buf += chunk
-        if time.monotonic() > deadline:
-            raise TimeoutError("answer still arriving at the time budget")
 
 
 def text_of(content) -> str:
