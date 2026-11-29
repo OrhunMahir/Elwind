@@ -277,6 +277,7 @@
   /* clickable everywhere it looks clickable */
   .steps span.go { cursor: pointer; } .steps span.go:hover { color: var(--text); }
   .etabs button:disabled { opacity: .38; cursor: default; }
+  .etabs button.on { cursor: default; }  /* the open tab is where you are, not a button */
   .etabs button:not(:disabled):not(.on):hover { color: var(--text); background: rgba(255,255,255,.03); }
   .etabs button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .etabs .etools { flex: none; margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 12.5px; }
