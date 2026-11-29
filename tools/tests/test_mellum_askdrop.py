@@ -6,6 +6,8 @@
   not asked is left as the rules decided
 - no answer (garbage, a cut-off answer, 429 until the time budget ends) leaves them dropped, while the gray
   zone fails closed
+- every request refused, or Mellum2 unreachable: the output is byte for byte the plain rules one, and
+  sanitize ends inside GATEWAY_BUDGET_S (the extra questions share the gray zone's deadline)
 - VG_ASK_DROP= (empty) asks none of them; without Mellum2 the output equals plain rules
 - a rule-dropped candidate whose span another candidate masks anyway is not asked
 
@@ -16,8 +18,10 @@ import os
 import re
 import subprocess
 import sys
+import socket
 import tempfile
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -43,6 +47,7 @@ GRAY = "Tr0ub4dor-horse-battery"  # under a password key: the rules mask it, its
 REPO = {"svc/slots.py": "".join(f'slot_{i:02d} = "{v}"\n' for i, v in enumerate(SLOTS)),
         "app/config.py": f'DB_PASSWORD = "{GRAY}"\n'}
 SEEN = []  # per request: the values it asked about, in order
+LAST = {}  # of the last run: "dt" wall time of sanitize, "out" the sanitized files
 
 
 def server(reply):
@@ -82,11 +87,14 @@ def run(url, args=("--mellum",), extra=None):
     env.update(MELLUM_URL=url, MELLUM_KEY="fake-test-key", NO_PROXY="127.0.0.1", no_proxy="127.0.0.1",
                MELLUM_RETRIES="2", MELLUM_THREADS="1", CONTEXT_MELLUM="0", **(extra or {}))
     del SEEN[:]
+    t = time.monotonic()
     r = subprocess.run([sys.executable, str(ROOT / "gateway" / "gateway.py"), *args, "sanitize", "--in", str(src),
                         "--out", str(dst), "--map", str(tmp / "mapping.json")], env=env, capture_output=True,
                        text=True, timeout=120)
+    LAST["dt"] = time.monotonic() - t
     assert r.returncode == 0, r.stderr[-400:]
     out = "".join((dst / rel).read_text() for rel in REPO)
+    LAST["out"] = out
     return {v for v in SLOTS + [GRAY] if v not in out}, [list(v) for v in SEEN]
 
 
@@ -147,6 +155,22 @@ def main():
     n = len({v for r in seen for v in r if v in SLOTS})
     check(hidden == {GRAY} and n == 3,
           f"a cut-off answer: the unanswered slot value stays dropped, the unanswered password is hidden (MELLUM_MAX_DROP=3: {n} asked)")
+
+    # 2b. Mellum2 gives nothing at all: the output is the plain rules one, and the extra questions do not
+    #     outlive the time budget (they share the one deadline of GATEWAY_BUDGET_S with the gray zone)
+    run("http://127.0.0.1:9", args=())
+    plain_out = LAST["out"]
+    url, stop = server(lambda vals: 429)
+    _, seen = run(url, extra={"GATEWAY_BUDGET_S": "20"})
+    stop()
+    check(LAST["out"] == plain_out and len(seen) >= 2 and LAST["dt"] < 25,
+          f"every request refused (429): same bytes as plain rules, done inside the 20 s budget ({LAST['dt']:.0f} s, {len(seen)} requests)")
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    dead = s.getsockname()[1]
+    s.close()
+    run(f"http://127.0.0.1:{dead}", extra={"MELLUM_TRIP": "2"})  # nothing listens there
+    check(LAST["out"] == plain_out, "Mellum2 unreachable: same bytes as plain rules")
 
     # 3. switched off / offline
     url, stop = server(lambda vals: lines(vals, lambda v: "SECRET"))
