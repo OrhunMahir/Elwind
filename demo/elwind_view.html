@@ -71,7 +71,7 @@
   .work { flex: 1; min-height: 0; display: flex; }
   .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .aside { flex: none; width: 400px; display: flex; flex-direction: column; background: var(--chrome); border-left: 1px solid var(--border); min-height: 0; }
-  .etabs { flex: none; display: flex; height: 44px; background: var(--chrome); border-bottom: 1px solid var(--border); }
+  .etabs { flex: none; display: flex; height: 44px; background: var(--chrome); border-bottom: 1px solid var(--border); min-width: 0; overflow: hidden; }
   .etabs button { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-right: 1px solid var(--border); border-bottom: 2px solid transparent; color: var(--muted); padding: 0 22px; font-size: 13px; white-space: nowrap; }
   .etabs button b { font: 500 14px var(--mono); color: var(--muted); }
   .etabs button.on { background: var(--editor); color: var(--text); border-bottom-color: var(--primary); }
@@ -150,7 +150,7 @@
   .awh { flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; }
   .awh svg { width: 15px; height: 15px; color: var(--amber); }
   .awh .r { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--amber); }
-  .vnote { flex: none; padding: 12px 22px; color: var(--muted); font-size: 13.5px; border-bottom: 1px solid var(--border); }
+  .vnote { flex: none; text-wrap: pretty; padding: 12px 22px; color: var(--muted); font-size: 13.5px; border-bottom: 1px solid var(--border); }
   .vlist { flex: 1; min-height: 0; overflow: auto; }
   .vgrp { border-bottom: 1px solid var(--border); padding: 8px 0 6px; }
   .vghead { display: flex; padding: 4px 22px 2px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
@@ -278,16 +278,18 @@
   .steps span.go { cursor: pointer; } .steps span.go:hover { color: var(--text); }
   .etabs button:disabled { opacity: .38; cursor: default; }
   .etabs button:not(:disabled):not(.on):hover { color: var(--text); background: rgba(255,255,255,.03); }
-  .etabs .etools { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 12.5px; }
-  .etabs .etools input { width: 150px; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; font: 13px var(--mono); }
+  .etabs button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .etabs .etools { flex: none; margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 12.5px; }
+  .etabs .etools select { background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 3px 6px; font: inherit; font-size: 12.5px; cursor: pointer; max-width: 210px; }
+  .etabs .etools input { width: 130px; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; font: 13px var(--mono); }
   .etabs .etools input:focus { border-color: var(--primary); outline: none; }
   .mini { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; font-size: 12.5px; }
   .mini:hover { color: var(--text); border-color: var(--muted); }
   /* the editor: what is typed here is exactly what the real gateway scans */
-  .code.editing { padding: 0; }
-  .ed { display: grid; grid-template-columns: 56px 1fr; min-height: 100%; }
-  .edno { margin: 0; padding: 6px 10px 20px 0; text-align: right; color: var(--lineno); font: inherit; user-select: none; white-space: pre; }
-  #ledit { display: block; width: 100%; min-height: 100%; resize: none; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; padding: 6px 22px 20px 14px; white-space: pre; overflow-x: auto; overflow-y: hidden; tab-size: 4; caret-color: var(--amber); }
+  .code.editing { padding: 0; overflow: hidden; }
+  .ed { display: grid; grid-template-columns: 56px minmax(0, 1fr); height: 100%; }
+  .edno { margin: 0; padding: 6px 10px 60px 0; text-align: right; color: var(--lineno); font: inherit; user-select: none; white-space: pre; overflow: hidden; height: 100%; }
+  #ledit { display: block; width: 100%; height: 100%; resize: none; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; padding: 6px 22px 20px 14px; white-space: pre; overflow: auto; tab-size: 4; caret-color: var(--amber); }
   .code.editing:focus-within { box-shadow: inset 2px 0 0 var(--primary); }
   .edph { color: var(--lineno); }
   .arow.go { grid-template-columns: 110px 1fr auto; align-items: center; }
@@ -295,9 +297,9 @@
   button.send { cursor: pointer; background: transparent; }
   button.send:hover { border-color: var(--primary); color: var(--text); }
   /* Copy sits in its own column, never over the value */
-  .vrow.open { grid-template-columns: 140px 18px 1fr auto 24px; }
-  body.basic .vrow.open { grid-template-columns: 150px 18px 1fr auto 24px; }
-  .vcopy { position: static; transform: none; white-space: nowrap; cursor: pointer; }
+  .vrow.open .vph { grid-column: 1; grid-row: 1; } .vrow.open .varr { grid-column: 2; grid-row: 1; }
+  .vrow.open .vval { grid-column: 3; grid-row: 1; } .vrow.open .veye { grid-column: 4; grid-row: 1; }
+  .vcopy { position: static; transform: none; white-space: nowrap; cursor: pointer; grid-column: 3; grid-row: 2; justify-self: start; margin: 2px 0 4px; }
   .vcopy.done { color: var(--green); border-color: var(--green); }
   /* Proof: a row or a value points at its partner */
   table.dec tr.row { cursor: pointer; } table.dec tr.row:hover td { background: rgba(255,255,255,.035); }
@@ -365,7 +367,7 @@
       </div>
       <aside class="aside">
         <div class="awh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Elwind Vault<span class="r">local only</span></div>
-        <div class="vnote">In memory for this session only, never sent. Reveal one value with Touch ID, visible for 10 s.</div>
+        <div class="vnote">Session memory only, never sent. Touch ID shows one value for 10&nbsp;s.</div>
         <div class="vlist" id="vault"><div class="vempty">empty</div></div>
         <div class="vlog" id="vlog"></div>
       </aside>
@@ -566,6 +568,7 @@ function btn() {
   else if (step === STEPS - 1) b.textContent = "New run ✎";
   else b.textContent = "Next →";
   $("back").disabled = busy || loading || step === 0;
+  b.hidden = step === 0; $("back").hidden = step === 0;
   const a = $("auto");
   a.hidden = step === 0 || !data;
   a.textContent = AUTO ? "❚❚ Pause" : "▶ Play";
@@ -577,10 +580,13 @@ function liveTabs(active) {
   LTAB = active;
   const f = base(EDIT());
   if (step === 0) {  // the editor: the file name decides how the rules read it (.py, .env, .json, .txt …)
-    $("ltabs").innerHTML = `<button class="on" tabindex="-1"><b>${esc(f)}</b>edit · scanned on Send</button><button disabled><b>${esc(f)}</b>what the model gets</button><button disabled><b>${esc(f)}</b>restored</button>
-      <span class="etools">file <input id="fname" value="${esc(base(FNAME || INFO.edit || "config.py"))}" spellcheck="false" title="file name: .py, .env, .json, .txt … changes how the rules read it"><button class="mini" id="ereset" title="put the sample file back">Reset</button></span>`;
+    const sc = INFO.scenarios || {};
+    const pick = Object.keys(sc).length > 1 ? `<select id="scen" title="start from a sample">${Object.entries(sc).map(([k, l]) => `<option value="${esc(k)}" ${k === INFO.scenario ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>` : "";
+    $("ltabs").innerHTML = `<button class="on" tabindex="-1"><b>${esc(f)}</b>editing · scanned on Send</button>
+      <span class="etools">${pick}file <input id="fname" value="${esc(base(FNAME || INFO.edit || "config.py"))}" spellcheck="false" title="file name: .py, .env, .json, .txt … changes how the rules read it"><button class="mini" id="ereset" title="put the sample file back">Reset</button></span>`;
     $("fname").oninput = e => { FNAME = e.target.value.trim(); $("ltabs").querySelectorAll("button b").forEach(b => b.textContent = base(FNAME || INFO.edit || "config.py")); crumb($("lcrumb"), INFO.project, EDIT()); };
     $("ereset").onclick = () => { CODE = null; FNAME = ""; show(); };
+    if ($("scen")) $("scen").onchange = e => scenario(e.target.value);
     return;
   }
   const can = { original: !!data, model: !!data, restored: !!(data && restoreOk()) };
@@ -680,7 +686,7 @@ function agent(done) {
   $("achips").innerHTML = data && step >= 4 ? `<span class="pill"><b>${data.protected}</b> placeholders</span> <span class="pill"><b>${data.request_chars.toLocaleString()}</b> characters sent</span>` : "";
   if (step === 0) {
     a.innerHTML = `<div class="arow go"><span class="lab">Task</span><input class="task" id="task" value="${esc(lastTask)}" spellcheck="false"><button class="btn" id="go">Send ▶</button></div>
-      <div class="note">Edit the code above or paste your own, any text works. Send runs the real gateway on exactly that: find, mask, ${INFO.fake ? "the local stand-in model" : "Mellum2"}, restore.</div>${scenButtons()}`;
+      <div class="note">Send scans exactly the text above: find, mask, ${INFO.fake ? "local stand-in model" : "Mellum2"}, restore.</div>`;
     $("task").oninput = e => { lastTask = e.target.value; };
     $("go").onclick = () => next();
     return;
@@ -724,11 +730,6 @@ function agent(done) {
 }
 
 // start screen: the sample project, or the real-life example (keys like the live ones in our own old app, invented)
-function scenButtons() {
-  const sc = INFO.scenarios || {};
-  if (Object.keys(sc).length < 2) return "";
-  return `<div class="scen">${Object.entries(sc).map(([k, l]) => `<button data-scen="${esc(k)}" class="${k === INFO.scenario ? "on" : ""}">${esc(l)}</button>`).join("")}</div>`;
-}
 async function scenario(name) {
   if (busy || step !== 0 || name === INFO.scenario) return;
   const r = await fetch("/api/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) }).then(x => x.json()).catch(() => ({}));
@@ -876,9 +877,11 @@ function editor() {
   const fit = () => {
     const n = Math.max(1, ta.value.split("\n").length);
     $("edno").textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
-    ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px";
+    $("edno").scrollTop = ta.scrollTop;
   };
+  ta.onscroll = () => { $("edno").scrollTop = ta.scrollTop; };
   ta.oninput = () => { CODE = ta.value; fit(); };
+  ta.scrollTop = 0; ta.scrollLeft = 0; ta.setSelectionRange(0, 0);  // opens at line 1, column 1
   ta.onkeydown = e => {
     if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); CODE = ta.value; fit(); }
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); next(); }
