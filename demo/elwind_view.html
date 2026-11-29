@@ -279,7 +279,10 @@
   .etabs button:disabled { opacity: .38; cursor: default; }
   .etabs button.on { cursor: default; }  /* the open tab is where you are, not a button */
   .etabs button:not(:disabled):not(.on):hover { color: var(--text); background: rgba(255,255,255,.03); }
-  .etabs button { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .etabs button { flex: 0 1 auto; min-width: 0; overflow: hidden; padding: 0 16px; }
+  /* a long file name (firebase_options.dart) gives way, the tab's label never does */
+  .etabs button b { flex: 0 1 auto; min-width: 3ch; overflow: hidden; text-overflow: ellipsis; }
+  .etabs button .tl { flex: none; }
   .etabs .etools { flex: none; margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 12.5px; }
   .etabs .etools select { background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 3px 6px; font: inherit; font-size: 12.5px; cursor: pointer; max-width: 210px; }
   .etabs .etools input { width: 130px; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; font: 13px var(--mono); }
@@ -584,7 +587,7 @@ function liveTabs(active) {
   if (step === 0) {  // the editor: the file name decides how the rules read it (.py, .env, .json, .txt …)
     const sc = INFO.scenarios || {};
     const pick = Object.keys(sc).length > 1 ? `<select id="scen" title="start from a sample">${Object.entries(sc).map(([k, l]) => `<option value="${esc(k)}" ${k === INFO.scenario ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>` : "";
-    $("ltabs").innerHTML = `<button class="on" tabindex="-1"><b>${esc(f)}</b>editing · scanned on Send</button>
+    $("ltabs").innerHTML = `<button class="on" tabindex="-1"><b>${esc(f)}</b><span class="tl">editing · scanned on Send</span></button>
       <span class="etools">${pick}file <input id="fname" value="${esc(base(FNAME || INFO.edit || "config.py"))}" spellcheck="false" title="file name: .py, .env, .json, .txt … changes how the rules read it"><button class="mini" id="ereset" title="put the sample file back">Reset</button></span>`;
     $("fname").oninput = e => { FNAME = e.target.value.trim(); $("ltabs").querySelectorAll("button b").forEach(b => b.textContent = base(FNAME || INFO.edit || "config.py")); crumb($("lcrumb"), INFO.project, EDIT()); };
     $("ereset").onclick = () => { CODE = null; FNAME = ""; show(); };
@@ -593,7 +596,7 @@ function liveTabs(active) {
   }
   const can = { original: !!data, model: !!data, restored: !!(data && restoreOk()) };
   const names = [["original", "original"], ["model", "what the model gets"], ["restored", "restored"]];
-  $("ltabs").innerHTML = names.map(([k, l]) => `<button data-k="${k}" class="${k === active ? "on" : ""}" ${can[k] ? "" : "disabled"} title="${can[k] ? "" : "no edit came back to restore"}"><b>${esc(f)}</b>${l}</button>`).join("")
+  $("ltabs").innerHTML = names.map(([k, l]) => `<button data-k="${k}" class="${k === active ? "on" : ""}" ${can[k] ? "" : "disabled"} title="${can[k] ? "" : "no edit came back to restore"}"><b>${esc(f)}</b><span class="tl">${l}</span></button>`).join("")
     + `<span class="etools"><button class="mini" id="enew" title="back to the editor, your code kept">✎ Edit code</button></span>`;
   $("ltabs").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => fileTab(b.dataset.k));
   $("enew").onclick = () => { if (busy) rush(); AUTO = false; setTimeout(newTask, busy ? 60 : 0); };
@@ -1253,7 +1256,8 @@ const PTABS = ["original", "model", "restored", "paste"];
 const cur = () => PASTED || PROOF;
 async function loadProof() {
   if (!cur()) { $("pcode").innerHTML = `<div class="center">loading…</div>`; proofStatus(); }
-  if (!SCORES) SCORES = await fetch("/api/scores").then(r => r.json()).catch(() => null);
+  // read again every time Proof opens: the team budget grows with each live run
+  SCORES = await fetch("/api/scores").then(r => r.ok ? r.json() : null).catch(() => null) || SCORES && { ...SCORES, mellum_budget: undefined };
   proofSide();
   try {
     const r = await fetch("/api/proof").then(x => x.json());
@@ -1267,7 +1271,7 @@ function proofTabs() {
   const lab = { original: "original", model: "what the model gets", restored: "restored" };
   $("ptabs").innerHTML = PTABS.map(k => k === "paste"
     ? `<button data-k="paste" class="${PTAB === k ? "on" : ""}">+ paste your own</button>`
-    : `<button data-k="${k}" class="${PTAB === k ? "on" : ""}"><b>${esc(f)}</b>${lab[k]}</button>`).join("");
+    : `<button data-k="${k}" class="${PTAB === k ? "on" : ""}"><b>${esc(f)}</b><span class="tl">${lab[k]}</span></button>`).join("");
   $("ptabs").querySelectorAll("button").forEach(b => b.onclick = () => { PTAB = b.dataset.k; proofRender(true); });
 }
 function proofLines(r, mode) {
@@ -1420,9 +1424,9 @@ function proofSide() {
   }
   if (SCORES && SCORES.mellum_budget) {
     const b = SCORES.mellum_budget;
-    const k = x => x >= 1e6 ? (x / 1e6).toFixed(x % 1e6 ? 1 : 0) + "M" : Math.round(x / 1000) + "k";
-    m += `<div class="bar" title="${esc(b.source || "")}"><span>Team budget used</span><span class="track"><i class="amb" style="width:${100 * b.used / b.total}%"></i></span><b>${k(b.used)}</b></div>
-      <div class="kv" style="margin-top:2px"><span></span><span>of ${k(b.total)} tokens for the whole hackathon</span></div>`;
+    const k = x => x >= 1e6 ? (x / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : Math.round(x / 1000) + "k";
+    m += `<div class="bar" title="${esc(b.source || "")}"><span>Team budget used</span><span class="track"><i class="amb" style="width:${Math.min(100, 100 * b.used / b.total)}%"></i></span><b>${k(b.used)}</b></div>
+      <div class="kv" style="margin-top:2px"><span></span><span><b>${k(b.left)}</b> left of ${k(b.total)} tokens · live from our usage log</span></div>`;
   }
   $("pmellum").innerHTML = m;
 }

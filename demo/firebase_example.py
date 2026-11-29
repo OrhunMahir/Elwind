@@ -96,6 +96,11 @@ def mask_key(k: str) -> str:
     return k[:6] + "…" + k[-4:]
 
 
+SAMPLE_KEYS = {fake_key(p) for p in ("android", "ios")}
+
+
 def display_mask(text: str) -> str:
-    """what a projector may show: AIzaSy…XXXX, never the whole key"""
-    return KEY_RE.sub(lambda m: mask_key(m.group(0)), text)
+    """what a projector may show: AIzaSy…XXXX for any real-looking key. The sample's own invented keys stay whole, so
+    the editor holds full 39-character keys and Send scans exactly what is on screen (a masked 11-character stub in the
+    editor would be sent as typed and is no key at all)."""
+    return KEY_RE.sub(lambda m: m.group(0) if m.group(0) in SAMPLE_KEYS else mask_key(m.group(0)), text)
