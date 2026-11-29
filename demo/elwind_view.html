@@ -229,6 +229,44 @@
   .finale h1 { margin: 0; padding: 0 6vw; text-align: center; font: 600 clamp(40px, 7vw, 112px)/1.1 var(--ui); letter-spacing: -.02em; color: var(--text); animation: fin 1.2s var(--ease) both; }
   .finale h1 b { color: var(--ph); font-weight: 600; }
   @keyframes fin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  /* top bar: view switch and the guide button */
+  .vt { display: flex; border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+  .vt button { background: none; border: 0; color: var(--muted); padding: 3px 11px; font-size: 12.5px; }
+  .vt button.on { background: var(--primary); color: #fff; font-weight: 600; }
+  .ib { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; background: none; border: 1.5px solid var(--muted); color: var(--text); display: grid; place-items: center; font: italic 700 13px Georgia, serif; }
+  .ib:hover, .ib.on { border-color: var(--amber); color: var(--amber); }
+  /* guide: a spotlight walks the controls in order; Esc closes, arrows step */
+  .gspot { position: fixed; z-index: 60; border-radius: 6px; pointer-events: none; box-shadow: 0 0 0 9999px rgba(10,11,13,.72), 0 0 0 2px var(--amber); transition: all .35s var(--ease); }
+  .gcard { position: fixed; z-index: 61; width: 360px; background: var(--chrome); border: 1px solid var(--amber); border-radius: 8px; padding: 16px 18px; box-shadow: 0 12px 40px rgba(0,0,0,.5); transition: left .35s var(--ease), top .35s var(--ease); }
+  .gcard small { color: var(--amber); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .gcard h3 { margin: 6px 0; font-size: 18px; }
+  .gcard p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .gcard .row { display: flex; gap: 8px; align-items: center; }
+  .gcard .row span { flex: 1; color: var(--lineno); font-size: 12px; }
+  .gcard button { background: none; border: 1px solid var(--border); border-radius: 4px; padding: 5px 12px; font-size: 13px; color: var(--text); }
+  .gcard button.p { background: var(--primary); border-color: var(--primary); font-weight: 600; }
+  .gblock { position: fixed; inset: 0; z-index: 59; }
+  /* the Zero moment: the leak counter lands on 0 at Request and glows once */
+  .counter b.zero { animation: zero 1.6s var(--ease) both; }
+  @keyframes zero { 0% { transform: scale(.6); opacity: 0; } 35% { transform: scale(1.18); opacity: 1; text-shadow: 0 0 34px rgba(95,184,101,.9); } 100% { transform: none; text-shadow: 0 0 14px rgba(95,184,101,.35); } }
+  /* pitch timer (key t): amber from 3:30, red from 3:50 */
+  #clock { font: 600 13px var(--mono); font-variant-numeric: tabular-nums; }
+  body.idle, body.idle * { cursor: none !important; }
+  /* Basic = stage view (default): projector-sized text, IDE extras hidden. Complex = everything. Key v. */
+  body.basic .hint, body.basic #rulesv, body.basic .crumb, body.basic .status, body.basic .vnote, body.basic #vlog,
+  body.basic .twh .r, body.basic #achips, body.basic #ptabs button[data-k="paste"],
+  body.basic table.dec .c-rule, body.basic table.dec .c-where { display: none !important; }
+  body.basic .hl h1 { font-size: 38px; } body.basic .hl p { font-size: 18.5px; }
+  body.basic .counter b { font-size: 60px; } body.basic .counter small { font-size: 15.5px; }
+  body.basic .steps span { font-size: 16.5px; }
+  body.basic .code { font-size: 19px; line-height: 1.75; }
+  body.basic .tw.agent { height: 38%; }
+  body.basic .arow .tx, body.basic .task { font-size: 17.5px; } body.basic .pr .nm { font-size: 17px; } body.basic .pr .dt { font-size: 15px; }
+  body.basic .pr { grid-template-columns: 22px 300px 1fr; }
+  body.basic .vrow { font-size: 16px; grid-template-columns: 150px 18px 1fr 24px; }
+  body.basic table.dec, body.basic table.dec .mono { font-size: 15.5px; }
+  @media (max-height: 780px) { body.basic .hl h1 { font-size: 31px; } body.basic .hl p { font-size: 16px; } body.basic .counter b { font-size: 46px; }
+    body.basic .code { font-size: 17.5px; } body.basic .arow .tx, body.basic .task { font-size: 16px; } body.basic .pr .nm { font-size: 15.5px; } }
   @media (max-width: 900px) { .aside { display: none; } .steps span { padding: 2px 8px 0; } .headline { flex-wrap: wrap; } }
 </style>
 </head>
@@ -243,7 +281,10 @@
     <span class="spacer"></span>
     <span class="proj" id="proj"></span>
     <span class="chip" id="rulesv" hidden></span>
+    <span class="chip" id="clock" hidden title="pitch timer (t)">0:00</span>
     <span class="chip" id="mode">…</span>
+    <span class="vt" id="vt" role="group" aria-label="view"><button id="v-basic" title="stage view: big text, no extras (v)">Basic</button><button id="v-complex" title="every detail (v)">Complex</button></span>
+    <button class="ib" id="guide" title="guide: what each control does (i)" aria-label="guide">i</button>
   </div>
 
   <!-- ===================== Live demo ===================== -->
@@ -252,7 +293,7 @@
       <div class="steps" id="steps"></div>
       <span class="spacer"></span>
       <span class="err" id="err"></span>
-      <span class="hint">→ / Space / Enter · ← back · 2 Proof</span>
+      <span class="hint">→ / Space / Enter · ← back · 2 Proof · v view · i guide</span>
       <button class="btn ghost" id="back">Back</button>
       <button class="btn" id="next">Start ▶</button>
     </div>
@@ -316,6 +357,9 @@
   <div class="status" id="status"></div>
 </div>
 <div class="finale" id="finale" hidden role="dialog" aria-label="closing"><h1>But <b>Elwind</b> remembers.</h1></div>
+<div id="gwrap" hidden><div class="gblock"></div><div class="gspot" id="gspot"></div>
+  <div class="gcard" id="gcard" role="dialog" aria-label="guide"><small id="gnum"></small><h3 id="gtitle"></h3><p id="gtext"></p>
+    <div class="row"><span>→ next · ← back · Esc close</span><button id="gskip">Skip</button><button id="gback">Back</button><button class="p" id="gnext">Next →</button></div></div></div>
 <script>
 const DEFAULT_TASK = __DEFAULT_TASK__;
 let lastTask = DEFAULT_TASK;  // Restart and an error keep what the presenter typed
@@ -471,6 +515,9 @@ function counters(prot, leak) {
   $("nProt").textContent = prot;
   $("nLeak").textContent = leak === null ? "–" : leak;
   $("nLeak").style.color = leak === null ? "" : leak ? "var(--red)" : "var(--green)";
+  const z = leak === 0 && step === 4 && TAB === "live";
+  if (z && !$("nLeak").classList.contains("zero")) { void $("nLeak").offsetWidth; }
+  $("nLeak").classList.toggle("zero", z);
   liveStatus();
 }
 function liveStatus() {
@@ -1041,14 +1088,14 @@ function whoDecided(r) {
     : r.source === "pasted" ? "your pasted code, router offline" : "the sample file, router offline";
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
   const f = base(r.file);
-  $("dec").innerHTML = `<tr><th></th><th>Value</th><th>Class</th><th>Rule · score</th><th>Decided by</th><th>Sent as</th><th>Where</th></tr>` +
+  $("dec").innerHTML = `<tr><th></th><th>Value</th><th>Class</th><th class="c-rule">Rule · score</th><th>Decided by</th><th>Sent as</th><th class="c-where">Where</th></tr>` +
     (r.decisions.length ? r.decisions.map(d => {
       const ic = d.route === "ask" ? `<span class="tri">▲</span>` : d.route === "drop" ? `<span class="dote"></span>` : `<span class="dotr ${d.route === "same" ? "dim" : ""}"></span>`;
       const rule = d.kinds.length ? `${esc(d.kinds.join(" + "))} ${d.score.toFixed(2)}` : "–";
       return `<tr class="${d.route === "ask" ? "ask" : ""}"><td class="ic">${ic}</td><td class="mono">${esc(d.preview)}</td>
-        <td>${d.cat ? esc(cap(d.cat)) : `<span style="color:var(--muted)">not a secret</span>`}</td><td class="mono" style="color:var(--muted)">${rule}</td>
+        <td>${d.cat ? esc(cap(d.cat)) : `<span style="color:var(--muted)">not a secret</span>`}</td><td class="mono c-rule" style="color:var(--muted)">${rule}</td>
         <td>${decidedBy(d, r)}</td><td>${d.ph ? `<span class="phc">${esc(d.ph)}</span>` : `<span style="color:var(--muted)">not masked</span>`}</td>
-        <td class="mono" style="color:var(--muted)">${esc(f)}:${d.line}</td></tr>`;
+        <td class="mono c-where" style="color:var(--muted)">${esc(f)}:${d.line}</td></tr>`;
     }).join("") : `<tr><td></td><td colspan="6" style="color:var(--muted)">No rule looked twice at anything in this file.</td></tr>`);
 }
 const num = v => typeof v === "number" ? v : parseFloat(String(v).split(/→/).pop());
@@ -1116,8 +1163,126 @@ async function pasteMask() {
 $("pgo").onclick = pasteMask;
 $("prun").onclick = () => { PASTED = null; PTAB = "model"; proofRender(); };
 
+// ============================================================ view: Basic (stage, default) or Complex (every detail)
+let VIEW = "basic", G = null;  // G: the open guide, {list, i}
+try { VIEW = localStorage.getItem("elwind.view") === "complex" ? "complex" : "basic"; } catch (e) { /* no storage: Basic */ }
+const qv = new URLSearchParams(location.search).get("view");
+if (qv === "basic" || qv === "complex") VIEW = qv;
+function setView(v) {
+  VIEW = v;
+  document.body.classList.toggle("basic", v === "basic");
+  $("v-basic").classList.toggle("on", v === "basic");
+  $("v-complex").classList.toggle("on", v === "complex");
+  try { localStorage.setItem("elwind.view", v); } catch (e) { /* remembered for this page only */ }
+  if (v === "basic" && TAB === "proof" && PTAB === "paste") { PTAB = "model"; proofRender(); }
+  if (G) gShow();
+}
+$("v-basic").onclick = () => setView("basic");
+$("v-complex").onclick = () => setView("complex");
+setView(VIEW);
+
+// ============================================================ stage helpers: pitch timer (t), full screen (f), idle cursor
+let clockT0 = 0, clockIv = 0;
+function clock(on) {
+  clearInterval(clockIv); $("clock").hidden = !on;
+  if (!on) return;
+  clockT0 = Date.now();
+  const tick = () => {
+    const s = Math.floor((Date.now() - clockT0) / 1000);
+    $("clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    $("clock").className = "chip" + (s >= 230 ? " bad" : s >= 210 ? " am" : "");
+  };
+  tick(); clockIv = setInterval(tick, 250);
+}
+function fullscreen() {
+  try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* not allowed here */ }
+}
+let idleT = 0;
+addEventListener("mousemove", () => { document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add("idle"), 2500); });
+
+// ============================================================ guide (i): a spotlight walks the controls in order
+const GUIDE = {
+  live: [
+    [".tabs", "Two tabs", "Live demo (key 1) tells the story in seven steps. Proof (key 2) shows who decided each value and the measured scores."],
+    ["#mode", "Mode", "Rehearsal runs a local stand-in, 0 Mellum2 tokens. Live sends the gray zone to Mellum2 and counts the tokens of this run."],
+    ["#vt", "Basic or Complex", "Basic is the stage view: big text, no IDE extras. Complex shows every detail. Key v switches; the choice is remembered."],
+    ["#steps", "Seven steps", "Task, Find, Mask, Prompt, Request, Restore, Re-read. A check mark means the step is done."],
+    ["#next", "Next", "One press, one step. The label says what the next press does: Start, Mask, Send, Restore, Open again. Pressed during an animation, it skips it. Also →, Space, Enter or a clicker."],
+    ["#back", "Back", "One step back, without running anything again. Also ←."],
+    [".counters", "Counters", "Measured, not claimed: every real value is searched in the request that left the laptop. Real values sent should read 0."],
+    ["#ltabs", "File tabs", "The same file three ways: the original, what the model gets, and restored with the real values."],
+    ["#lcode", "Editor", "Red: sensitive value found. Blue: placeholder, the only thing that leaves. Green: real value restored on this laptop."],
+    [".tw.agent", "Agent", "The task you type and the three steps of the ACP agent in JetBrains Air: sanitize, downstream agent, restore."],
+    ["#live .aside", "Elwind Vault", "Placeholder to real value, in memory, local only. The eye reveals one value for 10 s after Touch ID; values show only their first characters."],
+    ["#status", "Status bar", "The same numbers at a glance, and which step you are on."],
+    ["#guide", "This guide", "i opens it again. Key 3 shows the closing card, t a pitch timer, f full screen."],
+  ],
+  proof: [
+    [".tabs", "Two tabs", "Proof belongs to the run you just saw. Key 1 goes back to the Live demo."],
+    ["#ptabs", "File tabs", "Original, what the model gets, restored. In Complex, paste your own code and the real gateway masks it offline."],
+    ["#pcode", "Editor", "Each masked value. A dashed outline marks the gray zone, the values Mellum2 is asked about."],
+    [".tw.who", "Who decided", "One row per value: the rule and its score, and who decided: the rules, Mellum2, or the same value seen before."],
+    ["#pscore", "Score", "Measured with the organizers' scorer on our dev split, no Mellum2 call."],
+    ["#psets", "Held-out and stress sets", "Repos we never tuned on, and the sets built to break us. A new rule ships only if none of them drops."],
+    ["#pmellum", "Mellum2", "How many values went to Mellum2 and the tokens they cost. Mellum2 can only take back a false alarm, never cause a leak."],
+    ["#proof .aside .sec:last-child", "JetBrains Air", "The same three steps run as an ACP agent in JetBrains Air, in front of any agent."],
+    ["#guide", "This guide", "i opens it again. Key 3 shows the closing card, t a pitch timer, f full screen."],
+  ],
+};
+const gVisible = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4; };
+function guide(on) {
+  if (!on) { G = null; $("gwrap").hidden = true; $("guide").classList.remove("on"); return; }
+  if (busy && TAB === "live") rush();
+  const list = GUIDE[TAB].filter(([s]) => gVisible(document.querySelector(s)));
+  if (!list.length) return;
+  G = { list, i: 0 };
+  $("gwrap").hidden = false; $("guide").classList.add("on");
+  gShow();
+}
+function gShow() {
+  const [sel, title, text] = G.list[G.i];
+  const el = document.querySelector(sel);
+  if (!gVisible(el)) { guide(false); return; }
+  const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, pad = 6;
+  const s = $("gspot");
+  const x = Math.max(2, r.left - pad), y = Math.max(2, r.top - pad);
+  Object.assign(s.style, { left: x + "px", top: y + "px", width: Math.min(W - 4, r.right + pad) - x + "px", height: Math.min(H - 4, r.bottom + pad) - y + "px" });
+  $("gnum").textContent = `Guide · ${G.i + 1} of ${G.list.length}`;
+  $("gtitle").textContent = title; $("gtext").textContent = text;
+  $("gback").disabled = G.i === 0;
+  $("gnext").textContent = G.i === G.list.length - 1 ? "Done ✓" : "Next →";
+  // card: below the control if it fits, else above, else beside it; always on screen
+  const c = $("gcard"), cw = c.offsetWidth, ch = c.offsetHeight, gap = 16;
+  let top = r.bottom + gap, left = r.left + r.width / 2 - cw / 2;
+  if (top + ch > H - 8) top = r.top - gap - ch;
+  if (top < 8) { top = Math.min(H - ch - 8, Math.max(8, r.top + r.height / 2 - ch / 2)); left = r.right + gap + cw < W ? r.right + gap : r.left - gap - cw; }
+  c.style.left = Math.max(8, Math.min(W - cw - 8, left)) + "px";
+  c.style.top = Math.max(8, Math.min(H - ch - 8, top)) + "px";
+}
+function gStep(d) {
+  if (!G) return;
+  const i = G.i + d;
+  if (i < 0) return;
+  if (i >= G.list.length) { guide(false); return; }
+  G.i = i; gShow();
+}
+$("guide").onclick = () => guide(!G);
+$("gnext").onclick = () => gStep(1);
+$("gback").onclick = () => gStep(-1);
+$("gskip").onclick = () => guide(false);
+addEventListener("resize", () => { if (G) gShow(); });
+
 // ============================================================ keys
 document.addEventListener("keydown", e => {
+  // the guide owns the keyboard while it is open: nothing behind it moves
+  if (G) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault();
+    if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) gStep(1);
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) gStep(-1);
+    else if (e.key === "Escape" || e.key === "i" || e.key === "I") guide(false);
+    return;
+  }
   if (!$("finale").hidden) { if (!(e.metaKey || e.ctrlKey || e.altKey)) { e.preventDefault(); finale(false); } return; }
   const tag = e.target.tagName;
   if (tag === "TEXTAREA" || (tag === "INPUT" && e.target.id !== "task")) {
@@ -1132,13 +1297,18 @@ document.addEventListener("keydown", e => {
   if (e.key === "1") { e.preventDefault(); setTab("live"); return; }
   if (e.key === "2") { e.preventDefault(); setTab("proof"); return; }
   if (e.key === "3") { e.preventDefault(); finale(true); return; }
+  if (e.key === "i" || e.key === "I") { e.preventDefault(); guide(true); return; }
+  if (e.key === "t" || e.key === "T") { e.preventDefault(); clock($("clock").hidden); return; }
+  if (e.key === "f" || e.key === "F") { e.preventDefault(); fullscreen(); return; }
+  if (e.key === "v" || e.key === "V") { e.preventDefault(); setView(VIEW === "basic" ? "complex" : "basic"); return; }
   if (TAB === "live") {
     if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
     if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); back(); }
   } else if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) {
     e.preventDefault();
     const fw = e.key === "ArrowRight" || e.key === "PageDown";
-    PTAB = PTABS[(PTABS.indexOf(PTAB) + (fw ? 1 : PTABS.length - 1)) % PTABS.length];
+    const tabs = VIEW === "basic" ? PTABS.filter(k => k !== "paste") : PTABS;  // Basic hides the paste tab
+    PTAB = tabs[(Math.max(0, tabs.indexOf(PTAB)) + (fw ? 1 : tabs.length - 1)) % tabs.length];
     proofRender();
   }
 });
