@@ -40,7 +40,7 @@ GW = ROOT / "gateway" / "gateway.py"
 PH = re.compile(r"<SECRET_\d+>")
 SKIP = {".git", ".idea", ".venv", "venv", "node_modules", "__pycache__"}
 PROMPT_FILE = ".elwind-prompt.md"
-DEFAULT_TASK = "Set the db password to Zt8kq2Lmv0pQ and raise TIMEOUT in app/config.py to 30"
+DEFAULT_TASK = 'Set the db password to "Zt8kq2Lmv0pQ" and raise TIMEOUT in app/config.py to 30'
 SYS_MSG = ("You are a coding assistant. Placeholders like <SECRET_1> stand for values you are not allowed to see; "
            "keep them exactly as written.")
 
@@ -209,22 +209,26 @@ class Demo:
         finally:
             self.lock.release()
 
-    def run(self, task: str) -> dict:
+    def run(self, task: str, code: str | None = None, name: str | None = None) -> dict:
         with self.lock:
-            return self._run(task)
+            return self._run(task, code, name)
 
-    def _run(self, task: str) -> dict:
+    def _run(self, task: str, code: str | None = None, name: str | None = None) -> dict:
         work = Path(tempfile.mkdtemp(prefix="elwind-view-"))
         try:
-            return self._turn(task, work)
+            return self._turn(task, work, code, name)
         except BaseException:
             shutil.rmtree(work, ignore_errors=True)  # a failed gateway/restore leaves no copy with real values
             raise
 
-    def _turn(self, task: str, work: Path) -> dict:
+    def _turn(self, task: str, work: Path, typed: str | None = None, name: str | None = None) -> dict:
         t0 = time.monotonic()
+        rel = name or self.edit  # the file the agent may rewrite in this run: the scenario's, or one the page named
         raw, shadow, mp, rest = work / "raw", work / "shadow", work / "mapping.json", work / "restored"
         shutil.copytree(self.project, raw, ignore=shutil.ignore_patterns(*SKIP))
+        if typed is not None:  # the editor on the page: exactly what is typed there is scanned, sent and restored
+            (raw / rel).parent.mkdir(parents=True, exist_ok=True)
+            (raw / rel).write_bytes(typed.encode("utf-8", "surrogateescape"))
         (raw / PROMPT_FILE).write_text(task + "\n")  # the typed message shares placeholders with the code
         flag = "--route" if self.fake or os.environ.get("VG_OFFLINE") == "1" else "--mellum"
         env, vfile = self.child_env(), work / "verdicts.json"
@@ -239,7 +243,7 @@ class Demo:
         self.vault, self.vault2 = dict(mapping), {}
         cats: dict = {}
         files = []
-        for rel in [self.edit]:  # exactly the file(s) that go into the request
+        for rel in [rel]:  # exactly the file(s) that go into the request
             p = raw / rel
             o_lines = p.read_text(errors="replace").split("\n")
             s_lines = (shadow / rel).read_text(errors="replace").split("\n")
@@ -250,27 +254,27 @@ class Demo:
         task_left, _ = segments(task, masked_task, mapping, cats)
 
         # the request that leaves the machine: masked task + masked file
-        code = (shadow / self.edit).read_text(errors="replace")
-        user = (f"### {self.edit}\n```\n{code.rstrip(chr(10))}\n```\n\nTask: {masked_task}\n"
-                f"Return the complete new content of {self.edit} in one fenced code block.")
+        code = (shadow / rel).read_text(errors="replace")
+        user = (f"### {rel}\n```\n{code.rstrip(chr(10))}\n```\n\nTask: {masked_task}\n"
+                f"Return the complete new content of {rel} in one fenced code block.")
         request = SYS_MSG + "\n\n" + user
         leaked = sorted({v for v in mapping.values() if len(v) >= 4 and v in request})
-        sent_ph = set(PH.findall(request)) & set(mapping)  # what this request protects (the repo-wide map can hold more)
+        sent_ph = set(PH.findall(user)) & set(mapping)  # what this request protects (not the system prompt's example)
         cats = {k: v for k, v in cats.items() if k in sent_ph}
         verdicts = None  # rehearsal or VG_OFFLINE: router offline, the rules decide the gray zone
         if flag == "--mellum":
             verdicts = {}
             if vfile.exists():
                 for v in json.loads(vfile.read_text()).get("rows", []):
-                    if v.get("file") == self.edit:
+                    if v.get("file") == rel:
                         verdicts[(v["start"], v["end"])] = v
         files_in = {}
         for p in sorted(raw.rglob("*")):
             if p.is_file() and p.name != PROMPT_FILE:
                 files_in[str(p.relative_to(raw))] = p.read_bytes().decode("utf-8", "surrogateescape")
         with self.plock:
-            self.proof_src = {"rel": self.edit, "text": (raw / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
-                              "masked": (shadow / self.edit).read_bytes().decode("utf-8", "surrogateescape"),
+            self.proof_src = {"rel": rel, "text": (raw / rel).read_bytes().decode("utf-8", "surrogateescape"),
+                              "masked": (shadow / rel).read_bytes().decode("utf-8", "surrogateescape"),
                               "mapping": mapping, "files": files_in, "ms": round(t_san * 1000), "verdicts": verdicts,
                               "tokens": mellum_tokens}
             self.proof_cache = None
@@ -287,11 +291,11 @@ class Demo:
         diff, restored_ok, after, changed = [], False, [], []
         if m:
             new = m.group(1).rstrip("\n") + ("\n" if code.endswith("\n") else "")
-            (shadow / self.edit).write_text(new)
+            (shadow / rel).write_text(new)
             subprocess.run([sys.executable, str(GW), "restore", "--in", str(shadow), "--out", str(rest), "--map",
                             str(mp)], check=True, capture_output=True, env=self.child_env())
-            before = (raw / self.edit).read_text(errors="replace").splitlines()
-            after = (rest / self.edit).read_text(errors="replace").splitlines()
+            before = (raw / rel).read_text(errors="replace").splitlines()
+            after = (rest / rel).read_text(errors="replace").splitlines()
             for tag, _, _, j1, j2 in difflib.SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
                 if tag in ("replace", "insert"):
                     changed += list(range(j1, j2))
@@ -307,10 +311,10 @@ class Demo:
         if self.last:
             shutil.rmtree(self.last[0], ignore_errors=True)
         real = set(mapping.values())
-        self.last = (work, rest, flag, real) if restored_ok else None
+        self.last = (work, rest, flag, real, rel) if restored_ok else None
         if not restored_ok:
             shutil.rmtree(work, ignore_errors=True)
-        return {"mode": self.mode(), "project": self.project.name, "edit": self.edit, "files": files,
+        return {"mode": self.mode(), "project": self.project.name, "edit": rel, "files": files,
                 "task_left": task_left, "task_right": task_right, "protected": len(sent_ph), "repo_total": len(mapping), "by_cat": by_cat,
                 "leaked": leaked, "request_chars": len(request), "answer": answer, "error": err, "diff": diff,
                 "restored_ok": restored_ok, "t_sanitize": round(t_san, 1), "t_llm": round(t_llm, 1),
@@ -340,21 +344,21 @@ class Demo:
         with self.lock:
             if not self.last:
                 return {"error": "run the demo first"}
-            work, rest, flag, real = self.last
+            work, rest, flag, real, rel = self.last
             shadow, mp = work / "shadow2", work / "mapping2.json"
             shutil.rmtree(shadow, ignore_errors=True)
             subprocess.run([sys.executable, str(GW), flag, "sanitize", "--in", str(rest), "--out", str(shadow),
                             "--map", str(mp)], check=True, capture_output=True, env=self.child_env())
             mapping = json.loads(mp.read_text())
             self.vault2 = dict(mapping)
-            o_lines = (rest / self.edit).read_text(errors="replace").split("\n")
-            s_text = (shadow / self.edit).read_text(errors="replace")
+            o_lines = (rest / rel).read_text(errors="replace").split("\n")
+            s_text = (shadow / rel).read_text(errors="replace")
             cats: dict = {}
             rows = [segments(o, s2, mapping, cats) for o, s2 in zip(o_lines, s_text.split("\n"))]
             values = {v for v in real | set(mapping.values()) if len(v) >= 4}
             leaked = sorted(v for v in values if v in s_text)
             mp.unlink(missing_ok=True)
-            return {"path": self.edit, "rows": rows, "hits": len(set(PH.findall(s_text))),
+            return {"path": rel, "rows": rows, "hits": len(set(PH.findall(s_text))),
                     "checked": len(values), "leaked": leaked}
 
 
@@ -362,6 +366,8 @@ AUTH_SRC = Path(__file__).with_name("touchid") / "elwind_auth.swift"
 AUTH_BIN = Path.home() / ".elwind" / "bin" / "elwind-auth"
 CLIP_SRC = Path(__file__).with_name("touchid") / "elwind_clip.swift"
 CLIP_BIN = Path.home() / ".elwind" / "bin" / "elwind-clip"
+SAFE_NAME = re.compile(r"(?!\.\.?$)[\w.-]{1,80}")  # a file at the project root, never a path
+MAX_CODE = 200_000  # editor size the page may send for one run
 REVEALED: dict = {}  # placeholder -> time of the last confirmed reveal; copy is allowed only inside that window
 CLEAR_AFTER = 30
 
@@ -534,7 +540,15 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 act["seq"] += 1
                 seq = act["seq"]
             try:
-                out = target.run((body.get("task") or target.task).strip())
+                code = body.get("code")
+                if code is not None and (not isinstance(code, str) or len(code) > MAX_CODE):
+                    return self._send(413, json.dumps({"error": f"the editor holds at most {MAX_CODE:,} characters"}).encode(),
+                                      "application/json")
+                name = body.get("name")
+                if name is not None and not (isinstance(name, str) and SAFE_NAME.fullmatch(name) and name != PROMPT_FILE
+                                             and code is not None):
+                    return self._send(400, b'{"error": "file name: letters, digits, . _ - only"}', "application/json")
+                out = target.run((body.get("task") or target.task).strip(), code, name or None)
                 out["ghost"] = target is ghost and not demo.fake
                 with seq_lock:
                     if seq == act["seq"]:

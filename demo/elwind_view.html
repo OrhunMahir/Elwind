@@ -260,7 +260,7 @@
   body.idle, body.idle * { cursor: none !important; }
   /* Basic = stage view (default): projector-sized text, IDE extras hidden. Complex = everything. Key v. */
   body.basic .hint, body.basic #rulesv, body.basic .crumb, body.basic .status, body.basic .vnote, body.basic #vlog,
-  body.basic .twh .r, body.basic #achips, body.basic #ptabs button[data-k="paste"],
+  body.basic .twh .r, body.basic #achips,
   body.basic table.dec .c-rule, body.basic table.dec .c-where { display: none !important; }
   body.basic .hl h1 { font-size: 38px; } body.basic .hl p { font-size: 18.5px; }
   body.basic .counter b { font-size: 60px; } body.basic .counter small { font-size: 15.5px; }
@@ -274,6 +274,48 @@
   @media (max-height: 780px) { body.basic .hl h1 { font-size: 31px; } body.basic .hl p { font-size: 16px; } body.basic .counter b { font-size: 46px; }
     body.basic .code { font-size: 17.5px; } body.basic .arow .tx, body.basic .task { font-size: 16px; } body.basic .pr .nm { font-size: 15.5px; } }
   @media (max-width: 900px) { .aside { display: none; } .steps span { padding: 2px 8px 0; } .headline { flex-wrap: wrap; } }
+  /* clickable everywhere it looks clickable */
+  .steps span.go { cursor: pointer; } .steps span.go:hover { color: var(--text); }
+  .etabs button:disabled { opacity: .38; cursor: default; }
+  .etabs button:not(:disabled):not(.on):hover { color: var(--text); background: rgba(255,255,255,.03); }
+  .etabs .etools { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: var(--muted); font-size: 12.5px; }
+  .etabs .etools input { width: 150px; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; font: 13px var(--mono); }
+  .etabs .etools input:focus { border-color: var(--primary); outline: none; }
+  .mini { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 3px 10px; font-size: 12.5px; }
+  .mini:hover { color: var(--text); border-color: var(--muted); }
+  /* the editor: what is typed here is exactly what the real gateway scans */
+  .code.editing { padding: 0; }
+  .ed { display: grid; grid-template-columns: 56px 1fr; min-height: 100%; }
+  .edno { margin: 0; padding: 6px 10px 20px 0; text-align: right; color: var(--lineno); font: inherit; user-select: none; white-space: pre; }
+  #ledit { display: block; width: 100%; min-height: 100%; resize: none; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; padding: 6px 22px 20px 14px; white-space: pre; overflow-x: auto; overflow-y: hidden; tab-size: 4; caret-color: var(--amber); }
+  .code.editing:focus-within { box-shadow: inset 2px 0 0 var(--primary); }
+  .edph { color: var(--lineno); }
+  .arow.go { grid-template-columns: 110px 1fr auto; align-items: center; }
+  .arow.go .btn { min-width: 0; }
+  button.send { cursor: pointer; background: transparent; }
+  button.send:hover { border-color: var(--primary); color: var(--text); }
+  /* Copy sits in its own column, never over the value */
+  .vrow.open { grid-template-columns: 140px 18px 1fr auto 24px; }
+  body.basic .vrow.open { grid-template-columns: 150px 18px 1fr auto 24px; }
+  .vcopy { position: static; transform: none; white-space: nowrap; cursor: pointer; }
+  .vcopy.done { color: var(--green); border-color: var(--green); }
+  /* Proof: a row or a value points at its partner */
+  table.dec tr.row { cursor: pointer; } table.dec tr.row:hover td { background: rgba(255,255,255,.035); }
+  table.dec tr.sel td { background: rgba(53,116,240,.16) !important; }
+  .twh .pill.f { cursor: pointer; background: transparent; font: inherit; color: var(--muted); }
+  .twh .pill.f:hover { color: var(--text); } .twh .pill.f.on { border-color: var(--primary); color: var(--text); }
+  #pcode .m[data-i] { cursor: pointer; }
+  .m.flash { animation: flash 1.4s var(--ease) 2; }
+  @keyframes flash { 0%, 100% { box-shadow: none; } 40% { box-shadow: 0 0 0 3px var(--amber); } }
+  /* refill: the value typed on stage comes back from the vault, big */
+  .refill { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 20; min-width: 420px; max-width: 92%; background: rgba(20,21,23,.96); border: 1px solid var(--green); border-radius: 12px; padding: 22px 34px 20px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.55); animation: fade .4s var(--ease) both; cursor: pointer; }
+  .refill small { display: block; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+  .refill .ph { display: block; color: var(--ph); font: 500 18px var(--mono); margin: 10px 0 4px; }
+  .refill .big { display: block; color: var(--green); font: 700 64px/1.15 var(--mono); letter-spacing: .04em; overflow-wrap: anywhere; text-shadow: 0 0 24px rgba(95,184,101,.35); }
+  .refill .big i { font-style: normal; color: var(--amber); }
+  .refill .sub { display: block; color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .work .main { position: relative; }
+  #auto { min-width: 0; padding: 7px 12px; }
 </style>
 </head>
 <body>
@@ -299,7 +341,8 @@
       <div class="steps" id="steps"></div>
       <span class="spacer"></span>
       <span class="err" id="err"></span>
-      <span class="hint">→ / Space / Enter · ← back · 2 Proof · v view · i guide</span>
+      <span class="hint">click a step · → next · ← back · 2 Proof · v view · i guide</span>
+      <button class="btn ghost" id="auto" hidden>▶ Play</button>
       <button class="btn ghost" id="back">Back</button>
       <button class="btn" id="next">Start ▶</button>
     </div>
@@ -312,7 +355,7 @@
     </div>
     <div class="work">
       <div class="main">
-        <div class="etabs ro" id="ltabs"></div>
+        <div class="etabs" id="ltabs"></div>
         <div class="crumb"><span class="path" id="lcrumb"></span><span class="widget" id="lwidget"></span></div>
         <div class="code" id="lcode"></div>
         <div class="tw agent">
@@ -414,7 +457,7 @@ function lineHtml(lo, cls, tags) {
   for (const m of lo.marks) {
     if (m.s < pos) continue;
     out += plain(lo.text, cls, pos, m.s);
-    const data = m.ph ? ` data-ph="${esc(m.ph)}" data-val="${esc(m.val || "")}" data-cat="${esc(m.cat || "")}"` : "";
+    const data = (m.ph ? ` data-ph="${esc(m.ph)}" data-val="${esc(m.val || "")}" data-cat="${esc(m.cat || "")}"` : "") + (m.at !== undefined ? ` data-i="${m.at}"` : "");
     const title = m.title ? ` title="${esc(m.title)}"` : "";
     out += `<span class="m ${m.cls} ${cls[m.s] || ""}"${data}${title}>${esc(lo.text.slice(m.s, m.e))}${tags && m.cat ? `<span class="tag">${esc(m.cat)}</span>` : ""}</span>`;
     pos = m.e;
@@ -486,7 +529,9 @@ const sleep = ms => new Promise(r => {
 function rush() { hurry = true; [...waiters].forEach(w => w()); }
 const LABELS = ["Task", "Find", "Mask", "Prompt", "Request", "Restore", "Re-read"];
 const STEPS = 7;
-const EDIT = () => (data && data.edit) || INFO.edit || "app/config.py";
+const EDIT = () => (data && data.edit) || (step === 0 && FNAME) || INFO.edit || "app/config.py";
+let CODE = null, FNAME = "";  // the editor's text and file name: kept across runs until Reset or another scenario
+let AUTO = false, reached = 0;  // after Send the steps play by themselves; reached = furthest step of this run
 
 function headline(main, sub) {
   $("hl").innerHTML = `<div class="fade"><h1>${main}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
@@ -494,28 +539,69 @@ function headline(main, sub) {
 function stepsBar() {
   $("steps").innerHTML = LABELS.map((l, i) => {
     const c = i < step ? "done" : i === step ? "cur" : "";
-    return `<span class="${c}"><i>${i < step ? "✓" : i + 1}</i>${l}</span>`;
+    const go = i !== step && (i === 0 || (data && i <= reached)) ? " go" : "";
+    return `<span class="${c}${go}" data-i="${i}" title="${go ? (i === 0 ? "edit the code and the task" : "show this step") : ""}"><i>${i < step ? "✓" : i + 1}</i>${l}</span>`;
   }).join("");
   btn();
 }
+// any step this run reached is one click away; step 1 (Task) goes back to the editor with the code kept
+$("steps").addEventListener("click", e => {
+  const s = e.target.closest("span.go");
+  if (!s || loading) return;
+  const i = +s.dataset.i;
+  if (busy) rush();
+  AUTO = false;
+  if (i === 0) { newTask(); return; }
+  setTimeout(() => { step = i; acted = false; finale(false); show(); }, busy ? 60 : 0);
+});
 // the button says what the next press does
 function btn() {
   const b = $("next");
   const acts = { 2: "Mask ▶", 3: "Send ▶", 5: "Restore ▶", 6: "Open again ▶" };
   if (loading) b.textContent = "Working…";
   else if (busy) b.textContent = "Skip ▶▶";
-  else if (step === 0) b.textContent = "Start ▶";
+  else if (step === 0) b.textContent = "Send ▶";
   else if (acts[step] && data && !acted && !(step === 5 && !restoreOk())) b.textContent = acts[step];
   else if (step === STEPS - 1 && acted && !finaleSeen) b.textContent = "End ■";
-  else if (step === STEPS - 1) b.textContent = "Restart ↺";
+  else if (step === STEPS - 1) b.textContent = "New run ✎";
   else b.textContent = "Next →";
-  $("back").disabled = busy || step === 0;
+  $("back").disabled = busy || loading || step === 0;
+  const a = $("auto");
+  a.hidden = step === 0 || !data;
+  a.textContent = AUTO ? "❚❚ Pause" : "▶ Play";
+  a.title = AUTO ? "stop playing by itself" : "play the remaining steps by themselves";
 }
 const restoreOk = () => data && data.restored_ok && data.diff.length;
+let LTAB = "original";
 function liveTabs(active) {
+  LTAB = active;
   const f = base(EDIT());
+  if (step === 0) {  // the editor: the file name decides how the rules read it (.py, .env, .json, .txt …)
+    $("ltabs").innerHTML = `<button class="on" tabindex="-1"><b>${esc(f)}</b>edit · scanned on Send</button><button disabled><b>${esc(f)}</b>what the model gets</button><button disabled><b>${esc(f)}</b>restored</button>
+      <span class="etools">file <input id="fname" value="${esc(base(FNAME || INFO.edit || "config.py"))}" spellcheck="false" title="file name: .py, .env, .json, .txt … changes how the rules read it"><button class="mini" id="ereset" title="put the sample file back">Reset</button></span>`;
+    $("fname").oninput = e => { FNAME = e.target.value.trim(); $("ltabs").querySelectorAll("button b").forEach(b => b.textContent = base(FNAME || INFO.edit || "config.py")); crumb($("lcrumb"), INFO.project, EDIT()); };
+    $("ereset").onclick = () => { CODE = null; FNAME = ""; show(); };
+    return;
+  }
+  const can = { original: !!data, model: !!data, restored: !!(data && restoreOk()) };
   const names = [["original", "original"], ["model", "what the model gets"], ["restored", "restored"]];
-  $("ltabs").innerHTML = names.map(([k, l]) => `<button class="${k === active ? "on" : ""}" tabindex="-1"><b>${esc(f)}</b>${l}</button>`).join("");
+  $("ltabs").innerHTML = names.map(([k, l]) => `<button data-k="${k}" class="${k === active ? "on" : ""}" ${can[k] ? "" : "disabled"} title="${can[k] ? "" : "no edit came back to restore"}"><b>${esc(f)}</b>${l}</button>`).join("")
+    + `<span class="etools"><button class="mini" id="enew" title="back to the editor, your code kept">✎ Edit code</button></span>`;
+  $("ltabs").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => fileTab(b.dataset.k));
+  $("enew").onclick = () => { if (busy) rush(); AUTO = false; setTimeout(newTask, busy ? 60 : 0); };
+}
+// the file tabs: the same file of this run three ways, any time
+function fileTab(k) {
+  if (!data || loading) return;
+  if (busy) rush();
+  AUTO = false;
+  setTimeout(() => {
+    $("refill") && $("refill").remove();
+    if (k === "original") viewOrig("red", false);
+    else if (k === "model") viewMasked();
+    else if (restoreOk()) { viewEdit(); restoreAll(); }
+    liveTabs(k); btn();
+  }, busy ? 60 : 0);
 }
 function crumb(el, project, path) {
   const parts = String(path).split("/");
@@ -593,8 +679,10 @@ function agent(done) {
   const a = $("agent");
   $("achips").innerHTML = data && step >= 4 ? `<span class="pill"><b>${data.protected}</b> placeholders</span> <span class="pill"><b>${data.request_chars.toLocaleString()}</b> characters sent</span>` : "";
   if (step === 0) {
-    a.innerHTML = `<div class="arow"><span class="lab">Task</span><input class="task" id="task" value="${esc(lastTask)}" spellcheck="false"></div>
-      <div class="note">A normal request a developer would type. Enter starts.</div>${scenButtons()}`;
+    a.innerHTML = `<div class="arow go"><span class="lab">Task</span><input class="task" id="task" value="${esc(lastTask)}" spellcheck="false"><button class="btn" id="go">Send ▶</button></div>
+      <div class="note">Edit the code above or paste your own, any text works. Send runs the real gateway on exactly that: find, mask, ${INFO.fake ? "the local stand-in model" : "Mellum2"}, restore.</div>${scenButtons()}`;
+    $("task").oninput = e => { lastTask = e.target.value; };
+    $("go").onclick = () => next();
     return;
   }
   if (!data) {
@@ -603,7 +691,7 @@ function agent(done) {
   }
   const typedRed = step > 3 || (step === 3 && done);
   let h = taskRow("You typed", data.task_left, "orig", typedRed ? "red" : "hidden");
-  if (step === 3 && !done) h = h.replace(/<\/span><\/div>$/, `<span class="send" id="send">Send ↵</span></span></div>`);
+  if (step === 3 && !done) h = h.replace(/<\/span><\/div>$/, `<button class="send" id="send" title="send this message">Send ↵</button></span></div>`);
   if (step === 3) h += `<div id="bn"></div>`;
   if (typedRed) h += taskRow("Sent as", data.task_right, "mask", "ph");
   const code = codeVault().length, typed = vault().length - code, f = base(EDIT());
@@ -625,11 +713,12 @@ function agent(done) {
     if (!done || !RR) h += pr("run", "sanitizing workspace", "a fresh masked copy");
     else {
       h += pr("done", "sanitizing workspace", `${RR.hits} placeholders`);
-      h += pr(RR.leaked.length ? "todo" : "done", "real values in what it reads", RR.leaked.length ? `<span class="bad">${RR.leaked.length} found</span>` : `0 (${RR.checked} checked), the ${FIREBASE() ? "new web block" : "new password"} too`);
+      h += pr(RR.leaked.length ? "todo" : "done", "real values in what it reads", RR.leaked.length ? `<span class="bad">${RR.leaked.length} found</span>` : `0 (${RR.checked} checked), the ${FIREBASE() ? "new web block" : "new edit"} too`);
     }
     h += "</div>";
   }
   a.innerHTML = h;
+  if ($("send")) $("send").onclick = () => { if (step === 3 && !acted && !busy) next(); };
   const pg = a.querySelectorAll(".prog");  // small screens: keep the newest progress line in view
   if (step >= 4 && pg.length) a.scrollTop = pg[pg.length - 1].offsetTop - a.offsetTop;
 }
@@ -648,13 +737,15 @@ async function scenario(name) {
   INFO = Object.assign(INFO, i);
   INFO.project = projName(INFO.project);
   $("proj").textContent = INFO.project;
-  lastTask = i.task; ORIG = null; data = null; RR = null; PROOF = null;
+  lastTask = i.task; ORIG = null; data = null; RR = null; PROOF = null; CODE = null; FNAME = "";
   show(); liveStatus();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-scen]"); if (b) { e.preventDefault(); b.blur(); scenario(b.dataset.scen); } });
 
-async function run(task, ghost = false) {
-  const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, ghost }) });
+async function run(task, ghost = false, code = null, name = "") {
+  const body = { task, ghost };
+  if (code !== null) { body.code = code; if (name) body.name = name; }
+  const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || r.status);
   return j;
@@ -665,6 +756,8 @@ async function original() {
 }
 
 async function show() {
+  if ($("refill")) $("refill").remove();
+  reached = Math.max(reached, step);
   stepsBar();
   $("err").textContent = "";
   crumb($("lcrumb"), INFO.project, EDIT());
@@ -673,14 +766,14 @@ async function show() {
   if (step === 0) {
     RR = null;
     counters(0, null);
-    headline("A coding agent wants to see your repository.", FIREBASE()
-      ? "A real case: our own dashcam app had live Firebase keys in its repo. Same file here, with invented keys."
-      : "Here is a small billing service and a normal request a developer would type.");
+    headline("Type or paste any code, then press Send.", FIREBASE()
+      ? "A real case: our own dashcam app had live Firebase keys in its repo. Same file here, with invented keys. Edit it as you like."
+      : "The real gateway scans exactly what is in this editor. Nothing below is scripted.");
     liveTabs("original");
     const o = await original();
     if (step !== 0) return;
-    $("lcode").className = "code";
-    $("lcode").innerHTML = codeHtml(o.text.split("\n").map(t => ({ text: t, marks: [] })));
+    if (CODE === null) CODE = o.text;
+    editor();
     vaultRender([]);
     agent(false);
     return;
@@ -691,7 +784,7 @@ async function show() {
       : "The rules decide what is sensitive (rehearsal: Mellum2 is not called). Nothing has left the laptop yet.");
     agent(false);
     loading = true; busy = true; btn();
-    try { data = await pending; } catch (e) { const msg = "Error: " + e.message; step = 0; loading = false; busy = false; show(); $("err").textContent = msg; return; }
+    try { data = await pending; } catch (e) { const msg = "Error: " + e.message; step = 0; loading = false; busy = false; AUTO = false; show(); $("err").textContent = msg; return; }
     finally { loading = false; busy = false; }
     modeChip();
     btn();
@@ -699,7 +792,9 @@ async function show() {
   const f = base(EDIT());
   if (step === 1) {
     const n = codeVault().length;
-    headline(`Your code contains <span class="bad">${n} sensitive values</span>.`, FIREBASE() ? "Firebase API keys, as FlutterFire writes them into every app. An agent would read them in plain text." : "Passwords, API keys, internal servers and personal data, in one ordinary config file.");
+    const found = [...new Set(codeVault().map(e => e.cat))];
+    headline(n ? `Your code contains <span class="bad">${pl(n, "sensitive value")}</span>.` : `<span class="ok">0 sensitive values</span> found in this code.`,
+      n ? `Found by the real gateway in the text you sent: ${esc(found.join(", "))}.` : `The gateway checked every line of ${esc(base(EDIT()))}. Nothing needs masking; the task is still checked before it is sent.`);
     counters(0, null);
     liveTabs("original");
     viewOrig("hidden", true);
@@ -748,7 +843,9 @@ async function show() {
     counters(data.protected, data.leaked.length);
     vaultRender(vault());
     if (!restoreOk()) {
-      if (data.restored_ok && !data.diff.length) headline("No change was needed.", "The LLM returned the file unchanged for this task; try a task that edits the config.");
+      if (data.restored_ok && !data.diff.length) headline("The file came back unchanged.", INFO.fake || data.ghost
+        ? "Rehearsal: the local stand-in only does TIMEOUT and password edits. Live, Mellum2 does any task. Masking and the leak check above are real either way."
+        : "The model returned the file unchanged for this task. The masking and the leak check above are real either way.");
       else headline("The LLM did not return a usable edit this time.", esc(data.error || "no code block in the answer"));
       liveTabs("model"); viewMasked();
       agent(false);
@@ -763,7 +860,7 @@ async function show() {
   }
   if (step === 6) {
     counters(data.protected, data.leaked.length);
-    headline(`Later, the agent opens ${esc(f)} again.`, `Press Open again: it gets a freshly masked copy, every turn, including the ${FIREBASE() ? "new web block" : "new password"}.`);
+    headline(`Later, the agent opens ${esc(f)} again.`, `Press Open again: it gets a freshly masked copy, every turn, including the ${FIREBASE() ? "new web block" : "model's own edit"}.`);
     vaultRender(vault());
     if (restoreOk()) { liveTabs("restored"); viewEdit(); restoreAll(); } else { liveTabs("model"); viewMasked(); }
     agent(false);
@@ -771,10 +868,59 @@ async function show() {
     return;
   }
 }
+function editor() {
+  $("lcode").className = "code editing";
+  $("lcode").innerHTML = `<div class="ed"><pre class="edno" id="edno"></pre><textarea id="ledit" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="code to scan"></textarea></div>`;
+  const ta = $("ledit");
+  ta.value = CODE;
+  const fit = () => {
+    const n = Math.max(1, ta.value.split("\n").length);
+    $("edno").textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+    ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px";
+  };
+  ta.oninput = () => { CODE = ta.value; fit(); };
+  ta.onkeydown = e => {
+    if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); CODE = ta.value; fit(); }
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); next(); }
+  };
+  requestAnimationFrame(fit);
+}
 function restoreAll() {
   for (const el of $("lcode").querySelectorAll(".m.ph")) { el.classList.replace("ph", "back"); el.firstChild.textContent = el.dataset.val; }
 }
 
+// the value typed on stage (in the task, or new in the editor) comes back from the vault, big, digit by digit
+function stageValues() {
+  const typed = new Set(data.task_left.filter(sg => sg.ph).map(sg => sg.ph));
+  const orig = (ORIG && ORIG.text) || "";
+  const all = vault().filter(e => e.val && e.val.length >= 4);
+  let pick = all.filter(e => typed.has(e.ph));
+  if (!pick.length) pick = all.filter(e => !orig.includes(e.val));
+  return pick.slice(0, 2);
+}
+async function refill() {
+  const vals = stageValues();
+  if (!vals.length) return;
+  $("refill") && $("refill").remove();
+  const box = document.createElement("div");
+  box.className = "refill"; box.id = "refill"; box.title = "click to close";
+  box.innerHTML = `<small>back from the vault, on this laptop · the LLM never saw it</small>` +
+    vals.map((e, k) => `<span class="ph">${esc(e.ph)} →</span><span class="big" id="rv${k}"></span>`).join("") +
+    `<span class="sub">click to close</span>`;
+  box.onclick = () => box.remove();
+  $("lcode").parentElement.appendChild(box);
+  const pool = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz";
+  for (let k = 0; k < vals.length; k++) {
+    const v = vals[k].val, el = $("rv" + k);
+    for (let i = 0; i <= v.length && el.isConnected; i++) {
+      for (let r = 0; r < 4 && !hurry; r++) {
+        el.innerHTML = esc(v.slice(0, i)) + (i < v.length ? `<i>${esc(pool[Math.floor(Math.random() * pool.length)])}</i>` : "");
+        await new Promise(res => setTimeout(res, 28));
+      }
+      el.textContent = v.slice(0, i + 1);
+    }
+  }
+}
 // X-ray: a scan line sweeps the code top to bottom, the editor scrolls with it, onPass fires as it crosses a value
 async function xray(body, onPass, dur) {
   if (!body) return;
@@ -892,25 +1038,35 @@ async function reveal(row) {
   const cb = document.createElement("button");
   cb.className = "vcopy"; cb.textContent = "Copy";
   cb.onpointerdown = ev => ev.stopPropagation();
-  cb.onclick = ev => { ev.stopPropagation(); copyValue(ph, cb, turn); };
-  row.appendChild(cb);
+  cb.onclick = ev => { ev.stopPropagation(); copyValue(ph, cb, turn, r.value); };
+  row.insertBefore(cb, row.querySelector(".veye"));
   const how = r.via === "touchid" ? "Touch ID" : "click (no Touch ID on this machine)";
   log.insertAdjacentHTML("afterbegin", `<div>${now()} ${esc(ph)} (${esc(e.cat)}) revealed via ${how} · value not logged</div>`);
   row._t = setTimeout(() => hide(row), 10000);
 }
 // copy like a password manager: only right after a confirmed reveal, cleared from the clipboard after 30 s
-async function copyValue(ph, cb, turn) {
-  const r = await fetch("/api/copy", { method: "POST", body: JSON.stringify({ ph, turn }) }).then(x => x.json()).catch(() => ({}));
-  if (r.error || !r.via) { cb.textContent = "expired"; return; }
-  if (r.via === "browser") {  // not a Mac: the page writes it and clears it if it is still there
-    const val = $("vault").querySelector(`.vrow[data-ph="${CSS.escape(ph)}"] .vval`).textContent;
-    try { await navigator.clipboard.writeText(val); } catch (err) { cb.textContent = "blocked"; return; }
-    setTimeout(async () => {
-      try { if ((await navigator.clipboard.readText()) === val) await navigator.clipboard.writeText(""); } catch (err) { /* no permission: leave it */ }
-    }, r.clear * 1000);
-  }
-  cb.textContent = `Copied · clears in ${r.clear}s`; cb.disabled = true;
-  $("vlog").insertAdjacentHTML("afterbegin", `<div>${now()} ${esc(ph)} copied · clipboard clears in ${r.clear}s · value not logged</div>`);
+const CLEAR_S = 30;
+function copyText(val) {  // inside the click: the browser allows it on localhost; the old way as a fallback
+  try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(val).then(() => true, () => legacyCopy(val)); } catch (e) { /* fall through */ }
+  return Promise.resolve(legacyCopy(val));
+}
+function legacyCopy(val) {
+  const t = document.createElement("textarea");
+  t.value = val; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.appendChild(t); t.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  t.remove(); return ok;
+}
+async function copyValue(ph, cb, turn, val) {
+  const row = cb.closest(".vrow");
+  clearTimeout(row._t); row._t = setTimeout(() => hide(row), 10000);  // stays open 10 s after the copy
+  const ok = await copyText(val);
+  if (!ok) { cb.textContent = "copy blocked"; return; }
+  cb.textContent = "Copied ✓"; cb.classList.add("done");
+  $("vlog").insertAdjacentHTML("afterbegin", `<div>${now()} ${esc(ph)} copied · clipboard clears in ${CLEAR_S}s · value not logged</div>`);
+  setTimeout(async () => {
+    try { if ((await navigator.clipboard.readText()) === val) await navigator.clipboard.writeText(""); } catch (err) { /* no read permission: leave it */ }
+  }, CLEAR_S * 1000);
 }
 
 // ---- presenter actions: the first Next on a step plays its animation ----
@@ -982,6 +1138,7 @@ async function act() {
     liveTabs("restored");
     $("lwidget").innerHTML = `<span class="ok">✓ restored with the real values</span><span>${data.changed.length} changed line(s)</span>`;
     agent(true);
+    await refill();
     return;
   }
   if (step === 6) {
@@ -1003,7 +1160,7 @@ async function act() {
   }
 }
 
-function next() {
+function next(fromButton = false) {
   if (loading) return;
   if (busy) { rush(); return; }
   if ([2, 3, 5, 6].includes(step) && data && !acted && !(step === 5 && !restoreOk())) {
@@ -1012,19 +1169,49 @@ function next() {
     return;
   }
   if (step === STEPS - 1 && acted && !finaleSeen) { finale(true); return; }
-  if (step === STEPS - 1) { finaleSeen = false; step = 0; data = null; acted = false; RR = null; modeChip(); show(); return; }
-  if (step === 0) { lastTask = ($("task") || {}).value || DEFAULT_TASK; pending = startRun(lastTask); data = null; RR = null; }
-  if (step < STEPS - 1) { step++; acted = false; show(); }
+  if (step === STEPS - 1) { if (fromButton) newTask(); return; }  // the end stays the end: a new run is a click on purpose
+  if (step === 0) {
+    lastTask = ($("task") || {}).value || DEFAULT_TASK;
+    if ($("ledit")) CODE = $("ledit").value;
+    pending = startRun(lastTask); data = null; RR = null; reached = 0; AUTO = true;
+    step = 1; acted = false; show(); autoplay();
+    return;
+  }
+  if (step < STEPS - 1) { step++; acted = false; reached = Math.max(reached, step); show(); }
 }
+// back to the editor: the code, the file name and the task stay as typed
+function newTask() {
+  if (loading) return;
+  AUTO = false; finaleSeen = false; finale(false);
+  step = 0; data = null; acted = false; RR = null; reached = 0; modeChip(); show();
+}
+// after Send the run plays by itself: every animation, a pause to read it, then the next step.
+// It stops on the refill after Restore (the reveal moment), on any click that picks a view, or on Pause.
+const tick = ms => new Promise(r => setTimeout(r, ms));
+async function autoplay() {
+  const me = Symbol(); autoplay.me = me;
+  while (AUTO && autoplay.me === me && TAB === "live") {
+    while ((busy || loading) && AUTO && autoplay.me === me) await tick(120);
+    if (!AUTO || autoplay.me !== me || !data) break;
+    if (step >= 5 && acted) { AUTO = false; break; }  // restored: hold here, the presenter takes it from here
+    if (step === 5 && !restoreOk()) { AUTO = false; break; }
+    const pause = !acted && [2, 3, 5].includes(step) ? 900 : step === 4 ? 3200 : 1700;
+    await tick(pause);
+    if (!AUTO || autoplay.me !== me || busy || loading) continue;
+    next();
+  }
+  btn();
+}
+$("auto").onclick = () => { if (step === 0 || !data) return; AUTO = !AUTO; btn(); if (AUTO) autoplay(); };
 // the live run, with a way out: key g while it is still Working… swaps in the offline fallback (same task, rules only,
 // local stand-in LLM). It never starts by itself, and the page says it is the fallback.
 let swapRun = null;
 function startRun(task) {
-  return new Promise((res, rej) => { swapRun = res; run(task).then(res, rej); }).finally(() => { swapRun = null; });
+  return new Promise((res, rej) => { swapRun = res; run(task, false, CODE, FNAME).then(res, rej); }).finally(() => { swapRun = null; });
 }
 function fallback() {
   if (!loading || !swapRun || INFO.fake) return;
-  swapRun(run(lastTask, true));
+  swapRun(run(lastTask, true, CODE, FNAME));
   swapRun = null;
   $("err").textContent = "offline fallback: rules + local stand-in LLM";
 }
@@ -1036,11 +1223,11 @@ function finale(on) {
   btn();
 }
 $("finale").onclick = () => finale(false);
-function back() { if (busy) return; if (step > 0) { step--; acted = false; show(); } }
-$("next").onclick = next; $("back").onclick = back;
+function back() { if (busy || loading) return; AUTO = false; if (step > 1) { step--; acted = false; show(); } else if (step === 1) newTask(); }
+$("next").onclick = () => { AUTO = false; next(true); }; $("back").onclick = back;
 
 // ============================================================ PROOF
-let PROOF = null, PASTED = null, SCORES = null, PTAB = "model";
+let PROOF = null, PASTED = null, SCORES = null, PTAB = "model", PFILTER = null, PSEL = null;
 const PTABS = ["original", "model", "restored", "paste"];
 const cur = () => PASTED || PROOF;
 async function loadProof() {
@@ -1088,7 +1275,7 @@ function proofLines(r, mode) {
     else if (mode === "model") { shown = m.ph; cls = "ph" + (isGray(m) ? " gray" : ""); }
     else cls = "back";
     const title = m.kind === "drop" ? m.title : `${m.cat} · ${m.ph}${isGray(m) ? " · gray zone" : ""}`;
-    curL.marks.push({ s: curL.text.length, e: curL.text.length + shown.length, cls, title, ph: m.ph, cat: m.cat });
+    curL.marks.push({ s: curL.text.length, e: curL.text.length + shown.length, cls, title, ph: m.ph, cat: m.cat, at: m.start });
     curL.text += shown;
     pos = m.end;
   }
@@ -1137,23 +1324,47 @@ function decidedBy(d, r) {
 }
 function whoDecided(r) {
   const n = k => r.decisions.filter(d => d.route === k).length;
-  const chips = [[n("mask"), "rules"], [n("ask"), "gray zone"], [n("drop"), "dropped"], [n("same"), "same value"]].filter(([k], i) => k || i < 3);
-  $("wchips").innerHTML = chips.map(([k, l]) => `<span class="pill"><b>${k}</b> ${l}</span>`).join(" ");
+  const chips = [[n("mask"), "rules", "mask"], [n("ask"), "gray zone", "ask"], [n("drop"), "dropped", "drop"], [n("same"), "same value", "same"]].filter(([k], i) => k || i < 3);
+  if (PFILTER && !n(PFILTER)) PFILTER = null;
+  $("wchips").innerHTML = chips.map(([k, l, f]) => `<button class="pill f ${PFILTER === f ? "on" : ""}" data-f="${f}" title="${PFILTER === f ? "show all rows" : `show only: ${l}`}"><b>${k}</b> ${l}</button>`).join(" ");
+  $("wchips").querySelectorAll("button").forEach(b => b.onclick = () => { PFILTER = PFILTER === b.dataset.f ? null : b.dataset.f; whoDecided(cur()); });
   $("wsrc").textContent = r.source === "live" ? "from the live run you just saw, Mellum2 on the gray zone"
     : r.source === "rehearsal" ? "from the live run you just saw (rehearsal: router offline, rules decide)"
     : r.source === "pasted" ? "your pasted code, router offline" : "the sample file, router offline";
   const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
   const f = base(r.file);
   $("dec").innerHTML = `<tr><th></th><th>Value</th><th>Class</th><th class="c-rule">Rule · score</th><th>Decided by</th><th>Sent as</th><th class="c-where">Where</th></tr>` +
-    (r.decisions.length ? r.decisions.map(d => {
+    (r.decisions.length ? r.decisions.filter(d => !PFILTER || d.route === PFILTER).map(d => {
       const ic = d.route === "ask" ? `<span class="tri">▲</span>` : d.route === "drop" ? `<span class="dote"></span>` : `<span class="dotr ${d.route === "same" ? "dim" : ""}"></span>`;
       const rule = d.kinds.length ? `${esc(d.kinds.join(" + "))} ${d.score.toFixed(2)}` : "–";
-      return `<tr class="${d.route === "ask" ? "ask" : ""}"><td class="ic">${ic}</td><td class="mono">${esc(d.preview)}</td>
+      return `<tr class="row ${d.route === "ask" ? "ask" : ""} ${PSEL === d.start ? "sel" : ""}" data-i="${d.start}" title="show it in the code"><td class="ic">${ic}</td><td class="mono">${esc(d.preview)}</td>
         <td>${d.cat ? esc(cap(d.cat)) : `<span style="color:var(--muted)">not a secret</span>`}</td><td class="mono c-rule" style="color:var(--muted)">${rule}</td>
         <td>${decidedBy(d, r)}</td><td>${d.ph ? `<span class="phc">${esc(d.ph)}</span>` : `<span style="color:var(--muted)">not masked</span>`}</td>
         <td class="mono c-where" style="color:var(--muted)">${esc(f)}:${d.line}</td></tr>`;
     }).join("") : `<tr><td></td><td colspan="6" style="color:var(--muted)">No rule looked twice at anything in this file.</td></tr>`);
+  $("dec").querySelectorAll("tr.row").forEach(tr => tr.onclick = () => pointAt(+tr.dataset.i, "code"));
 }
+// a row shows its value in the code (switching to the original if only it marks that value); a value shows its row
+function pointAt(start, where) {
+  const r = cur(); if (!r) return;
+  PSEL = start;
+  if (where === "code") {
+    let el = $("pcode").querySelector(`.m[data-i="${start}"]`);
+    if (!el || PTAB === "paste") { PTAB = "original"; proofRender(); el = $("pcode").querySelector(`.m[data-i="${start}"]`); }
+    if (!el) {  // a value the rules looked at but did not mark (shown in the original only): find its line
+      const d = r.decisions.find(x => x.start === start);
+      const ln = d && $("pcode").querySelectorAll(".ln")[d.line - 1];
+      if (ln) { follow(ln); ln.classList.add("g-red"); setTimeout(() => ln.classList.remove("g-red"), 1600); }
+    } else { follow(el); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  }
+  $("dec").querySelectorAll("tr.row").forEach(tr => tr.classList.toggle("sel", +tr.dataset.i === start));
+  if (where === "row") {
+    if (PFILTER) { PFILTER = null; whoDecided(r); }
+    const tr = $("dec").querySelector(`tr.row[data-i="${start}"]`);
+    if (tr) tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+}
+$("pcode").addEventListener("click", e => { const m = e.target.closest(".m[data-i]"); if (m) pointAt(+m.dataset.i, "row"); });
 const num = v => typeof v === "number" ? v : parseFloat(String(v).split(/→/).pop());
 const fmt = v => typeof v === "number" ? v.toFixed(1) : String(v);
 function proofSide() {
@@ -1212,12 +1423,12 @@ async function pasteMask() {
     const r = await res.json();
     if (r.error) throw new Error(r.error);
     r.source = "pasted";
-    PASTED = r; PTAB = "model"; proofRender();
+    PASTED = r; PTAB = "model"; PSEL = null; PFILTER = null; proofRender();
   } catch (e) { $("perr").textContent = e.message; }
   finally { $("pgo").disabled = false; }
 }
 $("pgo").onclick = pasteMask;
-$("prun").onclick = () => { PASTED = null; PTAB = "model"; proofRender(); };
+$("prun").onclick = () => { PASTED = null; PTAB = "model"; PSEL = null; PFILTER = null; proofRender(); };
 
 // ============================================================ view: Basic (stage, default) or Complex (every detail)
 let VIEW = "basic", G = null;  // G: the open guide, {list, i}
@@ -1230,7 +1441,6 @@ function setView(v) {
   $("v-basic").classList.toggle("on", v === "basic");
   $("v-complex").classList.toggle("on", v === "complex");
   try { localStorage.setItem("elwind.view", v); } catch (e) { /* remembered for this page only */ }
-  if (v === "basic" && TAB === "proof" && PTAB === "paste") { PTAB = "model"; proofRender(); }
   if (G) gShow();
 }
 $("v-basic").onclick = () => setView("basic");
@@ -1262,12 +1472,12 @@ const GUIDE = {
     [".tabs", "Two tabs", "Live demo (key 1) tells the story in seven steps. Proof (key 2) shows who decided each value and the measured scores."],
     ["#mode", "Mode", "Rehearsal runs a local stand-in, 0 Mellum2 tokens. Live sends the gray zone to Mellum2 and counts the tokens of this run."],
     ["#vt", "Basic or Complex", "Basic is the stage view: big text, no IDE extras. Complex shows every detail. Key v switches; the choice is remembered."],
-    ["#steps", "Seven steps", "Task, Find, Mask, Prompt, Request, Restore, Re-read. A check mark means the step is done."],
-    ["#next", "Next", "One press, one step. The label says what the next press does: Start, Mask, Send, Restore, Open again. Pressed during an animation, it skips it. Also →, Space, Enter or a clicker."],
+    ["#steps", "Seven steps", "Task, Find, Mask, Prompt, Request, Restore, Re-read. Click any step this run reached to see it again; Task goes back to the editor."],
+    ["#next", "Next", "After Send the steps play by themselves and stop at Restore. Next takes one step by hand; pressed during an animation, it skips it. Also → or a clicker."],
     ["#back", "Back", "One step back, without running anything again. Also ←."],
     [".counters", "Counters", "Measured, not claimed: every real value is searched in the request that left the laptop. Real values sent should read 0."],
-    ["#ltabs", "File tabs", "The same file three ways: the original, what the model gets, and restored with the real values."],
-    ["#lcode", "Editor", "Red: sensitive value found. Blue: placeholder, the only thing that leaves. Green: real value restored on this laptop."],
+    ["#ltabs", "File tabs", "Before Send: the file name (.py, .env, .json, .txt) and Reset. After: the same file three ways, click to switch: original, what the model gets, restored."],
+    ["#lcode", "Editor", "Type or paste anything; Send scans exactly this text. Red: sensitive value found. Blue: placeholder, the only thing that leaves. Green: real value restored."],
     [".tw.agent", "Agent", "The task you type and the three steps of the ACP agent in JetBrains Air: sanitize, downstream agent, restore."],
     ["#live .aside", "Elwind Vault", "Placeholder to real value, in memory, local only. The eye reveals one value for 10 s after Touch ID; values show only their first characters."],
     ["#status", "Status bar", "The same numbers at a glance, and which step you are on."],
@@ -1275,9 +1485,9 @@ const GUIDE = {
   ],
   proof: [
     [".tabs", "Two tabs", "Proof belongs to the run you just saw. Key 1 goes back to the Live demo."],
-    ["#ptabs", "File tabs", "Original, what the model gets, restored. In Complex, paste your own code and the real gateway masks it offline."],
+    ["#ptabs", "File tabs", "Original, what the model gets, restored. Paste your own code and the real gateway masks it offline."],
     ["#pcode", "Editor", "Each masked value. A dashed outline marks the gray zone, the values Mellum2 is asked about."],
-    [".tw.who", "Who decided", "One row per value: the rule and its score, and who decided: the rules, Mellum2, or the same value seen before."],
+    [".tw.who", "Who decided", "One row per value and who decided it. Click a row to see the value in the code, click a value to find its row; the chips filter the table."],
     ["#pscore", "Score", "Measured with the organizers' scorer on our dev split, no Mellum2 call."],
     ["#psets", "Held-out and stress sets", "Repos we never tuned on, and the sets built to break us. A new rule ships only if none of them drops."],
     ["#pmellum", "Mellum2", "How many values went to Mellum2 and the tokens they cost. Mellum2 can only take back a false alarm, never cause a leak."],
@@ -1342,6 +1552,7 @@ document.addEventListener("keydown", e => {
   if (!$("finale").hidden) { if (!(e.metaKey || e.ctrlKey || e.altKey)) { e.preventDefault(); finale(false); } return; }
   const tag = e.target.tagName;
   if (tag === "TEXTAREA" || (tag === "INPUT" && e.target.id !== "task")) {
+    if (e.target.id === "fname" && e.key === "Enter") { e.preventDefault(); next(); }
     if (e.target.id === "psrc" || e.target.id === "pfile") {
       if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pasteMask(); }
       if (e.key === "Escape") e.target.blur();
@@ -1359,12 +1570,12 @@ document.addEventListener("keydown", e => {
   if (e.key === "f" || e.key === "F") { e.preventDefault(); fullscreen(); return; }
   if (e.key === "v" || e.key === "V") { e.preventDefault(); setView(VIEW === "basic" ? "complex" : "basic"); return; }
   if (TAB === "live") {
-    if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); next(); }
+    if (["ArrowRight", " ", "Enter", "PageDown"].includes(e.key)) { e.preventDefault(); if (step !== 0 || tag === "INPUT") { AUTO = false; next(); } else if ($("ledit")) $("ledit").focus(); }
     if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); back(); }
   } else if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp"].includes(e.key)) {
     e.preventDefault();
     const fw = e.key === "ArrowRight" || e.key === "PageDown";
-    const tabs = VIEW === "basic" ? PTABS.filter(k => k !== "paste") : PTABS;  // Basic hides the paste tab
+    const tabs = PTABS;
     PTAB = tabs[(Math.max(0, tabs.indexOf(PTAB)) + (fw ? 1 : tabs.length - 1)) % tabs.length];
     proofRender();
   }
