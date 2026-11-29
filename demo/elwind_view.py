@@ -379,7 +379,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
             if not self._local():
                 return self._send(403, b"forbidden", "text/plain")
             import pitch_panel  # noqa: PLC0415  Proof routes; imported here so this module stays importable by it
-            if self.path in ("/", "/index.html"):
+            if self.path.split("?")[0] in ("/", "/index.html"):  # ?view=basic|complex is read by the page
                 self._send(200, pitch_panel.page(False, DEFAULT_TASK), "text/html; charset=utf-8")
             elif self.path == "/api/info":
                 reveal = REVEAL_OK(demo)
