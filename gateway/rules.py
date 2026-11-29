@@ -1251,6 +1251,46 @@ KEY_LIST = os.environ.get("KEY_LIST", "1") == "1"  # tokens: ["<v>", "<v>"]: eve
 KEY_LIST_OPEN_RE = re.compile(r"""(?::=|=>|[:=])\s*\[(?=\s*\\?["'])""")
 KEY_LIST_KEY_RE = re.compile(r"""([A-Za-z_][\w.\-]*)\\?["'`]?\s*$""")
 KEY_LIST_ELEM_RE = re.compile(r"""\\?(["'])(?P<v>[A-Za-z0-9+/_\-=.~]{12,200})\\?\1""")
+KEY_LIST_ML = os.environ.get("VG_KEY_LIST_ML", "1") == "1"  # the same list written one value per line
+KEY_ML_OPEN_RE = re.compile(r"""([A-Za-z_][\w.\-]*)\\?["'`]?\s*(?::=|=>|[:=])\s*\[\s*$""")
+KEY_ML_YAML_RE = re.compile(r"""^\s*["']?([A-Za-z_][\w.\-]*)["']?\s*:\s*$""")
+KEY_ML_ELEM_RE = re.compile(r"""^\s*\\?(["'])(?P<v>[^"'\\\s]{1,200})\\?\1\s*,?\s*$""")
+KEY_ML_DASH_RE = re.compile(r"""^\s*-\s+(["']?)(?P<v>[^"'\s#]{1,200})\1\s*$""")
+KEY_ML_VALUE_RE = re.compile(r"[A-Za-z0-9+/_\-=.~]{12,200}")
+
+
+def key_list_below(fc, line: str, off: int, max_items: int = 40):
+    """values of a list under a credential key written one per line (`tokens = [` / `passwords:` then
+    `"v",` or `- v` lines), each judged on its own: random-looking or long hex. -> [(abs start, abs end, k)]"""
+    m = KEY_ML_OPEN_RE.search(line)
+    yaml = False
+    if not m:
+        m = KEY_ML_YAML_RE.match(line)
+        yaml = bool(m)
+    if not m or key_class(m.group(1)) != "strong":
+        return []
+    elem_re = KEY_ML_DASH_RE if yaml else KEY_ML_ELEM_RE
+    text, pos, out, k = fc.text, off + len(line) + 1, [], 0
+    ind = len(line) - len(line.lstrip())
+    while pos < len(text) and k < max_items:
+        nl = text.find("\n", pos)
+        nl = len(text) if nl < 0 else nl
+        cur = text[pos:nl]
+        k += 1
+        em = elem_re.match(cur)
+        if not em:
+            if not yaml and not re.fullmatch(r"\s*\]\s*[,;)]?\s*", cur):
+                return []  # not a plain value list: words, calls, nested structures
+            break
+        if yaml and len(cur) - len(cur.lstrip()) < ind:
+            break
+        v = em.group("v")
+        if KEY_ML_VALUE_RE.fullmatch(v) and not (is_placeholder(v) or doc_example(v)) and ((HEX_RE.match(v) and len(v) >= 16) or randomness(v) >= 0.6):
+            out.append((pos + em.start("v"), pos + em.end("v"), k))
+        pos = nl + 1
+    return out
+
+
 KEY_LIST_BODY_RE = re.compile(r"""(?:\s*\\?["'][A-Za-z0-9+/_\-=.~]{12,200}\\?["']\s*(?:,|$))+""")
 CMD_PATTERNS = [
     (re.compile(r"(?i)\b(?:identified\s+(?:with\s+\w+\s+)?by|with\s+(?:encrypted\s+|unencrypted\s+)?password|"
@@ -1372,6 +1412,41 @@ def literal_before(fc: FileCtx, name: str, off: int, line: str):
     return None
 
 
+PROSE_NUM_PW = os.environ.get("VG_PROSE_NUM_PW", "1") == "1"
+PROSE_NUM_PW_RE = re.compile(r"(?i)\b(?:password|passwort|passcode|kennwort|pin)\s+(?:is|was|=|:)\s+[`'\"]?(?P<v>\d{4,12})[`'\"]?"
+                             r"(?!\w)(?![.,-]?\d)(?!\s*(?:characters|chars|digits|letters|symbols|times|days|hours|minutes|seconds)\b)")
+MULTILINE_CALL = os.environ.get("VG_MULTILINE_CALL", "1") == "1"
+
+
+def call_chunk(text: str, off: int, p: int, max_lines: int = 8):
+    """the text from a line start (off) to the ')' closing the call opened at off + p, when that call spans the
+    next few lines and every one of them is a plain argument line; else None"""
+    depth, i, lines = 0, off + p, 0
+    n = min(len(text), off + p + 1200)
+    while i < n:
+        c = text[i]
+        if c in "\"'`":
+            m = STR_RE.match(text, i)
+            if not m or "\n" in m.group(0):
+                return None
+            i = m.end()
+            continue
+        if c == "\n":
+            lines += 1
+            if lines > max_lines:
+                return None
+        elif c in "#/" and (text.startswith("//", i) or c == "#"):
+            return None  # comments between the arguments: no guess
+        elif c in "([{":
+            depth += 1
+        elif c in ")]}":
+            if depth == 0:
+                return text[off:i + 1] if lines else None
+            depth -= 1
+        i += 1
+    return None
+
+
 def call_password(fc: FileCtx, line: str, off: int, p: int):
     """the password argument of a login/connect call starting at line[p:]: positional arguments only
     (keyword arguments are assignments), host/URL arguments left out, then the argument after the user
@@ -1387,7 +1462,8 @@ def call_password(fc: FileCtx, line: str, off: int, p: int):
             v = lm.group("v")
             hosty = host_score(v, ctx) > 0.3 or re.match(r"^[\w.-]+\.[a-z]{2,}$", v) or "://" in v or \
                 v.lower() == "localhost" or re.fullmatch(r"[\d.:]+", v)
-            pos.append(("host" if hosty else None, v, off + a + lm.start("v"), off + a + lm.end("v"), fc.cur_ln))
+            ln_v = fc.cur_ln + line.count("\n", 0, a)  # a call spread over several lines: the literal's own line
+            pos.append(("host" if hosty else None, v, off + a + lm.start("v"), off + a + lm.end("v"), ln_v))
             continue
         if re.fullmatch(r"[-+]?\d[\d_.]*[A-Za-z]{0,2}", arg):
             continue  # a port or a timeout, never the password
@@ -1586,6 +1662,12 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     if not long_line and CRED_CALL_RE.search(line):
         for cm in CRED_CALL_RE.finditer(line):
             got = call_password(fc, line, off, cm.end())
+            if not got and MULTILINE_CALL and not line[cm.end():].strip():
+                chunk = call_chunk(fc.text, off, cm.end())  # login(\n "user",\n "pw",\n): arguments below
+                if chunk:
+                    got = call_password(fc, chunk, off, cm.end())
+                    if got and not (re.search(r"\d", fc.text[got[0]:got[1]]) or randomness(fc.text[got[0]:got[1]]) >= 0.6):
+                        got = None  # spread-out test calls pass "WRONG!!!", "secret": only password-shaped values
             if got:
                 s0, e0, ln0 = got
                 fc.add(s0, e0, 0.65, "callpos", ln0)
@@ -1699,6 +1781,9 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
                 continue  # one plain word and the list is names, not credentials
             for e in elems:
                 fc.add(off + m.end() + e.start("v"), off + m.end() + e.end("v"), 0.8, "keylist", ln)
+    if KEY_LIST_ML and not long_line and (line.rstrip().endswith("[") or line.rstrip().endswith(":")):
+        for s0, e0, k in key_list_below(fc, line, off):
+            fc.add(s0, e0, 0.8, "keylist", ln + k)
     # network: IPs and internal hosts
     for m in IPV4_RE.finditer(line):
         sc = ip_score(m.group(1), m.group(2), ctx)
@@ -1822,6 +1907,12 @@ def detect_line(fc: FileCtx, ln: int, off: int, line: str):
     seg = line[seg_start:]
     if not CRED_WORDS.search(seg):
         return
+    if PROSE_NUM_PW:
+        for m in PROSE_NUM_PW_RE.finditer(seg):  # "The admin password is 739154." (a PIN-like password in prose)
+            v = m.group("v")
+            if re.fullmatch(r"(19|20)\d\d", v) or len(set(v)) < 3 or v in "0123456789012" or v in "9876543210":
+                continue  # a year, 0000, 1234: not a credential
+            fc.add(off + seg_start + m.start("v"), off + seg_start + m.end("v"), 0.6, "prose_pw", ln)
     for m in PROSE_TOKEN_RE.finditer(seg):
         v = m.group(0).rstrip(".,;:!?)")
         if len(v) < 6 or is_placeholder(v) or doc_example(v) or "=" in v.rstrip("=") or "-----" in v:
