@@ -137,3 +137,23 @@ The rules-only column is the same gateway without `--mellum`, scored in the clou
 - Precision rose on all three repos (0.5845 to 0.6368, 0.9297 to 0.9685, 0.9245 to 0.9294). Recall stayed the same on
   two and went from 0.9855 to 0.9852 on the third. Integrity 1.0 everywhere.
 - Answer counts by candidate kind are in `mellum_verdicts.tsv`.
+
+## Locked test, real Mellum2, 24 of 48 repos (11-29 07:10 to 07:35 CET, frozen commit 1eaea90)
+
+The judge run of the locked test split (`docs/TEAM.md`), started by Orhun in a judge shell after the 07:00 freeze.
+The gateway ran exactly as the image starts it (`gateway.py --mellum`, every setting at its default), one repo at a
+time, on 24 of the 48 repos picked by the scorer's own `--sample 24 --seed 20261129` (no label or result used to pick
+them). Commit 1eaea90 has the same `gateway/` as the submitted main. Only the summary was read.
+
+| | score | recall | decoy precision | integrity | failed | slowest sanitize |
+|---|---|---|---|---|---|---|
+| locked, 24 repos, real Mellum2 | 84.97 | 0.9013 | 0.8036 | 1.0 | 0 | 200.2 s |
+
+- 99 requests, 613,094 tokens (estimate 400k to 600k; hard cap 620k, reached at about the 13th repo: 59 requests not
+  sent). The cap proxy closes the connection of a refused request, so the 39 `RemoteDisconnected` retries in the log
+  all come after the first refusal; Mellum2 itself sent no error. The gateway then opened its circuit and the rules
+  decided the remaining candidates, as designed: the score mixes about 13 repos with Mellum2 and 11 rules-only.
+- No repo crashed or timed out; none reached 240 s (four between 167 and 200 s, the 200 s Mellum2 budget at work).
+- Per-answer counts by candidate kind are in `mellum_verdicts.tsv` (259 SECRET, 129 SAFE, 22 UNSURE, 24 no verdict,
+  960 not asked). Ledger 1,804,502 / 2,000,000.
+- From this result only crash and timeout fixes are allowed; there were none to make. No rule is tuned on it.
