@@ -105,3 +105,35 @@ Answers joined with the labels (500 values; the other 14 stood where another rul
 - The mock profile used for the rehearsal (false SECRET 0.29, missed secret 0.10) predicted `val` -0.59 and
   `cred-mut` +3.34. On these buckets the real model finds fewer secrets and raises almost no false alarm.
 - The cap of 12 per repo left 30 real secrets of these buckets unasked on `cred-mut`.
+
+## Timing check, real Mellum2, full path (11-29 05:44 to 05:50 CET, main 783b7f7)
+
+Question: does a heavy repo stay under the organizers' 300 s per repo when the docs call, the gray zone and the extra
+questions of #90 share one key? The gateway ran exactly as the image starts it (`gateway.py --mellum`, every setting
+at its default), one repo at a time. Three repos, picked by their question counts (no label used): the one whose rules
+take longest (from `cred-mut`: 156 gray-zone values, 51 rule-dropped ones, no docs), a mid-size one (from `val`: 22
+gray-zone values, 11 extra questions, docs call) and the one with the most questions of all our sets (from `tune`: 231
+gray-zone values, 453 rule-dropped ones, docs call). 28 requests, 143,260 tokens (estimate 70k to 135k; hard cap 150k,
+reached on the third repo: 6 requests not sent).
+
+| Repo | sanitize time (limit 300 s) | requests | tokens | rules only | real Mellum2 |
+|---|---|---|---|---|---|
+| slowest rules | 136.8 s | 15 | 56,249 | 67.32 | 70.66 |
+| mid-size | 66.3 s | 6 | 29,574 | 96.36 | 98.40 |
+| most questions | 118.9 s | 7 | 57,437 | 95.40 | 95.65 |
+
+The rules-only column is the same gateway without `--mellum`, scored in the cloud. `restore` took 0.1 s or less.
+
+- No repo came near the limit, and the key sent no 429 in 28 requests: about 26k tokens a minute, where the run of
+  the night before got a 60 to 90 s wait about every 6 requests.
+- The slowest-rules repo asked all of its 15 batches (168 values, its 12 extra questions among them: all 12 SAFE) and
+  ended at 137 s.
+- The third repo was cut by the token cap after 6 question batches, 3 of them answered (36 values); 195 gray-zone
+  values and the 12 extra questions were not asked. So the 200 s cut-off of `GATEWAY_BUDGET_S` was not exercised with
+  the real key in this run. With the fake server at real speed and rate limits the same repo ends at 200.5 s.
+- Six answers ran into their `max_tokens`: four question batches at 8000 and the docs call of the mid-size repo twice
+  at 6000 (two calls of the same prompt size). Together 55,274 tokens, 39% of the run. The gateway noted three of the
+  batches as empty answers.
+- Precision rose on all three repos (0.5845 to 0.6368, 0.9297 to 0.9685, 0.9245 to 0.9294). Recall stayed the same on
+  two and went from 0.9855 to 0.9852 on the third. Integrity 1.0 everywhere.
+- Answer counts by candidate kind are in `mellum_verdicts.tsv`.
