@@ -564,6 +564,7 @@ function btn() {
   if (loading) b.textContent = "Working…";
   else if (busy) b.textContent = "Skip ▶▶";
   else if (step === 0) b.textContent = "Send ▶";
+  else if (step === 3 && holdPending) b.textContent = "Mask it ▶";
   else if (acts[step] && data && !acted && !(step === 5 && !restoreOk())) b.textContent = acts[step];
   else if (step === STEPS - 1 && acted && !finaleSeen) b.textContent = "End ■";
   else if (step === STEPS - 1) b.textContent = "New run ✎";
@@ -571,7 +572,7 @@ function btn() {
   $("back").disabled = busy || loading || step === 0;
   b.hidden = step === 0; $("back").hidden = step === 0;
   const a = $("auto");
-  a.hidden = step === 0 || !data;
+  a.hidden = true;  // no autoplay on stage: the presenter sets the tempo
   a.textContent = AUTO ? "❚❚ Pause" : "▶ Play";
   a.title = AUTO ? "stop playing by itself" : "play the remaining steps by themselves";
 }
@@ -759,6 +760,7 @@ async function original() {
 
 async function show() {
   if ($("refill")) $("refill").remove();
+  holdPending = false;
   reached = Math.max(reached, step);
   stepsBar();
   $("err").textContent = "";
@@ -1074,7 +1076,9 @@ async function copyValue(ph, cb, turn, val) {
 }
 
 // ---- presenter actions: the first Next on a step plays its animation ----
+let holdPending = false;
 async function act() {
+  if (step === 5 || step === 6) return actRest();
   if (step === 2) {
     let seen = new Set();
     for (const el of $("lcode").querySelectorAll(".m")) {
@@ -1113,7 +1117,14 @@ async function act() {
     }
     await sleep(250);
     $("bn").innerHTML = `<div class="banner">Hold on: your message contains a ${esc(cats)}. Masking it before anything is sent.</div>`;
-    await sleep(1300);
+    holdPending = true;  // the presenter talks over the warning; the next press masks it
+    return;
+  }
+}
+// step 3, second press: the typed secret goes into the vault, then the message is sent masked
+async function act3b() {
+  {
+    const secs = [...$("typed").querySelectorAll(".m")];
     for (const el of secs) {
       el.classList.replace("red", "scan"); await sleep(450);
       el.classList.replace("scan", "red");
@@ -1127,8 +1138,9 @@ async function act() {
     counters(vault().length, null);
     if (FIREBASE()) headline("Same key, same placeholder.", "The model can copy the Android key into a new web block without ever seeing it.");
     else headline("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
-    return;
   }
+}
+async function actRest() {
   if (step === 5) {
     if (!restoreOk()) return;
     headline("Elwind puts the real values back in.", "Read from the vault, on this laptop. The LLM never saw them.");
@@ -1167,6 +1179,11 @@ async function act() {
 function next(fromButton = false) {
   if (loading) return;
   if (busy) { rush(); return; }
+  if (step === 3 && holdPending) {
+    holdPending = false; busy = true; hurry = false; btn();
+    act3b().catch(e => { $("err").textContent = "Error: " + e.message; }).finally(() => { busy = false; hurry = false; btn(); });
+    return;
+  }
   if ([2, 3, 5, 6].includes(step) && data && !acted && !(step === 5 && !restoreOk())) {
     acted = true; busy = true; hurry = false; btn();
     act().catch(e => { $("err").textContent = "Error: " + e.message; }).finally(() => { busy = false; hurry = false; btn(); });
@@ -1177,8 +1194,8 @@ function next(fromButton = false) {
   if (step === 0) {
     lastTask = ($("task") || {}).value || DEFAULT_TASK;
     if ($("ledit")) CODE = $("ledit").value;
-    pending = startRun(lastTask); data = null; RR = null; reached = 0; AUTO = true;
-    step = 1; acted = false; show(); autoplay();
+    pending = startRun(lastTask); data = null; RR = null; reached = 0; AUTO = false;
+    step = 1; acted = false; show();
     return;
   }
   if (step < STEPS - 1) { step++; acted = false; reached = Math.max(reached, step); show(); }
@@ -1477,7 +1494,7 @@ const GUIDE = {
     ["#mode", "Mode", "Rehearsal runs a local stand-in, 0 Mellum2 tokens. Live sends the gray zone to Mellum2 and counts the tokens of this run."],
     ["#vt", "Basic or Complex", "Basic is the stage view: big text, no IDE extras. Complex shows every detail. Key v switches; the choice is remembered."],
     ["#steps", "Seven steps", "Task, Find, Mask, Prompt, Request, Restore, Re-read. Click any step this run reached to see it again; Task goes back to the editor."],
-    ["#next", "Next", "After Send the steps play by themselves and stop at Restore. Next takes one step by hand; pressed during an animation, it skips it. Also → or a clicker."],
+    ["#next", "Next", "Nothing moves on its own: each press does one thing, and the label says what (Mask, Send, Mask it, Restore, Open again). Pressed during an animation, it skips it. Also → or a clicker."],
     ["#back", "Back", "One step back, without running anything again. Also ←."],
     [".counters", "Counters", "Measured, not claimed: every real value is searched in the request that left the laptop. Real values sent should read 0."],
     ["#ltabs", "File tabs", "Before Send: the file name (.py, .env, .json, .txt) and Reset. After: the same file three ways, click to switch: original, what the model gets, restored."],
