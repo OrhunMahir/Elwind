@@ -355,6 +355,14 @@ def REVEAL_OK(demo: Demo) -> bool:
 
 
 def serve(demo: Demo, port: int, open_browser: bool):
+    # offline fallback (key g on the page): the same task, rules only and the local stand-in LLM, on its own lock so
+    # it answers while a live run still waits on Mellum2. The run the page asked for last is the one every later
+    # call (vault, re-read, Proof) talks to; a slow live run that finishes afterwards does not take over.
+    ghost = demo if demo.fake else Demo(demo.project, demo.edit, True)
+    atexit.register(lambda: ghost.last and shutil.rmtree(ghost.last[0], ignore_errors=True))
+    act = {"d": demo, "seq": 0}
+    seq_lock = threading.Lock()
+
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
             pass
@@ -394,7 +402,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
             elif self.path == "/api/original":
                 self._send(200, json.dumps({"path": demo.edit, "text": demo.original()}).encode(), "application/json")
             elif self.path == "/api/proof":
-                out = demo.proof()
+                out = act["d"].proof()
                 if out is None:
                     return self._send(*pitch_panel.get_route("/api/proof"))
                 self._send(200, json.dumps(out).encode(), "application/json")
@@ -409,7 +417,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
             if self.path == "/api/reveal":
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
                 ph = str(body.get("ph", ""))
-                vault = demo.vault2 if body.get("turn") == 2 else demo.vault
+                vault = act["d"].vault2 if body.get("turn") == 2 else act["d"].vault
                 if not REVEAL_OK(demo) or ph not in vault:
                     return self._send(403, b'{"error": "not revealable"}', "application/json")
                 how = owner_auth(f"reveal {ph} from the Elwind vault")
@@ -424,7 +432,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
                 ph = str(body.get("ph", ""))
                 turn2 = body.get("turn") == 2
-                vault = demo.vault2 if turn2 else demo.vault
+                vault = act["d"].vault2 if turn2 else act["d"].vault
                 if ph not in vault or time.monotonic() - REVEALED.get((turn2, ph), -99) > 10.5:
                     return self._send(403, b'{"error": "reveal it first"}', "application/json")
                 if local_copy(vault[ph]):
@@ -438,14 +446,22 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 return self._send(*pitch_panel.post_mask(raw, n))
             if self.path == "/api/reread":
                 try:
-                    return self._send(200, json.dumps(demo.reread()).encode(), "application/json")
+                    return self._send(200, json.dumps(act["d"].reread()).encode(), "application/json")
                 except Exception as e:  # noqa: BLE001
                     return self._send(500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode(), "application/json")
             if self.path != "/api/run":
                 return self._send(404, b"not found", "text/plain")
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+            target = ghost if body.get("ghost") else demo
+            with seq_lock:
+                act["seq"] += 1
+                seq = act["seq"]
             try:
-                out = demo.run((body.get("task") or DEFAULT_TASK).strip())
+                out = target.run((body.get("task") or DEFAULT_TASK).strip())
+                out["ghost"] = target is ghost and not demo.fake
+                with seq_lock:
+                    if seq == act["seq"]:
+                        act["d"] = target
                 self._send(200, json.dumps(out).encode(), "application/json")
             except Exception as e:  # noqa: BLE001
                 self._send(500, json.dumps({"error": f"{type(e).__name__}: {e}"}).encode(), "application/json")

@@ -247,6 +247,9 @@
   .gcard button.p { background: var(--primary); border-color: var(--primary); font-weight: 600; }
   .gblock { position: fixed; inset: 0; z-index: 59; }
   /* the Zero moment: the leak counter lands on 0 at Request and glows once */
+  .replay { position: fixed; left: 14px; bottom: 14px; z-index: 45; font: 600 13px var(--ui); color: var(--amber); background: rgba(30,31,34,.92); border: 1px solid var(--amber); border-radius: 4px; padding: 4px 10px; pointer-events: none; }
+  .m.catch span { transition: color .12s, background .12s; border-radius: 2px; }
+  .m.catch span.on { color: var(--red); background: var(--red-bg); }
   .counter b.zero { animation: zero 1.6s var(--ease) both; }
   @keyframes zero { 0% { transform: scale(.6); opacity: 0; } 35% { transform: scale(1.18); opacity: 1; text-shadow: 0 0 34px rgba(95,184,101,.9); } 100% { transform: none; text-shadow: 0 0 14px rgba(95,184,101,.35); } }
   /* pitch timer (key t): amber from 3:30, red from 3:50 */
@@ -357,6 +360,7 @@
   <div class="status" id="status"></div>
 </div>
 <div class="finale" id="finale" hidden role="dialog" aria-label="closing"><h1>But <b>Elwind</b> remembers.</h1></div>
+<div class="replay" id="replay" hidden>offline fallback · not a live run</div>
 <div id="gwrap" hidden><div class="gblock"></div><div class="gspot" id="gspot"></div>
   <div class="gcard" id="gcard" role="dialog" aria-label="guide"><small id="gnum"></small><h3 id="gtitle"></h3><p id="gtext"></p>
     <div class="row"><span>→ next · ← back · Esc close</span><button id="gskip">Skip</button><button id="gback">Back</button><button class="p" id="gnext">Next →</button></div></div></div>
@@ -441,6 +445,8 @@ function modeChip() {
   el.className = "chip";
   if (PROOF_ONLY) { el.textContent = "offline · Mellum2 never called"; return; }
   if (INFO.fake || (!INFO.live && INFO.fake === undefined)) { el.textContent = "rehearsal · 0 Mellum2 tokens spent"; return; }
+  $("replay").hidden = !(data && data.ghost);
+  if (data && data.ghost) { el.textContent = "offline fallback · rules + local stand-in LLM · 0 tokens"; el.className = "chip am"; return; }
   if (!INFO.key) { el.textContent = "live · Mellum2 · no key set!"; el.className = "chip bad"; return; }
   // VG_OFFLINE=1: the gray zone is decided by the rules, but the agent's edit still goes to Mellum2
   const lab = INFO.live ? "live · Mellum2" : "Mellum2 chat · rules decide the gray zone";
@@ -528,7 +534,7 @@ function liveStatus() {
     `<span><b>${$("nProt").textContent}</b> secrets protected</span>`];
   if (data && step >= 4) l.push(`<span><b>${data.request_chars.toLocaleString()}</b> characters left the laptop</span>`);
   l.push(`<span>step ${step + 1} of ${STEPS}</span>`);
-  status(l, [INFO.live ? "live · Mellum2" : INFO.fake === false ? "Mellum2 chat · gray zone offline" : "rehearsal · local stand-in LLM", "UTF-8", lang(EDIT())]);
+  status(l, [data && data.ghost ? "offline fallback · local stand-in LLM" : INFO.live ? "live · Mellum2" : INFO.fake === false ? "Mellum2 chat · gray zone offline" : "rehearsal · local stand-in LLM", "UTF-8", lang(EDIT())]);
 }
 
 // editor views of the live run
@@ -622,8 +628,8 @@ function agent(done) {
   if (step >= 4 && pg.length) a.scrollTop = pg[pg.length - 1].offsetTop - a.offsetTop;
 }
 
-async function run(task) {
-  const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task }) });
+async function run(task, ghost = false) {
+  const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, ghost }) });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || r.status);
   return j;
@@ -908,8 +914,17 @@ async function act() {
     const secs = [...$("typed").querySelectorAll(".m")];
     if (!secs.length) { agent(true); $("bn").innerHTML = `<div class="banner okb">Nothing sensitive in the message. Sent.</div>`; return; }
     const cats = [...new Set(secs.map(e => e.dataset.cat))].join(", ");
+    // caught: the typed secret turns red letter by letter, then Elwind says why
+    for (const el of secs) {
+      const t = el.textContent;
+      el.classList.replace("hidden", "catch");
+      el.innerHTML = [...t].map(c => `<span>${esc(c)}</span>`).join("");
+      for (const ch of el.children) { ch.className = "on"; await sleep(75); }
+      el.textContent = t;
+      el.classList.replace("catch", "red");
+    }
+    await sleep(250);
     $("bn").innerHTML = `<div class="banner">Hold on: your message contains a ${esc(cats)}. Masking it before anything is sent.</div>`;
-    for (const el of secs) el.classList.replace("hidden", "red");
     await sleep(1300);
     for (const el of secs) {
       el.classList.replace("red", "scan"); await sleep(450);
@@ -969,8 +984,20 @@ function next() {
   }
   if (step === STEPS - 1 && acted && !finaleSeen) { finale(true); return; }
   if (step === STEPS - 1) { finaleSeen = false; step = 0; data = null; acted = false; RR = null; modeChip(); show(); return; }
-  if (step === 0) { lastTask = ($("task") || {}).value || DEFAULT_TASK; pending = run(lastTask); data = null; RR = null; }
+  if (step === 0) { lastTask = ($("task") || {}).value || DEFAULT_TASK; pending = startRun(lastTask); data = null; RR = null; }
   if (step < STEPS - 1) { step++; acted = false; show(); }
+}
+// the live run, with a way out: key g while it is still Working… swaps in the offline fallback (same task, rules only,
+// local stand-in LLM). It never starts by itself, and the page says it is the fallback.
+let swapRun = null;
+function startRun(task) {
+  return new Promise((res, rej) => { swapRun = res; run(task).then(res, rej); }).finally(() => { swapRun = null; });
+}
+function fallback() {
+  if (!loading || !swapRun || INFO.fake) return;
+  swapRun(run(lastTask, true));
+  swapRun = null;
+  $("err").textContent = "offline fallback: rules + local stand-in LLM";
 }
 // closing card: shown once after Re-read by Next, or any time with key 3
 let finaleSeen = false;
@@ -1298,6 +1325,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "2") { e.preventDefault(); setTab("proof"); return; }
   if (e.key === "3") { e.preventDefault(); finale(true); return; }
   if (e.key === "i" || e.key === "I") { e.preventDefault(); guide(true); return; }
+  if (e.key === "g" || e.key === "G") { e.preventDefault(); fallback(); return; }
   if (e.key === "t" || e.key === "T") { e.preventDefault(); clock($("clock").hidden); return; }
   if (e.key === "f" || e.key === "F") { e.preventDefault(); fullscreen(); return; }
   if (e.key === "v" || e.key === "V") { e.preventDefault(); setView(VIEW === "basic" ? "complex" : "basic"); return; }
