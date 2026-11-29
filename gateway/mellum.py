@@ -3,6 +3,8 @@
 - Only candidates with LO <= score < HI are sent; identical values are asked once.
 - Most uncertain first (score closest to 0.5), batched per file so the model sees related lines together.
 - Fails closed: a batch without a clear verdict (error, 429 until the deadline, cut-off answer) is masked.
+  The exception is a candidate the rules drop (router.ASK_DROP): it is an extra question, so without an answer
+  it stays dropped. Masking it would turn every rate-limited batch into false alarms.
 - An explicit `N: UNSURE` is not a missing verdict: that candidate keeps the rules' decision (MELLUM_UNSURE=0: masked).
 - Candidates never asked because the time budget ran out fall back to the rule score (score >= MID).
 """
@@ -45,6 +47,11 @@ Answer with exactly one line per candidate, `N: SECRET`, `N: SAFE` or `N: UNSURE
 
 
 UNSURE = object()  # the model's explicit "cannot tell"; distinct from a missing line, which fails closed
+MASK = 0.5  # rules.MASK: at or above it the rules mask a candidate
+# What an UNSURE means for a value the rules drop (an extra question, router.ASK_DROP): "rules" keeps it
+# dropped, "mask" hides it. In the dropped-bucket run of 2026-11-29, 13 of the 17 such UNSURE answers were
+# real secrets (all 13 on the re-keyed CredData set; on val both were harmless).
+DROP_UNSURE = os.environ.get("MELLUM_DROP_UNSURE", "rules")
 
 
 def note(msg: str):
@@ -284,29 +291,41 @@ def repo_context(ctx) -> str:
 
 
 def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
-    """cands: [(rel, Cand)] in the gray zone. Sets verdicts[(rel, start, end)] = True/False."""
+    """cands: [(rel, Cand)] to ask about: the gray zone and, after it, the rule-dropped candidates the router
+    sends (router.ASK_DROP). Sets verdicts[(rel, start, end)] = True/False."""
     budget = Budget(t0)
     head = PROMPT + repo_context(ctx)
     batch = int(os.environ.get("MELLUM_BATCH", 12))
     threads = int(os.environ.get("MELLUM_THREADS", 2))
     max_q = int(os.environ.get("MELLUM_MAX_QUESTIONS", 400))
+    max_drop = int(os.environ.get("MELLUM_MAX_DROP", 12))
+    drop_batch = max(1, min(batch, int(os.environ.get("MELLUM_DROP_BATCH", 6))))
     # one question per distinct value
     verdicts = {}
     by_val = defaultdict(list)
     for rel, c in cands:
         by_val[files[rel][c.start:c.end]].append((rel, c))
     reps = sorted(by_val.items(), key=lambda kv: min(priority(c) for _, c in kv[1]))[:max_q]
-    # group by file for context, keep priority order of the file groups
-    groups = defaultdict(list)
-    order = []
-    for v, cs in reps:
-        rel = cs[0][0]
-        if rel not in groups:
-            order.append(rel)
-        groups[rel].append((v, cs))
-    # fill batches across files (file order kept, so related lines stay together): fewer requests per minute
-    flat = [(rel, it) for rel in order for it in groups[rel]]
-    jobs = [flat[i:i + batch] for i in range(0, len(flat), batch)]
+    # a value the rules drop at every place it stands is an extra question: a few per repo, asked last, in
+    # batches of their own (the size they were measured with), so the gray zone loses neither time nor context
+    extra = [kv for kv in reps if all(c.score < MASK for _, c in kv[1])]
+    reps = [kv for kv in reps if not all(c.score < MASK for _, c in kv[1])]
+
+    def batches(vals, size):
+        # group by file for context, keep priority order of the file groups
+        groups = defaultdict(list)
+        order = []
+        for v, cs in vals:
+            rel = cs[0][0]
+            if rel not in groups:
+                order.append(rel)
+            groups[rel].append((v, cs))
+        # fill batches across files (file order kept, so related lines stay together): fewer requests per minute
+        flat = [(rel, it) for rel in order for it in groups[rel]]
+        return [flat[i:i + size] for i in range(0, len(flat), size)]
+
+    jobs = batches(reps, batch) + batches(extra[:max_drop], drop_batch)
+    reps = reps + extra[:max_drop]
 
     answers = {}  # (rel, start, end) -> what Mellum2 said; positions only, for MELLUM_VERDICTS_OUT
     tally = defaultdict(int)  # (kind, rules decision, answer) -> values; counts only, for the run report
@@ -315,7 +334,7 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
         with budget.lock:
             for v, cs in items:
                 c = cs[0][1]
-                tally[f"{c.kind.split(':')[0]}|{'mask' if c.score >= 0.5 else 'drop'}|{answer}"] += 1
+                tally[f"{c.kind.split(':')[0]}|{'mask' if c.score >= MASK else 'drop'}|{answer}"] += 1
 
     def run(job):
         items = [it for _, it in job]
@@ -340,14 +359,20 @@ def decide(cands, files, t0, priority=lambda c: 0.0, ctx=None):
             count([(v, cs)], "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE")
             for r, c in cs:
                 answers[(r, c.start, c.end)] = "none" if g is None else "UNSURE" if g is UNSURE else "SECRET" if g else "SAFE"
-            vd = got.get(n, True)  # no line for it: fail closed
+            vd = got.get(n)
             if vd is UNSURE:
                 if os.environ.get("MELLUM_UNSURE", "1") != "1":
-                    vd = True  # UNSURE switched off: treat like no answer
+                    vd = None  # UNSURE switched off: treat like no answer
+                elif DROP_UNSURE == "mask" and all(c.score < MASK for _, c in cs):
+                    vd = True  # an extra question the model would not call SAFE (see DROP_UNSURE)
                 else:
                     continue  # explicit "don't know": no verdict, the rules' decision stands (router.fallback)
             for r, c in cs:
-                verdicts[(r, c.start, c.end)] = vd
+                if vd is not None:
+                    verdicts[(r, c.start, c.end)] = vd
+                elif c.score >= MASK:
+                    verdicts[(r, c.start, c.end)] = True  # no line for it: fail closed
+                # else: the rules drop it and Mellum2 gave no answer: it stays dropped
 
     with ThreadPoolExecutor(threads) as pool:
         list(pool.map(run, jobs))
