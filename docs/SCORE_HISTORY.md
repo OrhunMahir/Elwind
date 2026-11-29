@@ -71,3 +71,37 @@ blind is score-only). A change is kept only if none of val, synth, heldout_blind
 | 11-28 22:30 | main 4c3763b + lists of values under a credential key | 93.25 | 91.77 | 88.34 | 87.44 | 94.40 | 0 | Found on tune after the final test: a list of values under a credential key (`"tokens":["..",".."]`, `api_tokens = [..]`) was no candidate at all; one tune repo holds 104 such tokens. Every element is now a candidate when the key names a credential and all elements are random-looking (hex of 16+ characters or high randomness); one plain word in the list and it is read as a list of names (`secrets: ["registry-pull-secret"]`, lexer tokens). Before: 93.25 / 91.77 / 88.34 / 87.44 / 94.13: recall on tune 95.75% -> 96.31%, every other set equal. Blind scored once |
 | 11-28 22:45 | main ab31da9 + word passphrases under a credential key | 93.49 | 91.77 | 88.34 | 87.43 | 94.57 | 0 | Found on tune after the final test: a password made of three or more plain words joined by `.`, `-` or `_` (`<word>-<word>-<word>`, optional digits at the end) under a credential key scored 0.15 as "weak words" and leaked. It now scores 0.72 unless a segment names a credential or config concept (`registry-pull-credentials`, `auth.fields.password`), is a placeholder word (`please-change-me`), the value ends in a type word (`billing-db-staging`), a dotted value is not a string literal, or the key is a bare `key:` (map and config-map keys). tune: 63 distinct values, all labelled secrets, 33 leaks closed, no new damage; heldout_dev: no hit. val: 9 leaks closed, 4 more damaged decoys (552 -> 556). **heldout_blind drops by 0.01**: one more damaged decoy of 6,947 (990 -> 991), recall equal; scored twice (first version and this one), not looked at. The score 0.72 is its own routing bucket, so Mellum2 is not asked about these. Switch: `PASSPHRASE=0`. |
 | 11-28 23:25 | main daecbc3 + three-part tokens under an unlisted header | 93.49 | 91.77 | 88.34 | 87.43 | 94.64 | 0 | Found on tune after the final test: a three-part token shaped like PASETO / PASERK (`<letter><digit>.<word>.<payload>`) whose header is not one of `v1`-`v4` / `k1`-`k4` was no candidate by its format: it was caught only where the key or the context made it one and leaked elsewhere (19 secrets in one tune repo, where the dataset's value scrambling rewrote the header too: 10 plain, 6 camouflaged, 3 renamed). It is now a candidate of its own (kind `token3`, score 0.9) when the payload has 32+ characters with digits and both letter cases, in runs of at most three characters on average. Dotted class and property names with a long CamelCase tail (`h2.jdbc.<ClassName>2`) have runs of whole words and stay; the standard headers stay with the known formats (`TOKEN3=0` switches the rule off). Before: 93.49 / 91.77 / 88.34 / 87.43 / 94.57. tune: 19 fewer leaked secrets, and apart from those 19 lines no line that was intact before is changed; the scorer's damaged count still moves by 2 (2,188 -> 2,190) on unlabelled lines that were masked already, because placeholder numbers shift and its diff splits two of them differently. val, synth, heldout_dev and heldout_blind: leak and damage counts identical. Limit: the evidence is one repo; heldout_dev has no value of this shape, so the rule can only help where such tokens exist. |
+
+## Dropped-bucket run, real Mellum2 (11-29 01:14 to 01:54 CET, main 1bb70f4)
+
+Question: does it pay to ask Mellum2 about values the rules drop? Only rule-dropped `assign:neutral` candidates at
+0.28 / 0.30 / 0.45 were asked (a value under a key name the rules do not know), at most 12 distinct values per repo,
+picked by a hash of their position, in batches of 6; the gray zone and the docs call were off. Sets: `val` (47 repos)
+and `cred-mut` (the 47 heldout_blind repos re-keyed by `tools/mutate_creddata.py`, seed 3327299891824092; score-only).
+514 values, 117 requests, 393,747 tokens (estimate 330k to 480k, hard cap 500k). No repo failed; slowest 192 s.
+
+| Set | rules only | run as measured | same answers, unanswered values left dropped | ... and UNSURE masks |
+|---|---|---|---|---|
+| val | 93.49 | 93.50 | 93.56 | 93.54 |
+| cred-mut | 77.71 | 79.92 | 80.12 | 80.97 |
+
+The last two columns are offline replays of the recorded answers (by position, no tokens). The replay of the run
+itself reproduces both measured scores exactly.
+
+Answers joined with the labels (500 values; the other 14 stood where another rule masks the span anyway):
+
+| Label | asked | SECRET | SAFE | UNSURE | no answer |
+|---|---|---|---|---|---|
+| real secret | 67 | 38 | 16 | 13 | 0 |
+| labelled decoy | 62 | 1 | 60 | 1 | 0 |
+| unlabelled line | 371 | 2 | 346 | 3 | 20 |
+
+- On `cred-mut` Mellum2 called none of the 194 harmless values SECRET and found 35 of the 62 real secrets it was
+  asked about (all 13 UNSURE answers on real secrets are there too). On `val`: 3 of 5 secrets, all three of the
+  organizers' `rename` class (49/71 to 52/71), and 3 of 238 harmless values.
+- 20 values got no answer (rate limit: 29 waits of 60 to 90 s) and were masked by fail-closed. That is the whole
+  precision loss of the measured run: with them left dropped, `cred-mut` precision equals the rules-only one.
+- Each bucket alone on `cred-mut`: 0.28 +1.01, 0.30 +0.62, 0.45 +0.63; on `val` 0.00 to +0.01.
+- The mock profile used for the rehearsal (false SECRET 0.29, missed secret 0.10) predicted `val` -0.59 and
+  `cred-mut` +3.34. On these buckets the real model finds fewer secrets and raises almost no false alarm.
+- The cap of 12 per repo left 30 real secrets of these buckets unasked on `cred-mut`.
