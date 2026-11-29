@@ -30,8 +30,32 @@ def read(p: Path) -> str:
     return p.read_bytes().decode("utf-8", errors="surrogateescape")
 
 
-def write(p: Path, text: str):
+UTF16 = os.environ.get("VG_UTF16", "1") == "1"
+BOMS = {b"\xff\xfe": "utf-16-le", b"\xfe\xff": "utf-16-be"}
+
+
+def read_any(p: Path) -> tuple[str, str | None]:
+    """(text, encoding): UTF-16 text files with a BOM (Windows .config, .reg, PowerShell output) are decoded so
+    the rules can read them; everything else as read(). Only when the bytes decode strictly, encode back to the
+    very same bytes and look like text; a binary file that starts with FF FE stays bytes."""
+    b = p.read_bytes()
+    enc = BOMS.get(b[:2]) if UTF16 else None
+    if enc and len(b) % 2 == 0:
+        try:
+            t = b[2:].decode(enc)
+        except UnicodeDecodeError:
+            t = None
+        if t is not None and t.encode(enc) == b[2:] and t and \
+                sum(c.isprintable() or c in "\r\n\t" for c in t) >= 0.98 * len(t):
+            return t, enc
+    return b.decode("utf-8", errors="surrogateescape"), None
+
+
+def write(p: Path, text: str, enc: str | None = None):
     p.parent.mkdir(parents=True, exist_ok=True)
+    if enc:
+        p.write_bytes(next(k for k, v in BOMS.items() if v == enc) + text.encode(enc))
+        return
     p.write_bytes(text.encode("utf-8", errors="surrogateescape"))
 
 
@@ -124,7 +148,11 @@ def propagate(files: dict, spans: dict, masked: list, kinds=PROPAGATE_KINDS, min
 
 def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=False, use_mellum=False):
     t0 = time.monotonic()
-    files = {str(p.relative_to(src)): read(p) for p in sorted(src.rglob("*")) if p.is_file()}
+    files, encs = {}, {}
+    for p in sorted(src.rglob("*")):
+        if p.is_file():
+            rel = str(p.relative_to(src))
+            files[rel], encs[rel] = read_any(p)
     if use_mellum:  # Mellum2 reads the repo's docs once (internal zones, networks, people), then the rules run
         import context
         try:
@@ -155,7 +183,7 @@ def sanitize(src: Path, dst: Path, map_path: Path, detector: str, use_router=Fal
             pieces += [text[last:s], value_to_ph[value]]
             last = e
         pieces.append(text[last:])
-        write(dst / rel, "".join(pieces))
+        write(dst / rel, "".join(pieces), encs[rel])
     # ASCII escapes: a value with an invalid UTF-8 byte holds a lone surrogate, which utf-8 cannot encode;
     # json.loads turns the \udcXX escape back into it and restore writes the original byte
     map_path.write_text(json.dumps(mapping, indent=1, ensure_ascii=True), encoding="utf-8")
@@ -165,8 +193,9 @@ def restore(src: Path, dst: Path, map_path: Path):
     mapping = json.loads(map_path.read_text(encoding="utf-8"))
     for p in sorted(src.rglob("*")):
         if p.is_file():
-            text = PLACEHOLDER.sub(lambda m: mapping.get(m.group(0), m.group(0)), read(p))
-            write(dst / p.relative_to(src), text)
+            t, enc = read_any(p)
+            text = PLACEHOLDER.sub(lambda m: mapping.get(m.group(0), m.group(0)), t)
+            write(dst / p.relative_to(src), text, enc)
 
 
 def main():
