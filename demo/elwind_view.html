@@ -130,6 +130,9 @@
   .task { width: 100%; background: var(--editor); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; font: 15.5px var(--mono); }
   .task:focus { border-color: var(--primary); outline: none; }
   .note { color: var(--muted); font-size: 13px; margin: 8px 0 0 122px; }
+  .scen { display: flex; gap: 8px; margin: 10px 0 0 122px; flex-wrap: wrap; }
+  .scen button { background: var(--editor); color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .scen button.on { color: var(--text); border-color: var(--primary); }
   .send { display: inline-block; margin-left: 10px; border: 1px solid var(--border); border-radius: 4px; padding: 1px 10px; font: 12.5px var(--ui); color: var(--muted); vertical-align: middle; }
   .send.on { border-color: var(--primary); color: var(--text); background: var(--primary); }
   .banner { margin: 4px 0 8px 122px; padding: 4px 0 4px 12px; border-left: 2px solid var(--amber); color: var(--amber); font-size: 14px; }
@@ -371,17 +374,18 @@ const PROOF_ONLY = __PROOF_ONLY__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const base = p => String(p).split("/").pop();
-const LANG = { py: "Python", js: "JavaScript", ts: "TypeScript", json: "JSON", yml: "YAML", yaml: "YAML", toml: "TOML", md: "Markdown", go: "Go", java: "Java", rb: "Ruby", sh: "Shell", env: "dotenv" };
+const LANG = { py: "Python", js: "JavaScript", ts: "TypeScript", json: "JSON", dart: "Dart", swift: "Swift", yml: "YAML", yaml: "YAML", toml: "TOML", md: "Markdown", go: "Go", java: "Java", rb: "Ruby", sh: "Shell", env: "dotenv" };
 const lang = p => LANG[(String(p).split(".").pop() || "").toLowerCase()] || "Plain text";
 // a projector is a leak too: values only ever show their first characters
 const pl = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-const projName = n => n === "sample_app" ? "billing-service" : n;
+const projName = n => n === "sample_app" ? "billing-service" : n === "dashcam_app" ? "dashcam-app" : n;
+const FIREBASE = () => INFO.scenario === "firebase";
 const peek = v => v.length <= 6 ? v.slice(0, 1) + "•••" : v.slice(0, 4) + "••••";
 let INFO = { reveal: false, live: false, key: false, mode: "", project: "", edit: "app/config.py", rules: "" };
 let TAB = PROOF_ONLY ? "proof" : "live";
 
 // ------------------------------------------------------------ code rendering (both tabs)
-const KW = "import|from|def|return|class|if|elif|else|for|while|in|is|try|except|finally|with|as|None|True|False|and|or|not|lambda|pass|raise|yield|global|const|let|var|function|export|async|await|new|null|true|false";
+const KW = "import|from|def|static|switch|case|default|throw|return|class|if|elif|else|for|while|in|is|try|except|finally|with|as|None|True|False|and|or|not|lambda|pass|raise|yield|global|const|let|var|function|export|async|await|new|null|true|false";
 const SYN = new RegExp(`(#.*$|\\/\\/.*$)|("(?:[^"\\\\]|\\\\.)*"?|'(?:[^'\\\\]|\\\\.)*'?)|\\b(\\d+(?:\\.\\d+)?)\\b|\\b(${KW})\\b`, "g");
 // one class per character of each line (k keyword, s string, c comment, n number, d docstring)
 function synAll(lines) {
@@ -548,6 +552,8 @@ function viewMasked() {
   const los = fileRows().map(r => segLine(r[1], "mask", "ph"));
   $("lcode").className = "code";
   $("lcode").innerHTML = codeHtml(los, (i, lo) => lo.marks.length ? "g-blue" : "");
+  const first = $("lcode").querySelector(".m");  // a long file (Firebase example): bring the first placeholder into view
+  if (first) requestAnimationFrame(() => follow(first));
 }
 // the model's edit, as the model wrote it: real values shown as their placeholders
 function viewEdit() {
@@ -588,7 +594,7 @@ function agent(done) {
   $("achips").innerHTML = data && step >= 4 ? `<span class="pill"><b>${data.protected}</b> placeholders</span> <span class="pill"><b>${data.request_chars.toLocaleString()}</b> characters sent</span>` : "";
   if (step === 0) {
     a.innerHTML = `<div class="arow"><span class="lab">Task</span><input class="task" id="task" value="${esc(lastTask)}" spellcheck="false"></div>
-      <div class="note">A normal request a developer would type. Enter starts.</div>`;
+      <div class="note">A normal request a developer would type. Enter starts.</div>${scenButtons()}`;
     return;
   }
   if (!data) {
@@ -619,7 +625,7 @@ function agent(done) {
     if (!done || !RR) h += pr("run", "sanitizing workspace", "a fresh masked copy");
     else {
       h += pr("done", "sanitizing workspace", `${RR.hits} placeholders`);
-      h += pr(RR.leaked.length ? "todo" : "done", "real values in what it reads", RR.leaked.length ? `<span class="bad">${RR.leaked.length} found</span>` : `0 (${RR.checked} checked), the new password too`);
+      h += pr(RR.leaked.length ? "todo" : "done", "real values in what it reads", RR.leaked.length ? `<span class="bad">${RR.leaked.length} found</span>` : `0 (${RR.checked} checked), the ${FIREBASE() ? "new web block" : "new password"} too`);
     }
     h += "</div>";
   }
@@ -627,6 +633,25 @@ function agent(done) {
   const pg = a.querySelectorAll(".prog");  // small screens: keep the newest progress line in view
   if (step >= 4 && pg.length) a.scrollTop = pg[pg.length - 1].offsetTop - a.offsetTop;
 }
+
+// start screen: the sample project, or the real-life example (keys like the live ones in our own old app, invented)
+function scenButtons() {
+  const sc = INFO.scenarios || {};
+  if (Object.keys(sc).length < 2) return "";
+  return `<div class="scen">${Object.entries(sc).map(([k, l]) => `<button data-scen="${esc(k)}" class="${k === INFO.scenario ? "on" : ""}">${esc(l)}</button>`).join("")}</div>`;
+}
+async function scenario(name) {
+  if (busy || step !== 0 || name === INFO.scenario) return;
+  const r = await fetch("/api/scenario", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) }).then(x => x.json()).catch(() => ({}));
+  if (!r.ok) { $("err").textContent = "busy, try again"; return; }
+  const i = await fetch("/api/info").then(x => x.json());
+  INFO = Object.assign(INFO, i);
+  INFO.project = projName(INFO.project);
+  $("proj").textContent = INFO.project;
+  lastTask = i.task; ORIG = null; data = null; RR = null; PROOF = null;
+  show(); liveStatus();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-scen]"); if (b) { e.preventDefault(); b.blur(); scenario(b.dataset.scen); } });
 
 async function run(task, ghost = false) {
   const r = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task, ghost }) });
@@ -648,7 +673,9 @@ async function show() {
   if (step === 0) {
     RR = null;
     counters(0, null);
-    headline("A coding agent wants to see your repository.", "Here is a small billing service and a normal request a developer would type.");
+    headline("A coding agent wants to see your repository.", FIREBASE()
+      ? "A real case: our own dashcam app had live Firebase keys in its repo. Same file here, with invented keys."
+      : "Here is a small billing service and a normal request a developer would type.");
     liveTabs("original");
     const o = await original();
     if (step !== 0) return;
@@ -672,7 +699,7 @@ async function show() {
   const f = base(EDIT());
   if (step === 1) {
     const n = codeVault().length;
-    headline(`Your code contains <span class="bad">${n} sensitive values</span>.`, "Passwords, API keys, internal servers and personal data, in one ordinary config file.");
+    headline(`Your code contains <span class="bad">${n} sensitive values</span>.`, FIREBASE() ? "Firebase API keys, as FlutterFire writes them into every app. An agent would read them in plain text." : "Passwords, API keys, internal servers and personal data, in one ordinary config file.");
     counters(0, null);
     liveTabs("original");
     viewOrig("hidden", true);
@@ -696,7 +723,8 @@ async function show() {
     return;
   }
   if (step === 3) {
-    headline("Even what you type is protected.", "Press Send, the way you would in any chat.");
+    if (FIREBASE()) headline("The agent works with keys it cannot see.", "Press Send: the request only carries placeholders, the task still makes sense.");
+    else headline("Even what you type is protected.", "Press Send, the way you would in any chat.");
     counters(codeVault().length, null);
     liveTabs("model");
     viewMasked();
@@ -735,7 +763,7 @@ async function show() {
   }
   if (step === 6) {
     counters(data.protected, data.leaked.length);
-    headline(`Later, the agent opens ${esc(f)} again.`, "Press Open again: it gets a freshly masked copy, every turn, including the new password.");
+    headline(`Later, the agent opens ${esc(f)} again.`, `Press Open again: it gets a freshly masked copy, every turn, including the ${FIREBASE() ? "new web block" : "new password"}.`);
     vaultRender(vault());
     if (restoreOk()) { liveTabs("restored"); viewEdit(); restoreAll(); } else { liveTabs("model"); viewMasked(); }
     agent(false);
@@ -937,7 +965,8 @@ async function act() {
     agent(true);
     $("bn").innerHTML = `<div class="banner okb">Masked before sending. No click needed, no workflow change.</div>`;
     counters(vault().length, null);
-    headline("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
+    if (FIREBASE()) headline("Same key, same placeholder.", "The model can copy the Android key into a new web block without ever seeing it.");
+    else headline("Even what you type is protected.", "Same value, same placeholder: the LLM can still use it in the code.");
     return;
   }
   if (step === 5) {
@@ -1344,8 +1373,9 @@ document.addEventListener("keydown", e => {
 // ============================================================ start
 fetch("/api/info").then(r => r.json()).then(i => {
   INFO = Object.assign(INFO, i);
-  $("proj").textContent = INFO.project === "sample_app" ? "billing-service" : INFO.project;
-  if (INFO.project === "sample_app") INFO.project = "billing-service";
+  INFO.project = projName(INFO.project);
+  $("proj").textContent = INFO.project;
+  if (INFO.task) lastTask = INFO.task;
   if (INFO.rules) { $("rulesv").hidden = false; $("rulesv").textContent = String(INFO.rules).replace(/\s*\(.*\)$/, ""); }
   modeChip();
   if (PROOF_ONLY) {

@@ -2,6 +2,7 @@
 
     python3 demo/elwind_view.py                 # http://127.0.0.1:8765, demo/sample_app, LLM = Mellum2 (MELLUM_KEY)
     python3 demo/elwind_view.py --fake          # rehearsal: a local stand-in LLM, no key, no tokens
+    python3 demo/elwind_view.py --fake --scenario firebase   # start on the real-life example (Firebase keys)
     python3 demo/elwind_view.py --project DIR --edit path/in/project
 
 Live demo: seven steps, from the task to the re-read, in an IDE layout (editor, vault, agent), then a closing card
@@ -31,6 +32,8 @@ import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+import firebase_example as fb  # real-life scenario: Flutter app with Firebase keys (invented values, shown masked)
 
 ROOT = Path(__file__).resolve().parent.parent
 GW = ROOT / "gateway" / "gateway.py"
@@ -117,12 +120,53 @@ def fake_llm(user: str) -> str:
     if new_pw and re.search(r"(?i)password", task):
         code = re.sub(r"(://[^:\s/]+:)(<SECRET_\d+>)(@)", lambda x: x.group(1) + new_pw.group(0) + x.group(3), code,
                       count=1)
+    if re.search(r"(?i)\bweb\b", task) and "FirebaseOptions android" in code:
+        code = add_web(code)
+        return f"Done. Placeholders kept as they are.\n```dart\n{code}```"
     return f"Done. Placeholders kept as they are.\n```python\n{code}```"
+
+
+def add_web(code: str) -> str:
+    """rehearsal edit for the Firebase scenario: a web block that reuses the Android key as its placeholder"""
+    m = re.search(r"(?ms)^  static const FirebaseOptions android = FirebaseOptions\((.*?)^  \);\n", code)
+    if not m:
+        return code
+    key = re.search(r"apiKey: '([^']*)'", m.group(1))
+    proj = re.search(r"projectId: '([^']*)'", m.group(1))
+    sender = re.search(r"messagingSenderId: '([^']*)'", m.group(1))
+    p = proj.group(1) if proj else "app"
+    web = ("\n  static const FirebaseOptions web = FirebaseOptions(\n"
+           f"    apiKey: '{key.group(1) if key else ''}',\n"
+           f"    appId: '1:{sender.group(1) if sender else '0'}:web:0d4e7a91c3f2b85e5d1a27',\n"
+           f"    messagingSenderId: '{sender.group(1) if sender else '0'}',\n"
+           f"    projectId: '{p}',\n"
+           f"    authDomain: '{p}.firebaseapp.com',\n"
+           f"    storageBucket: '{p}.firebasestorage.app',\n"
+           "  );\n")
+    code = code[:m.end()] + web + code[m.end():]
+    return re.sub(r"(?s)(if \(kIsWeb\) \{\n)\s*throw UnsupportedError\(.*?\);\n", r"\1      return web;\n", code, count=1)
+
+
+SCENARIOS = {  # name -> (label on the page, task); the project and file are set in Demo.switch
+    "sample": ("Sample: billing service", DEFAULT_TASK),
+    "firebase": ("Real life: Firebase keys", fb.TASK),
+}
+FB_ROOT: Path | None = None  # the generated Firebase project (temp dir, removed at exit)
+
+
+def firebase_root() -> Path:
+    global FB_ROOT
+    if FB_ROOT is None:
+        FB_ROOT = fb.build()
+        atexit.register(fb.cleanup, FB_ROOT)
+    return FB_ROOT
 
 
 class Demo:
     def __init__(self, project: Path, edit: str, fake: bool):
         self.project, self.edit, self.fake = project, edit, fake
+        self.scenario, self.task = "custom", DEFAULT_TASK
+        self.home = (project, edit)  # what --project/--edit gave: the "sample" scenario
         self.lock = threading.Lock()
         self.plock = threading.Lock()  # Proof tab: its own lock, so it answers while a run waits on the LLM
         self.vault: dict = {}  # placeholder -> value of the last run, in memory only (hold-to-reveal)
@@ -145,6 +189,25 @@ class Demo:
         if self.fake:
             return "rehearsal (local stand-in LLM, nothing leaves the laptop)"
         return "live: Mellum2" + ("" if os.environ.get("MELLUM_KEY") else " (no key set!)")
+
+    def switch(self, name: str) -> bool:
+        """pick the project the Live demo shows; refused while a run holds the lock"""
+        if name not in SCENARIOS or not self.lock.acquire(blocking=False):
+            return False
+        try:
+            if name == "firebase":
+                self.project, self.edit = firebase_root(), fb.EDIT
+            else:
+                self.project, self.edit = self.home
+            self.scenario, self.task = name, SCENARIOS[name][1]
+            if self.last:
+                shutil.rmtree(self.last[0], ignore_errors=True)
+            self.last, self.vault, self.vault2 = None, {}, {}
+            with self.plock:
+                self.proof_src, self.proof_cache = None, None
+            return True
+        finally:
+            self.lock.release()
 
     def run(self, task: str) -> dict:
         with self.lock:
@@ -350,15 +413,17 @@ SCORES = Path(__file__).with_name("pitch_scores.json")
 
 
 def REVEAL_OK(demo: Demo) -> bool:
-    """reveal only for the bundled sample project, whose values are fake by design"""
-    return demo.project == (ROOT / "demo" / "sample_app").resolve()
+    """reveal only for the bundled projects, whose values are fake by design (Firebase keys stay masked anyway)"""
+    return demo.project == (ROOT / "demo" / "sample_app").resolve() or (FB_ROOT is not None and demo.project == FB_ROOT)
 
 
 def serve(demo: Demo, port: int, open_browser: bool):
     # offline fallback (key g on the page): the same task, rules only and the local stand-in LLM, on its own lock so
     # it answers while a live run still waits on Mellum2. The run the page asked for last is the one every later
     # call (vault, re-read, Proof) talks to; a slow live run that finishes afterwards does not take over.
-    ghost = demo if demo.fake else Demo(demo.project, demo.edit, True)
+    ghost = demo if demo.fake else Demo(*demo.home, True)
+    if ghost is not demo:
+        ghost.switch(demo.scenario)
     atexit.register(lambda: ghost.last and shutil.rmtree(ghost.last[0], ignore_errors=True))
     act = {"d": demo, "seq": 0}
     seq_lock = threading.Lock()
@@ -368,6 +433,8 @@ def serve(demo: Demo, port: int, open_browser: bool):
             pass
 
         def _send(self, code, body: bytes, ctype):
+            if ctype == "application/json":  # a projector is a leak too: API keys only ever as AIzaSy…XXXX
+                body = fb.display_mask(body.decode()).encode()
             self.send_response(code)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
@@ -398,7 +465,9 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 live = not demo.fake and os.environ.get("VG_OFFLINE") != "1"
                 self._send(200, json.dumps({"mode": demo.mode(), "project": demo.project.name, "reveal": reveal,
                                             "edit": demo.edit, "live": live, "fake": demo.fake, "key": bool(os.environ.get("MELLUM_KEY")),
-                                            "rules": rules_v, "proof_only": False}).encode(), "application/json")
+                                            "rules": rules_v, "proof_only": False, "scenario": demo.scenario,
+                                            "task": demo.task, "scenarios": {k: v[0] for k, v in SCENARIOS.items()}}
+                                           ).encode(), "application/json")
             elif self.path == "/api/original":
                 self._send(200, json.dumps({"path": demo.edit, "text": demo.original()}).encode(), "application/json")
             elif self.path == "/api/proof":
@@ -444,6 +513,14 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 n = int(self.headers.get("Content-Length") or 0)
                 raw = self.rfile.read(n) if n <= pitch_panel.MAX_INPUT * 4 else b""
                 return self._send(*pitch_panel.post_mask(raw, n))
+            if self.path == "/api/scenario":  # start screen: sample project or the real-life Firebase example
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                name = str(body.get("name", ""))
+                ok = all(d.switch(name) for d in {id(demo): demo, id(ghost): ghost}.values())
+                if ok:
+                    act["d"] = demo
+                return self._send(200 if ok else 409, json.dumps({"ok": ok, "task": demo.task}).encode(),
+                                  "application/json")
             if self.path == "/api/reread":
                 try:
                     return self._send(200, json.dumps(act["d"].reread()).encode(), "application/json")
@@ -457,7 +534,7 @@ def serve(demo: Demo, port: int, open_browser: bool):
                 act["seq"] += 1
                 seq = act["seq"]
             try:
-                out = target.run((body.get("task") or DEFAULT_TASK).strip())
+                out = target.run((body.get("task") or target.task).strip())
                 out["ghost"] = target is ghost and not demo.fake
                 with seq_lock:
                     if seq == act["seq"]:
@@ -488,11 +565,14 @@ def main():
     ap.add_argument("--project", type=Path, default=ROOT / "demo" / "sample_app")
     ap.add_argument("--edit", default="app/config.py", help="file in the project the agent may rewrite")
     ap.add_argument("--fake", action="store_true", help="local stand-in LLM (rehearsal, no key, no tokens)")
+    ap.add_argument("--scenario", choices=sorted(SCENARIOS), default="sample",
+                    help="project the Live demo starts on (switchable on the start screen)")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     load_env()
     demo = Demo(a.project.resolve(), a.edit, a.fake)
+    demo.switch(a.scenario)
     atexit.register(lambda: demo.last and shutil.rmtree(demo.last[0], ignore_errors=True))
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))  # atexit runs on SIGTERM too: the work copy goes
     serve(demo, a.port, not a.no_browser)
